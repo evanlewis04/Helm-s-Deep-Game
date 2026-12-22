@@ -3,18 +3,22 @@
 import type {View} from '../render/view'
 import {Battle} from '../sim/battle'
 import {startAttack} from '../sim/combat'
-import {army,cap,defaultMatch,kits,ranged,type Role,type Assault} from '../sim/core'
+import {army,assaultKits,cap,defaultMatch,infantry,kits,ranged,type Role,type Assault} from '../sim/core'
 import {weaponLabel,glyph} from './glyph'
 import './armoury.css'
 type Look=Role|Assault
-export const roster:Look[]=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','runner','rusk','vark']
+export const roster:Look[]=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','vark']
 const eyeHeight:Record<Look,number>={serin:1.578,kesh:1.57,tor:1.317,vela:1.567,rider:1.726,warden:1.617,
-  raider:1.579,pikeman:1.662,climber:1.5,runner:1.526,rusk:1.368,vark:1.74}
+  raider:1.579,pikeman:1.662,climber:1.5,runner:1.526,rusk:1.368,vark:1.74,
+  goblin:1.21,hillman:1.7,mauler:1.78,bowman:1.43,troll:2.86}
+/** Looks that march by the file. Each file mixes arms, paint, hide and helms. */
+const filed=new Set<Look>(['warden',...Object.keys(assaultKits) as Assault[]])
 const {sin,cos}=Math
 export class Armoury{
  private root=document.createElement('section')
  private actor!:Battle
  private look:Look
+ private guise=0
  private zoom=0
  private azimuth=0
  private tilt=0
@@ -46,6 +50,7 @@ export class Armoury{
          <button data-arm="2">Full kit</button>
          <button data-arm="attack">Show attack</button>
          <button data-arm="hold" title="Freeze this pose">Pause motion</button>
+         <button data-arm="guise" title="V">Next soldier</button>
          <button data-arm="reset">Reset view</button>
        </div>
        <div class="a-guide">Drag to turn &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; F4 hides controls</div>
@@ -78,7 +83,8 @@ export class Armoury{
  private el(selector:string){return this.root.querySelector<HTMLElement>(selector)!}
  get active(){return this.look}
  private select(look:Look){
-   const role=look==='climber'||look==='pikeman'?'raider':look
+   const role=infantry(look)?'raider':look
+   this.guise=0
    const side=kits[role].side
    const b=this.actor=new Battle({...defaultMatch,side,assault:role==='raider'?look as Assault:undefined},'wall',role,'wall')
    const p=b.player
@@ -88,6 +94,7 @@ export class Armoury{
    this.el('#a-name').textContent=p.kit.name
    this.el('#a-side').textContent=army(side)+'   /   '+p.kit.title
    const weapon=weaponLabel(look,false)
+   this.el('[data-arm="guise"]').hidden=!filed.has(look)
    this.el('#a-kit').innerHTML=glyph(weapon.icon)+weapon.label+' &nbsp; · &nbsp; '+p.kit.ability
    this.el('#a-index').textContent=String(roster.indexOf(look)+1).padStart(2,'0')+'   /   '+roster.length
    this.pose(this.zoom)
@@ -110,6 +117,7 @@ export class Armoury{
      const i=(roster.indexOf(this.look)+roster.length+(k==='prev'?-1:1))%roster.length
      this.select(roster[i]);return
    }
+   if(k==='guise'&&filed.has(this.look))this.actor.player.guise=this.guise=(this.guise+1)%65
    if(k==='reset')this.pose(this.zoom)
    if(['0','1','2'].includes(k))this.pose(+k)
    if(k==='attack'){
@@ -127,6 +135,7 @@ export class Armoury{
    else if(k==='F4')this.root.classList.toggle('clean')
    else if(k==='ArrowLeft')this.act('prev')
    else if(k==='ArrowRight')this.act('next')
+   else if(k==='KeyV')this.act('guise')
    else if(k==='KeyJ')this.act('attack')
    else if(k==='KeyP')this.act('hold')
    else if(k==='KeyR')this.act('reset')
@@ -145,16 +154,16 @@ export class Armoury{
      if(p.actionTime>=p.duration){p.act('idle');this.timer=.77}
    }else if(this.loop){
      this.timer-=dt
-     if(this.timer<=0)startAttack(b,p,null,ranged(p.role),.02,.056)
+     if(this.timer<=0)startAttack(b,p,null,ranged(p.role)||p.look==='bowman',.02,.056)
    }
    const face=this.zoom===0,chest=this.zoom===1
    const h=eyeHeight[this.look],foe=p.side==='ash'
    const tall=this.look==='rider'||this.look==='pikeman'||this.look==='vela'
-   const lens=this.lens
+   const lens=this.lens,big=this.look==='troll'?1.92:this.look==='mauler'?1.12:this.look==='goblin'?.88:1
    lens.x=p.x;lens.z=p.z
-   lens.targetZ=p.z+(face?(foe?.218:.087):chest?.12:.043)
-   lens.targetY=p.y+(face?h:chest?h-.177:(tall?1.199:this.look==='tor'?.914:1.061))
-   lens.radius=(face?1.274:chest?2.31:3.32)*cos(this.tilt)
+   lens.targetZ=p.z+(face?(foe&&this.look!=='hillman'?.218:.087):chest?.12:.043)*big
+   lens.targetY=p.y+(face?h:chest?h-.177*big:(tall?1.199:this.look==='tor'?.914:1.061*big))
+   lens.radius=(face?1.274:chest?2.31:3.32)*big*cos(this.tilt)
    lens.y=lens.targetY+(face?.091:.229)+lens.radius*Math.tan(this.tilt)
    lens.yaw=this.azimuth
    const crest=this.look==='pikeman'||this.look==='rider'||this.look==='vark'||this.look==='warden'
@@ -171,7 +180,8 @@ export class Armoury{
      if(el.value===val)return
      el.value=val;el.dispatchEvent(new Event('change'))
    }
-   if(choose){select('side',this.actor.m.side);select('role',this.look)}
+   const known=[...this.menu.querySelectorAll<HTMLOptionElement>('#dbg-role option')].some(o=>o.value===this.look)
+   if(choose&&(known||this.actor.m.side!==this.menu.querySelector<HTMLSelectElement>('#dbg-side')!.value)){select('side',this.actor.m.side);select('role',this.look)}
    this.menu.querySelector<HTMLElement>('[data-act=inspect]')?.focus({preventScroll:true})
  }
 }

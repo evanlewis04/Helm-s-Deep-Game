@@ -2,6 +2,7 @@ import {cap,dist,hero,mix,type Fighter,type Vec} from './core'
 import {obstruction,type Field} from './field'
 import {pose,sizes} from '../art/motion'
 import {JOINTS} from '../art/types'
+import {TROLL} from './muster'
 
 export interface Arrow {
  from:Vec;to:Vec;time:number;duration:number;source:Fighter;target:Fighter|null
@@ -9,14 +10,16 @@ export interface Arrow {
 }
 export type StrikeSurface='shield'|'flesh'|'stone'|'timber'|'earth'
 export interface Contact extends Vec {u?:Fighter;surface:StrikeSurface;head:boolean}
-export const boss=(u:Fighter)=>hero(u.role)||u.company==='ione'
-export const eyeLevel=(u:Fighter)=>u.mounted?2.62:u.look==='tor'?1.42:u.look==='rusk'?1.401:u.side==='ash'?1.74:1.66
-export const stature=(u:Fighter)=>u.player||u.mounted||u.crewSlot>=0||u.link?1:.949+(u.id*31%50)*.002
+export const boss=(u:Fighter)=>hero(u.role)||u.look==='troll'||u.company==='ione'
+export const eyeLevel=(u:Fighter)=>u.mounted?2.62:u.look==='tor'?1.42:u.look==='rusk'?1.401:u.look==='goblin'?1.3:u.look==='bowman'?1.52:u.look==='mauler'?1.9:u.look==='troll'?1.62:u.side==='ash'?1.74:1.66
+/** Where a level thrust or an unaimed arrow lands. */
+export const breast=(u:Fighter)=>u.mounted?2:u.look==='troll'?2.15:u.look==='goblin'?.9:1.1
+export const stature=(u:Fighter)=>u.look==='troll'?TROLL:u.player||u.mounted||u.crewSlot>=0||u.link?1:.949+(u.id*31%50)*.002
 
 // Release fixes the endpoint. Estimate the lead from the current gait without
 // homing or bending the flight after somebody changes direction.
 export function lead(from:Vec,u:Fighter,high:boolean){
- const y=u.y+(high?eyeLevel(u)*stature(u):u.mounted?2:1.1)
+ const y=u.y+(high?eyeLevel(u)*stature(u):breast(u))
  const speed=u.fixed||u.guard||u.stun?0:u.speed*(u.mounted?9:4.35)
  const k=speed/Math.max(.32,Math.hypot(u.intent.x,u.intent.z))
  const vx=u.intent.x*k,vz=u.intent.z*k
@@ -85,7 +88,7 @@ export function shieldContact(u:Fighter,a:Vec,b:Vec,time:number){
 }
 function body(u:Fighter,a:Vec,b:Vec){
  // A vertical cylinder clipped to the fighter's actual floor and head.
- const k=stature(u),r=k*(u.look==='raider'?.36:u.look==='climber'?.286:.317)
+ const k=stature(u),r=k*(u.look==='troll'?.44:u.look==='mauler'?.41:u.look==='goblin'?.27:u.look==='raider'?.36:u.look==='climber'?.286:.317)
  const dx=b.x-a.x,dz=b.z-a.z,dy=b.y-a.y
  const x=a.x-u.x,z=a.z-u.z,y=a.y-u.y
  const h=(u.mounted?2.83:Math.max(eyeLevel(u)+.19,1.82*sizes[u.look]))*k

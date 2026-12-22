@@ -24,7 +24,7 @@ export function brokenMasonry(s:Stonework){
        const x=axis((5.135+interior)/2)
        if(bottom>.44||i%4!==2&&rng.next()>.11){
          s.block(x,h+.5*height,z+rng.range(-.333,.265),5.135-interior,height-.015,spread,
-            paint(tint*1.128,tint*.976,tint*.91,.78),rng.next()*597,.132)
+            paint(tint*1.128,tint*.976,tint*.91,.78),rng.next()*597,.132,true)
        }
        if(bottom>.32&&i%2===1){
          const r=rng.range(.126,.321)
@@ -62,7 +62,7 @@ export function brokenMasonry(s:Stonework){
        const depth=chipped.range(.59,1.37)
        const centre=lipZ+face*(.17+chipped.range(-.293,.18))
        s.block(axis((root+bite)/2),y+h*.5,centre,length,h+.044,depth,
-          paint(ash,ash*.935,ash*.863,.78),chipped.next()*697,.159)
+          paint(ash,ash*.935,ash*.863,.78),chipped.next()*697,.159,true)
        if(chipped.next()<.51){
          const end=axis(Math.max(bite+.164,4.42-t*.73))
          s.beam('shale',[axis(5.55),y+h*.74,lipZ-.22*face],

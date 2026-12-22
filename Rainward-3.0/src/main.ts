@@ -3,7 +3,7 @@ import './ui/briefing.css'
 import {portable} from './asset'
 import {Battle,type Spawn} from './sim/battle'
 import {Replay} from './sim/replay'
-import {defaultMatch,defaults,STEP,cap,phases,kits,soldier,type Assault,type Role,type Match,type Phase,type Options,type Input} from './sim/core'
+import {defaultMatch,defaults,STEP,cap,phases,kits,assaultKits,infantry,soldier,type Assault,type Role,type Match,type Phase,type Options,type Input} from './sim/core'
 import {createView,type View} from './render/view'
 import {Sound} from './sound'
 import {Controls} from './input'
@@ -44,9 +44,9 @@ if(portable)opts.renderer='webgl'
 const initial=auto?option('phase',phases,'rain'):'rain'
 if(auto&&setup.length==='slice'&&phases.indexOf(initial)>3)setup.length='short'
 const replayMode=option('replay',['match','stress','film','none'],'none')
-const look=auto?option('role',[...Object.keys(kits),'pikeman','climber'] as (Role|Assault)[],soldier(setup.side)):soldier(setup.side)
-if(look==='pikeman'||look==='climber')setup.assault=look
-const avatar=look==='pikeman'||look==='climber'?'raider':look
+const look=auto?option('role',[...new Set([...Object.keys(kits),...Object.keys(assaultKits)])] as (Role|Assault)[],soldier(setup.side)):soldier(setup.side)
+if(infantry(look)&&look!=='raider')setup.assault=look
+const avatar=infantry(look)?'raider':look
 if(auto)setup.side=kits[avatar].side
 const hud=new Hud(document.getElementById('hud')!)
 const panels=new Panels(document.getElementById('menu')!,debug)
@@ -213,7 +213,7 @@ function markReady(){
    show('title')
    const who=params.get('inspect') as Role|Assault
    if(debug&&roster.includes(who)){
-     const side=who==='pikeman'||who==='climber'?'ash':kits[who].side
+     const side=infantry(who)?'ash':kits[who].side
      show('debug')
      const company=document.querySelector<HTMLSelectElement>('#dbg-side')!
      if(company.value!==side){company.value=side;company.dispatchEvent(new Event('change'))}
@@ -301,8 +301,8 @@ async function boot(){
      jump:(phase:Phase,role?:Role|Assault,spawn?:Spawn)=>{
        if(!phases.includes(phase))return
        const look=role??soldier(b.m.side)
-       const assault=look==='pikeman'||look==='climber'?look:role==='raider'?'raider':b.m.assault
-       const r=look==='pikeman'||look==='climber'?'raider':look
+       const assault=infantry(look)?look:b.m.assault
+       const r=infantry(look)?'raider':look
        if(!Object.hasOwn(kits,r))return
        if(replay)replay=new Replay(replay.kind)
        start({...b.m,side:kits[r].side,assault},phase,r,spawn??'order',true,false)

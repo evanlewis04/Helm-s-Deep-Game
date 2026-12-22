@@ -1,5 +1,6 @@
 /** Rainward character assets. Local coordinates are metres, +Y up, +Z forward. */
-export type Look='warden'|'raider'|'pikeman'|'climber'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'|'horse'
+export type Look='warden'|'raider'|'pikeman'|'climber'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'|
+  'goblin'|'hillman'|'mauler'|'bowman'|'troll'|'horse'
 export type Person=Exclude<Look,'horse'>
 export type Lod=0|1|2
 export const JOINTS=24

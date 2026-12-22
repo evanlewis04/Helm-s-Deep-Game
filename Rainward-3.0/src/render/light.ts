@@ -4,6 +4,7 @@ import '@babylonjs/core/Shaders/fxaa.vertex'
 import '@babylonjs/core/Shaders/fxaa.fragment'
 import '@babylonjs/core/Shaders/pass.fragment'
 import {wearTile} from './wear'
+import {fibreTile} from './fibres'
 import {asset} from '../asset'
 import {Clearance} from './clearance'
 import {bakeLightField,nx,ny,nz} from './irradiance'
@@ -27,9 +28,12 @@ import * as S from './shaders'
 export type Surface='rampart'|'flagstone'|'iron'|'shale'|'oak'|'earth'
 export interface Torch extends Vec {power:number;phase:number;kind:'torch'|'ember'|'beacon'|'window';fragile?:boolean}
 const params:Record<Surface,number[]>={
-  rampart:[.83,1.12,.21,0],flagstone:[.70,1.09,.95,0],iron:[.75,1.25,0,.78],
-  shale:[.97,1.22,.06,0],oak:[.71,1.12,.09,0],earth:[.98,1.2,.68,0]
+  // Slope, relief depth in tile widths, pooled water, metal.
+  rampart:[.98,.0125,.21,0],flagstone:[.92,.0085,.95,0],iron:[.75,.003,0,.78],
+  shale:[1.02,.010,.06,0],oak:[.95,.0045,.09,0],earth:[.98,.0085,.68,0]
 }
+// Repeats of the shared close-up sheet inside one tile of each material.
+const span:Record<Surface,string>={rampart:'4.3',flagstone:'4.1',iron:'2.1',shale:'7.7',oak:'1.3',earth:'5.9'}
 export function cloudField(){
  const n=512,arr=new Float32Array(n*n),r=new Random(1403)
  let weight=.49
@@ -83,13 +87,16 @@ export class Light {
  readonly castFigure:ShaderMaterial
  readonly figure:ShaderMaterial
  readonly grade:PostProcess
+ readonly glow:PostProcess[]=[]
+ turf?:Mesh
  readonly cloud:RawTexture
  eye=new Vector3();hurt=0;wound=0;exposure=1.14;flare=0;lastThunder=-100
  constructor(public scene:Scene,camera:FreeCamera,public options:Options){
    const q=options.preset
    this.defines=[]
    if(q==='high')this.defines.push('#define VOLUME_MIST')
-   if(q!=='low')this.defines.push('#define RAIN_RINGS')
+   if(q==='high')this.defines.push('#define DEEP_RELIEF')
+   if(q!=='low')this.defines.push('#define RAIN_RINGS','#define CLOSE_DETAIL')
    if(!scene.getEngine().getCaps().supportSRGBBuffers)this.defines.push('#define MANUAL_SRGB')
    const res=q==='low'?512:q==='high'?2048:1536
    this.skyLight.w=1/res
@@ -117,21 +124,34 @@ export class Light {
      const wear=RawTexture.CreateRGBATexture(wearTile(),512,512,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE)
      wear.gammaSpace=false;wear.wrapU=wear.wrapV=Texture.WRAP_ADDRESSMODE
      this.figure.setTexture('wear',wear)
+     const fibre=RawTexture.CreateRGBATexture(fibreTile(),512,512,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE)
+     fibre.gammaSpace=false;fibre.wrapU=fibre.wrapV=Texture.WRAP_ADDRESSMODE
+     this.figure.setTexture('fibre',fibre)
    }
    this.materials.push(this.figure)
    Effect.ShadersStore['rainwardGradePixelShader']=S.gradeFrag
-   this.grade=new PostProcess('Storm exposure','rainwardGrade',['grade','pixel'],null,1,camera,Texture.BILINEAR_SAMPLINGMODE,scene.getEngine(),false,null,Constants.TEXTURETYPE_HALF_FLOAT)
+   Effect.ShadersStore['rainwardBrightPixelShader']=S.brightFrag
+   Effect.ShadersStore['rainwardSoftPixelShader']=S.softFrag
+   // Each pass owns the image it reads. The first therefore holds the world.
+   const pass=(name:string,shader:string,size:number,dx:number,dy:number)=>{
+     const p=new PostProcess(name,shader,['pixel'],null,size,camera,Texture.BILINEAR_SAMPLINGMODE,scene.getEngine(),false,null,Constants.TEXTURETYPE_HALF_FLOAT)
+     p.onApply=fx=>{fx.setFloat2('pixel',dx/p.width,dy/p.height)}
+     this.glow.push(p)
+   }
+   pass('Bright light','rainwardBright',1,1,1);pass('Reduce light','rainwardSoft',.25,.6,.6)
+   pass('Soften across','rainwardSoft',.125,1.5,0);pass('Soften down','rainwardSoft',.125,0,1.5)
+   this.grade=new PostProcess('Storm exposure','rainwardGrade',['grade'],['world','glint'],.125,camera,Texture.BILINEAR_SAMPLINGMODE,scene.getEngine(),false,null,Constants.TEXTURETYPE_HALF_FLOAT)
    this.grade.onApply=fx=>{
      fx.setFloat4('grade',this.exposure,this.hurt,this.wound,0)
-     fx.setFloat2('pixel',1/this.grade.width,1/this.grade.height)
+     fx.setTextureFromPostProcess('world',this.glow[0]);fx.setTextureFromPostProcess('glint',this.glow[1])
    }
-   if(options.aa==='msaa')this.grade.samples=4
+   if(options.aa==='msaa')this.glow[0].samples=4
    if(options.aa==='fxaa')new FxaaPostProcess('Final edge filter',1,camera)
  }
  private fig(shadow:boolean){
    const m=new ShaderMaterial(shadow?'Cast soldiers':'Coat of mail',this.scene,{vertexSource:shadow?S.castMan:S.artVert,fragmentSource:shadow?S.castFrag:S.artFrag},{
      attributes:['position','normal','part','tint'],uniforms:['viewProjection','weather','skyLight','center','eye','lamps','palette','broken'],
-     samplers:shadow?['jointsTex']:['jointsTex','albedo','normalMap','shadowMap','lightField','clouds','wear'],defines:[...this.defines]
+     samplers:shadow?['jointsTex']:['jointsTex','albedo','normalMap','shadowMap','lightField','clouds','wear','fibre'],defines:[...this.defines]
    })
    // The loft builder emits LH winding. Leave thin panels double-sided in
    // the shadow map, and avoid shading the inside of each overlapping rank.
@@ -156,7 +176,7 @@ export class Light {
    const srgb=!name.endsWith('-n')
    t=new Texture(asset('/maps/'+name+'.webp'),this.scene,{noMipmap:false,invertY:false,
      samplingMode:Texture.TRILINEAR_SAMPLINGMODE,gammaSpace:srgb,useSRGBBuffer:srgb})
-   t.anisotropicFilteringLevel=this.options.preset==='low'?2:8
+   t.anisotropicFilteringLevel=this.options.preset==='low'?2:this.options.preset==='balanced'&&!srgb?4:8
    this.assets.set(name,t);return t
  }
  mat(type:Surface){
@@ -164,9 +184,11 @@ export class Light {
    if(m)return m
    m=new ShaderMaterial(type,this.scene,{vertexSource:S.stoneVert,fragmentSource:S.stoneFrag},{
      attributes:['position','normal','uv','tint'],uniforms:['world','viewProjection','weather','skyLight','eye','center','lamps','surface','broken','contacts','shadowWeights'],
-     samplers:['albedo','normalMap','shadowMap','lightField','clouds'],
-     defines:type==='earth'?[...this.defines,'#define EARTH']:type==='shale'?[...this.defines,'#define SHALE']:[...this.defines]
+     samplers:['albedo','normalMap','grit','shadowMap','lightField','clouds'],
+     defines:[...this.defines,'#define SPAN '+span[type],...(type==='earth'?['#define EARTH']:type==='shale'?['#define SHALE']:
+       type==='rampart'||type==='flagstone'?['#define MASONRY']:[])]
    })
+   if(this.options.preset!=='low')m.setTexture('grit',this.tex('grit-n'))
    m.setTexture('albedo',this.tex(type)).setTexture('normalMap',this.tex(type+'-n'))
    m.setVector4('surface',Vector4.FromArray(params[type]))
    m.backFaceCulling=false
@@ -181,6 +203,7 @@ export class Light {
    for(const image of this.assets.values())if(!image.isReady())complete=false
    for(const material of this.surfaces.values())if(!material.isReady())complete=false
    if(!this.sky.isReady())complete=false
+   for(const p of this.glow??[])if(!p.isReady())complete=false
    return complete&&!!this.figure.getEffect()?.isReady()&&this.grade.isReady()
  }
  private snapShadow(x:number,y:number,z:number,day:number){
@@ -286,6 +309,7 @@ export class Light {
    this.snapShadow(eye.x,menu?6:p.y,eye.z,day)
    this.sky.setVector3('eye',eye).setVector4('weather',this.weather).setVector4('skyLight',this.skyLight)
    this.pickLights(b,time,day,menu)
+   this.turf?.setEnabled(eye.z>-19&&eye.z<118)
    for(const mat of this.materials){
      mat.setVector3('eye',eye).setVector4('weather',this.weather).setFloat('broken',b.field.broken?1:0)
        .setVector4('skyLight',this.skyLight).setArray4('lamps',this.lamps).setVector3('center',this.center).setTexture('shadowMap',this.shadow)

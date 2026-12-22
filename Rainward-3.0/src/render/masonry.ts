@@ -91,7 +91,7 @@ export class Stonework {
  }
  /** Individual stones use an inset from the existing flagstone sheet. The
   * dark sublayer is actual recessed mortar, so it breaks the wet highlight. */
- block(x:number,y:number,z:number,w:number,h:number,d:number,color:Dye,seed:number,edge=.026){
+ block(x:number,y:number,z:number,w:number,h:number,d:number,color:Dye,seed:number,edge=.026,split=false){
    const n=(j:number)=>{const a=Math.sin(seed*37.734+j*31.513)*12343.55;return a-Math.floor(a)}
    this.bound(x,y,z,w,h,d,0)
    const bevel=Math.min(edge,h*.28,w*.16,d*.16)
@@ -110,15 +110,26 @@ export class Stonework {
    const pat=(p:V):[number,number]=>[(u+.55*(p[0]-x)/w)/7,(row+.5+.72*(p[2]-z)/d)/8]
    const bevelTint=mul(color,.91+n(36)*.14)
    const sideTint=mul(color,.86+.11*n(81))
+   // Stone torn open by the blast shows its grain at full scale, not a
+   // stretched patch of dressed paving.
+   const rock:Surface=split?'shale':'flagstone',turn=n(75)>.5?1:-1,pu=n(76)*5,pv=n(77)*5
+   const crown=(p:V):[number,number]=>[pu+p[0]*.41,pv+p[2]*.41*turn]
    for(let i=0;i<8;i++){
      const j=(i+1)%8
      const side=Math.abs(A[i][0]-A[j][0])<Math.abs(A[i][2]-A[j][2])
+     if(split){
+       const cleft=(p:V):[number,number]=>[pu+turn*(side?p[2]:p[0])*.41,pv+(p[1]+(p[0]-p[2])*.07)*.41]
+       this.face(rock,A[i],A[j],B[j],B[i],mul(sideTint,1.9),1,cleft)
+       this.face(rock,B[i],B[j],C[j],C[i],mul(bevelTint,2.1),1,cleft)
+       this.face(rock,C[i],C[j],[x,top,z],null,mul(color,1.8),1,crown)
+       continue
+     }
      const wallUV=(p:V):[number,number]=>[(u+.55*(side?(p[2]-z)/d:(p[0]-x)/w))/7,(row+.5-.75*(p[1]-y)/h)/8]
      this.face('flagstone',A[i],A[j],B[j],B[i],sideTint,1,wallUV)
      this.face('flagstone',B[i],B[j],C[j],C[i],bevelTint,1,pat)
      this.face('flagstone',C[i],C[j],[x,top,z],null,color,1,pat)
    }
-   if(h>.2)for(let i=1;i<7;i++)this.face('flagstone',A[0],A[i+1],A[i],null,mul(color,.55),1,pat)
+   if(h>.2)for(let i=1;i<7;i++)this.face(rock,A[0],A[i+1],A[i],null,mul(color,split?1.05:.55),1,split?crown:pat)
  }
  /** Faceted rails and poles. Unlike a rectangular beam the rim catches a
   * highlight when the pole turns, even though the faces share one draw. */

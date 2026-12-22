@@ -237,7 +237,7 @@ export class Sound {
          }else{
            const slam=f.source===0&&(b.player.role==='tor'||b.player.charge>.43)
            const armour=b.units[f.target??-1]?.look
-           const plated=armour!=='runner'&&armour!=='climber'&&armour!=='kesh'&&armour!=='rusk'&&armour!=='vela'&&f.id%4!==1
+           const plated=armour!=='runner'&&armour!=='climber'&&armour!=='kesh'&&armour!=='rusk'&&armour!=='vela'&&armour!=='goblin'&&armour!=='hillman'&&armour!=='bowman'&&armour!=='troll'&&f.id%4!==1
            voice.play(slam?'heavy':voice.sheet&&plated?'shear':'cut',w*(ours?.47:.249),pan,pitch)
            if(ours&&plated&&!slam)voice.play('cut',w*.161,pan,pitch*.79,.006)
            if(!plated)voice.play('ring',w*(ours?.32:.124),pan,pitch*1.096,.024)
@@ -347,6 +347,12 @@ export class Sound {
          voice.play('ranks',.159,-.38,.83,1.42);break
        case 'start':voice.play('ranks',.173,0,.9)
          for(let j=0;j<3;j++)voice.play('drum',.43-j*.077,.23,.76,j*.49)
+         break
+       case 'roar':
+         // One man's shout, dropped below any man's throat, over loose air.
+         voice.play('cry',.5*f.power,pan,.36);voice.play('cry',.34*f.power,pan,.27,.06)
+         voice.tone(82,41,1.1,.2*f.power,.03,pan,'sawtooth',.12)
+         voice.wash(420,120,1.2,.2*f.power,.05,pan)
          break
        case 'knock':case 'fall':
          voice.play(f.skill==='climber'||f.skill==='raider'?'bind':'heavy',w*.54,pan,.853)

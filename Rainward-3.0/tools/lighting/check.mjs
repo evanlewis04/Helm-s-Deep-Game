@@ -25,17 +25,18 @@ const emit=process.argv.includes('--browser-stages'),stages=[]
 let count=0
 for(const [label,v,f] of [
  ['stone',S.stoneVert,S.stoneFrag],['figures',S.artVert,S.artFrag],
- ['sky',S.skyVert,S.skyFrag],['solid shadows',S.castSolid,S.castFrag],
+ ['sky',S.skyVert,S.skyFrag],['grass',S.grassVert,S.grassFrag],['solid shadows',S.castSolid,S.castFrag],
  ['actor shadows',S.castMan,S.castFrag],
  ['parallax study',S.stoneVert,studyStone(S.stoneFrag,'pom')],
  ['planar study',S.stoneVert,studyStone(S.stoneFrag,'planar')]
 ]){
- const variants=label==='stone'||label==='figures'?[[],['RAIN_RINGS'],['RAIN_RINGS','VOLUME_MIST'],['MANUAL_SRGB']]:[[]]
- if(label==='stone')for(const kind of ['EARTH','SHALE']){
-   for(const q of [[],['RAIN_RINGS'],['RAIN_RINGS','VOLUME_MIST'],['MANUAL_SRGB']])variants.push([...q,kind])
+ const near=label==='stone'?['CLOSE_DETAIL']:[]
+ const variants=label==='stone'||label==='figures'?[[],['RAIN_RINGS',...near],['RAIN_RINGS','VOLUME_MIST',...near],['MANUAL_SRGB']]:[[]]
+ if(label==='stone')for(const kind of ['EARTH','SHALE','MASONRY']){
+   for(const q of [[],['RAIN_RINGS','CLOSE_DETAIL'],['RAIN_RINGS','VOLUME_MIST','CLOSE_DETAIL'],['MANUAL_SRGB']])variants.push([...q,kind])
  }
  for(const options of variants){
-   const defines=[...options,'IS_NDC_HALF_ZRANGE'].map(x=>'#define '+x)
+   const defines=[...options,'SPAN 4.3','IS_NDC_HALF_ZRANGE'].map(x=>'#define '+x)
    const context=new WebGPUShaderProcessingContext(0)
    const opts={defines,indexParameters:{},isFragment:false,shouldUseHighPrecisionShader:true,supportsUniformBuffers:true,
      shadersRepository:'',includesShadersStore:{},processor:new WebGPUShaderProcessorGLSL(),version:'100',platformName:'WEBGPU',

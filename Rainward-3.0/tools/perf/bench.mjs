@@ -240,7 +240,7 @@ async function run(aa, iteration) {
       return {
         config: perf.snapshot().config,
         verification: {
-          samples: grade?.inputTexture?.samples ?? null,
+          samples: (view?.light?.glow?.[0] ?? grade)?.inputTexture?.samples ?? null,
           effects: view?.camera?._postProcesses?.filter(Boolean).map(p => p.name) ?? [],
           webGPUAdapter: info ? { vendor: info.vendor, device: info.device,
             description: info.description, architecture: info.architecture, fallback: info.isFallbackAdapter } : null,

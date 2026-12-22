@@ -1,5 +1,5 @@
 import {asset,portable} from '../asset'
-import {army,kits,phases,soldier,assaultKits,type Assault,type Duration,type Match,type Mode,type Options,type Phase,type Role,type Side} from '../sim/core'
+import {army,kits,phases,soldier,assaultKits,infantry,type Assault,type Duration,type Match,type Mode,type Options,type Phase,type Role,type Side} from '../sim/core'
 import {titles} from '../sim/director'
 import {briefing,deploymentPortrait} from './briefing'
 import type {Battle} from '../sim/battle'
@@ -28,7 +28,7 @@ export class Panels {
      html=`<div class="sheet pause-sheet">
        ${header(army(b.m.side)+' &nbsp; / &nbsp; '+clock(b.time),'Battle paused')}
        <div class="pause-order">${glyph('flag')}<div><b>${b.d.objective().label}</b><p>${b.d.objective().hint}</p>
-       ${b.d.raid?'<p>Raids '+b.d.raids+' / '+b.d.raidTarget+' · Assist a winning order before dawn. Complete its action or spend 1.5 seconds in the fight at the marker.</p>':''}</div></div>
+       ${b.d.tally?'<p>'+(b.d.raid?'Raids ':'Stands ')+b.d.raids+' / '+b.d.raidTarget+' · Assist a winning order before dawn. Complete its action or spend 1.5 seconds in the fight at the marker.</p>':''}</div></div>
        ${btn('Resume','resume','primary')}${btn('Controls','help')}${btn('Settings','options')}${btn('Restart battle','restart')}
        ${this.debug?btn('Dev picker · F2','debug'):''}${btn('Return to title','title','link')}
        </div>`
@@ -135,7 +135,7 @@ export class Panels {
  roles(s:Side):[string,string][]{
    const options:[string,string][]=Object.entries(kits).filter(([k,v])=>v.side===s&&k!=='rider').map(([k,v])=>[k,v.name])
    if(s==='ward')options.push(['rider',kits.rider.name])
-   if(s==='ash')options.splice(1,0,['pikeman',assaultKits.pikeman.name],['climber',assaultKits.climber.name])
+   if(s==='ash')options.splice(1,0,...Object.entries(assaultKits).filter(([k])=>k!=='raider').map(([k,v])=>[k,v.name] as [string,string]))
    return options
  }
  read(id:string){return this.root.querySelector<HTMLInputElement>('#'+id)!.value}
@@ -146,7 +146,7 @@ export class Panels {
    const phase=read('driver')==='stress'?'breach':read('phase') as Phase
    if(match.length==='slice'&&phases.indexOf(phase)>3)match.length='short'
    const value=read('role')
-   if(value==='climber'||value==='pikeman')match.assault=value
+   if(infantry(value)&&value!=='raider')match.assault=value
    return {match,phase,look:match.assault?'raider' as const:value as Role,spawn:read('spawn') as Spawn,driver:read('driver') as 'none'|'match'|'stress'}
  }
 }

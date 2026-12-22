@@ -85,9 +85,9 @@ function lobster(g:Forge,t:Theme){
 function locks(g:Forge,t:Theme){
   const chief=t.who==='vark',n=g.near?20:8
   const band=chief?helm:rags
-  g.loft([[.172,.106,.135],[.197,.113,.143],[.222,.104,.13],[.276,.079,.093,-.027],[.292,.024,.057,-.049]],
+  g.loft([[.172,.106,.135],[.205,.113,.143],[.242,.103,.128,-.008],[.271,.082,.104,-.018],[.29,.054,.071,-.026],[.299,.02,.027,-.03]],
     (a,j)=>grain(chief?ironGrey:hair,a,j,.359),n,'top',([x,y,z],a,j)=>
-    [x,y-(1-j*.25)*(.117*max(0,-cos(a))+.015*sin(4*a)+.029*abs(sin(a))),z-.006])
+    [x,y-(1-j*.2)*(.117*max(0,-cos(a))+.015*sin(4*a)+.029*abs(sin(a))),z-.006])
   const count=g.near?27:6
   for(let i=0;i<count;i++){
     const q=i/(count-1),a=1.03+q*(TAU-2.06)
@@ -161,6 +161,14 @@ function locks(g:Forge,t:Theme){
       }
     }
     return
+  }
+  // Greasy hair is raked back over the crown and under the rag.
+  if(g.near)for(let i=0;i<46;i+=g.plain?2:1){
+    const r=i*2.93,k=sin(r*1.7),x=.094*sin(((i%23+.5)/11.5-1+.05*k)*1.45)
+    const h=.297-1.9*x*x+(i<23?0:.006)+.005*sin(r*2.3),d=.012*cos(r*1.3)
+    lock(g,[[x*.95,h-.062,.112-3*x*x],[x+d*.3,h-.012,.07-2*x*x],[x*1.03+d*.7,h+.004,-.012],
+      [x*1.04+d,h-.022,-.092+3*x*x],[x*1.02+d*1.4,h-.095-.01*k,-.148+4*x*x],[x*1.05+2*d,h-.16-.03*k,-.166+4*x*x]],
+      [.002,.0048+.002*k,.0058+.002*k,.0052,.0045,.0002],tint(hair,1.02+.36*k),.6,4)
   }
   // A climber binds his hair into the grip side to keep his eyes clear.
   g.beam([.089,.149,.084],[.126,.154,.101],.027,strap,8)

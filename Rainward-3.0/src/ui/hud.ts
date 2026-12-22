@@ -88,7 +88,7 @@ export class Hud {
    txt('fraction',o.status)
    txt('order-name',o.label)
    const previous=d.ledger.at(-1)
-   const tip=o.tag!=='Side passage'&&d.window>0&&previous&&previous.phase===b.phase?previous.name+'  ·  '+(d.last===p.side?d.raid&&previous.assisted&&b.phase!=='dawn'?'Raid credited':'Order secured':'Enemy took the post'):o.hint
+   const tip=o.tag!=='Side passage'&&d.window>0&&previous&&previous.phase===b.phase?previous.name+'  ·  '+(d.last===p.side?d.tally&&previous.assisted&&b.phase!=='dawn'?d.raid?'Raid credited':'Stand credited':'Order secured':'Enemy took the post'):o.hint
    txt('order-tip',tip)
    const contest=!!q
    show('opposition',contest)
@@ -96,7 +96,7 @@ export class Hud {
    txt('our-label',contest?(ward?'Rohan':'Isengard')+' '+Math.floor(cap(d.current)*100)+'%':b.phase==='rain'?'First arrow':d.ignition<0?'Approach':'Signal')
    txt('other-label',(ward?'Isengard':'Rohan')+' '+Math.floor(cap(d.opposing)*100)+'%')
    width('our',o.progress);width('their',q?d.opposing:0)
-   txt('score',d.raid?'Raids  '+d.raids+' / '+d.raidTarget:d.score+' / '+d.ledger.length+' orders');txt('game-time',clock(t))
+   txt('score',d.tally?(d.raid?'Raids  ':'Stands  ')+d.raids+' / '+d.raidTarget:d.score+' / '+d.ledger.length+' orders');txt('game-time',clock(t))
    txt('door',d.barred?'Grate shut':b.field.open?'Gate open':'Gate '+Math.round(d.gateHP)+'%')
    txt('hpnum',Math.ceil(p.hp)+' / '+p.max);width('hp',p.hp/p.max)
    width('renown',hero(p.role)?1:b.renown/100)

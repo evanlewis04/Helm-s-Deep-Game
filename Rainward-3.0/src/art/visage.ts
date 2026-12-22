@@ -2,7 +2,7 @@
  * Coordinates in this section are millimetres. Paint the orbital hollow
  * and the planes of the cheek at the same samples used to displace them. */
 import {type Forge,type C,type V,type Ring,color,tint,TAU} from './mesh'
-import {type Theme,grain,SKIN,gold} from './livery'
+import {type Theme,grain,SKIN,WET,gold} from './livery'
 import {patch,path} from './trim'
 const {cos,sin,sqrt,abs,max,min,PI,exp,pow}=Math
 const sq=(n:number)=>n*n
@@ -17,8 +17,8 @@ const skull=[
  [241,58,65,79],[252,36,41,53],[258,8,10,19]
 ]
 const lim=(x:number)=>max(0,min(1,x))
-const moist=color(0xbaa490,.06)
-const pupil=color(0x110e0d,.043)
+const moist=color(0xb9aca0,WET)
+const pupil=color(0x0c0a0a,WET)
 const lash=color(0x32201b)
 const rose=color(0x743d36,SKIN)
 const light=color(0xfbf1dd,1.68)
@@ -27,13 +27,13 @@ export function likeness(g:Forge,t:Theme){
  const {skin,hair,king,veil,heavy,ranger,rider}=t
  const female=king||veil||rider
  const w=veil?.914:king?.968:rider?.989:heavy?1.121:ranger?1.031:1
- const jaw=heavy?.115:veil?-.077:ranger?.058:king?.017:rider?-.098:0
+ const jaw=heavy?.115:veil?-.077:ranger?.058:king?.052:rider?-.098:0
  const cheek=veil?7.5:heavy?7.2:ranger?9.4:rider?6.3:king?8.9:6.8
  const width=(y:number)=>w*(1+jaw*exp(-sq((y-65)/36)))
  const nx=heavy?1.19:ranger?1.045:rider?.86:veil?.948:king?.912:1
  const lift=veil?-2.1:ranger?-1.2:heavy?-1.7:0
  const eyeC=heavy?34.1:rider?33.5:king?33.2:ranger?32.8:33.3
- const bridge=heavy?19:veil?18.3:rider?11.7:king?13.4:14.9
+ const bridge=heavy?19:veil?18.3:rider?11.7:king?16.4:14.9
  const tip=veil?96:heavy?102:king?100:rider?102:99
  const shade=(x:number,y:number)=>{
    const k=abs(x),b=k-eyeC*w,s=x<0?-1:1
@@ -64,12 +64,12 @@ export function likeness(g:Forge,t:Theme){
    const temple=lobe((k-64*w)/9.2,(y-139)/19)
    const forehead=lobe((k-22*w)/27,(y-171)/16)
    const broken=noseSide*(.81+s*.16)+.51*temple
-   const depth=-7.4*a-(veil?3.16:1.4)*bag+(heavy?6.82:king?5.7:3.62)*brow+cheek*bone-
-     (veil?7.2:ranger?5.2:2.6)*hollow-(veil?3.98:heavy?2.78:1.93)*line-1.45*phil+1.09*philSide+
+   const depth=-7.4*a-(veil?3.16:1.4)*bag+(heavy?7.6:king?8.1:veil?5.2:5.4)*brow+cheek*bone-
+     (veil?9.4:ranger?7.2:king?6.6:4.4)*hollow-(veil?5.4:heavy?2.9:king?3.7:2.9)*line-1.45*phil+1.09*philSide+
      (king?4.3:heavy?6.2:3.8)*chin-1.84*chinFold-1.6*browPinch-2.7*corner+
      (bridge+1.6)*upper+(heavy?21.86:rider?16.13:19.15)*lower+10.3*flare+5.27*septum-1.71*broken-1.52*under-2.12*flareLine-1.67*sill+2.82*lip
-   const heat=.183*bone+.18*lower+.182*flare+.248*bag+.19*lip+.146*line+.11*eyeCorner
-   const occ=1-.377*a-.143*bag-.223*corner-.152*hollow-(veil?.212:.141)*line-.283*flareLine-
+   const heat=.11*bone+.16*lower+.15*flare+.2*bag+.17*lip+.1*line+.1*eyeCorner
+   const occ=1-.44*a-.2*bag-.223*corner-.22*hollow-(veil?.27:.19)*line-.283*flareLine-
      .132*broken-.215*under-.117*eyeCorner-.105*throat+.056*forehead-
       .147*sill-.103*phil-.113*browPinch+.108*upper+.093*bone+.081*chin-.112*chinFold
    return {depth,heat,occ}
@@ -114,19 +114,19 @@ export function likeness(g:Forge,t:Theme){
      return f(x,y,.00162)
    },(u,v)=>tint(rose,.35+.37*v+.13*cos(2*PI*u)),s<0)
  }
- const iris=color(heavy?0x836038:king?0x456255:ranger?0x786746:veil?0x526d7a:rider?0x507878:0x574133,.037)
+ const iris=color(heavy?0x836038:king?0x5c6d5c:ranger?0x786746:veil?0x526d7a:rider?0x507878:0x574133,WET)
  for(const side of [-1,1]){
    const far=side*w,ex=eyeC*.001*far,ey=.1375+lift*.001+(king&&side<0?.0011:0)
    const pitch=heavy?.00278:ranger?.00235:veil?-.00168:king?.0015:.0012
    const dx=heavy?.0148:ranger?.0157:king?.0154:.0152
-   const half=veil?.00379:heavy?.00421:ranger?.00417:king?.00473:.00444
+   const half=veil?.00379:heavy?.00421:ranger?.00417:king?.00395:.0041
    const eye=(u:number,v:number):V=>{
      const s=2*u-1,h=pow(max(0,1-s*s),.763)
      const x=ex+s*dx,y=ey+pitch*s*side+half*h*(2*v-.858-.14*s*side)
      const dome=.0034+.00374*h-.00057*sq(2*v-1)
      return f(x,y,dome)
    }
-   patch(g,16,5,eye,(u,v)=>tint(moist,.571+.214*sin(PI*u)+.069*(1-v)))
+   patch(g,16,5,eye,(u,v)=>tint(moist,.44+.2*sin(PI*u)+.06*(1-v)))
    // The iris follows the curvature of the eye and is clipped by both
    // lids. Light hazel fibres surround a deep pupil and a dark outer ring.
    const mid=ex-side*.00151,r=.00592
@@ -178,7 +178,7 @@ export function likeness(g:Forge,t:Theme){
    const brow=(u:number,v:number):V=>{
      const x=far*(.0109+.0495*u)
      const prof=veil?.0045:rider?.0063:king?.0071:heavy?.0068:.0062
-     const h=veil?.0051:female?.0057:.0072
+     const h=veil?.0056:king?.0082:female?.0062:.0078
      const y=.1469+prof*sin(u*2.43)+.0016*u+v*h*(1-.51*u)*(.67+.21*sin(4*u))+(king&&side<0?.00168:0)-.0013*sin(6.893*u)*side
      return f(x,y,.00193)
    }
@@ -198,7 +198,7 @@ export function likeness(g:Forge,t:Theme){
    g.ball([far*.089,.095,.003],[.0057,.006,.0057],gold,6,4)
    if(king)path(g,[[far*.089,.094,.004],[far*.093,.066,.004],[far*.093,.055,.004]],[.0015,.006,.0004],gold,5,true)
  }
- const lip:C=[skin[0]*.839,skin[1]*.641,skin[2]*.691,SKIN]
+ const lip:C=[skin[0]*.82,skin[1]*(king?.7:.66),skin[2]*(king?.72:.7),SKIN]
  const seam=(s:number)=>.0677-(veil?.00352:rider?.00071:.00169)*s*s+.0007*cos(PI*2*s)+.00076*s
  const span=(king?.0239:rider?.0256:veil?.024:.0262)*w
  for(const top of [true,false]){

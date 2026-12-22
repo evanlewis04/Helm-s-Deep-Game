@@ -3,6 +3,7 @@ import {ridgePlan as ridge} from '../sim/field'
 import {roadX,roadHalf} from '../sim/roads'
 import type {Flag} from './fortress'
 import type {Light} from './light'
+import {clearOfEngines} from './siege'
 import {Stonework,mul,paint,type V,type Dye} from './masonry'
 
 const sin=Math.sin,cos=Math.cos
@@ -10,7 +11,7 @@ const bark=paint(.44,.38,.32),peat=paint(.63,.68,.57),iron=paint(.51,.54,.53)
 const gravel=paint(.82,.83,.85),bone=paint(1.39,1.22,.92)
 const X=78
 const verge=(x:number,z:number)=>smooth((Math.abs(x)-44)/13)*(2.35+1.37*sin(z*.091)+.55*sin(x*.26+z*.36))
-const ground=(x:number,z:number)=>ridge(x,z)+verge(x,z)
+export const ground=(x:number,z:number)=>ridge(x,z)+verge(x,z)
 
 /** Material and contour detail have independent seeds. Increasing tree
  * density cannot change a silhouette, mess with the simulation or relocate
@@ -124,6 +125,7 @@ function cliffs(sector:Sector,low:boolean){
        const w=rng.range(.82,4.53)
        const x=sign*(48.5+w*1.22+rng.next()*4.3)
        const vz=z+rng.range(-4.3,4.3)
+       if(!clearOfEngines(-x,vz,3.2+w))continue
        crag(s,x,ridge(x,vz)-w*.48,vz,w,w*.86,w*rng.range(1.3,3.81),rng.next()*TAU,mul(tint,rng.range(.69,.91)))
      }
    }
@@ -179,7 +181,7 @@ function trees(sector:Sector,count:number){
    if(Math.abs(x)<49&&z<4)continue
    const crowded=.51+.26*cos(z*.189+k)+.25*sin(z*.54)
    const h=rng.range(4.6,12.2)*(.57+.78*crowded)
-   if(Math.abs(x)<35&&k===1)continue
+   if(Math.abs(x)<35&&k===1||!clearOfEngines(-x,z))continue
    const y=ground(x,z)-.54
    // .083 identifies pine needles in the shale batch. They share the
    // distant terrain draw but do not inherit wet slate highlights.
@@ -256,6 +258,7 @@ function camp(s:Stonework,flags:Flag[]){
    const k=i%2?1:-1
    const z=i<26?22+Math.floor(i/2)*6.396+rng.range(-1.2,1.2):103+Math.floor((i-26)/6)*6
    const x=i<26?k*(k===1?47.56:51.62):k*(33+i%6*3.57)
+   if(!clearOfEngines(-x,z,5))continue
    const y=ground(x,z)+.1
    const a=-k*1.31+rng.range(-.29,.25),u=sin(a),v=cos(a)
    const w=rng.range(1.46,2.01),h=rng.range(2.69,3.46)

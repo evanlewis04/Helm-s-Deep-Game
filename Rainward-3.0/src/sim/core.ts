@@ -2,7 +2,7 @@ export type Side = 'ward' | 'ash'
 export type Mode = 'chronicle' | 'free'
 export type Duration = 'slice' | 'short' | 'full'
 export type Role = 'warden'|'raider'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'
-export type Assault = 'raider'|'pikeman'|'climber'
+export type Assault = 'raider'|'pikeman'|'climber'|'goblin'|'hillman'|'mauler'|'bowman'|'troll'
 export const phases = ['rain','wall','fuse','breach','retreat','sortie','dawn'] as const
 export type Phase = typeof phases[number]
 export const STEP = 1/30
@@ -49,7 +49,13 @@ export const assaultKits:Record<Assault,Kit>={
  raider:kits.raider,
  pikeman:{...kits.raider,name:'Uruk pikeman',title:'Pike infantry',ability:'Brace',abilityInfo:'Drive a thrust along a narrow line.',tag:'Long pike · Break a charge',hp:122,dmg:48,range:3.23,speed:4.88,cycle:.81,cool:7},
  climber:{...kits.raider,name:'Uruk climber',title:'Ladder crew',ability:'Snare',abilityInfo:'Hook and stagger one foe at the landing.',tag:'Hook blade · Fast ascent',hp:114,dmg:36,range:2.18,speed:6.11,cycle:.52,cool:5},
+ goblin:{...kits.raider,name:'Fen goblin',title:'Scavenger',ability:'Snare',abilityInfo:'Small, quick and never alone. Fights with whatever it found.',tag:'Quick · Climbs well',hp:84,dmg:29,range:2.05,speed:6.35,cycle:.46,cool:5},
+ hillman:{...kits.raider,name:'Hill clansman',title:'Oathsworn of the high fells',ability:'Hew',abilityInfo:'A two-handed blow with the whole back behind it.',tag:'Long axe · No shield',hp:138,dmg:55,range:2.4,speed:5.5,cycle:.78,cool:7},
+ mauler:{...kits.raider,name:'Uruk mauler',title:'Siege breaker',ability:'Hammer fall',abilityInfo:'Slow, sealed in iron, and hard to stop once swinging.',tag:'Bucket helm · Staggers guards',hp:196,dmg:66,range:2.35,speed:4.6,cycle:.96,cool:9},
+ bowman:{...kits.raider,name:'Orc bowman',title:'Skirmisher',ability:'Volley',abilityInfo:'Shoots from the grass and does not climb.',tag:'Short bow · Keeps its distance',hp:92,dmg:41,range:46,speed:5.9,cycle:.8,cool:9},
+ troll:{...kits.raider,name:'Hill troll',title:'Beast of the assault',ability:'Uproot',abilityInfo:'Waits beside the engines until the wall opens. Parry the club, or stay out from under it.',tag:'Sweeping club · Very hard to stagger',hp:520,dmg:92,range:3.2,speed:4.2,cycle:1.5,cool:12},
 }
+export const infantry=(k:string):k is Assault=>Object.hasOwn(assaultKits,k)
 export const soldier = (side:Side):Role=>side==='ward'?'warden':'raider'
 export const hero = (role:Role)=>!['warden','raider','runner'].includes(role)
 export const ranged = (role:Role)=>role==='kesh'||role==='vela'||role==='rusk'
@@ -70,7 +76,7 @@ export interface Input {
 export function neutral(yaw=0,pitch=.23):Input {
  return {right:0,forward:0,yaw,pitch,attack:false,block:false,sprint:false,use:false,evade:false,ability:false,secondary:false,mount:false,bow:false}
 }
-export type FX = 'draw'|'shaft'|'strike'|'parry'|'knock'|'heal'|'arrow'|'light'|'blast'|'ladder'|'splash'|'horn'|'start'|'chime'|'fire'|'mount'|'foot'|'hoof'|'rung'|'fall'|'thunder'|'swing'|'roll'|'gate'|'rock'|'voice'
+export type FX = 'draw'|'shaft'|'strike'|'parry'|'knock'|'heal'|'arrow'|'light'|'blast'|'ladder'|'splash'|'horn'|'start'|'chime'|'fire'|'mount'|'foot'|'hoof'|'rung'|'fall'|'thunder'|'swing'|'roll'|'gate'|'rock'|'voice'|'roar'
 export interface Effect extends Vec {
  kind:FX; t:number; id:number; power:number; end?:Vec; side?:Side
  source?:number; target?:number; skill?:Role|Assault; facing?:number; radius?:number
@@ -84,6 +90,8 @@ export interface Waypoint extends Vec {target?:number}
 export interface Flight {points:Waypoint[]; time:number; duration:number; type:'leap'|'slide'|'drop'|'rush'; passed:number; draw?:number}
 export class Fighter implements Vec {
  namedPost?:Role
+ /** The Armoury can dress the player's model as another man of the file. */
+ guise=0
  assault:Assault='raider'
  crewSlot=-1;carry=0;carrySide=1;approach=0;hitSide=0;yawRate=0
  surge=0;surgeLane=-1
@@ -109,6 +117,7 @@ export class Fighter implements Vec {
 }
 /** Full heel-to-heel stride. Slower soldiers shorten their step. */
 export function strideDelta(u:Fighter,metres:number){
+ if(u.look==='troll')metres/=1.745
  return metres/(u.mounted?mix(1.44,u.player?4.9:4.75,smooth((u.speed-.29)/.47)):mix(1.17,u.player?2.55:2.27,smooth((u.speed-.22)/.74)))
 }
 

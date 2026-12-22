@@ -13,6 +13,24 @@ export const unit=(a:V):V=>mul(a,1/(Math.hypot(...a)||1))
 export const color=(n:number,m=.045):C=>[(n>>16)/255,((n>>8)&255)/255,(n&255)/255,m]
 export const tint=(c:C,f:number):C=>[Math.min(1,c[0]*f),Math.min(1,c[1]*f),Math.min(1,c[2]*f),c[3]]
 const X:V=[1,0,0],Y:V=[0,1,0],Z:V=[0,0,1],O:V=[0,0,0]
+/** Point halfway along a curve through b and c. A sharp turn or a tight pair
+ * of rings is a deliberate edge, so neither may push the surface outward. */
+function between(a:V|undefined,b:V,c:V,d:V|undefined):V{
+  const chord=vsub(c,b),l=Math.hypot(...chord)
+  let bow:V=[0,0,0]
+  const pull=(from:V,sign:number)=>{
+    const m=Math.hypot(...from)
+    if(m<1e-6||l<1e-6)return
+    const along=(from[0]*chord[0]+from[1]*chord[1]+from[2]*chord[2])/(m*l)
+    if(along<.42)return
+    const k=sign*Math.min(1,l/m)/16
+    bow=vadd(bow,[k*(from[0]-chord[0]*m/l),k*(from[1]-chord[1]*m/l),k*(from[2]-chord[2]*m/l)])
+  }
+  if(a)pull(vsub(b,a),2)
+  if(d)pull(vsub(d,c),-2)
+  return vadd(mul(vadd(b,c),.5),bow)
+}
+interface Row {p:V[];c:C[];j:number[];cut?:boolean}
 type Surface=(p:V,angle:number,level:number)=>V
 type Paint=C|((angle:number,level:number)=>C)
 
@@ -37,7 +55,16 @@ export class Forge {
   near:boolean
   far:boolean
   sides:number
-  constructor(lod:Lod){
+  /** Curved rings between the authored sections of close bodies. */
+  fine=true
+  /** Hammer marks on crudely forged plate, in metres. */
+  batter=0
+  /** Crude iron: metal codes move to .9–1, where the shader adds rust. */
+  crude=false
+  /** Close model without resampled curves, for the ranks behind the first. */
+  plain:boolean
+  constructor(lod:Lod,plain=false){
+    this.plain=plain;if(plain)this.fine=false
     this.lod=lod; this.near=lod===0; this.far=lod===2
     this.sides=[14,7,4][lod]
   }
@@ -67,8 +94,13 @@ export class Forge {
   }
   vertex(p:V,c:C):number {
     const q=vadd(this.origin,this.dir(p)),k=this.joints.length
+    if(this.batter&&c[3]>.3&&c[3]<=1){
+      const [x,y,z]=q,n=(a:number)=>this.batter*(Math.sin(x*61+a+2*Math.sin(y*43+a))+Math.sin(y*57-z*71+a*2.3)+.7*Math.sin(z*113+x*97-a))
+      q[0]+=n(.4);q[1]+=.6*n(2.9);q[2]+=n(4.7)
+    }
     this.pos.push(...q); this.norm.push(0,0,0)
-    this.col.push(c[0],c[1],c[2],c[3]+this.panel);this.joints.push(this.joint)
+    const code=this.crude&&c[3]>.3&&c[3]<=1?.9+.1*c[3]:c[3]
+    this.col.push(c[0],c[1],c[2],code+this.panel);this.joints.push(this.joint)
     return k
   }
   face(a:number,b:number,c:number){
@@ -89,24 +121,70 @@ export class Forge {
   }
   loft(rings:Ring[],paint:Paint,n=this.sides,cap:boolean|'top'=true,deform?:Surface,start=0,sweep=TAU) {
     const loop=sweep>=TAU-.00001
+    // Close bodies are resampled: twice the facets around, and one curved
+    // ring between each pair of authored sections. Low counts are chiselled
+    // on purpose (gems, hafts, blades) and keep their planes.
+    const round=this.near&&n>=11
+    if(round&&n<=24&&!this.plain)n*=2
     const count=loop?n:n+1
-    let prev:number[]=[]
+    let rows:Row[]=[]
+    const joint=this.joint
     for(let h=0;h<rings.length;h++){
-      const ring=rings[h],[y,rx,rz,cz=0,cx=0]=ring, row:number[]=[],points:V[]=[]
+      const [y,rx,rz,cz=0,cx=0]=rings[h],p:V[]=[],c:C[]=[],j:number[]=[]
       for(let i=0;i<count;i++){
         const a=start+sweep*i/n
-        let p:V=[cx+Math.sin(a)*rx,y,cz+Math.cos(a)*rz]
-        if(deform)p=deform(p,a,h)
-        points.push(p)
-        row.push(this.vertex(p,typeof paint==='function'?paint(a,h):paint))
+        let q:V=[cx+Math.sin(a)*rx,y,cz+Math.cos(a)*rz]
+        if(deform)q=deform(q,a,h)
+        p.push(q);c.push(typeof paint==='function'?paint(a,h):paint);j.push(this.joint)
       }
-      if(h>0)for(let i=0;i<n;i++){
+      rows.push({p,c,j})
+    }
+    // Shoulders close in a dome instead of a flat lid.
+    if(round&&loop&&cap&&(joint===3||joint===6)){
+      const top=rows[rows.length-1],wide=rings[rings.length-1]
+      if(wide[1]>.034)for(const [k,lift] of [[.72,.21],[.3,.34]])rows.push({...top,p:top.p.map(q=>
+        [(wide[4]??0)+(q[0]-(wide[4]??0))*k,q[1]+lift*wide[1],(wide[3]??0)+(q[2]-(wide[3]??0))*k])})
+    }
+    if(!this.far){
+      // Trim, cloth and plate meet along a clean line. A lone ring of brass
+      // keeps to a narrow hem and never fades into the fabric as chrome.
+      const kind=(r?:Row)=>{const a=r?surfaceOf(r.c[0][3]):-9;return a<=0?a:a>1?2:a>.3?1:0}
+      const split:Row[]=[]
+      rows.forEach((b,h)=>{
+        const a=rows[h-1]
+        if(a&&kind(a)!==kind(b)){
+          const l=Math.hypot(...vsub(b.p[0],a.p[0])),hem=Math.min(.5,.011/(l||1))
+          const t=kind(a)===1&&kind(rows[h-2])!==1?hem:kind(b)===1&&kind(rows[h+1])!==1?1-hem:.5
+          const p=a.p.map((q,i)=>vadd(q,mul(vsub(b.p[i],q),t)))
+          split.push({p,c:a.c,j:a.j},{p,c:b.c,j:b.j,cut:true})
+        }
+        split.push(b)
+      })
+      rows=split
+    }
+    if(round&&this.fine&&rows.length>2){
+      const dense=[rows[0]]
+      for(let h=1;h<rows.length;h++){
+        const a=rows[h-1],b=rows[h]
+        if(!b.cut){
+          const before=a.cut?rows[h-3]:rows[h-2],after=rows[h+1]?.cut?rows[h+2]:rows[h+1]
+          dense.push({j:a.j,p:a.p.map((q,i)=>between(before?.p[i],q,b.p[i],after?.p[i])),
+            c:a.c.map((q,i)=>{const w=b.c[i];return [(q[0]+w[0])/2,(q[1]+w[1])/2,(q[2]+w[2])/2,q[3]]})})
+        }
+        dense.push(b)
+      }
+      rows=dense
+    }
+    let prev:number[]=[]
+    for(let h=0;h<rows.length;h++){
+      const {p,c,j,cut}=rows[h],row:number[]=[]
+      for(let i=0;i<count;i++){this.joint=j[i];row.push(this.vertex(p[i],c[i]))}
+      if(h&&!cut)for(let i=0;i<n;i++){
         const j=(i+1)%count
         this.face(prev[i],prev[j],row[j]); this.face(prev[i],row[j],row[i])
       }
-      if(loop&&cap&&(h===0&&cap!=='top'||h===rings.length-1)){
-        const t=typeof paint==='function'?paint(0,h):paint
-        const a=points.map(p=>this.vertex(p,t))
+      if(loop&&cap&&(h===0&&cap!=='top'||h===rows.length-1)){
+        const a=p.map(q=>this.vertex(q,c[0]))
         for(let i=1;i<n-1;i++){
           if(h===0)this.face(a[0],a[i+1],a[i])
           else this.face(a[0],a[i],a[i+1])
@@ -114,6 +192,7 @@ export class Forge {
       }
       prev=row
     }
+    this.joint=deform?this.joint:joint
   }
   ball(center:V,r:V,t:Paint,n=this.sides,m=Math.max(3,Math.round(n*.58))){
     const rings:Ring[]=[]

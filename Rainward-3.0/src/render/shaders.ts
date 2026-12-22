@@ -31,7 +31,7 @@ vec3 readColor(vec3 x){
 vec3 sunDir(){return skyLight.xyz;}
 vec3 lunar(){return mix(vec3(.371,.718,1.087),vec3(1.16,.618,.209),smoothstep(.16,.82,weather.y));}
 vec3 mistBase(){return mix(vec3(.032,.077,.119),vec3(.313,.298,.302),weather.y);}
-vec3 groundLight(){return mix(vec3(.068,.083,.097),vec3(.214,.186,.149),weather.y);}
+vec3 groundLight(){return mix(vec3(.101,.123,.147),vec3(.214,.186,.149),weather.y);}
 vec3 skylight(){return mix(vec3(.182,.321,.453),vec3(.521,.672,.842),weather.y)+vec3(.73,.86,1.)*weather.z;}
 vec3 toLight(vec3 v){
  vec3 n=sunDir(),x=normalize(cross(vec3(0.,1.,0.),n)),y=cross(n,x);
@@ -129,7 +129,10 @@ mat3 tangentFrame(vec3 n,vec3 p,vec2 uv){
  vec3 dx=dFdx(p),dy=dFdy(p);vec2 du=dFdx(uv),dv=dFdy(uv);
  vec3 a=cross(dy,n),b=cross(n,dx);
  vec3 t=a*du.x+b*dv.x,bt=a*du.y+b*dv.y;
+ // World space is left-handed. Follow the winding on screen, or every
+ // chisel mark and mortar joint would be lit from the wrong side.
  float r=inversesqrt(max(.0000000001,max(dot(t,t),dot(bt,bt))));
+ if(dot(a,dx)<0.)r=-r;
  return mat3(t*r,bt*r,n);
 }
 #ifdef SOLID
@@ -189,11 +192,21 @@ vec3 lit(vec3 p,vec3 rawN,vec3 n,vec3 base,float rough,float metal,float ao,vec3
  amb+=flame*field.y*(.654-.339*weather.y)*(.71+.29*up);
  vec3 rgb=diffuse*amb*ao;
  vec3 key=lunar()*(1.87+3.44*weather.y)+vec3(2.4,2.84,3.35)*weather.z;
+ #ifndef SOLID
+   key=mix(key,vec3(dot(key,vec3(.32,.5,.18)))*vec3(1.,1.03,1.07),.8*metal);
+ #endif
  float wrap=material.y;
- float scatter=max(0.,(dot(n,sun)+wrap)/(1.+wrap));
+ // Skin carries red light past the terminator. Everything else is neutral.
+ vec3 soft=wrap*vec3(1.75,.62,.38);
+ vec3 scatter=max(vec3(0.),(dot(n,sun)+soft)/(1.+soft));
  rgb+=(diffuse*scatter/PI+spec(n,v,sun,f,r,nv,nl,.00073)*nl)*key*occ;
  vec3 ray=reflect(-v,n);
  vec3 probe=probeAt(p,ray,r,field,pool);
+ #ifndef SOLID
+   // Rain-dark iron returns a grey sky. A dark horizon band gives the form.
+   float band=1.-.55*metal*(1.-smoothstep(.0,.34,abs(ray.y-.06)));
+   probe=mix(probe,vec3(dot(probe,vec3(.3,.45,.25)))*vec3(1.05,1.02,.98),.62*metal)*band;
+ #endif
  rgb+=probe*fres(f,nv)*(.86-.56*r+.17*pool)*ao*(.69+.31*occ);
  float rim=pow(1.-nv,3.)*(.36+.64*max(0.,dot(sun,-v)));
  #ifdef SOLID
@@ -221,7 +234,7 @@ vec3 lit(vec3 p,vec3 rawN,vec3 n,vec3 base,float rough,float metal,float ao,vec3
        }
      #endif
      vec3 warm=flame*power*.994;
-     float lam=max(0.,(dot(n,l)+wrap)/(1.+wrap));
+     vec3 lam=max(vec3(0.),(dot(n,l)+soft)/(1.+soft));
      // Closest point on a short vertical flame for elongated highlights.
      float along=dot(off.xz,ray.xz)/max(.045,dot(ray.xz,ray.xz));
      float extent=clamp(ray.y*along-off.y,-.34,.37);
@@ -264,14 +277,20 @@ varying vec3 pos;
 varying vec3 N;
 varying vec4 dye;
 varying vec3 local;
+varying vec3 bind;
 varying vec2 status;
 varying float coverage;
+varying vec2 warpaint;
+float sqr2(float x){return x*x;}
 vec4 bone(float off){
  return texture2D(jointsTex,vec2((part*3.+off+.5)*palette.x,(world0.w+.5)*palette.y));
 }
 void skin(){
  vec4 a=bone(0.),b=bone(1.),c=bone(2.);
- float seed=fract(mod(world2.w,2.)*.789+.067);
+ // Tenths carry thirteen men. Hundredths tell five more apart from each.
+ float who=mod(world2.w,2.)*10.,tenths=floor(who+.5);
+ float extra=max(0.,floor((who-tenths)*10.+.5));
+ float seed=fract(tenths*.0789+.067);
  vec4 p=vec4(position,1.);
  // The solid upper lid hinges over the iris. Travel tapers at each corner.
  // This uses the existing joint and tint streams, with no per-face draw.
@@ -284,6 +303,20 @@ void skin(){
    p.z+=travel*(.44-.21*blink);
  }
  if(part==18.) p.y+=smoothstep(.172,.394,-p.y)*((seed-.46)*.126+p.x*.23*(seed-.46));
+ // Every line soldier of the assault wears a different skull. Jaw width, chin,
+ // nose and a crooked bite follow the seed. Helm and weapon stay put.
+ float code=tint.a;
+ if((part==2.||part==20.)&&(abs(code+1.3)<.05||abs(code+4.9)<.04||abs(code+5.2)<.02)){
+   float a1=fract(seed*7.31+.13)-.5,a2=fract(seed*13.7+.31)-.5,a3=fract(seed*3.93+.62)-.5;
+   float low=smoothstep(-.09,-.005,p.y)*(1.-smoothstep(.02,.125,p.y)),front=smoothstep(.02,.13,p.z);
+   p.x*=1.+.25*a1*low+.05*a2;
+   p.x+=.022*a2*low*front;
+   p.z+=.03*a3*low*front+.028*a1*front*exp(-sqr2((p.y-.108)*34.)-sqr2(p.x*30.));
+   p.y-=.03*(a3+.25)*low*front*(1.-smoothstep(-.01,.05,p.y));
+   p.y+=.012*a2*sign(p.x)*front*smoothstep(.02,.05,abs(p.x))*smoothstep(.02,.08,p.y);
+ }
+ // No two in a file carry the same weight of arm and leg.
+ if((part>2.5&&part<7.5&&part!=5.)||(part>8.5&&part<13.5&&part!=11.))p.xz*=1.+.15*(seed-.5);
  vec3 loc=vec3(dot(p,a),dot(p,b),dot(p,c));
  mat3 wt=mat3(world0.xyz,world1.xyz,world2.xyz);
  pos=wt*loc+world3.xyz;
@@ -291,17 +324,33 @@ void skin(){
  dye=tint;
  if(lid)dye.a=-1.;
  ${dressVertex}
- if(part==2. && dye.a>.55) dye.rgb*=mix(vec3(.79,.88,1.09),vec3(1.11,.97,.83),seed);
+ if(part==2. && dye.a>.55) dye.rgb*=dye.a>.885&&dye.a<1.01?mix(vec3(.97,.98,.96),vec3(1.12,1.,.86),seed):mix(vec3(.79,.88,1.09),vec3(1.11,.97,.83),seed);
  if((part==3.||part==6.)&&dye.a>.55)dye.rgb*=.86+.24*fract(seed*3.77+part*.79);
  // Fabric dyes vary by bolt, iron by alloy, exposed wood by age.
  if(part==18.||abs(dye.a+2.)<.43) dye.rgb*=mix(vec3(.72,.66,.62),vec3(1.06,1.08,1.13),fract(seed*9.875));
  if(abs(dye.a+3.)<.43) dye.rgb*=mix(vec3(.81,.67,.52),vec3(1.18,1.12,.95),seed);
  // Alter exposed skin and hair together across companies. Keep the
  // underlying sculpt, face paint, scar colour and teeth intact.
- if(abs(dye.a+1.)<.41) dye.rgb*=mix(vec3(.826,.751,.695),vec3(1.068,1.048,1.033),fract(seed*6.17+.13));
+ if(abs(dye.a+1.)<.1) dye.rgb*=mix(vec3(.826,.751,.695),vec3(1.068,1.048,1.033),fract(seed*6.17+.13));
+ if(dye.a<-1.22&&dye.a>-1.4){
+   // Ash, pitch, clay, bog and sallow hides stand side by side in one rank.
+   float k=fract(seed*5.31+.21+extra*.223)*8.;
+   vec3 tone=k<1.?vec3(1.,1.04,1.12):k<2.?vec3(.55,.56,.63):k<3.?vec3(1.12,.82,.7):k<4.?vec3(.78,.85,.72):
+     k<5.?vec3(1.08,1.02,.92):k<6.?vec3(.84,.7,.63):k<7.?vec3(.7,.79,.86):vec3(.94,.9,.68);
+   dye.rgb=mix(vec3(dot(dye.rgb,vec3(.3,.59,.11))),dye.rgb,.62)*tone;
+ }
+ // Tents, sails, hides and looted cloaks: no two bolts were dyed together.
+ if(dye.a>-.36&&dye.a<-.02){
+   float k=fract(seed*8.13+extra*.387+.11)*6.;
+   dye.rgb=mix(vec3(dot(dye.rgb,vec3(.3,.59,.11))),dye.rgb,.72);
+   dye.rgb*=k<1.?vec3(1.):k<2.?vec3(.58,.66,.7):k<3.?vec3(1.3,1.24,1.):k<4.?vec3(.88,.82,.7):
+     k<5.?vec3(1.3,.8,.68):vec3(.8,.87,1.06);
+ }
+ warpaint=vec2(0.);
+ if(abs(tint.a+1.3)<.05)warpaint=vec2(part==2.||part==20.?1.:2.,fract(seed*3.71+extra*.29+.05));
  if(abs(dye.a+4.)<.41) dye.rgb*=mix(vec3(.716,.664,.613),vec3(1.113,1.029,.919),fract(seed*6.17+.13));
  coverage=world3.w;
- local=position;
+ local=position;bind=normal;
  status=vec2(world1.w,world2.w);
 }
 `
@@ -310,26 +359,39 @@ void main(){skin();gl_Position=viewProjection*vec4(pos,1.);}
 `
 export const artFrag=`
 precision highp float;
-varying vec3 pos;varying vec3 N;varying vec4 dye;varying vec3 local;varying vec2 status;varying float coverage;
+varying vec3 pos;varying vec3 N;varying vec4 dye;varying vec3 local;varying vec3 bind;varying vec2 status;varying float coverage;varying vec2 warpaint;
 uniform sampler2D albedo;
 uniform sampler2D normalMap;
 #ifdef RAIN_RINGS
 uniform sampler2D wear;
+uniform sampler2D fibre;
 #endif
 `+lighting+`
+#ifdef RAIN_RINGS
+// One projected plane of the material height. xy is its slope, z the height.
+vec3 slope(vec2 uv,vec4 kind,float level){
+ const float e=1./512.;
+ float h=dot(textureLod(fibre,uv,level),kind);
+ return vec3(dot(textureLod(fibre,uv+vec2(e,0.),level),kind)-h,dot(textureLod(fibre,uv+vec2(0.,e),level),kind)-h,h);
+}
+#endif
 void main(){
  vec3 rawN=normalize(N);
  vec2 uv=vec2(local.x+local.z*.6,local.y-local.z*.38)*1.2;
  mat3 basis=tangentFrame(rawN,pos,uv);
  vec4 patina=texture2D(albedo,uv),scratch=texture2D(normalMap,uv);
- float metal=clamp(dye.a,0.,1.);
+ // Crude assault iron occupies the last tenth of the metal range.
+ float crude=step(.885,dye.a)*step(dye.a,1.01);
+ float metal=mix(clamp(dye.a,0.,1.),clamp((dye.a-.9)*10.,0.,1.),crude);
  float armor=smoothstep(.21,.69,metal);
  // Negative tint codes are a material tag, never a metallic fraction.
  float skin=1.-step(.45,abs(dye.a+1.));
+ float orc=skin*step(1.08,-dye.a);
  float leather=1.-step(.45,abs(dye.a+2.));
  float wood=1.-step(.45,abs(dye.a+3.));
  float hair=1.-step(.45,abs(dye.a+4.));
  float tooth=1.-step(.45,abs(dye.a+5.));
+ float eyeball=step(5.12,-dye.a);
  float cloth=(1.-armor)*step(-.4,dye.a);
  // The player is encoded as 2.0 and danger starts at 4.0. Perspective
  // interpolation can turn 2.0 into 1.9999999, flipping both the tint
@@ -341,38 +403,86 @@ void main(){
  float wet=rainfall*(.24+.46*wash+.29*max(0.,rawN.y));
  float patinaValue=dot(readColor(patina.rgb),vec3(.22,.66,.12));
  vec3 base=linearColor(dye.rgb)*(.90+.17*dyeVariation);
- base*=clamp(1.+(patinaValue-.164)*(.44+1.62*armor+.5*leather),.59,1.34);
- base*=1.-wet*(.19*cloth+.26*wood+.15*leather+.07*skin+.14*hair);
- base*=1.+(.2*skin+.055*tooth);
- float dielect=.76-.11*skin-.175*leather-.085*wood-.077*hair-.04*tooth;
- float rough=mix(dielect-.11*wet+.079*(wash-.45),
-                 clamp(.15+.81*patina.a-.077*wet,.24,.61),armor);
- float occ=clamp(.84+local.y*.22,.60,1.)*scratch.b;
- float amplitude=.26+1.11*armor+.32*leather-.075*skin;
- vec2 relief=(scratch.rg-.5)*vec2(1.,-1.)*amplitude;
- #ifdef RAIN_RINGS
-   // Detail sticks to a rigid part during a swing. Scale the grain to
-   // pores and fibres on faces, forged pits and hammer scores on plate.
-   vec2 texel=uv*vec2(1.63+skin*1.51+hair*2.19,1.62+skin*1.39-hair*.91);
-   vec4 trace=texture2D(wear,texel+vec2(dyeVariation*.61,.14*dyeVariation))-.5;
-   float grime=trace.b;
-   float cut=trace.a*armor;
-   float grain=cloth*.53+skin*.20+leather*.73+hair*.61+armor*.77+.11;
-   base*=clamp(1.+grain*grime+cut*.85,.48,1.63);
-   base*=vec3(1.,1.-.17*skin*abs(grime),1.-.24*skin*abs(grime));
-   base+=vec3(.062,.047,.035)*armor*max(0.,-grime-.16);
-   base+=vec3(.182,.19,.2)*max(0.,cut-.179);
-   rough=clamp(rough+.067*armor+.027*cloth-grime*.19-.21*cut,.23,.89);
-   relief+=trace.rg*vec2(.41,.43)*(.57+.48*armor+.19*leather-.29*skin);
-   occ*=.935+.13*grime;
- #endif
+ base*=clamp(1.+(patinaValue-.164)*(1.72*armor+.35*leather+.6*wood),.55,1.4);
+ // Hide and black iron must still read as faces and plates in the shade.
+ base*=1.+.34*orc;
+ base*=1.-wet*(.16*cloth+.26*wood+.15*leather+.04*skin+.14*hair);
+ float dielect=.86-.24*skin+.07*orc-.25*leather-.14*wood-.27*hair-.36*tooth;
+ float rough=mix(dielect-.09*wet*(1.-cloth)+.05*(wash-.45),
+                 clamp(.2+.75*patina.a-.06*wet,.27,.62),armor);
+ float occ=mix(.95,scratch.b,armor);
+ vec2 relief=(scratch.rg-.5)*vec2(1.,-1.)*(.92*armor+.12*wood);
  vec3 n=normalize(rawN+basis*vec3(relief,0.));
- vec3 c=lit(pos,rawN,n,base,filteredRoughness(n,rough),metal,occ,vec3(cloth+.44*hair,.19*skin,0.));
+ #ifdef RAIN_RINGS
+   // Broad stains and chips, fixed to the part.
+   vec4 trace=texture2D(wear,uv*1.63+vec2(dyeVariation*.61,.14*dyeVariation))-.5;
+   float grime=trace.b,cut=trace.a*armor;
+   base*=clamp(1.+(cloth*.34+skin*.1+orc*.3+leather*.42+hair*.25+armor*.6)*grime+cut*.8,.48,1.6);
+   base+=vec3(.05,.03,.018)*armor*max(0.,-grime-.13);
+   base+=vec3(.16,.165,.17)*max(0.,cut-.17);
+   rough=clamp(rough+.05*armor-grime*.17*(1.-skin)-.2*cut,.22,.93);
+   // Every soldier drew his plate from a different heap. Some of it is
+   // blackened, some scoured pale, and rust eats outward from the seams.
+   float age=fract(dyeVariation*3.7+.17);
+   base*=mix(vec3(1.),mix(vec3(.92,.9,.88),vec3(1.95,1.78,1.55),fract(age*2.9)),crude);
+   float rust=crude*smoothstep(.2-.34*age,.46-.34*age,.3*trace.r-1.1*grime+.1);
+   base=mix(base,vec3(.105,.043,.019)*(1.+1.4*grime),rust*.78);
+   metal*=1.-.75*rust;rough=clamp(rough+.24*rust,.22,.95);
+   // Blood under the skin gathers unevenly. Thick hide mottles darker.
+   base*=mix(vec3(1.),vec3(1.+.16*grime,1.-.22*grime,1.-.2*grime),skin*(1.-orc));
+   base*=mix(vec3(1.),vec3(1.-.28*trace.r,1.+.1*trace.g,1.+.12*grime),orc);
+   // Clay, soot, ochre and ox blood, drawn by hand before the march.
+   if(warpaint.x>.5){
+     float w=warpaint.y*9.,kind=floor(w),ragged=.5*trace.r+.35*trace.g,mark=0.;
+     vec3 q=local;
+     if(warpaint.x<1.5){
+       float ax=abs(q.x);
+       if(kind==1.)mark=1.-smoothstep(.016,.021,abs(q.y-.139)+.03*ragged);
+       else if(kind==2.)mark=(1.-smoothstep(.0055,.009,abs(ax-.041-.11*max(0.,.11-q.y))+.02*ragged))*smoothstep(.012,.035,q.y);
+       else if(kind==3.)mark=smoothstep(-.004,.004,q.x+.05*ragged);
+       else if(kind==4.)mark=1.-smoothstep(.2,.32,abs(fract((q.y+ax*.62)*31.)-.5)+1.3*ragged+step(.128,q.y)+step(ax,.026));
+       else if(kind==5.)mark=(1.-smoothstep(.008,.013,ax+.02*ragged))*smoothstep(.015,.03,q.y)+(1.-smoothstep(.012,.018,abs(q.y-.036)+.02*ragged));
+       mark*=smoothstep(-.02,.03,q.z);
+     }else{
+       float ring=abs(fract(q.y*(kind<4.?17.:9.)+.2*sin(atan(q.x,q.z)*3.))-.5);
+       if(kind>=1.&&kind<6.)mark=(1.-smoothstep(.15,.22,ring+1.2*ragged))*smoothstep(-.31,-.25,q.y)*(1.-smoothstep(-.12,-.06,q.y));
+     }
+     float hue=fract(w*3.17);
+     vec3 pigment=hue<.36?vec3(.43,.39,.31):hue<.56?vec3(.36,.16,.035):hue<.78?vec3(.21,.022,.016):hue<.9?vec3(.012,.011,.012):vec3(.075,.098,.115);
+     mark=clamp(mark,0.,1.)*(.62+.5*smoothstep(-.2,.16,trace.b-.4*trace.g));
+     base=mix(base,pigment,clamp(mark,0.,.94));
+     rough=mix(rough,.88,mark*.8);
+   }
+   // Weave, hide, pores or scored steel from the dominant planes of the
+   // part itself, so the grain never slides or stretches in a swing.
+   vec4 kind=vec4(cloth,leather+orc,(skin-orc)+.0001,armor);
+   float scale=dot(kind,vec4(8.4,6.3,13.,2.7))+orc*5.+wood*3.+hair;
+   vec3 lx=dFdx(local),ly=dFdy(local);
+   float texels=max(length(lx),length(ly))*scale*512.;
+   float level=max(0.,log2(texels)-.35);
+   float visible=(1.-smoothstep(4.,9.,texels))*(1.-max(max(hair,eyeball),max(tooth,wood)));
+   if(visible>.01){
+     vec3 m=abs(bind);m*=m;m*=m;m/=m.x+m.y+m.z;
+     vec3 g=vec3(0.);float h=0.;
+     if(m.x>.06){vec3 q=slope(local.zy*scale,kind,level);g+=m.x*vec3(0.,q.y,q.x);h+=m.x*q.z;}
+     if(m.y>.06){vec3 q=slope(local.xz*scale,kind,level);g+=m.y*vec3(q.x,0.,q.y);h+=m.y*q.z;}
+     if(m.z>.06){vec3 q=slope(local.xy*scale,kind,level);g+=m.z*vec3(q.x,q.y,0.);h+=m.z*q.z;}
+     g*=512.*scale*visible*(cloth*.00042+leather*.0007+(skin-orc)*.00016+orc*.00052+armor*.00034);
+     vec3 px=dFdx(pos),py=dFdy(pos),r1=cross(py,n),r2=cross(n,px);
+     float det=dot(px,r1);
+     n=normalize(abs(det)*n-sign(det)*(dot(g,lx)*r1+dot(g,ly)*r2));
+     float cavity=(h-.52)*visible;
+     base*=clamp(1.+cavity*(cloth*.95+leather*1.05+(skin-orc)*.34+orc*1.15+armor*1.2),.4,1.5);
+     rough=clamp(rough-cavity*(.22*leather+.2*orc+.1*skin+.35*armor),.2,.93);
+   }
+ #endif
+ rough=mix(rough,.2,eyeball);
+ vec3 c=lit(pos,rawN,n,base,filteredRoughness(n,rough),metal,occ,vec3(cloth+.55*hair,.3*skin,0.));
  if(dye.a>1.5)c+=dye.rgb*(dye.a-1.)*3.4;
  if(coverage<.999&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))>coverage)discard;
  float edge=pow(max(0.,1.-abs(dot(n,normalize(eye-pos)))),2.5);
  if(statusCode>=40.)c+=vec3(1.,.113,.024)*(.029+.42*edge);
- else if(statusCode>=20.)c+=vec3(.98,.81,.48)*(.0048+.065*edge);
+ else if(statusCode>=20.)c+=vec3(.98,.81,.48)*(.0048+.04*edge);
  c+=vec3(1.,.227,.047)*max(0.,status.x)*.234;
  c+=vec3(.11,.61,.57)*max(0.,-status.x)*.021;
  gl_FragColor=vec4(c,1.);
@@ -401,6 +511,7 @@ precision highp float;
 varying vec3 pos;varying vec3 N;varying vec2 st;varying vec4 dye;
 uniform sampler2D albedo;
 uniform sampler2D normalMap;
+uniform sampler2D grit;
 uniform vec4 surface;
 #define SOLID
 `+lighting+`
@@ -425,10 +536,14 @@ vec3 landscapeTint(vec3 rawN){
  // Absorption by overlapping needles, with a little transmitted light.
  // A rough dielectric lobe on each triangular spray read as white facets.
  if(abs(dye.a-.083)<.001){
+   // Break each flat spray into bunches of needles.
+   vec2 comb=vec2(pos.x*.83+pos.z*.71,pos.y*1.15);
+   float needles=textureLod(clouds,comb*1.31,0.).r+.62*textureLod(clouds,comb.yx*3.7+.31,0.).r;
+   if(needles<.615&&dist<95.)discard;
    float capLight=.41+.31*abs(rawN.y)+.22*abs(dot(rawN,sunDir()));
    float green=textureLod(clouds,pos.xz*.127+pos.y*.045,1.).r;
    vec3 light=skylight()*capLight+lunar()*(.051+.18*weather.y);
-   vec3 tint=linearColor(dye.rgb)*(.179+.176*green)*light;
+   vec3 tint=linearColor(dye.rgb)*(.11+.30*green)*(.55+.75*(needles-.4))*light;
    return haze(tint,pos,toP/dist,dist);
  }
  // The camp shares the landscape batch. The fabric diffuses moonlight
@@ -445,16 +560,34 @@ void main(){
  vec3 rawN=normalize(N);
  mat3 basis=tangentFrame(rawN,pos,st);
  vec2 uv=st;
+ float d=length(eye-pos);
+ float near=1.-smoothstep(5.,19.,d);
+ #ifdef CLOSE_DETAIL
+ // Slide the lookup along the eye ray by the height of the stone, then
+ // correct once. Joints open and close as the camera walks past them.
+ vec3 toEye=(eye-pos)/max(.01,d);
+ vec2 lean=vec2(dot(toEye,basis[0]),dot(toEye,basis[1]))/max(.36,abs(dot(rawN,toEye)));
+ lean*=surface.y*(1.-smoothstep(4.,15.,d))*step(.2,abs(dye.a));
+ float raised=texture2D(normalMap,st).a-.62;
+ #ifdef DEEP_RELIEF
+ raised=.5*(raised+texture2D(normalMap,st+lean*raised).a-.62);
+ #endif
+ uv=st+lean*raised;
+ #endif
  vec4 tex=texture2D(albedo,uv);
  vec4 bump=texture2D(normalMap,uv);
  vec2 sides=(bump.rg*2.-1.)*vec2(1.,-1.);
  float rain=1.-smoothstep(.25,.88,weather.y);
  float up=smoothstep(.64,.98,rawN.y);
  float wall=1.-smoothstep(.18,.64,abs(rawN.y));
- float d=length(eye-pos);
  vec2 drain=vec2((pos.x+pos.z)*.43,-pos.y*.044);
  float streak=texture2D(clouds,drain).r;
  float flow=texture2D(clouds,drain*vec2(3.8,2.3)-vec2(0.,weather.x*.13)).r;
+ vec4 fine=vec4(.5);
+ #ifdef CLOSE_DETAIL
+ // Hand-sized flakes and pores, turned off the axis of the courses.
+ fine=texture2D(grit,mat2(.829,.559,-.559,.829)*st*SPAN);
+ #endif
  vec2 region=pos.xz*.059+pos.y*vec2(.021,.034);
  float patches=.79*texture2D(clouds,region).r+.21*texture2D(clouds,pos.zx*.023+.19).r;
  float moisture=.34+.36*patches+.16*up+.31*wall*streak;
@@ -478,12 +611,42 @@ void main(){
  float field=smoothstep(42.,68.,pos.z)*(1.-road*.88);
  pool=clamp(pool*(1.-.91*field)+track*.36+flood*.74,0.,1.);
  float grass=smoothstep(.34,.72,patches*.63+silt*.37)*field;
- vec4 grain=texture2D(normalMap,st*3.27+vec2(.23,.816));
- sides+=vec2(1.,-1.)*(grain.rg-.5)*(.68+.19*wet)*(1.-smoothstep(4.,26.,d));
  sides.x+=track*.106*sign(edge-.92);
+ #endif
+ vec2 chips=mat2(.829,-.559,.559,.829)*((fine.rg-.5)*vec2(1.,-1.));
+ sides+=chips*near*(1.-.5*surface.w);
+ #ifdef SHALE
+ // Exposed cliffs repeat the strata at fifty metres and again at ten, so
+ // a ridge across the valley still breaks into ledges instead of facets.
+ float cliff=smoothstep(45.,57.,max(abs(pos.x),max(-pos.z-9.,pos.z-73.)));
+ vec4 ledge=texture2D(normalMap,st*.193+vec2(.31,.77));
+ sides=mix(sides,sides*.72+(ledge.rg*2.-1.)*vec2(1.,-1.)*1.05,cliff);
+ #endif
+ #ifdef MASONRY
+ // Growth keeps to damp joints, the shaded foot of a wall and flat tops.
+ float foot=exp(-max(0.,pos.y-(pos.z<4.&&pos.x<-19.?8.:0.))*.62);
+ float shade=.5-.5*dot(rawN,sunDir());
+ float damp=texture2D(clouds,pos.xz*.043+pos.y*vec2(.061,.027)+.41).r;
+ float moss=smoothstep(.60,.86,damp+.34*(.5-bump.a)+.15*foot*wall+.09*shade+.21*(fine.b-.5)-.08*up);
+ moss*=1.-.6*smoothstep(.0,.6,abs(dye.a)-1.);
+ #endif
+ #ifdef EARTH
+ // Turf binds the slope, so its relief is softer than the churned ford.
+ sides*=mix(1.,.46,field);
  #endif
  vec3 tangentN=normalize(vec3(sides*surface.x,sqrt(max(.025,1.-dot(sides,sides)))));
  vec3 n=normalize(mix(basis*tangentN,rawN,.82*pool));
+ #if defined(EARTH)&&defined(CLOSE_DETAIL)
+ // Two crossing ripples drive the stream. Without them it was a flat mirror.
+ // Long smooth waves, bent by the cloud map, keep the sheet reading as
+ // water. Fine noise here turned every reflection into frost.
+ float bend1=texture2D(clouds,pos.xz*.071+vec2(0.,weather.x*.011)).r*9.,bend2=texture2D(clouds,pos.zx*.16-vec2(weather.x*.017,0.)).r*7.;
+ vec2 swell=vec2(.34,.94)*cos(dot(pos.xz,vec2(1.7,4.6))+weather.x*3.1+bend1)*.55
+   +vec2(-.77,.64)*cos(dot(pos.xz,vec2(-6.9,5.8))+weather.x*4.3+bend2)*.34
+   +vec2(.93,.37)*cos(dot(pos.xz,vec2(11.8,4.7))+weather.x*5.2+bend1+bend2)*.22;
+ swell*=1.-smoothstep(11.,42.,d);
+ n=normalize(mix(n,vec3(0.,1.,0.),.8*flood*pool)+vec3(swell.x,0.,swell.y)*(.15*flood+.035)*pool);
+ #endif
  #ifdef RAIN_RINGS
  if(d<15.&&pool>.018&&rain>.03){
    vec2 pulse=rings(pos.xz*.198,weather.x*1.51);
@@ -496,25 +659,44 @@ void main(){
  vec3 col=readColor(tex.rgb)*linearColor(dye.rgb);
  float porous=1.-surface.w;
  col*=1.-porous*(wet*.289+pool*.157+run*.091);
- col*=.955+.108*patches;
- float r=clamp(tex.a*surface.y,.34,.86);
+ col*=.93+.158*patches;
+ col*=1.+(fine.b-.5)*(.46*near+.12);
+ float r=clamp(tex.a*1.12+(fine.b-.5)*-.16*near,.34,.88);
  r=clamp(mix(r,.266,.471*wet+.283*run)-.047*run,.247,.84);
  r=mix(r,.183,pool);
+ #ifdef MASONRY
+ // Centuries of run-off: black algae under the copings, pale lime below
+ // open joints and a rust-brown wash where the ironwork drains.
+ float seep=smoothstep(.55,.80,streak);
+ float bloom=smoothstep(.62,.83,texture2D(clouds,drain*vec2(1.73,1.2)+.37).r);
+ col*=mix(vec3(1.),vec3(.47,.53,.50),wall*seep*(.42+.4*fine.a));
+ col=mix(col,vec3(.31,.30,.265),wall*bloom*(1.-seep)*.27*fine.a);
+ col*=mix(vec3(1.),vec3(1.09,.99,.86),smoothstep(.48,.78,damp)*.7);
+ col=mix(col,mix(vec3(.021,.031,.010),vec3(.085,.098,.030),fine.b*fine.b*1.7)*(.7+.6*patches),moss*.84);
+ r=mix(r,.80,moss*.8);
+ col*=mix(1.,.74,foot*wall*.8);
+ #endif
  #ifdef EARTH
  col*=mix(vec3(1.),vec3(.594,.878,.411),grass);
  col*=mix(vec3(1.),vec3(.951,.764,.533),field*(1.-grass));
  col*=mix(vec3(1.),vec3(.641,.532,.434),road*.47+track*.51);
- col*=mix(vec3(1.),vec3(.31,.46,.56),flood);
+ // Beck water over black silt, with a broken line of scum at the bank.
+ col*=mix(vec3(1.),vec3(.16,.25,.28),flood);
+ col+=vec3(.12,.125,.115)*smoothstep(.62,.74,silt+.18*patches)*flood*(1.-flood)*3.;
  col*=.743+.398*silt;
- r=mix(r,.82,field*(.65+.33*grass));
+ r=mix(r,.90,field*(.80+.18*grass));
+ col*=1.+field*.45*(texture2D(clouds,pos.xz*.61+.2).r-.5);
  #endif
  #ifdef SHALE
  // Iron-rich seams in exposed rock. Retain the material of hand-sized
  // shale chips, roof tiles and slate, which share the same source sheet.
- float cliff=smoothstep(45.,57.,max(abs(pos.x),max(-pos.z-9.,pos.z-73.)));
  float seam=sin(pos.y*3.36+pos.z*.29-pos.x*.38+streak*1.86+patches*7.34);
  float vein=smoothstep(.57,.97,seam);
  col*=mix(vec3(1.),mix(vec3(.64,.73,.77),vec3(1.13,1.05,.96),vein+.17*patches),cliff);
+ col*=mix(1.,.52+.96*ledge.a*ledge.b,cliff);
+ // Snow lies wherever a ledge is flat enough to hold it.
+ float drift=smoothstep(27.,52.,pos.y+26.*(ledge.a-.5)+13.*(patches-.5))*smoothstep(.30,.62,n.y+.35*(ledge.a-.5));
+ col=mix(col,vec3(.49,.55,.62),cliff*drift*.93);
  r=mix(r,.716,cliff*.84);
  #endif
  // WGSL requires the entire pixel quad at dFdx/dFdy. A per-fragment early
@@ -527,11 +709,80 @@ void main(){
  }
  #endif
  float ao=mix(bump.b,1.,.23*pool)*min(1.,abs(dye.a));
+ #ifdef SHALE
+ ao*=mix(1.,ledge.b,cliff);
+ #endif
  vec3 c=lit(pos,rawN,n,col,r,surface.w,ao,vec3(0.,0.,pool));
  if(abs(dye.a)>1.1)c+=linearColor(dye.rgb)*.41*(abs(dye.a)-1.);
  // Fade ladder rails and the horn only inside the camera's near field.
  if(dye.a<0.&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))>smoothstep(1.29,2.64,d))discard;
  gl_FragColor=vec4(c,1.);
+}
+`
+/* Turf. The root wraps around the eye in a 60 m tile. */
+export const grassVert=`
+precision highp float;
+attribute vec3 position;attribute vec4 blade;
+uniform mat4 viewProjection;uniform vec3 eye;uniform vec4 weather;uniform vec4 contacts[8];
+uniform sampler2D clouds;
+varying vec3 pos;varying vec3 N;varying vec3 look;
+float slope(vec2 p){
+ float x=-p.x,z=p.y,t=smoothstep(0.,1.,(z-51.)/47.);
+ float brow=15.86+1.43*sin(x*.116)+.45*sin(x*.246+1.54)+1.46*smoothstep(0.,1.,(abs(x-13.)-8.)/27.);
+ float swale=sin(z*.116+x*.092)*.52+sin(z*.221-x*.131)*.24;
+ return t*(brow+(1.-t)*2.*swale);
+}
+void main(){
+ vec2 at=eye.xz+mod(position.xz-eye.xz+30.,60.)-30.;
+ float d=length(at-eye.xz);
+ float cover=textureLod(clouds,at*.029+.13,0.).r,silt=textureLod(clouds,at*.17+.4,0.).r;
+ float bend=clamp((at.y-9.)/28.,0.,1.);
+ float road=mix(-27.+18.*bend*bend*(2.-bend),-19.+4.*sin(.068*at.y),smoothstep(37.,62.,at.y));
+ float wide=mix(7.4,2.4,smoothstep(34.,48.,at.y));
+ float grow=smoothstep(.37,.58,cover*.62+silt*.38+.25*smoothstep(40.,66.,at.y)-.06*smoothstep(26.,4.,at.y));
+ grow*=smoothstep(wide,wide+2.6,abs(at.x-road))*smoothstep(4.4,6.5,at.y)*(1.-smoothstep(44.5,47.,abs(at.x)));
+ grow*=smoothstep(1.2,2.7,abs(at.x-13.+3.*sin((at.y-3.)*.102))+smoothstep(42.,56.,at.y)*4.);
+ grow*=1.-smoothstep(19.,30.,d+position.y*5.);
+ float h=blade.z*(.20+.24*cover+.17*smoothstep(48.,70.,at.y))*grow,t=blade.y;
+ vec2 side=vec2(cos(blade.w),sin(blade.w));
+ vec2 wind=vec2(-.83,-.42)*(.34+.5*textureLod(clouds,at*.021+weather.x*vec2(.047,.021),0.).r+.16*sin(weather.x*(3.1+position.y*2.)+at.x*1.7+at.y));
+ vec2 press=vec2(0.);
+ for(int i=0;i<8;i++){
+   vec2 q=at-contacts[i].xz;float r=dot(q,q);
+   press+=q*step(.01,contacts[i].w)*max(0.,1.-r*1.5)*2.4;
+ }
+ vec2 off=vec2(-side.y,side.x)*(.22+.5*position.y)+wind+press;
+ float w=(.0125+d*.0019)*(1.-t*.55)*step(.001,grow);
+ pos=vec3(at.x,slope(at)-.05,at.y);
+ pos.xz+=side*w*blade.x+off*h*t*t;
+ pos.y+=h*t*(1.-.23*dot(off,off)*t)*(1.-.62*min(1.,dot(press,press)));
+ N=normalize(vec3(-side.y,1.35,side.x));
+ look=vec3(t,position.y,cover);
+ gl_Position=viewProjection*vec4(pos,1.);
+ if(grow<.02)gl_Position=vec4(2.,2.,2.,1.);
+}
+`
+export const grassFrag=`
+precision highp float;
+varying vec3 pos;varying vec3 N;varying vec3 look;
+`+lighting+`
+void main(){
+ vec3 delta=pos-eye;float d=max(.01,length(delta));vec3 v=delta/d;
+ vec3 n=normalize(N);
+ vec3 base=mix(vec3(.046,.066,.021),vec3(.142,.172,.066),look.x*.75+.25*look.y);
+ base=mix(base,vec3(.225,.192,.108),smoothstep(.62,.95,look.y+.25*look.z)*look.x);
+ float sunlit=shadow(pos,vec3(0.,1.,0.));
+ vec2 field=fieldAt(pos+vec3(0.,.3,0.));
+ float thin=pow(max(0.,dot(v,sunDir())),4.);
+ vec3 light=mix(groundLight(),skylight(),.72)*mix(.5,1.,field.x)*(.35+.65*look.x);
+ light+=lunar()*(.30+1.05*weather.y)*sunlit*(.35+.4*max(0.,dot(n,sunDir()))+1.3*thin*look.x);
+ light+=flame*field.y*.5+vec3(.8,.95,1.1)*weather.z*.5;
+ for(int i=0;i<5;i++){
+   vec3 off=lamps[i].xyz-pos;float r=dot(off,off);
+   light+=flame*lamps[i].w/(1.+r)*sqr(max(0.,1.-r/100.))*.42;
+ }
+ vec3 c=base*light+lunar()*.028*look.x*look.x*(1.-weather.y)*sunlit;
+ gl_FragColor=vec4(haze(c,pos,v,d),1.);
 }
 `
 const depth=`
@@ -616,6 +867,9 @@ void main(){
  float halo=glow*.132+pow(l,56.)*.345+pow(l,299.)*.739;
  float disk=smoothstep(.99931-.00044*day,.99947-.00044*day,l)*(4.12+day*4.3);
  float veil=clamp(1.29-den*.924,.237,1.);
+ // Old seas darken the moon. They wash out as the sun replaces it.
+ vec2 face=vec2(dot(d,normalize(cross(vec3(0.,1.,0.),dir))),d.y-dir.y)*27.;
+ disk*=mix(.56+.80*smoothstep(.28,.66,cloud(face*.21+.37)),1.,smoothstep(.1,.3,day));
  sky+=lum*(halo*veil+disk*veil*veil)*(.77+day*1.34);
  // Low, windswept bands of warm light. A muted blue zenith remains
  // above the opening in the bank, so the horizon reads against it.
@@ -629,29 +883,53 @@ void main(){
  gl_FragColor=vec4(sky,1.);
 }
 `
+/* Soft light around flames, the moon and wet glints. The scene is reduced
+   to a quarter, softened at an eighth, and added back by the grade. */
+export const brightFrag=`
+precision highp float;
+varying vec2 vUV;uniform sampler2D textureSampler;uniform vec2 pixel;
+void main(){
+ vec3 sum=vec3(0.);float total=0.;
+ for(int i=0;i<4;i++){
+   vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.)*pixel;
+   vec3 c=min(texture2D(textureSampler,vUV+o).rgb,vec3(12.));
+   float top=max(c.r,max(c.g,c.b)),w=1./(1.+top);
+   sum+=c*smoothstep(.55,1.9,top)*w;total+=w;
+ }
+ gl_FragColor=vec4(sum/total,1.);
+}
+`
+export const softFrag=`
+precision highp float;
+varying vec2 vUV;uniform sampler2D textureSampler;uniform vec2 pixel;
+void main(){
+ vec3 c=texture2D(textureSampler,vUV).rgb*.204;
+ c+=(texture2D(textureSampler,vUV+pixel*1.407).rgb+texture2D(textureSampler,vUV-pixel*1.407).rgb)*.304;
+ c+=(texture2D(textureSampler,vUV+pixel*3.294).rgb+texture2D(textureSampler,vUV-pixel*3.294).rgb)*.094;
+ gl_FragColor=vec4(c,1.);
+}
+`
 export const gradeFrag=`
 precision highp float;
 varying vec2 vUV;
 uniform sampler2D textureSampler;
+uniform sampler2D world;
+uniform sampler2D glint;
 uniform vec4 grade;
-uniform vec2 pixel;
 vec3 film(vec3 x){
  return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);
 }
 void main(){
- vec3 c=texture2D(textureSampler,vUV).rgb;
- vec3 blur=vec3(0.);
- for(int j=0;j<4;j++){
-   float a=float(j)*1.5708+.41;
-   vec2 dr=vec2(cos(a),sin(a))*pixel;
-   blur+=max(texture2D(textureSampler,vUV+dr*2.7).rgb-.88,vec3(0.));
-   blur+=max(texture2D(textureSampler,vUV+dr*6.5).rgb-1.1,vec3(0.))*.43;
- }
- c+=min(blur*.018,vec3(.35));
+ vec3 c=texture2D(world,vUV).rgb;
+ vec3 wide=texture2D(textureSampler,vUV).rgb,close=texture2D(glint,vUV).rgb;
+ c+=min(wide*.21+close*.055,vec3(.9));
  float v=dot(vUV-.5,vUV-.5);
  c*=grade.x*(1.-v*.55);
  c=film(max(vec3(.0),c-.001));
- c=mix(vec3(dot(c,vec3(.21,.71,.08))),c,1.037);
+ float tone=dot(c,vec3(.21,.71,.08));
+ c=mix(vec3(tone),c,1.075);
+ // Cold shadows and warm lights, a quiet version of a night grade.
+ c*=mix(vec3(.93,1.,1.075),vec3(1.035,1.,.955),smoothstep(.02,.45,tone));
  c=pow(max(vec3(.0),c),vec3(.454545));
  vec3 hitTint=grade.y<0.?vec3(.028,.39,.3):vec3(.47,.062,.013);
  c+=abs(grade.y)*hitTint*smoothstep(.038,.4,v);
@@ -659,6 +937,8 @@ void main(){
  // full-screen DOM gradient (or browser raster compilation) on first blood.
  float peripheral=smoothstep(.22,.49,length((vUV-.5)*vec2(.95,1.05)));
  c=mix(c,vec3(.58,.044,.019),grade.z*peripheral*.93);
+ // One step of dither keeps the fog and sky from banding.
+ c+=(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5)/255.;
  gl_FragColor=vec4(c,1.);
 }
 `

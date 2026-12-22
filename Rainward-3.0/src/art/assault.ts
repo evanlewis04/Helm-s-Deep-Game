@@ -1,3 +1,5 @@
+import {pikeHeads,warPaint} from './arsenal'
+import {pick} from './dress'
 import { Forge, color, tint, type C, type V } from './mesh'
 import { type Theme, grain, oldGold, strap, hide, leather, bone, oak, ash, haft, iron } from './livery'
 import { patch, path, plaque, ray, mark } from './trim'
@@ -57,7 +59,7 @@ export function towerShield(g:Forge,t:Theme){
       patch(g,1,4,(u,v)=>fixed((k-.505+u*.022)*.076,-.427+.122*a+v*(.682-.12*a),.0047),strap)
     }
   }
-  mark(g,f,tint(bone,.785),true,g.near)
+  warPaint(g,(x,y,d=.012)=>fixed(x,y,d+.003),()=>mark(g,f,tint(bone,.785),true,g.near))
   // Top and foot are bound with two triangular splints and a ridge boss.
   g.beam(fixed(0,-.491,.011),fixed(0,-.251,.016),.017,plate,5,.013)
   g.beam(fixed(0,.217,.012),fixed(0,.399,.013),.013,plate,5,.022)
@@ -138,7 +140,7 @@ export function polearm(g:Forge,t:Theme){
     g.beam([0,socket-.152,0],[0,socket+.109,0],.031,t.shadow,n,.038)
     for(const y of [-.146,-.116,-.02,.063])g.beam([0,socket+y,0],[0,socket+y+.019,0],.039,t.trim,n)
   }
-  for(const s of [-1,1]){
+  const forged=()=>{for(const s of [-1,1]){
     const start=rider?.029:.032
     const l=top-socket
     const curve=rider?
@@ -163,7 +165,9 @@ export function polearm(g:Forge,t:Theme){
       path(g,curve.map(a=>[a[1]*s,socket+a[0]-(s===-1&&!rider?.043*a[0]/l:0),0] as V),
         curve.map((_a,i)=>i===curve.length-1?.001:.006),edge,4)
     }
-  }
+  }}
+  if(rider)forged()
+  else{g.dress(pick('paint',0),forged);pikeHeads(g,socket,top)}
   if(!g.near)return
   if(rider){
     // A pair of uneven strips bound under the ferrule. They hang aft when

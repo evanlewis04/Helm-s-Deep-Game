@@ -10,6 +10,7 @@ import {cap,dist,mix,Random,smooth,turn,type Fighter,type Vec} from '../sim/core
 import {stature} from '../sim/ballistics'
 import {onRoad} from '../sim/roads'
 import {ridge} from '../sim/field'
+import {variationOf} from '../art/dress'
 import {Poses} from './poses'
 import {Lever} from './lever'
 import {forkPoint,heel,railAngle,station} from '../sim/assault'
@@ -20,9 +21,9 @@ class Batch {
  readonly mesh:Mesh
  buf:Float32Array
  count=0
- constructor(light:Light,look:Look,lod:Lod,shadowOnly=false){
-   const g=buildModel(look,lod)
-   const m=this.mesh=new Mesh(look+(shadowOnly?' / shadow':' / '+lod),light.scene)
+ constructor(light:Light,look:Look,lod:Lod,shadowOnly=false,plain=false){
+   const g=buildModel(look,lod,plain,!shadowOnly)
+   const m=this.mesh=new Mesh(look+(shadowOnly?' / shadow':' / '+lod+(plain?' / plain':'')),light.scene)
    m.setVerticesData(VertexBuffer.PositionKind,g.positions,false,3)
    m.setVerticesData(VertexBuffer.NormalKind,g.normals,false,3)
    m.setVerticesData('part',g.joints,false,1)
@@ -49,7 +50,9 @@ class Batch {
    else if(this.mesh.isEnabled())this.mesh.setEnabled(false)
  }
 }
-const ROWS=704,PITCH=JOINTS*12
+/** These stand in crowds. Only the few within reach need the finest mesh. */
+const ranks=new Set<Look>(['warden','raider','climber','pikeman','goblin','hillman','mauler','bowman'])
+const ROWS=752,PITCH=JOINTS*12
 export interface Star extends Vec {scale:number;fire:boolean}
 interface TrailSample extends Vec {time:number}
 export interface Trail {points:TrailSample[];player:boolean;danger:boolean}
@@ -85,8 +88,9 @@ export class Company {
    this.palette=RawTexture.CreateRGBATexture(this.data,PITCH/4,ROWS,light.scene,false,false,Texture.NEAREST_SAMPLINGMODE,Constants.TEXTURETYPE_FLOAT)
    this.palette.wrapU=this.palette.wrapV=Texture.CLAMP_ADDRESSMODE
    light.bones(this.palette,PITCH/4,ROWS)
-   for(const look of ['raider','climber','pikeman','warden','horse','serin','tor','kesh','vela','rider','vark','runner','rusk'] as Look[]){
+   for(const look of ['raider','climber','pikeman','warden','horse','serin','tor','kesh','vela','rider','vark','runner','rusk','goblin','hillman','mauler','bowman','troll'] as Look[]){
      for(let k=0;k<3;k++)this.group(look,k as Lod)
+     if(ranks.has(look))this.group(look,0,true)
    }
    this.shadowDetail(light.options.preset!=='high')
  }
@@ -96,26 +100,28 @@ export class Company {
  shadowDetail(reduced:boolean){
    if(reduced===this.proxyShadows)return
    const list=this.light.shadow.renderList!
-   for(const look of ['warden','raider','climber','pikeman','horse'] as const){
+   for(const look of ['warden','raider','climber','pikeman','goblin','hillman','mauler','bowman','troll','horse'] as const){
      let proxy=this.proxies.get(look)
      if(!proxy){
        proxy=new Batch(this.light,look,1,true)
        this.proxies.set(look,proxy)
      }
      const near=this.group(look,0).mesh,mid=this.group(look,1).mesh
-     for(const mesh of [near,mid,proxy.mesh]){
+     const plain=ranks.has(look)?this.group(look,0,true).mesh:null
+     for(const mesh of [near,mid,plain,proxy.mesh]){
+       if(!mesh)continue
        const i=list.indexOf(mesh)
        if(i>=0)list.splice(i,1)
      }
      if(reduced)this.light.cast(proxy.mesh,true)
-     else{this.light.cast(near,true);this.light.cast(mid,true)}
+     else{this.light.cast(near,true);this.light.cast(mid,true);if(plain)this.light.cast(plain,true)}
    }
    this.proxyShadows=reduced
  }
- private group(look:Look,lod:Lod){
-   const k=look+lod
+ private group(look:Look,lod:Lod,plain=false){
+   const k=look+lod+(plain?'p':'')
    let batch=this.batches.get(k)
-   if(!batch){batch=new Batch(this.light,look,lod);this.batches.set(k,batch)}
+   if(!batch){batch=new Batch(this.light,look,lod,false,plain);this.batches.set(k,batch)}
    return batch
  }
  private generate(b:Battle){
@@ -147,7 +153,7 @@ export class Company {
    const lift=u.flight?.type==='slide'?.226*smooth((z+21.46)*2.4):0
    const y=mix(u.py,u.y,alpha)+lift-Math.max(0,u.dead-3)*1.1
    const d=Math.hypot(x-this.eye.x,y+1-this.eye.y,z-this.eye.z)
-   const inside=this.inView(x,y+(u.mounted?1.5:1),z,u.mounted?2.9:u.look==='pikeman'?3.1:1.65)
+   const inside=this.inView(x,y+(u.mounted?1.5:u.look==='troll'?2:1),z,u.mounted?2.9:u.look==='pikeman'?3.1:u.look==='troll'?3.6:1.65)
    if(!inside&&d>18||!u.player&&d<.93)return
    let coverage=u.player?this.playerCoverage:1
    if(!u.player){
@@ -172,8 +178,8 @@ export class Company {
      if(lod===0)this.near++;else if(lod===1)this.mid++;else this.low++
    }
    // Keep space for the shared distant walk, canter and rescue palettes.
-   if(this.rows>=ROWS-44)return
-   const look=u.look,model=this.group(look,lod)
+   if(this.rows>=ROWS-92)return
+   const look=u.look,model=this.group(look,lod,lod===0&&!u.player&&d>(hi?5.2:3.9)&&ranks.has(look))
    const shade=this.proxyShadows&&lod!==2?this.proxies.get(look):undefined
    const t=time
    const progress=u.duration&&u.active?cap((u.actionTime-(1-alpha)/30)/u.duration):u.progress
@@ -209,7 +215,7 @@ export class Company {
    if(end)this.fork.place(this.data,row*PITCH,x,y,z,yaw,end)
    const flash=u.hurt>0?(u.hurt/.22)**2*(u.source===0?b.focus===u?1:.46:.24):u.buff>0&&u.alive?-.55:0
    const danger=warningArc(b,u)
-   const variation=((u.id*7)%13)/10+(u.player?2:danger?4:0)
+   const variation=variationOf(u.player?u.guise:u.id)+(u.player?2:danger?4:0)
    if(inside||!shade||u.player)model.add(x,y,z,yaw,scale,row,flash,variation,coverage)
    if(shade)shade.add(x,y,z,yaw,scale,row,flash,variation,coverage)
    // Trail samples come from the weapon joint in the submitted pose, including
@@ -241,13 +247,13 @@ export class Company {
  }
  private formation(b:Battle,time:number){
    if(this.poolKey!==b.m.density+'_'+b.m.seed)this.generate(b)
-   const host=this.group('raider',2),riders=this.group('warden',2),horse=this.group('horse',2)
+   const hosts=(['raider','pikeman','goblin','raider','hillman'] as const).map(k=>this.group(k,2)),riders=this.group('warden',2),horse=this.group('horse',2)
    const d=b.d,day=d.phase==='dawn',late=d.phase==='sortie'||day
    const flow=d.phase==='rain'?0:smooth((b.time-d.rainTime)/18)
    const r0=this.rows
-   for(let k=0;k<16;k++){
-     const p:Pose={time:time+k*.2,stride:k/16,speed:flow*.53,action:'idle',progress:0,variant:k%3,aim:0,mounted:false}
-     pose('raider',p,this.data,this.rows++*PITCH)
+   for(const look of ['raider','pikeman','goblin','hillman'] as const)for(let k=0;k<12;k++){
+     const p:Pose={time:time+k*.27,stride:k/12,speed:flow*.53,action:'idle',progress:0,variant:k%3,aim:0,mounted:false}
+     pose(look,p,this.data,this.rows++*PITCH)
    }
    let ride0=this.rows
    if(day)for(let k=0;k<12;k++){
@@ -293,8 +299,10 @@ export class Company {
      const dy=y-this.eye.y,distance=Math.sqrt(dx*dx+dy*dy+dz*dz)
      const fade=smooth((distance-20.5-6*m.phase)/2.94)
      if(fade<.05)continue
-     const offset=Math.floor(((time*.91+m.phase)%1)*16)
-     host.add(x,y-.044,z,yaw,m.scale,r0+offset,0,m.phase,fade)
+     const offset=Math.floor(((time*.91+m.phase)%1)*12)
+     // Each column marches under one chief, and the chiefs do not mix.
+     const tribe=m.column%5,march=[0,1,2,0,3][tribe]
+     hosts[tribe].add(x,y-.044,z,yaw,m.scale,r0+march*12+offset,0,m.phase,fade)
      if(distance<38)this.ground(x,y,z,.806*m.scale)
      this.visible++;this.background++
      if(m.torch)this.stars.push({x:x+.37,y:y+m.scale*2.13+.095*Math.sin(time*7+m.jitter),z,scale:(.34+m.phase*.27)*fade*(1-.51*d.dawn),fire:true})

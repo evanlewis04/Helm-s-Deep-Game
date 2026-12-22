@@ -4,19 +4,19 @@ import {lock} from './fibre'
 import {patch,path,plaque,ray} from './trim'
 
 const {sin,cos,PI,max}=Math
-const pearl=color(0xe1e2cf),wool=color(0x9eaaab),ink=color(0x263943),basalt=color(0x45616e)
+const pearl=color(0xbfbfaf),wool=color(0x9eaaab),ink=color(0x263943),basalt=color(0x45616e)
 const bark=color(0x74624c,TIMBER),silver=color(0xb2bbb1,.71),gold=color(0xceab72,.6)
 const blue=color(0x96d5ff,1.61),frost=color(0xd0eefc,2.72),snow=color(0xf3eddc,HAIR)
 
 export function silverLocks(g:Forge,t:Theme){
   for(const s of [-1,1]){
-    for(let i=0;i<11;i++){
-      const a=i*4.517,q=i/10,x=.076+.016*q
+    for(let i=0;i<26;i++){
+      const a=i*4.517,q=i/25,x=.074+.021*q
       const p:V[]=[[s*.011,.199,.115-.009*q],[s*.044,.193+.017*q,.117-.035*q],
         [s*x,.153+.006*cos(a),.094-.024*q],[s*(x+.007*sin(a)),.071,.102-.013*q],
         [s*(x+.015),-.004,.143-.024*q],[s*(x+.022+.015*sin(a)),-.059,.189-.025*q],
         [s*(x+.029+.017*cos(a)),-.111+.022*cos(a),.216-.027*q],[s*(x+.037+.022*cos(a)),-.198+.057*sin(a),.193-.011*q]]
-      lock(g,p,[.002,.008,.009,.012,.013,.009,.007,.0001],tint(i%3?snow:t.hair,.89+.11*cos(a)),.38,4)
+      lock(g,p,[.001,.0042,.005,.0066,.0072,.0054,.0038,.0001],tint(i%3?snow:t.hair,.89+.11*cos(a)),.38,4)
     }
     for(let j=0;j<5;j++){
       const d=j*.005,x=.081-d
@@ -52,15 +52,14 @@ export function vestments(g:Forge,t:Theme){
       }
     }
   }
-  // Three nested folds hang over the shoulders. A cleft opening at the
-  // throat keeps the edge of the hood separate from the cowl.
-  g.loft([[.394,.284,.219],[.408,.285,.221],[.426,.268,.215],[.447,.253,.21],
-   [.453,.248,.214],[.477,.242,.204],[.497,.217,.192],[.509,.218,.191],[.526,.216,.18],
-   [.548,.19,.165],[.556,.184,.16],[.584,.146,.123],[.602,.088,.092]],
-    (a,j)=>grain(j===0||j===4?gold:j===1||j===3?ink:j===7||j===9?wool:j>9?basalt:pearl,a,j,.116),
-    n,true,([x,y,z],a,l)=>{
-      const u=l/12,f=1-u
-      return [x,y+f*(.021*sin(4*a+u)-.066*max(0,cos(a))**5-.032*sin(a)),z+.011*cos(7*a+u*.9)]
+  // A soft shoulder cape falls from the throat. Its pleats open towards the
+  // hem and hang lower at the breast and back than over the arms.
+  g.loft([[.318,.276,.226],[.33,.277,.227],[.372,.268,.217],[.42,.25,.203],[.463,.221,.183],
+   [.499,.184,.161],[.532,.146,.14],[.561,.115,.121],[.585,.095,.105],[.603,.089,.097]],
+    (a,j)=>grain(tint(j===0?gold:j>7?basalt:pearl,j?.86+.13*cos(15*a+.5*sin(3*a)):1),a,j,.05),
+    n,false,([x,y,z],a,l)=>{
+      const f=max(0,1-l/8),fold=.0135*f*cos(15*a+.5*sin(3*a))+.006*f*sin(7*a+l*.3)
+      return [x+fold*sin(a),y-f*(.082*cos(a)**2-.026)+.008*f*cos(15*a),z+fold*cos(a)+.012*max(0,cos(a))]
     })
   g.loft([[.049,.18,.165],[.07,.193,.166],[.106,.181,.163],[.153,.163,.159]],
     (a,j)=>grain(j===1?ink:basalt,a,j,.24),n,false,([x,y,z],a,j)=>[x,y+.026*sin(a+j*.53),z])
@@ -77,14 +76,14 @@ export function vestments(g:Forge,t:Theme){
     const pts:V[]=[]
     for(let i=0;i<=16;i++){
       const u=i/16,x=.217*u
-      pts.push([s*x,.32+.136*u**1.44,.235-.084*u*u])
+      pts.push([s*x,.318+.136*u**1.44,.257-.098*u*u])
     }
     path(g,pts,.004,gold,5)
     g.beam([.211*s,.456,.077],pts.at(-1)!, .023,gold,8,.027)
     g.ball(pts.at(-1)!,[.016,.016,.008],ink,8,4)
     for(let j=1;j<6;j++)g.ball(pts[3*j],[.008,.008,.008],j%2?silver:gold,6,3)
   }
-  g.basis([0,.321,.225],[1,0,0],[0,1,0],[0,0,1],()=>{
+  g.basis([0,.321,.249],[1,0,0],[0,1,0],[0,0,1],()=>{
     plaque(g,[[0,-.059],[.032,0],[0,.056],[-.032,0]],.016,.02,gold)
     ray(g,(x,y)=>[x,y,.023],ink,0,0,.041,.022)
     ray(g,(x,y)=>[x,y,.024],silver,0,0,.021,.006)

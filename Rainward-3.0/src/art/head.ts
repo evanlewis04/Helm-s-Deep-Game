@@ -35,7 +35,7 @@ function facial(g:Forge,t:Theme){
       for(let i=0;i<34;i++){
         const x=side*(.022+.034*(.5+.5*cos(i*7.96))),y=.111+.011*sin(i*4.7)+.004*sin(i*.86)
         const r=.0008+.00035*cos(5.781*i)
-        patch(g,1,1,(u,v)=>f(x+r*u,y+r*v+.00031*u,.00125),tint(skin,.52+.23*sin(i*.91)))
+        patch(g,1,1,(u,v)=>f(x+r*u,y+r*v+.00031*u,.00125),tint(skin,.79+.1*sin(i*.91)))
       }
       for(let i=0;i<2;i++)patch(g,6,1,(u,v)=>f(side*(.022+.032*u),.127-.0033*i+.005*u-.004*sin(u*PI)+v*.001,.00223),
         tint(skin,i===1?1.029:.854),side<0)

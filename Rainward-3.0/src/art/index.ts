@@ -2,15 +2,20 @@ import { Forge } from './mesh'
 import type { Look, Lod, Model } from './types'
 import { horseMesh } from './horse'
 import { personMesh } from './person'
+import { bake } from './bake'
+import { physique } from './physique'
 export { pose, sizes } from './motion'
 export { JOINTS } from './types'
 export type { Look, Pose, Model, Lod } from './types'
 
-export function buildModel(look:Look,lod:Lod):Model {
-  const g=new Forge(lod)
+export function buildModel(look:Look,lod:Lod,plain=false,shaded=true):Model {
+  const g=new Forge(lod,plain)
   if(look==='horse')horseMesh(g)
   else personMesh(g,look)
-  return g.done()
+  const model=g.done()
+  physique(model,look)
+  if(lod<2&&shaded)bake(model,look)
+  return model
 }
 
 /** Read the active weapon's striking end after pose(). Coordinates precede
@@ -23,12 +28,16 @@ export function bladeTip(look:Look,variant:number,matrix:Float32Array,offset:num
   const bow=m[b]*m[b]+m[b+4]*m[b+4]+m[b+8]*m[b+8]>.01
   let i=offset+15*12,x=0,y=.968,z=0
   if(bow){i=b;y=.804;z=-.11}
-  else if(look==='kesh'||look==='rusk')return false
+  else if(look==='kesh'||look==='rusk'||look==='bowman')return false
   else if(look==='serin'){x=.141;y=.968}
   else if(look==='raider'){x=.124;y=.901}
   else if(look==='pikeman')y=2.02
   else if(look==='rider')y=2.38
   else if(look==='climber'){x=.207;y=.768}
+  else if(look==='goblin'){x=.05;y=.66}
+  else if(look==='hillman'){x=.21;y=.72}
+  else if(look==='mauler'){x=.2;y=.78}
+  else if(look==='troll'){x=.05;y=.98}
   else if(look==='vark'){
     if(Math.abs(variant)%3===1)i+=12
     x=.236;y=.676

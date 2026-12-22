@@ -10,11 +10,13 @@ parser.add_argument("--write", action="store_true", help="Replace the full-size 
 args = parser.parse_args()
 manifest = json.loads((args.scratch / "gallery.json").read_text(encoding="utf-8"))
 size = (manifest["width"], manifest["height"])
-roles = ["warden", "raider", "pikeman", "climber", "serin", "kesh", "tor", "vela", "rider", "vark", "runner", "rusk"]
-if manifest["roles"] != roles or size not in [(240, 320), (480, 640)]:
+roles = ["warden", "raider", "pikeman", "climber", "serin", "kesh", "tor", "vela", "rider", "vark", "runner", "rusk",
+         "goblin", "hillman", "mauler", "bowman", "troll"]
+if not manifest["roles"] or any(r not in roles for r in manifest["roles"]) or size not in [(240, 320), (480, 640)]:
     raise ValueError("Unexpected studio manifest")
 if args.write and size != (480, 640):
     raise ValueError("Use full resolution for the game portraits")
+roles = manifest["roles"]  # portraits.mjs --only=<look> renders one
 dest = Path(__file__).resolve().parents[2] / "public" / "portraits" if args.write else args.scratch
 dest.mkdir(parents=True, exist_ok=True)
 cols = 4

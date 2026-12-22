@@ -8,6 +8,7 @@ import {ignition,rupture} from './rupture'
 import {Rain} from './rain'
 import {Standards} from './standards'
 import {track,wave} from './impact'
+import {Siege} from './siege'
 import {shaftAt} from '../sim/ballistics'
 import {ridge} from '../sim/field'
 import type {Company} from './company'
@@ -127,13 +128,14 @@ export class Sprites {
 const fract=(x:number)=>x-Math.floor(x)
 const hash=(x:number)=>fract(Math.sin(x*762.33+3.6)*9124.253)
 export class Weather {
- smoke:Sprites;fire:Sprites;cloth:Standards;rain:Rain
+ smoke:Sprites;fire:Sprites;cloth:Standards;rain:Rain;siege:Siege
  rx=1;rz=0
  constructor(public sun:Light,public fortress:Fortress,public army:Company){
-   this.smoke=new Sprites(sun,1380,false,2)
+   this.smoke=new Sprites(sun,1700,false,2)
    this.fire=new Sprites(sun,9400,true,3)
    this.cloth=new Standards(sun)
    this.rain=new Rain(sun)
+   this.siege=new Siege(sun)
  }
  card(batch:Sprites,x:number,y:number,z:number,w:number,h:number,kind:number,phase:number,c:C){
    batch.add(x,y,z,this.rx*w,0,this.rz*w,0,h,0,kind,phase,c)
@@ -283,7 +285,20 @@ export class Weather {
        const alpha=cap((speed-3)*.08)*i/points.length
        if(alpha<.05)continue
        const color:C=danger?[2.62,.55,.12,.72*alpha]:player?[2.14,1.73,1.04,.78*alpha]:[.95,1.1,1.28,.31*alpha]
-       this.fire.line(a,z,(player||danger?.055:.032)*(.45+alpha),color,dir,4)
+       // A curve through the samples, thin and faint at the tail. Straight
+       // bars between frames read as planks nailed to the air.
+       const p=points[i-2]??a,q=points[i+1]??z,steps=5
+       let from:Vec=a
+       for(let k=1;k<=steps;k++){
+         const s=k/steps,s2=s*s,s3=s2*s
+         const c0=(-s3+2*s2-s)/2,c1=(3*s3-5*s2+2)/2,c2=(-3*s3+4*s2+s)/2,c3=(s3-s2)/2
+         const to={x:c0*p.x+c1*a.x+c2*z.x+c3*q.x,y:c0*p.y+c1*a.y+c2*z.y+c3*q.y,z:c0*p.z+c1*a.z+c2*z.z+c3*q.z}
+         const along=(i-1+s)/(points.length-1)
+         // The ends of each quad fade, so neighbours overlap by that much.
+         const ex=(to.x-from.x)*.05,ey=(to.y-from.y)*.05,ez=(to.z-from.z)*.05
+         this.fire.line({x:from.x-ex,y:from.y-ey,z:from.z-ez},{x:to.x+ex,y:to.y+ey,z:to.z+ez},(player||danger?.05:.03)*(.12+along)*(.45+alpha),[color[0],color[1],color[2],color[3]*along*.72],dir,4)
+         from=to
+       }
      }
    }
    for(const l of this.sun.torches){
@@ -367,6 +382,7 @@ export class Weather {
      const t=fract(time*.127+j*.45),x=13+(j%2?1:-1)*(4.92+Math.sin(j*4)*.98)-t*3.2
      this.card(this.smoke,x,1.36+t*9,Math.cos(j*13)*5,1.53+t*2.68,1.89+t*3,2,j,[.188,.178,.155,(1-t)*.241])
    }
+   this.siege.update(this,b,time,dir,eye,menu)
    this.rain.update(b,c,this.fire,time,eye,dir,this.rx,this.rz,this.fortress.drains)
    this.smoke.feed(this.sun);this.fire.feed(this.sun);this.cloth.feed()
  }

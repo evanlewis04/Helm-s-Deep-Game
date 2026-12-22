@@ -11,13 +11,13 @@ const wedge=(u:number,x:number,w:number)=>max(0,1-abs(u-x)/w)
  * to individual companies. The shield and quiver remain separate rigid gear. */
 export function mantle(g:Forge,t:Theme){
   const {who,foe,cloth,trim,dark,ranger,veil,king,rider}=t
-  if(t.climber)return
-  const courier=who==='runner',raider=t.assault,tor=who==='tor',captain=who==='vark'
-  const length=king?.697:veil?.826:rider?.524:tor?.332:ranger?.365:courier?.227:t.pike?.383:who==='raider'?.239:raider?.298:captain?.439:.405
+  if(t.climber||t.goblin||t.troll)return
+  const courier=who==='runner',raider=t.assault&&!t.bowman,tor=who==='tor',captain=who==='vark'
+  const length=king?.697:veil?.826:rider?.524:tor?.332:ranger?.365:courier?.227:t.pike?.383:t.hillman?.33:t.mauler?.26:who==='raider'?.239:raider?.298:captain?.439:.405
   const breadth=courier?.52:ranger?.867:veil?1.14:king?1.055:rider?1.13:t.width
   const edge=foe?tint(bone,.8):rider||veil?dark:trim
   const ground=foe?color(0x361d17):color(0x2d2921)
-  const fabric=who==='raider'?color(0x402723):courier?color(0x943b20):rider?saffron:t.pike?tint(cloth,.702):cloth
+  const fabric=who==='raider'?color(0x402723,-.2):courier?color(0x943b20):rider?saffron:t.pike?tint(cloth,.702):cloth
   const n=g.near?32:g.far?3:8,m=g.near?12:g.far?2:4
   const damage=(u:number)=>{
     const tooth=.012*abs(sin(41*u+.77))+.007*sin(83*u+2)

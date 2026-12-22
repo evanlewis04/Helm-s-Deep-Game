@@ -10,7 +10,7 @@ const chalk=color(0xcebc91)
  * overlap, preserving clearance between the two bulky back accessories.
  * Use the same large shapes in the middle batch and drop small fittings. */
 export function companyKit(g:Forge,t:Theme){
-  if(g.far||(!t.assault&&t.who!=='warden'))return
+  if(g.far||(!t.line&&!t.mauler&&t.who!=='warden'))return
   const {foe,climber,pike,trim,plate,cloth,dark}=t
   if(!climber){
     g.joint=17

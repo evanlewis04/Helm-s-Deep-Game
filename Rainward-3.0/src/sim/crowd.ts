@@ -6,6 +6,7 @@ import {strideDelta} from './core'
 import {linePosition} from './assault'
 import {guardPost} from './reserves'
 import {mountedContact} from './riding'
+import {archer,grounded} from './muster'
 import type {Battle} from './battle'
 
 const room=(u:Pt)=>Math.floor((u.x+66)/5)+32*Math.floor((u.z+50)/5)
@@ -61,7 +62,7 @@ export class Crowd {
      const x=FUSE.x+file(u)*.96
      if(b.field.clear(u,{x,z}))return at(x,z)
    }
-   const climb=!u.mounted&&u.company!=='bearer'&&!b.field.broken
+   const climb=!u.mounted&&u.company!=='bearer'&&!b.field.broken&&!grounded(u)
    return b.field.next(u,goal,u.side,climb)
  }
  private blastMap?:Field
@@ -124,9 +125,10 @@ export class Crowd {
    for(const dd of nearby)for(const v of this.bins[base+dd]){
      if(u===v||Math.abs(v.y-u.y)>1.3)continue
      const dx=u.x-v.x,dz=u.z-v.z,q=dx*dx+dz*dz
-     const gap=(u.mounted||v.mounted?1.61:u.player||v.player?1.37:u.side===v.side?.99:1.21)
+     const vast=u.look==='troll'||v.look==='troll'
+     const gap=vast?1.72:(u.mounted||v.mounted?1.61:u.player||v.player?1.37:u.side===v.side?.99:1.21)
      if(q>gap*gap||q<1e-7)continue
-     const d=Math.sqrt(q),f=(gap-d)/d*(lantern?.13:v.player?2.35:u.player?.19:u.company==='bearer'?.06:v.company==='bearer'?1.7:u.surge>0?.43:v.surge>0?1.28:.96)
+     const d=Math.sqrt(q),f=(gap-d)/d*(vast?u.look==='troll'?.05:1.9:lantern?.13:v.player?2.35:u.player?.19:u.company==='bearer'?.06:v.company==='bearer'?1.7:u.surge>0?.43:v.surge>0?1.28:.96)
      ax+=dx*f;az+=dz*f
    }
    const force=Math.min(.81,dt*10.3)
@@ -136,6 +138,10 @@ export class Crowd {
    const b=this.b,d=b.d,o=d.order,ward=u.side==='ward',p=d.phase
    const lane=u.lane,div=u.id%10,off=(u.id%5)-2
    if(u.company==='refuge')return KEEP
+   if(u.look==='troll'&&!b.field.broken&&!b.field.open)return p==='rain'||p==='wall'||p==='fuse'||p==='breach'?at(19+(u.id%2)*4,32):road(17)
+   // Skirmishers and iron stay on the grass until the wall is open.
+   if(!ward&&grounded(u)&&u.company==='line'&&u.y<3&&!b.field.broken&&!b.field.open&&!d.charge)
+     return at(cap(LADDERS[lane]+((u.id*7)%9-4)*1.45,-8,43),14.5+(u.id%4)*1.9)
    // The horn actually releases a mounted vanguard. Ranks behind it
    // contest the standard instead of all stopping under the gate arch.
    if(p==='sortie'&&d.charge&&ward&&u.company==='column'&&u.mounted){
@@ -297,7 +303,7 @@ export class Crowd {
      }
    }
    let nearest:Fighter|null=null
-   const arch=ranged(u.role)||u.company==='bow'||u.bow
+   const arch=ranged(u.role)||u.company==='bow'||u.bow||archer(u)
    const reach=arch?u.elite?34:26:u.active?6.5:5.4
    const hunter=u.company==='intercept'&&!b.ward&&b.d.runnerLive&&b.d.ignition<0
    const retreat=u.company==='refuge'
@@ -320,11 +326,11 @@ export class Crowd {
    if(nearest){
      const d=dist(u,nearest)
      const a=face(u,nearest)
-     const range=arch&&d>3.15?reach:(u.mounted?2.5:u.look==='pikeman'?2.65:u.look==='climber'||u.role==='tor'?1.61:1.86)+u.id%4*.06
+     const range=arch&&d>3.15?reach:(u.mounted?2.5:u.look==='pikeman'?2.65:u.look==='troll'?2.75:u.look==='climber'||u.look==='goblin'||u.role==='tor'?1.61:1.86)+u.id%4*.06
      if(d<=range){
        u.intent.x=u.intent.z=0
        if(u.cd<=0&&u.guard<=0)startAttack(b,u,nearest,arch&&d>3.15,a)
-       else if(u.cd>.31&&!arch&&u.action==='idle'&&b.rng.next()<.22)u.guard=.02
+       else if(u.cd>.31&&!arch&&u.look!=='troll'&&u.action==='idle'&&b.rng.next()<.22)u.guard=.02
        return
      }
      if(d<7&&field.clear(u,nearest)){
@@ -346,7 +352,7 @@ export class Crowd {
    }
    // The two marksmen wait on the east rise for a clear line down the road.
    if(hunter&&arch){u.intent.x=u.intent.z=0;return}
-   if(!ward&&u.z>=3&&u.z<12&&u.y<1&&(!covers||b.d.held)){
+   if(!ward&&!grounded(u)&&u.z>=3&&u.z<12&&u.y<1&&(!covers||b.d.held)){
      const l=field.ladders.find(l=>l.locked&&l.queue.includes(u.id))??
        field.ladders.find(l=>l.locked&&sq(u,l.foot)<15&&l.queue.length<7)
      if(l){
@@ -412,7 +418,7 @@ export class Crowd {
    const x=u.intent.x,z=u.intent.z
    const walk=Math.min(1,Math.hypot(x,z))
    const inRain=b.d.phase==='rain'
-   const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='courier'?2.58:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:2.5+(u.id%7)*.159
+   const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='courier'?2.58:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
    const pace=busy||u.stun>0||u.guard>0?0:stride
    const focus=b.units[u.target]
    if(focus?.alive&&sq(focus,u)<900&&!inRain&&!busy){
@@ -432,7 +438,13 @@ export class Crowd {
      u.charge=mix(u.charge,u.gallop>7&&u.z<77?1:0,cap(dt*7))
      mountedContact(b,u,moved,dt)
    }
+   const beat=u.stride
    u.stride=(u.stride+strideDelta(u,moved))%1
+   if(u.look==='troll'&&Math.floor(beat*2)!==Math.floor(u.stride*2)&&moved>.01){
+     const near=dist(u,b.player)
+     if(near<30)b.emit('hoof',u,.9*(1-near/34))
+     if(near<13)b.impact=Math.max(b.impact,.14*(1-near/13))
+   }
    if(!busy&&walk>.1&&moved<.005&&u.timeAlive>1&&u.decision>.04&&b.rng.next()<.035){
      u.intent.x+=b.rng.range(-.62,.62)
      u.intent.z+=b.rng.range(-.62,.62)

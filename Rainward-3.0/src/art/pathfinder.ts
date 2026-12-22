@@ -17,17 +17,19 @@ export function pathfinderHead(g:Forge,t:Theme){
     [x,y+.007*sin(4*a+.25)-.053*max(0,-cos(a))-.009*abs(sin(a)),z])
  if(g.near){
    for(const s of [1,-1]){
-     for(let j=0;j<7;j++){
+     for(let k=0;k<17;k++){
+       const j=k*.41
        const x=s*(.014+.0112*j),q=abs(x)
        lock(g,[[x,.189,.113-.67*q],[x,.235-.29*q,.086-.6*q],[x*.89,.267-.26*q,.016-.27*q],
          [x*.73,.261-.26*q,-.058],[x*.36,.231,-.117],[x*.08,.224,-.149]],
-         [.01,.012,.014,.013,.006,.002],tint(t.hair,1.22+.37*sin(j*4.82)),.62,4)
+         [.004,.0056,.0064,.006,.004,.002],tint(t.hair,1.22+.37*sin(j*4.82)),.62,4)
      }
-     for(let j=0;j<6;j++){
-       const x=(.076+.005*j)*s
+     for(let k=0;k<19;k++){
+       const j=k*.32
+       const x=(.076+.005*j+.004*sin(k*2.6))*s
        lock(g,[[x,.159,.04-j*.009],[x*1.029,.114,.042-j*.009],[x,.074,.037-j*.011],
          [x*1.054,.021,.04-j*.015],[x*1.08,-.036+.027*sin(j*5),.023-j*.023]],
-         [.009,.012,.01,.007,.0002],tint(t.hair,1.21+.28*sin(j)),.54,4)
+         [.004,.0058,.0052,.0038,.0002],tint(t.hair,1.21+.28*sin(j)),.54,4)
      }
      // Escaped curls over the knot and a few damp strands against the ear.
      for(let j=0;j<21;j++){

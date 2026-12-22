@@ -23,6 +23,25 @@ test('Chronicle counts pre-dawn Ash orders with personal participation and ends 
    assert.equal(d.result?.win,assisted>=8)
  }
 })
+test('Rohan must also earn a long Chronicle victory, although the fortress always survives',()=>{
+ for(const assisted of [0,7,8]){
+   const b=new Battle(defaultMatch),d=b.d
+   assert.equal(d.raidTarget,8)
+   assert.ok(d.tally&&!d.raid)
+   for(let i=0;i<17;i++){
+     d.used=i<assisted
+     d.mark('ward','Held')
+   }
+   d.used=true;d.mark('ash','Lost')
+   d.phase='dawn';d.mark('ward','Late')
+   d.finish()
+   assert.equal(d.raids,assisted)
+   assert.equal(d.result?.winner,'ward')
+   assert.equal(d.result?.win,assisted>=8)
+ }
+ assert.equal(new Battle({...defaultMatch,length:'slice'}).d.tally,false)
+ assert.equal(new Battle({...defaultMatch,mode:'free'}).d.tally,false)
+})
 test('the number of available attack orders determines the raid goal, with no quota in other modes',()=>{
  assert.equal(new Battle({...defaultMatch,side:'ash',length:'full'}).d.raidTarget,32)
  assert.equal(new Battle({...defaultMatch,side:'ash',length:'slice'}).d.raid,false)

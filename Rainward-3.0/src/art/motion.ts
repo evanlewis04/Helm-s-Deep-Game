@@ -7,7 +7,10 @@ const {sin,cos,PI,sqrt,min,max,abs}=Math,T=PI*2
 const clamp=(v:number)=>min(1,max(0,v))
 const ease=(v:number)=>{const u=clamp(v);return u*u*(3-2*u)}
 const blend=(a:number,b:number,t:number)=>a+(b-a)*t
-export const sizes={warden:1,raider:1.083,pikeman:1.112,climber:1.031,serin:.988,kesh:.995,tor:.859,vela:.98,rider:1.047,vark:1.148,runner:1,rusk:.927}
+export const sizes={warden:1,raider:1.083,pikeman:1.112,climber:1.031,serin:.988,kesh:.995,tor:.859,vela:.98,rider:1.047,vark:1.148,runner:1,rusk:.927,
+  goblin:.8,hillman:1.05,mauler:1.2,bowman:.965,troll:1}
+/** The later levies borrow a bearing. Their size and shoulders are their own. */
+export const stances:Partial<Record<Look,Exclude<Look,'horse'>>>={goblin:'climber',hillman:'tor',mauler:'tor',bowman:'rusk',troll:'climber'}
 const hidden=(id:number)=>r.bone(id,0,0,.13,0,0,0,0,.00001)
 
 function bowPose(draw:number,release:number,aim:number) {
@@ -29,21 +32,22 @@ function bowPose(draw:number,release:number,aim:number) {
 
 /** No allocations in the per-actor loop. Positions are measured from the
  * pelvis; pose writes rigid affine rows directly to the skinning texture. */
-export function pose(look:Look,p:Pose,out:Float32Array,offset=0):void {
+export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
   r.out=out;r.start=offset
-  if(look==='horse'){horse(p);return}
+  if(who==='horse'){horse(p);return}
+  const look=stances[who]??who,ogre=who==='mauler'||who==='troll'
   const a=p.action,t=p.time,v=clamp(p.progress),s=clamp(p.speed),u=p.stride*T
-  const mounted=p.mounted||a==='ride',climb=a==='climb',slide=a==='slide',k=sizes[look]
+  const mounted=p.mounted||a==='ride',climb=a==='climb',slide=a==='slide',k=sizes[who]
   const courier=look==='runner',staff=look==='vela',maul=look==='tor',axes=look==='vark'
   const hunter=look==='rusk'
   const bow=!staff&&(look==='kesh'||hunter||p.bow||a==='shoot')
   const pike=look==='pikeman',climber=look==='climber',rider=look==='rider'
   const assault=look==='raider'||pike||climber
-  const orc=assault||axes||courier||hunter
+  const orc=assault||axes||courier||hunter||ogre
   const shield=look==='warden'||look==='raider'||look==='serin'||rider
   const line=look==='warden'||assault
   const lead=(look==='warden'||look==='raider')&&p.style===0
-  const shoulder=(maul?.248:hunter?.216:axes?.276:orc&&!courier?pike||climber?.248:.289:.216)
+  const shoulder=(who==='troll'?.355:ogre?.298:maul?.248:hunter?.216:axes?.276:orc&&!courier?pike||climber?.248:.289:.216)
   const dress=line&&p.style!==undefined&&p.style!==0
   let bits=dress?Math.imul(p.style!,0x45d9f3b):0
   bits=Math.imul(bits^(bits>>>16),0x45d9f3b)
@@ -69,7 +73,9 @@ export function pose(look:Look,p:Pose,out:Float32Array,offset=0):void {
   const dodge=mounted||a==='fall'||climb||slide?0:ease((1-retreat)/.283)*ease(retreat/.588)
   const fast=ease((s-.42)/.53),move=climb||mounted||slide||a==='leap'?0:s
   const hops=p.hops??1,span=v*hops
-  const fall=a==='fall'?ease(v):0,leap=a==='leap'?abs(sin(PI*span)):0
+  const fall=a==='fall'?ease(v):0,arc=a==='leap'?sin(PI*span):0
+  // The scout rolls through each contact. The others land and rebound flat.
+  const leap=look==='kesh'?(sqrt(arc*arc+.019)-.1378)/.8716:abs(arc)
   // Each interior waypoint is a single-shoe spring, alternating left and
   // right. The final leg unfolds to a normal two-foot landing.
   const vault=a==='leap'&&look==='kesh'?ease(span/.491)*ease((hops-span)/.491):0
@@ -137,6 +143,40 @@ export function pose(look:Look,p:Pose,out:Float32Array,offset=0):void {
   let roll=.023*move*sin(u)+.059*hit+(reverse?-.123:.117)*wind*side-(cavalry?.28:.093)*contact*side+
     (cavalry?-.389:reverse?-.115:.051)*follow*side+.161*Number(slide)+
     .053*ready*weapon-lateral*(.102*move+.306*dodge)+(mounted?.267*aiming:0)
+  // Bearing. Each fighter stands, breathes and walks in a manner of their own.
+  // It fades out under every attack so that reach and timing stay the same.
+  const still=a==='idle'&&!mounted&&!rail&&!fork?(1-carry)*(1-dodge):0
+  const calm=still*(1-ease(s/.3)),gait=still*move
+  const slow=sin(t*.83+p.variant*2.1),glance=sin(t*.47)+.5*sin(t*.79+1.3)
+  if(look==='serin'){lean-=.052*calm;yaw+=.045*slow*calm;roll+=.014*slow*calm;lean+=.02*gait}
+  else if(look==='kesh'){
+    // Back tension grows through the draw and leaves with the arrow.
+    const held=shot&&!mounted?pull*(1-release):0,loose=shot&&!mounted?release*(1-ease((v-.86)/.14)):0
+    lean-=.052*held-.035*loose;yaw+=.034*held-.05*loose;weight-=.014*held
+    // Coil over the planted shoe, open the hips at the top of each arc.
+    lean+=.17*load-.09*vault*leap;yaw+=.19*support*vault;roll-=.085*support*vault;weight-=.034*load
+    if(slide){roll+=.045*sin(t*4.7)+.03*sin(t*8.3);lean+=.028*sin(t*6.1);weight+=.011*sin(t*13)}
+weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gait}
+  else if(maul){
+    // Short legs, a great deal of iron. The hips roll over each planted boot.
+    roll+=.042*slow*calm+.074*sin(u)*gait;yaw+=.075*phase*gait
+    weight-=.013*(.5+.5*sin(t*1.7))*calm+.026*abs(phase)*gait;lean+=.05*gait
+  }else if(staff){
+    lean+=(.058+.014*slow)*calm-.03*gait;roll+=.026*slow*calm;weight+=.6*walk*gait
+  }else if(rider)lean-=.04*calm
+  else if(orc){
+    const heave=max(0,sin(t*2.05+p.variant)),big=axes?1.35:hunter?.6:1
+    lean+=(.043*heave*heave+.018*slow)*calm*big+.055*gait*big
+    yaw+=(.05*slow+.03*glance)*calm+.082*phase*gait*big
+    roll+=(.021*slow)*calm+.047*sin(u)*gait*big
+    weight-=.011*heave*calm+(hunter?.034:.016)*gait
+  }
+  if(maul&&!mounted){
+    // The hammer is hauled up from the heels and lands with the whole body.
+    lean+=-.13*wind+.012*contact+.14*follow;weight-=.03*wind+.004*contact+.058*follow
+  }
+  if(staff&&!mounted){lean-=.12*lift+.07*charge*(1-lance)-.1*lance;yaw-=.16*lift;roll+=.05*lift}
+  if(axes&&!mounted&&!rush){roll-=.06*wind*side-.05*follow*side;weight-=.03*follow}
   if(pike&&paired){
     // The leading shoulder reaches forward on the thrust. A crossing sword
     // slash rotates the chest the opposite way and folds this elbow inward.
@@ -203,7 +243,7 @@ export function pose(look:Look,p:Pose,out:Float32Array,offset=0):void {
   r.bone(0,-1,shift,mounted?bodyY:bodyY*k,mounted?-.04-.178*fall:(lunge+.061*forward*dodge)*k,-1.527*fall,0,mounted?.325*sin(PI*fall):0,k)
   r.bone(1,0,0,0,0,lean,yaw,roll)
   r.bone(2,1,0,orc?.563:.571,orc?.091:.023,-.83*lean-.65*p.aim*max(aiming,charge)+.056*move-.095*Number(climb)-.18*hit+.091*ready*cloth-.164*rally+.091*signal,
-    -.84*yaw+.047*sin(t*1.3+p.variant)*(1-s)+.204*ready*weapon+.162*bank+.277*force,-.63*roll+.23*fall+.158*force)
+    -.84*yaw+.047*sin(t*1.3+p.variant)*(1-s)+(look==='kesh'?.17*glance*calm:0)+(orc?calm*(.09*glance+.13*ease((sin(t*.71+p.variant*1.9)-.86)/.09)):0)+.204*ready*weapon+.162*bank+.277*force,-.63*roll+.23*fall+.158*force)
   plantFeet(bodyY,slide,p)
 
   let mainPitch=0,mainTurn=0,mainTilt=0
@@ -402,8 +442,8 @@ export function pose(look:Look,p:Pose,out:Float32Array,offset=0):void {
           x=blend(x,mounted?.516:.331,signal);y=blend(y+.417*lift,mounted?.534:.869-bodyY,signal)
           z=blend(z+.102*lift,.348,signal);pitch=blend(pitch,-.019,signal);tilt*=1-signal
         }else{
-          x=blend(x,-.327,signal);y=blend(y+.284*lift,.546,signal);z=blend(z,.737,signal)
-          pitch=blend(pitch,-.402,signal);turn=blend(turn,.236,signal);tilt=blend(tilt,.142,signal)
+          x=blend(x-.2*lift,-.462,signal);y=blend(y+.31*lift,.689,signal);z=blend(z,.571,signal)
+          pitch=blend(pitch,-.572,signal);turn=blend(turn,.236,signal);tilt=blend(tilt,.142,signal)
         }
       }else{x+=sign*.132*cast;y+=cast*(right?.705:.295);z+=.035*cast;pitch-=.382*cast;tilt-=sign*.297*cast}
     }else if(leap>0||vault>0){
@@ -612,7 +652,7 @@ export function pose(look:Look,p:Pose,out:Float32Array,offset=0):void {
   if(orc){
     // Lower jaw rotates at the condyle, not the throat. Breathing closes
     // the bite slightly and an attack unseats the teeth during the windup.
-    const gape=-.034+.012*idle+.092*wind+(hunter?.057*draw:0)+.074*hit+.056*cast+.041*move+.086*fall
+    const gape=-.034+.012*idle+.034*calm*max(0,glance-.5)+.092*wind+(hunter?.057*draw:0)+.074*hit+.056*cast+.041*move+.086*fall
     const y=.108,z=.003,c=cos(gape),h=sin(gape)
     r.bone(20,2,0,y-y*c+z*h,z-y*h-z*c,gape)
   }

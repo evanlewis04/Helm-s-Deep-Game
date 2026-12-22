@@ -82,7 +82,11 @@ function beacon(g:Forge,t:Theme){
   ]
   const hood=(u:number,v:number,offset=0):V=>{
     const a=TAU*u,j=Math.min(8,Math.floor(v*9)),f=v*9-j
-    const at=(k:number)=>sections[j][k]*(1-f)+sections[j+1][k]*f
+    const near=(i:number,k:number)=>sections[min(9,max(0,i))][k]
+    const at=(k:number)=>{
+      const p=near(j-1,k),q=near(j,k),r=near(j+1,k),s=near(j+2,k)
+      return q+.5*f*(r-p+f*(2*p-5*q+4*r-s+f*(3*(q-r)+s-p)))
+    }
     const c=cos(a),s=sin(a),q=max(0,-c)
     const base=(1-v)**1.6,top=max(0,c)
     const fold=(.004*sin(5*a-.44*v)+.007*cos(9*a+.371*v))*min(1,(1-v)*5)
@@ -90,12 +94,12 @@ function beacon(g:Forge,t:Theme){
       at(2)+(at(1)+offset)*c+.024*top**9*(1-v)+fold*c,
       at(3)+.038*base*top**4+.026*base*q-.058*base*s*s+fold*.754+offset]
   }
-  patch(g,36,9,hood,(u,v)=>{
+  patch(g,56,27,hood,(u,v)=>{
     const shade=.922+.092*cos(u*29+v)+.051*sin(17*u)+.08*cos(u*TAU)
     return grain(tint(v<=.1112?dark:cloth,shade),u,v,.061)
   })
-  patch(g,32,8,(u,v)=>hood(u,.985*v,-.006),tint(dark,.622),true)
-  patch(g,36,1,(u,v)=>hood(u,.162+.034*v,.003),trim)
+  patch(g,48,24,(u,v)=>hood(u,.985*v,-.006),tint(dark,.622),true)
+  patch(g,56,1,(u,v)=>hood(u,.162+.034*v,.003),trim)
   for(let i=0;i<8;i++){
     const a=(i+.5)/8
     patch(g,1,7,(u,v)=>hood(a+.004*(u-.5),.237+.704*v,.0015),tint(cloth,.743))

@@ -1,3 +1,4 @@
+import {broodArm,broodChest,trollFist,trollLeg} from './brood'
 import {hunterCoat,hunterArm} from './reedeye'
 import {siegeBoots} from './assaultKit'
 import {householdArm,householdSuit} from './household'
@@ -15,8 +16,9 @@ const {sin,cos,PI,pow}=Math
 
 export function cuirass(g:Forge,t:Theme){
   const {who,dark,plate,width:w,veil,ranger,king}=t
+  if(t.troll)return broodChest(g,t)
   if(g.far){
-    const shell=veil?dark:who==='runner'||ranger?leather:plate
+    const shell=veil||t.goblin||t.hillman?t.cloth:who==='runner'||ranger?leather:plate
     g.joint=0
     g.loft([[-.203,.227*w,.162],[.143,.18*w,.138]],dark,5,false)
     g.joint=1
@@ -24,9 +26,10 @@ export function cuirass(g:Forge,t:Theme){
     return
   }
   if(t.rider||who==='warden')return householdSuit(g,t)
+  if(t.goblin||t.hillman)return broodChest(g,t)
   if(veil)return vestments(g,t)
   if(who==='tor')return smithSuit(g,t)
-  if(who==='raider')return breakerChest(g,t)
+  if(who==='raider'||t.mauler)return breakerChest(g,t)
   if(t.hunter)return hunterCoat(g,t)
   if(ranger)return pathfinderCoat(g,t)
   if(king)return marshalCoat(g,t)
@@ -68,17 +71,19 @@ function firebrandSleeve(g:Forge,t:Theme,j:number){
 
 export function arms(g:Forge,t:Theme,j:number){
   const {who,plate,cloth,width:w}=t
+  if(t.troll){broodArm(g,t,j);trollFist(g,t,j);return}
   if(g.far){
     g.joint=3+j*3
-    g.loft([[-.341,.091,.093],[-.032,.138*w,.144*w],[.066,.087,.104]],(_a,h)=>h===1?plate:cloth,3,true)
+    g.loft([[-.341,.091,.093],[-.032,.138*w,.144*w],[.066,.087,.104]],(_a,h)=>h===1?t.goblin||t.hillman?t.skin:plate:cloth,3,true)
     g.joint++
-    g.loft([[-.355,.061,.071],[.034,.097,.099]],who==='runner'||t.ranger?leather:plate,3,false)
+    g.loft([[-.355,.061,.071],[.034,.097,.099]],t.goblin||t.hillman?t.skin:who==='runner'||t.ranger?leather:plate,3,false)
     return
   }
   if(t.rider||who==='warden')householdArm(g,t,j)
   else if(t.veil)sleeves(g,t,j)
   else if(who==='tor')smithArm(g,t,j)
-  else if(who==='raider')breakerArm(g,t,j)
+  else if(who==='raider'||t.mauler)breakerArm(g,t,j)
+  else if(t.goblin||t.hillman)broodArm(g,t,j)
   else if(t.hunter)hunterArm(g,t,j)
   else if(t.ranger)pathfinderArm(g,t,j)
   else if(t.king)marshalArm(g,t,j)
@@ -89,8 +94,8 @@ export function arms(g:Forge,t:Theme,j:number){
 
 function hand(g:Forge,t:Theme,j:number){
   const {who,ranger,plate,trim,shadow}=t
-  const s=j===0?1:-1,light=who==='runner'||ranger||t.climber
-  const grip=t.climber?tint(t.skin,.79):leather
+  const s=j===0?1:-1,light=who==='runner'||ranger||t.bare
+  const grip=t.bare?tint(t.skin,.79):leather
   g.joint=5+j*3
   if(!g.near){g.ball([0,0,0],[.053,.067,.058],strap,5,3);return}
   if((t.veil&&j===1)||(ranger&&j===0)||(who==='runner'&&j===1)){
@@ -112,11 +117,11 @@ function hand(g:Forge,t:Theme,j:number){
   }
   // Palm wraps around a local +Y grip. Finger arcs remain aligned with the hilt.
   g.ball([s*.024,-.002,-.014],[.034,.059,.049],grip,8,5)
-  g.ball([s*.046,-.001,-.013],[.019,.05,.041],t.climber?grip:light?hide:shadow,7,4)
+  g.ball([s*.046,-.001,-.013],[.019,.05,.041],t.bare?grip:light?hide:shadow,7,4)
   for(let i=0;i<4;i++){
     const y=.034-.022*i,l=i===3?.87:1
     path(g,[[s*.029,y,.006],[s*.021,y,.032],[-s*.007,y,.036],[-s*.031*l,y,.017],[-s*.026*l,y,-.004]],
-      [.015,.014,.012,.011,.008],tint(t.climber?t.skin:hide,.91-.06*(i%2)),5,true)
+      [.015,.014,.012,.011,.008],tint(t.bare?t.skin:hide,.91-.06*(i%2)),5,true)
     if(!light){
       path(g,[[s*.047,y,-.031],[s*(.06-.001*i),y,.003],[s*.036,y,.031],[s*.009,y,.042]],
         [.007,.012,.013,.006],i===0?trim:plate,4)
@@ -128,6 +133,7 @@ function hand(g:Forge,t:Theme,j:number){
 
 export function legs(g:Forge,t:Theme,j:number){
   const {foe,cloth,dark,width:w,trim,plate,shadow,veil,ranger}=t,s=j===0?1:-1
+  if(t.troll)return trollLeg(g,t,j)
   if(foe&&!g.far)return siegeBoots(g,t,j)
   if(veil&&!g.far)return habit(g,t,j)
   const metal=foe||ranger||t.king?leather:t.heavy?t.shadow:plate
@@ -179,7 +185,7 @@ export function legs(g:Forge,t:Theme,j:number){
     g.loft([[-.081,.074,.137,.059],[-.038,.071,.136,.059],[-.011,.068,.116,.047],[.024,.061,.067],[.053,.058,.065]],
       (a,h)=>grain(leather,a,h,.13),n)
     g.loft([[-.079,.073,.077,.13],[-.046,.073,.078,.129],[-.012,.061,.061,.106],[.005,.049,.045,.078]],
-      (_a,h)=>h===2?trim:shadow,10,true)
+      (_a,h)=>h===0?trim:shadow,10,true)
     g.loft([[.008,.068,.078],[.031,.069,.075]],strap,n,false)
     g.box([s*.065,.021,0],[.009,.034,.032],trim)
   }else if(g.far)g.loft([[-.104,.082,.146,.058],[.044,.066,.088,.024]],strap,4,true)

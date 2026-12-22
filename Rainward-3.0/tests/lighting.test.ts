@@ -139,7 +139,7 @@ test('landscape materials keep the entire pixel quad through the last normal der
  assert.ok(S.artFrag.includes('filteredRoughness(n,rough)'))
 })
 
-test('Babylon preprocesses the GLSL and the offline toolchain converts all 42 stages to WGSL',async()=>{
+test('Babylon preprocesses the GLSL and the offline toolchain converts all 52 stages to WGSL',async()=>{
  const {stageCount}=await import(new URL('../tools/lighting/check.mjs',import.meta.url).href)
- assert.equal(stageCount,42)
+ assert.equal(stageCount,52)
 })

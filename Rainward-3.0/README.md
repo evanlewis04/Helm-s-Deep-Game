@@ -8,7 +8,7 @@ For a first look, choose **Breach → Chronicle → Enter battle**. Pick **Iseng
 
 Start as a guard or choose a shield, pike or climber for the assault. Follow the gold marker and fight near the current order. Earn 100 renown as infantry, press **H**, then choose a champion. Another life as infantry can earn another choice. The champion roster is faction-specific. Ysra and Hildred join Rohan at dawn.
 
-Chronicle follows the fall of the wall and the ride-out. In a longer Chronicle siege, Rohan holds at dawn and Isengard can claim a raid victory by helping secure 45% of the pre-dawn orders. The three-to-five-minute Breach game is decided by orders. In What If the wall can survive and either side can take the battle.
+Chronicle follows the fall of the wall and the ride-out. In a longer Chronicle siege, Rohan always holds at dawn. Your own victory is not guaranteed: on either side you must help secure 45% of the pre-dawn orders. The HUD counts them as Stands for Rohan and Raids for Isengard. The three-to-five-minute Breach game is decided by orders. In What If the wall can survive and either side can take the battle.
 
 | Action | Controls |
 | --- | --- |
@@ -26,9 +26,22 @@ With **Liswen**, face down the wall stairs and press **F** to slide. Aim and fir
 
 Audio starts on input. Set master, music and effects separately in Settings. Sound and preferences persist when browser storage is available. Pausing or leaving the tab suspends play. Resume from the pause menu. Set graphics before entering battle, since changing renderer, preset or antialiasing reloads the page and can restart the match. There is no mid-battle save.
 
+## The assault
+
+| Enemy | What to expect |
+| --- | --- |
+| Raider, pikeman, climber | The original line, now with mixed weapons, shield paint, hides and cloth |
+| Fen goblin | Small, quick and light-hitting. Climbs fast |
+| Hill clansman | Slow two-handed blows and no shield |
+| Uruk mauler | Heavy armour, staggers a guard, stays off the ladders |
+| Orc bowman | Shoots from the grass until the wall opens |
+| Hill troll | Waits by the engines, then comes through the breach. Ordinary cuts do not interrupt it. Step out from under the club, parry it or use a hammer blow |
+
 ## Inspect or deploy anyone
 
-- [Open the Armoury](Armoury.html). Left and right arrows change fighter. Drag to rotate, wheel to zoom, **1 / 2 / 3** for face, armour or full kit. **J** loops attacks, **P** pauses the pose, **R** resets the view, **F4** hides controls. **Esc** returns to the picker with that fighter selected. Hildred appears on foot in the viewer.
+The [siege gallery](Siege-gallery.html) shows the rebuilt scene and the new enemy types. The [cast gallery](Cast-gallery.html) compares every fighter with the first 3.0 build.
+
+- [Open the Armoury](Armoury.html). Left and right arrows change fighter. Drag to rotate, wheel to zoom, **1 / 2 / 3** for face, armour or full kit. **J** loops attacks, **P** pauses the pose, **R** resets the view, **V** calls up the next soldier of an infantry type, **F4** hides controls. **Esc** returns to the picker with that fighter selected. Hildred appears on foot in the viewer.
 - [Open developer mode](Developer.html), press **F2** and select company, fighter, phase and spawn. **Deploy** starts a new battle. Try **The lantern run** for the live explosion. **The broken wall** begins with the gap open. **First light** starts at the riders. **F3** toggles the meter, **F4** the HUD and **F6** takes over a seeded replay.
 - [Browse Field studies](Field-studies.html) for side-by-side views, a wipe slider, motion frames and videos with game audio. Keep the extracted gallery, tools, dist, reports and evidence folders together. The main game works by itself.
 

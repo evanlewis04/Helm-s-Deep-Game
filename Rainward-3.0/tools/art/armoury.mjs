@@ -4,7 +4,7 @@ import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const offline=process.argv.includes('--file'),trial=process.argv.includes('--trial')
 const root=offline?'evidence/armoury':'work/art/turn'
-const roster=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','runner','rusk','vark']
+const roster=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','vark']
 if(!offline)process.env.PORT??='4185'
 await observe({auto:0,manual:0,offline},async({page,photo,config})=>{
  page.setDefaultTimeout(5200)

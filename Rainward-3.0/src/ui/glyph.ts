@@ -34,11 +34,12 @@ const melee:Record<Person,[string,string]>={
  warden:['sword','Sword'],serin:['sword','Sword'],tor:['quake','War hammer'],
  raider:['sword','Cleaver'],climber:['hook','Hook blade'],pikeman:['pole','Pike'],
  vark:['axes','Twin axes'],rider:['pole','War lance'],runner:['fire','Lantern'],
- vela:['staff','Beacon staff'],kesh:['bow','Longbow'],rusk:['bow','Horn bow']
+ vela:['staff','Beacon staff'],kesh:['bow','Longbow'],rusk:['bow','Horn bow'],
+ goblin:['sword','Scavenged blade'],hillman:['axes','Long axe'],mauler:['quake','Siege maul'],bowman:['bow','Short bow'],troll:['quake','Tree trunk']
 }
 export function weaponLabel(look:Person,aim:boolean){
  const [icon,label]=melee[look]
- if(look==='kesh'||look==='vela'||look==='rusk')return {icon,label,swap:'RMB · Focus'}
+ if(look==='kesh'||look==='vela'||look==='rusk'||look==='bowman')return {icon,label,swap:'RMB · Focus'}
  return aim?{icon:'bow',label:'Longbow',swap:kbd('R')+' '+label}:{icon,label,swap:kbd('R')+' Bow'}
 }
 export const clock=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')

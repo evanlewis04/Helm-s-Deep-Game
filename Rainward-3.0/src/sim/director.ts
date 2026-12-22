@@ -119,7 +119,10 @@ export class Director {
  lastRam=-100;fieldFx=-100;scroll:Pt|null=null
  result:Outcome|null=null;dawn=0;startTime=0
  raidTarget=0;raids=0
- get raid(){return this.b.m.mode==='chronicle'&&!this.b.ward&&this.b.m.length!=='slice'&&this.raidTarget>0}
+ /** A long Chronicle has a fixed ending, so the player's own result depends on
+  * the pre-dawn orders they personally helped to win. Both armies need 45%. */
+ get tally(){return this.b.m.mode==='chronicle'&&this.b.m.length!=='slice'&&this.raidTarget>0}
+ get raid(){return this.tally&&!this.b.ward}
  private voiceIndex=0
  constructor(public b:Battle){}
  get order(){return this.list[this.index]}
@@ -136,7 +139,7 @@ export class Director {
  start(p:Phase,manual=false){
    const b=this.b,field=b.field
    if(!manual&&this.visited.includes(p))return
-   if(!this.visited.length&&!b.ward&&b.m.mode==='chronicle'&&b.m.length!=='slice'){
+   if(!this.visited.length&&b.m.mode==='chronicle'&&b.m.length!=='slice'){
      // A direct deployment scores only the orders actually available to play.
      const route=phases.slice(phases.indexOf(p),phases.indexOf('dawn'))
      const count=route.reduce((n,key)=>n+orders(key,b.m,false).length+Number(key==='fuse'),0)
@@ -232,6 +235,7 @@ export class Director {
  private blast(){
    const b=this.b
    this.blownAt=b.time;b.crowd.openBreach()
+   for(const u of b.units)if(u.look==='troll'&&u.alive)b.emit('roar',u,1.3)
    b.emit('blast',{x:13,y:3,z:1},1)
    b.say('Durn','Water through the arch! Form up under the broken stones.',5)
    for(const u of b.units)if(u.alive){
@@ -429,7 +433,7 @@ export class Director {
  mark(winner:Side,name:string){
    const assisted=this.used||this.participation>=1.5
    this.ledger.push({time:this.b.time,phase:this.phase,name,winner,present:this.participation,assisted})
-   if(this.raid&&this.phase!=='dawn'&&winner==='ash'&&assisted)this.raids++
+   if(this.tally&&this.phase!=='dawn'&&winner===this.b.m.side&&assisted)this.raids++
    this.last=winner;this.window=2.8
    this.b.emit('chime',this.b.player,winner===this.b.m.side?.8:.32)
  }
@@ -567,7 +571,7 @@ export class Director {
    const weighted=l.reduce((sum,v)=>sum+(v.winner==='ash'?1:-1)*(v.phase==='dawn'?2:1),0)
    const fated=b.m.mode==='chronicle'&&!slice
    let winner:Side=fated?'ward':weighted>0?'ash':'ward'
-   const tactical=fated&&!b.ward
+   const tactical=fated&&(!b.ward||this.raidTarget>0)
    const raids=this.raids,target=this.raidTarget
    if(tactical&&target===0){
      this.result={winner,win:false,preview:true,title:'Dawn deployment complete',
@@ -576,8 +580,8 @@ export class Director {
      return
    }
    const win=tactical?target>0&&raids>=target:winner===b.m.side
-   const title=tactical?(win?'Raiders’ victory':'The host scatters'):win?(slice?'Sector secured':b.ward?'Helm’s Deep stands':'Helm’s Deep falls'):(slice?'Sector lost':b.ward?'The Hornburg falls':'The ford holds')
-   const detail=tactical?'Rohan holds Helm’s Deep. You helped secure '+raids+' orders before daylight. You needed '+target+'.':slice?'The fight for the outer works is over. '+army(winner)+' won the sector.':army(winner)+' controls the field at first light.'
+   const title=tactical?b.ward?(win?'Helm’s Deep stands':'Saved by the dawn'):(win?'Raiders’ victory':'The host scatters'):win?(slice?'Sector secured':b.ward?'Helm’s Deep stands':'Helm’s Deep falls'):(slice?'Sector lost':b.ward?'The Hornburg falls':'The ford holds')
+   const detail=tactical?(b.ward?win?'The garrison held because you stood with it. ':'The riders saved the fortress, but the garrison needed more from you. ':'Rohan holds Helm’s Deep. ')+'You helped secure '+raids+' orders before daylight. You needed '+target+'.':slice?'The fight for the outer works is over. '+army(winner)+' won the sector.':army(winner)+' controls the field at first light.'
    this.result={winner,win,title,detail,duration:b.time,score:this.score}
    b.emit('horn',b.player,1.2)
  }

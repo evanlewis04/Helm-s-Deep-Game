@@ -5,7 +5,7 @@ import {SIDE_ARCH} from './field'
 import {lance} from './riding'
 import {attackCone,facing,impact,maxContacts,reach,stepSpeed,swingDamage,timing} from './weapon'
 
-import {boss,eyeLevel,lead,playerNock,stature,traceBow,type Arrow} from './ballistics'
+import {boss,breast,eyeLevel,lead,playerNock,stature,traceBow,type Arrow} from './ballistics'
 export type {Arrow} from './ballistics'
 
 /** The shield can cover the lantern on the same stretch of ground. */
@@ -47,7 +47,7 @@ export function bestAim(b:Battle,yaw:number,pitch:number,pivot?:AimPivot){
    const a=u.x-p.x,d=u.z-p.z,forward=a*s+d*c,side=a*c-d*s-offset
    if(forward<.1||forward>72)continue
    const depth=forward+back
-   const elev=u.y+(u.mounted?2:1.08)-height+dirY*forward
+   const elev=u.y+breast(u)-.02-height+dirY*forward
    const diff=Math.hypot(side,elev*.86)
    const tolerance=.62+depth*.014+(u.company==='courier'?.29:0)
    if(diff>tolerance)continue
@@ -115,7 +115,11 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
  v.hurt=.22;v.injury=b.time;v.source=u?.id??-1
  if(u&&kick){
    v.vx-=Math.sin(against)*kick;v.vz-=Math.cos(against)*kick
-   if(kick>=4&&!v.player){
+   if(v.look==='troll'){
+     // Weight. Only a hammer, a lance or a parry makes it check its swing.
+     v.vx*=.25;v.vz*=.25
+     if(kick>=7){v.stun=Math.max(v.stun,.42);v.act('hit',.42)}
+   }else if(kick>=4&&!v.player){
      v.stun=Math.max(v.stun,Math.min(kick*.101,1.2))
      v.act('hit',.45)
    }
@@ -132,7 +136,11 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
  if(v.player){v.shield=canBlock?.09:.31;b.impact=Math.max(b.impact,canBlock?.17:.43)}
  if(v.hp<=0){
    v.dead=.001;v.respawn=v.player?4:b.rng.range(4,9)
-   v.link=null;v.flight=null;v.guard=0;v.act('fall',1.15)
+   if(v.look==='troll'){
+     v.respawn=v.respawn*4+30;b.emit('roar',v,1.1);b.emit('knock',v,1.2);b.emit('fall',v,1);b.impact=Math.max(b.impact,.5)
+     if(u?.player){b.earn(30,'Troll felled');b.message('Troll felled',2.4)}
+   }
+   v.link=null;v.flight=null;v.guard=0;v.act('fall',v.look==='troll'?1.7:1.15)
    if(v.player){b.deaths++;b.emit('fall',v,1)}
    if(u?.player){
      b.kills++
@@ -160,6 +168,7 @@ export function startAttack(b:Battle,u:Fighter,v:Fighter|null,shoot:boolean,yaw:
  u.riposte=u.role==='serin'&&u.counter>0&&!u.mounted&&!shoot
  const length=timing(u,shoot)
  if(shoot&&u.role!=='vela'&&(u.player||sq(b.player,u)<18**2))b.emit('draw',u,u.player?1:.24).source=u.id
+ if(u.look==='troll')b.emit('roar',u,.8)
  u.act(shoot?'shoot':'swing',length);u.variant=(u.variant+1)%3
  u.target=v?.id??-1
  u.yaw=v?face(u,v):yaw
@@ -182,6 +191,12 @@ export function inSwing(b:Battle,u:Fighter,v:Fighter){
 }
 export function swing(b:Battle,u:Fighter){
  if(u.player)b.emit('swing',u,1)
+ if(u.look==='troll'){
+   // The club finishes in the ground whether or not anyone was under it.
+   const x=u.x+Math.sin(u.yaw)*2.5,z=u.z+Math.cos(u.yaw)*2.5,near=dist(u,b.player)
+   b.emit('rock',{x,y:b.field.height(x,z),z},.55)
+   if(near<16)b.impact=Math.max(b.impact,.42*(1-near/16))
+ }
  let hits=0
  const front=b.units[u.target]
  const connect=(v:Fighter)=>{
@@ -206,9 +221,9 @@ export function shootAt(b:Battle,u:Fighter,v:Fighter|null){
  const from=u.player&&!magic?playerNock(u,b.time):{x:u.x,y:u.y+(u.mounted?2.48:u.look==='tor'?1.21:u.look==='rusk'?1.34:1.42),z:u.z}
  const high=!!v&&u.player&&!magic&&!u.flight&&(u.highAim||precision)
  const length=u.player?72:57
- const to=v?u.player&&!magic?lead(from,v,high):{x:v.x,y:v.y+(v.mounted?2:1.1),z:v.z}:
+ const to=v?u.player&&!magic?lead(from,v,high):{x:v.x,y:v.y+breast(v),z:v.z}:
    {x:u.x+Math.sin(u.yaw)*length,y:from.y+Math.tan(u.aim)*length,z:u.z+Math.cos(u.yaw)*length}
- let damage=u.player?(ranged(u.role)?u.kit.dmg:37):u.elite?25:13
+ let damage=u.player?(ranged(u.role)?u.kit.dmg:37):u.elite?25:u.look==='bowman'?9.5:13
  if(v?.company==='courier'&&!u.player&&(b.ward||u.company!=='intercept'))damage*=.45
  if(precision)damage*=1.78
  const d=dist(from,to)
@@ -284,7 +299,7 @@ export function vaultPlan(b:Battle,yaw:number){
  for(let i=0;i<3;i++){
    let chosen:Fighter|null=null,score=1e5
    for(const v of b.units){
-     if(!v.alive||v.side===p.side||v.link||Math.abs(v.y-pos.y)>1.2||visited.has(v.id))continue
+     if(!v.alive||v.side===p.side||v.link||v.look==='troll'||Math.abs(v.y-pos.y)>1.2||visited.has(v.id))continue
      const d=dist(pos,v),a=Math.abs(turn(yaw,face(pos,v)))
      if(d<.25||d>(i===0?6:4.7)||a>(i===0?.58:.83)||!b.field.clear(pos,v))continue
      // A small adjustment of the camera can choose the line to follow.
@@ -383,6 +398,7 @@ function discharge(b:Battle,p:Fighter,yaw:number){
          if(!u.alive)continue
          if(pike&&u.mounted){u.gallop=0;u.charge=u.chargeTime=0}
          u.stun=Math.max(u.stun,k==='tor'?1.5-.5*falloff:hook?1.57:1.03);u.guard=0;u.act('hit',.46)
+         if(u.look==='troll')u.stun=Math.min(u.stun,.62)
        }
      }
    }

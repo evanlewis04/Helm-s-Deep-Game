@@ -3,7 +3,7 @@
 // Developer tool only. No browser, remote service or image input is involved.
 import * as art from '../../src/art/index.ts'
 import {groupOf,surfaceOf,visible} from '../../src/art/dress.ts'
-import {mkdirSync, writeFileSync, statSync} from 'node:fs'
+import {mkdirSync, writeFileSync} from 'node:fs'
 import {join, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 const P={time:0,stride:0,speed:0,action:'idle',progress:0,variant:0,aim:0,mounted:false}
@@ -23,7 +23,12 @@ const refs={
   rider:{yaw:-21,pitch:-3,h:.843,y:1.627,z:.017,time:.91},
   vark:{yaw:-21,pitch:-4,h:.722,y:1.536,z:.236,time:1.12},
   runner:{yaw:19,pitch:2,h:.624,y:1.478,z:.207,time:1.27},
-  rusk:{yaw:19,pitch:-3,h:.776,y:1.493,z:.195,time:.62}
+  rusk:{yaw:19,pitch:-3,h:.776,y:1.493,z:.195,time:.62},
+  goblin:{yaw:21,pitch:-3,h:.80,y:1.40,z:.215,time:.6,style:0},
+  hillman:{yaw:17,pitch:-1,h:.78,y:1.53,z:.09,time:.8,style:0},
+  mauler:{yaw:-19,pitch:-3,h:.80,y:1.42,z:.13,time:.9,style:0},
+  bowman:{yaw:19,pitch:-3,h:.776,y:1.493,z:.195,time:.62,style:0},
+  troll:{yaw:23,pitch:-3,h:.98,y:1.38,z:.16,time:.7,style:0}
 }
 const libraries=new WeakMap()
 // Integer-lattice noise in metres, attached to the model.
@@ -147,8 +152,9 @@ export function shade(m,outputW,outputH,aa,mshadow){
       if(z< -1e3)continue
       const x=(w*.5-x0)/scale,y=(h*.5-y0)/scale,o=b*8
       count++
-      const raw=g[o+6],metal=clamp(raw),joint=g[o+7]
-      const face=joint===2,skin=abs(raw+1)<.25
+      // Crude iron sits in .9–1, as in the game shader. Hide has its own code.
+      const raw=g[o+6],metal=raw>.885&&raw<1.01?clamp((raw-.9)*10):clamp(raw),joint=g[o+7]
+      const face=joint===2,skin=abs(raw+1.1)<.35
       const armor=metal>.5
       const q=g[o],r=g[o+1],s=g[o+2]
       const wear=noise(x*43,y*43,z*43)-.5
@@ -167,7 +173,8 @@ export function shade(m,outputW,outputH,aa,mshadow){
       const ao=clamp(1-.063*occ)
       const rough=clamp((armor?.315:skin?.558:.676)+(armor?.093:.079)*wear+.069*dust)
       const n=2/(rough**4)-1
-      const br=pow(max(.004,g[o+3]*tone),2.21),bg=pow(max(.004,g[o+4]*tone),2.21),bb=pow(max(.004,g[o+5]*tone),2.21)
+      const lift=raw<-1.08&&raw>-1.45?tone*1.27:tone
+      const br=pow(max(.004,g[o+3]*lift),2.21),bg=pow(max(.004,g[o+4]*lift),2.21),bb=pow(max(.004,g[o+5]*lift),2.21)
       const diffuse=1-metal*.833
       const rf=.031+br*metal,gf=.032+bg*metal,bf=.037+bb*metal
       const up=sat(ny,-.8,.94)
@@ -228,11 +235,6 @@ const aa=preview?2:3,shadow=preview?768:1408
 mkdirSync(scratch,{recursive:true})
 const only=process.argv.find(a=>a.startsWith('--only='))?.slice(7)
 if(only&&!Object.hasOwn(refs,only))throw new Error('Unknown character '+only)
-if(only)for(const role of Object.keys(refs)){
-  if(role!==only&&statSync(join(scratch,role+'.rgba')).size!==size*height*4){
-    throw new Error('Render a complete gallery of the same size before replacing a single character.')
-  }
-}
 for(const look of Object.keys(refs)){
   if(only&&only!==look)continue
   const start=performance.now()
@@ -240,6 +242,6 @@ for(const look of Object.keys(refs)){
   writeFileSync(join(scratch,look+'.rgba'),pixels)
   console.log(look,'rendered in',((performance.now()-start)/1000).toFixed(2),'s')
 }
-writeFileSync(join(scratch,'gallery.json'),JSON.stringify({width:size,height,roles:Object.keys(refs)}))
+writeFileSync(join(scratch,'gallery.json'),JSON.stringify({width:size,height,roles:only?[only]:Object.keys(refs)}))
 }
 if(resolve(process.argv[1]||'')===fileURLToPath(import.meta.url))portraits()

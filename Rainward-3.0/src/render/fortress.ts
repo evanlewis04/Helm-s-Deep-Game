@@ -2,6 +2,7 @@ import {FieldGear} from './gear'
 import {gateCrown,gates} from './gate'
 import {turret,highHouse,arcade,stairTread,causeway} from './hornburg'
 import {valley} from './valley'
+import {Grass} from './grass'
 import {parapet,siegeLadder} from './deeping'
 import {Demolition} from './demolition'
 import {brokenMasonry} from './fracture'
@@ -23,7 +24,7 @@ export class Fortress {
  arch:Mesh[]=[];ruin:Mesh[]=[];door:Mesh[]=[];ladders:Mesh[][]=[];flags:Flag[]=[]
  gear:FieldGear;ramHead:Mesh[]=[];private debris:Demolition; private wasBroken=false;doorY=0
  constructor(public sun:Light){
-   valley(sun,this.flags)
+   valley(sun,this.flags);new Grass(sun)
    this.gear=new FieldGear(sun)
    const s=new Stonework(sun,'Hornburg',true)
    this.wall(s,-49,-18);this.wall(s,-8,19)
@@ -325,7 +326,7 @@ export class Fortress {
          const dim=rng.range(.76,1.03)*(row===0?.69:1)
          if(y<5.8||rng.next()>.21){
            s.block(-13+sign*(5.12-lip*.5),y+h*.5,z+length*.5,.24+lip,h-.009,length-.017,
-             paint(dim*.94,dim*.96,dim,.73+lip*.29),rng.next()*351,rng.range(.045,.112))
+             paint(dim*.94,dim*.96,dim,.73+lip*.29),rng.next()*351,rng.range(.045,.112),true)
          }
          z+=length
        }
@@ -338,7 +339,7 @@ export class Fortress {
      const edge=cap((Math.abs(x+13)-3.72)/1.13)
      const h=rng.range(.046,.237)*(1+edge*1.87)
      const d=rng.range(.56,1.04)
-     if(edge>.5&&i%4===0)s.block(x,h*.05,z,h*1.67,h,h*1.19,paint(d,d,d*.97,.71),i*17,.071)
+     if(edge>.5&&i%4===0)s.block(x,h*.05,z,h*1.67,h,h*1.19,paint(d,d,d*.97,.71),i*17,.071,true)
      else s.box('shale',x,-.041,z,h*1.82,h,h*1.23,paint(d,d,d,.72),rng.range(-1.44,1.3))
    }
    this.ruin=s.build();this.ruin.forEach(m=>m.setEnabled(false))

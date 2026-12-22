@@ -14,7 +14,7 @@ export function assignCrews(b:Battle){
    for(let slot=0;slot<4;slot++){
      const u=pool.shift()
      if(!u)break
-     u.lane=l.index;u.crewSlot=slot;u.assault='climber'
+     u.lane=l.index;u.crewSlot=slot;u.assault='climber';u.max=u.hp=74
      u.carrySide=slot%2?1:-1
      if(l.bearing>0)l.shouldered=true
      const {x,z}=carryPoint(l,.86*u.carrySide,station(slot))

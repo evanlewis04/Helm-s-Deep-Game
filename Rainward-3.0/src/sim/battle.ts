@@ -9,8 +9,10 @@ import {Crowd} from './crowd'
 import {reservePoint,convoyPost,wavePost} from './reserves'
 import {mountedContact,ride,saddle} from './riding'
 import {attackCone,targetReach} from './weapon'
+import {enlist,vigour} from './muster'
 import {animateAttack,bestAim,bestMelee,hurt,power,startAttack,updateFlight,updateShots,type Arrow} from './combat'
 export type Spawn='order'|'wall'|'field'|'gate'|'keep'|'ford'|'courtyard'
+const late=(p:Phase)=>phases.indexOf(p)>=3
 export class Battle {
  readonly rng:Random; readonly field=new Field()
  readonly d=new Director(this);readonly crowd=new Crowd(this)
@@ -77,7 +79,7 @@ export class Battle {
  place(u:Fighter,x:number,z:number,y?:number){
    const q=this.field.nearest(x,z,y)
    u.place(q.x,this.field.height(q.x,q.z),q.z,u.side==='ward'?0:Math.PI)
-   u.max=u.player?u.kit.hp:u.company==='courier'?168:u.elite?194:u.side==='ward'?86:74
+   u.max=u.player?u.kit.hp:u.company==='courier'?168:u.elite?194:u.side==='ward'?86:74*vigour(u)
    u.hp=u.max;u.dead=0;u.link=null;u.flight=null;u.fixed=false;u.guard=0;u.stun=0;u.buff=0
    u.crewSlot=-1;u.carry=u.charge=u.chargeTime=u.gallop=u.yawRate=u.hitSide=u.approach=0;u.steer=u.yaw
    u.lastHorse=-1;u.hoofAt=-5
@@ -111,6 +113,7 @@ export class Battle {
      if(!bridge&&!def&&!late&&lane===3&&z<38)x=Math.max(x,roadX(z)+7.6)
      const u=this.create(def?'warden':'raider',x,z,company,lane)
      if(phase==='dawn'&&def&&i%3===0)u.mounted=true
+     if(!def)enlist(u,this.m.seed,bridge?'bridge':late?'wave':'line')
    }
    if(phase==='rain'){
      for(let j=0;j<8;j++){
@@ -124,6 +127,18 @@ export class Battle {
    this.create('kesh',30,-1,'captain',1)
    this.create('vark',25,22,'captain',1)
    const ione=this.create('warden',21,-1,'ione',1);ione.elite=true;ione.max=ione.hp=250
+   this.unchain(phase)
+ }
+ /** One troll, two in a dense host. It is chained by the engines until there
+  * is a hole to go through. The random stream is left where it was. */
+ private unchain(phase:Phase){
+   const seed=this.rng.seed
+   const post:Record<Phase,Pt>={rain:at(19,32),wall:at(19,32),fuse:at(19,32),breach:at(FUSE.x+1,15),retreat:at(9,-6),sortie:road(31),dawn:at(-11,61)}
+   for(let i=0;i<(this.m.density>1.25?2:1);i++){
+     const u=this.create('raider',post[phase].x+i*4.5,post[phase].z+i*2,'troll',2)
+     u.assault='troll';u.max=u.hp=74*vigour(u)
+   }
+   this.rng.seed=seed
  }
  spawnPoint(where:Spawn):Pt{
    const def=this.ward,d=this.d,p=d.phase
@@ -265,6 +280,7 @@ export class Battle {
    else {x=STAIRS[u.lane<2?0:1];z=-13}
    const spot=reservePoint(this,u,x,z)
    if(!spot){u.respawn=u.dead+.63;return}
+   if(late(d.phase)&&u.company==='line')enlist(u,this.m.seed+this.tick,'wave')
    this.place(u,spot.x,spot.z);u.arriving=true
    if(d.charge&&def&&u.id%3===0)u.mounted=true
  }
@@ -308,7 +324,7 @@ export class Battle {
    const n=Math.round(this.m.density*13)
    for(let i=0;i<n;i++){
      const def=i%2===0
-     this.create(def?'warden':'raider',FUSE.x-this.rng.range(-3.6,3.6),def?this.rng.range(-15,-8):this.rng.range(7,16),'line',i%4)
+     enlist(this.create(def?'warden':'raider',FUSE.x-this.rng.range(-3.6,3.6),def?this.rng.range(-15,-8):this.rng.range(7,16),'line',i%4),this.m.seed,'wave')
    }
    for(const u of this.units)if(u.company==='escort'||u.company==='intercept'){u.company='line';u.bow=false}
  }
@@ -387,7 +403,7 @@ export class Battle {
      if(!origin)continue
      const loc=this.field.nearest(origin.x+this.rng.range(-2,2),origin.z+this.rng.range(-2.35,2.35),this.field.height(origin.x,origin.z))
      const u=this.reserve('ash',loc.x,loc.z,'flank')
-     u.max=u.hp=108;u.buff=6;u.shield=1.76;added++
+     enlist(u,this.m.seed+added,'wave');u.max=u.hp=108*vigour(u);u.buff=6;u.shield=1.76;added++
    }
    if(added&&d.index%4===0)this.emit('start',{...start,y:this.field.height(start.x,start.z)},.46)
  }
@@ -408,7 +424,7 @@ export class Battle {
      const spot=wavePost(this,'ash',q.x,q.z)
      if(!spot)continue
      const u=this.create('raider',spot.x,spot.z,'reserve',j%4)
-     u.arriving=true;u.shield=.4
+     enlist(u,this.m.seed,'wave');u.arriving=true;u.shield=.4
    }
    this.emit('start',{...GATE,y:8},.57)
  }
@@ -496,7 +512,7 @@ export class Battle {
      u.speed=.68;u.stride=(u.stride+dt*1.6)%1
      return
    }
-   let step=dt/(u.player?u.look==='climber'?2.02:2.55:u.assault==='climber'?3.12:3.7)
+   let step=dt/(u.player?u.look==='climber'?2.02:2.55:u.assault==='climber'||u.assault==='goblin'?3.12:3.7)
    // Quick climbers match the pace in front instead of overtaking.
    for(const v of this.units){
      if(v===u||v.link?.index!==c.index)continue

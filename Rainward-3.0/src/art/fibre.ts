@@ -36,22 +36,22 @@ export function lock(g:Forge,points:V[],widths:number[],dye:C,thin=.44,sides=5,a
  }
 }
 
-/** Lay overlapping tufts on an ellipse. Each one has a lit ridge and a
- * dark root, with irregular edges on both the camera and shield side. */
+/** Fur grows in small clumps. Each clump fans into slim guard hairs that
+ * leave the hide, bend under their own weight and pale towards the tip. */
 export function pelt(g:Forge,base:(a:number,i:number)=>V,r:number,dye:C,rows=3,count=35,start=0,sweep=2*PI){
+ const c:C=[dye[0],dye[1],dye[2],HAIR]
  for(let row=0;row<rows;row++)for(let i=0;i<count;i++){
    const phase=i*117.91+row*14.87,a=start+(i+.491*row+.241*sin(phase))*sweep/count
-   const sx=sin(a),sz=cos(a),dx=cos(a),dz=-sin(a)
-   const h=r*(.81+.31*sin(phase*3)+.21*cos(phase*4))
-   const w=r*(.227+.105*cos(phase*5)),tilt=.3*sin(phase)+.13
-   const [x,y,z]=base(a,row)
-   const point=(v:number,t:number,d:number):V=>[x+sx*h*d+dx*(tilt*v*h+t*w),y-v*h,z+sz*h*d+dz*(tilt*v*h+t*w)]
-   const c:C=[dye[0],dye[1],dye[2],HAIR]
-   const ink=tint(c,1.01+.25*sin(phase+.2)+.13*cos(phase*1.87))
-   const top=g.vertex(point(0,0,0),tint(ink,.52))
-   const l=g.vertex(point(.46,-1,.27),tint(ink,.68)),m=g.vertex(point(.39,.17,.62),tint(ink,1.15))
-   const q=g.vertex(point(.37,1,.29),tint(ink,.78)),tip=g.vertex(point(1,0,.61),tint(ink,1.19))
-   g.face(top,l,m);g.face(top,m,q);g.face(l,tip,m);g.face(m,tip,q)
-   g.face(top,q,l);g.face(q,tip,l)
+   const [x,y,z]=base(a,row),clump=1+.26*sin(phase*1.7),swirl=.34*sin(a*5+row)+.16*sin(phase)
+   for(let k=0;k<(g.plain?3:6);k++){
+     const q=phase*3.1+k*2.399,b=a+.052*sin(q)*(r/.07),sx=sin(b),sz=cos(b)
+     const h=r*(.93+.33*sin(q*1.9))*clump,w=r*(.043+.019*cos(q*2.3))*(g.plain?1.8:1),lean=swirl+.27*cos(q)
+     const at=(v:number,t:number,out:number):V=>[x+(sx-sin(a))*r*.9+sx*h*out+sz*(lean*h*v+t*w),y+.18*r*cos(q*1.3)-h*v,z+(sz-cos(a))*r*.9+sz*h*out-sx*(lean*h*v+t*w)]
+     const ink=tint(c,1.05+.27*sin(phase)+.2*cos(q*3))
+     const A=g.vertex(at(-.08,-1,.03),tint(ink,.38)),B=g.vertex(at(-.08,1,.03),tint(ink,.38))
+     const C=g.vertex(at(.4,-1.1,.31),tint(ink,.86)),D=g.vertex(at(.4,1.1,.31),tint(ink,1.02))
+     const E=g.vertex(at(.78,-.6,.41),tint(ink,1.22)),F=g.vertex(at(.78,.6,.41),tint(ink,1.32)),T=g.vertex(at(1.13,0,.35),tint(ink,1.5))
+     g.face(C,D,B);g.face(C,B,A);g.face(E,F,D);g.face(E,D,C);g.face(T,F,E)
+   }
  }
 }

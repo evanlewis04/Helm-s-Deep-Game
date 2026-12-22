@@ -1,3 +1,4 @@
+import {broodArms,climberArms,raiderArms} from './arsenal'
 import {crozier} from './abbess'
 import {maul} from './smith'
 import { Forge, TAU, tint, type V } from './mesh'
@@ -270,7 +271,26 @@ function archery(g:Forge,t:Theme){
           path(g,[[.018*side,s*.254,.013],[.022*side,s*.347,.01],[.025*side,s*.408,.033],[.019*side,s*.469,.043],
             [.016*side,s*.513,-.011],[.014*side,s*.554,-.063]],[.009,.017,.016,.011,.007,.003],t.cloth,5)
         }
-        for(let j=0;j<5;j++)g.beam([0,s*(.147+.026*j),.012],[0,s*(.161+.026*j),.012],.028,j%2?leather:t.trim,7)
+        // Waxed thread is laid turn by turn over the grip shoulder and
+        // again where the horn tips are scarfed into the limb.
+        for(let j=0;j<17;j++)g.beam([0,s*(.136+.0078*j),.0125],[0,s*(.1424+.0078*j),.0125],.0262-.0002*j,j%6===2?t.trim:j%2?leather:strap,9)
+        for(let j=0;j<9;j++){
+          const y=.588+.0074*j,z=-.091-.0052*j
+          g.beam([0,s*y,z],[0,s*(y+.006),z-.004],.0142-.0002*j,j%4===1?t.trim:t.cloth,8)
+        }
+        // Engraved vine: a silver stem with paired leaves on the belly.
+        const stem=(u:number):V=>[.0032*sin(u*15),s*(.275+.3*u),.0345-.108*u*u+.004*sin(Math.PI*u)]
+        path(g,Array.from({length:15},(_,i)=>stem(i/14)),.0021,bright,4)
+        for(let j=0;j<8;j++)for(const side of [-1,1]){
+          const [x,y,z]=stem((j+.5)/8)
+          path(g,[[x,y,z],[x+side*.007,y+s*.009,z-.001],[x+side*.0105,y+s*.021,z-.007]],[.0008,.0034,.0003],j%3?bright:t.trim,4)
+        }
+        // Nock loop, serving and a tuft of down that stills the string.
+        for(let j=0;j<6;j++)g.beam([0,s*(.688+.006*j),-.1385],[0,s*(.6925+.006*j),-.1385],.0042,j%2?t.cloth:bone,5)
+        for(let j=0;j<9;j++){
+          const a=j*2.4
+          path(g,[[0,s*.61,-.139],[.012*cos(a),s*(.612+.006*sin(j)),-.139+.012*sin(a)],[.024*cos(a),s*(.6+.01*sin(j*3)),-.142+.022*sin(a)]],[.0014,.0022,.0002],j%2?bone:t.trim,3)
+        }
       }
     }else{
       path(g,[[0,0,0],[0,s*.327,.012],[0,s*.755,-.141]],[.025,.021,.008],ash,n)
@@ -302,8 +322,25 @@ function archery(g:Forge,t:Theme){
           [.004,.009,.001],t.cloth,5)
       }
       ray(g,(x,y)=>[-x,y,-.067],gold,0,.221,.118,.009)
+      if(!t.hunter){
+        // Laced seam, hanging straps with buckles, and a rolled fleece lip.
+        for(let i=0;i<13;i++){
+          const y=.075+.018*i,r=.0635+.0009*i
+          path(g,[[r+.001,y,-.009],[r+.006,y+.005,0],[r+.001,y+.011,.009]],.0019,i%4?bone:gold,3)
+        }
+        for(const y of [.118,.262]){
+          const q=.0665+.028*(y-.1)
+          g.loft([[y,q,q-.01],[y+.021,q+.001,q-.009]],strap,18,false)
+          g.box([.012,y+.01,-q+.006],[.024,.029,.006],t.trim)
+          g.box([.012,y+.01,-q+.002],[.013,.017,.007],strap)
+        }
+        for(let i=0;i<44;i++){
+          const a=i*TAU/22,q=.5+.5*sin(i*2.7)
+          path(g,[[.077*sin(a),.436,.066*cos(a)],[.088*sin(a+.05),.447+.007*q,.077*cos(a+.05)],[.093*sin(a+.1),.431-.012*q,.082*cos(a+.1)]],[.006,.0068,.0004],tint(bone,.62+.3*q),4)
+        }
+      }
     }
-    const count=g.near?11:5
+    const count=g.near?t.hunter?11:15:5
     for(let i=0;i<count;i++){
       const a=i*TAU/count,u=.05*sin(a),v=.039*cos(a),top=.592+.052*cos(i*5)
       g.beam([u,.38,v],[u*1.34,top,v*1.36],.0045,ash,4)
@@ -314,7 +351,7 @@ function archery(g:Forge,t:Theme){
             const r=.024*x*Math.min(1,.089+y*3.8)
             return [u*(1.18+.16*y)+r*cos(a),top-.107+.082*y-.013*x,v*(1.22+.14*y)+r*sin(a)]
           }
-          patch(g,2,5,fin,(x,y)=>grain(t.hunter?(y>.673&&y<1?t.trim:i%3?t.cloth:t.dark):y>.76&&y<1?t.cloth:i%3?bone:t.trim,x+i,y))
+          patch(g,2,7,fin,(x,y)=>grain(t.hunter?(y>.673&&y<1?t.trim:i%3?t.cloth:t.dark):y>.76&&y<1?t.cloth:i%3?bone:t.trim,x+i,y))
           patch(g,1,1,fin,t.hunter?t.cloth:bone,true)
         }
       }else g.beam([u*1.16,top-.086,v*1.17],[u*1.34,top-.022,v*1.36],.009,i%3?bone:t.cloth,4,.016)
@@ -324,11 +361,13 @@ function archery(g:Forge,t:Theme){
 
 export function equipment(g:Forge,t:Theme){
   const {who}=t
+  if(t.assault&&!t.line){broodArms(g,t);archery(g,t);return}
   g.joint=15
   if(who==='tor')maul(g,t)
   else if(who==='vark')axe(g,t)
   else if(t.rider||t.pike)polearm(g,t)
-  else if(t.climber)hook(g,t)
+  else if(t.climber)climberArms(g,()=>hook(g,t))
+  else if(who==='raider')raiderArms(g,()=>sword(g,t))
   else if(who==='runner'||who==='vela')beacon(g,t)
   else if(!t.ranger)sword(g,t)
   g.joint=16

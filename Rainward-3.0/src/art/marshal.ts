@@ -7,112 +7,80 @@ const {sin,cos,abs,PI,sqrt,max}=Math
 const ashSilver=color(0xbac6bd,.72),pin=color(0xcbad73,.67),bronze=color(0x886b43,.53)
 const oil=color(0x463733,LEATHER),heath=color(0x435142),sable=color(0x65594c,HAIR)
 
-// The marshal's part falls to the right. Wet locks cross the brow at
-// different heights, gathering at the nape with one loose plait.
+// Copper hair drawn back from a high brow into a bronze ring, with a plait
+// at each temple. Loose lengths fall behind the ears and leave the face open.
+const skullAt=(a:number,h:number,lift:number):V=>{
+ // h runs from the ears (0) over the crown (1).
+ const c=cos(h*PI/2),z=cos(a)
+ return [(.0855+lift)*sin(a)*c,.146+(.124+lift)*sin(h*PI/2),(z>0?.112:.121)*z*c+lift*z-.006]
+}
 export function marshalHair(g:Forge,t:Theme){
- const h=t.hair
+ const h=t.hair,copper=tint(color(0x8c4a28,HAIR),1)
  g.joint=2
- const scalp=(a:number,k:number)=>.04*max(0,-cos(a))+.02*abs(sin(a))+.005*sin(a*8.4+k)
- g.loft([[.166,.089,.111,-.007],[.217,.094,.109,-.005],[.241,.081,.091,-.011],
-  [.259,.061,.065,-.014],[.272,.028,.039,-.009],[.274,.006,.008,-.01]],
-  (a,i)=>grain(tint(h,.82+.18*sin(13*a)),a,i,.23),g.near?26:9,true,
-  ([x,y,z],a,i)=>[x,i===0?y+.043*max(0,cos(a))-scalp(a,i):y-.48*scalp(a,i),z+.003*cos(a*13)])
- // Nape and locks behind the ears.
- g.loft([[-.052,.096,.084,-.069],[.022,.099,.092,-.05],[.136,.101,.133,-.014],[.212,.088,.112,-.014]],
-   (a,i)=>grain(tint(h,.73+.19*sin(13*a+i*.52)),a,i),g.near?19:8,false,
-   ([x,y,z],a,k)=>[x+.005*sin(12*a),y+.009*sin(a*8)+.03*max(0,cos(a)),z+.004*cos(a*13+k)],1.06,PI*2-2.12)
- if(!g.near)return
+ const line=(a:number)=>{const k=abs(a)/1.5;return .335-.1*k*k-.42*max(0,k-.66)+.03*cos(a*9)*(1-k)}
+ // Dark roots over the whole scalp. The hairline has two shallow temples.
+ const rows=g.near?9:4
+ g.loft(Array.from({length:rows+1},(_,i)=>[i/rows,1,1] as [number,number,number]),(a,i)=>grain(tint(h,.62+.13*sin(23*a)),a,i,.2),g.near?24:9,false,
+  (_,a,i)=>{
+    const b=a>PI?a-2*PI:a,front=abs(b)<1.5?line(b):line(1.5)-.75*(abs(b)-1.5)
+    return skullAt(b,front+(1-front)*i/rows,.002+.003*(i>0?1:0))
+  })
+ if(!g.near){
+   g.loft([[-.09,.085,.04,-.13],[.04,.098,.06,-.07],[.15,.094,.08,-.05]],(a,i)=>grain(tint(h,1.1),a,i,.3),8,false)
+   return
+ }
+ const knot:V=[0,.216,-.128]
+ // Overlapping combed lengths run from the hairline to the ring.
+ for(let layer=0;layer<3;layer++)for(let i=0;i<46;i++){
+   const e=(i+.5+.33*layer)/46*2-1,b=e*1.62,r=i*4.71+layer*2.3
+   const start=skullAt(b,line(b)+.02*sin(r)-.02+layer*.05,.001),pts:V[]=[start]
+   const lift=.004+.0035*layer+.003*sin(r*1.7)
+   for(let k=1;k<6;k++){
+     const u=k/6,p=skullAt(b*(1+.52*u)+.03*sin(r+u*5),line(b)+(.9-line(b)-.32*abs(e))*Math.pow(sin(u*PI*.62),1)*.86,lift+.006*sin(PI*u))
+     const w=u*u*u
+     pts.push([p[0]*(1-w)+knot[0]*w,p[1]*(1-w)+knot[1]*w,p[2]*(1-w)+knot[2]*w])
+   }
+   pts.push([.006*sin(r),knot[1]+.006*cos(r),knot[2]])
+   const w=.0038+.0016*sin(r*2.9)
+   lock(g,pts,[.0004,w,w*1.2,w*1.2,w,w*.9,.003],tint(i%5===layer?copper:h,1.18+.42*sin(r*1.31)),.5,4,[0,1,0])
+ }
+ // Lengths behind the ears and over the nape.
+ for(let layer=0;layer<2;layer++)for(let i=0;i<30;i++){
+   const e=(i+.5*layer)/29,b=1.52+e*(2*PI-3.04),r=i*3.87+layer*5,k=.5+.5*sin(r*1.9)
+   const out=1+.05*layer,x=sin(b),z=cos(b),end=-.075-.055*k-.03*max(0,-z)
+   lock(g,[[.079*x,.205-.01*k,.103*z-.018],[.0955*x*out,.15,.119*z-.018],[.101*x*out+.004*sin(r),.075,.117*z-.026],
+     [.094*x*out,.01,.108*z-.04+.006*cos(r)],[.09*x*out+.008*sin(r*2),end*.55,.106*z-.052],
+     [.098*x*out+.012*sin(r),end,.12*z-.05],[.103*x*out+.016*sin(r),end-.035,.127*z-.047]],
+     [.004,.0098,.0115,.0105,.0095,.0065,.0002],tint(i%4?h:copper,1.02+.34*sin(r)),.5,5,[z,0,-x])
+ }
  for(const s of [-1,1]){
-   for(let i=0;i<10;i++){
-     const u=i/9,w=.0125+.0033*cos(i*4.31),a=i*3.44+s
-     const m=s<0?.011:0
-     const pts:V[]=[
-       [.012-.009*u,.25+.019*sin(PI*u),.073-.129*u],
-       [s*.032+.008,.237+.024*sin(PI*u)-m+.004*sin(a),.107-.143*u],
-       [s*(.062+.011*u),.194+.041*sin(PI*u*.94)-m+.004*cos(a),.091-.155*u],
-       [s*(.083+.014*sin(i*.42)),.152+.067*u-m*.42,.051-.123*u],
-       [s*(.091+.006*sin(a)),.102+.044*u,.032-.122*u],
-       [s*(.083+.004*cos(a)),.048+.049*u,-.041-.087*u],
-       [s*(.056+.024*u),-.006+.053*u,-.093-.052*u],
-       [s*.011,-.067+.063*u,-.135-.043*u]
-     ]
-     const c=tint(h,.975+.23*cos(i*3.31)+.15*sin(i*.94))
-     lock(g,pts,[.007,w*1.17,w,w,w*.83,w*.76,.007,.0003],c,.43,5,[0,1,0])
-     if(i<7){
-       const fine=pts.map(([x,y,z],j):V=>[x+s*.006,y+.004*cos(j+a),z+.009*Math.max(0,1-j/6)])
-       lock(g,fine,[.002,.003,.0029,.0031,.0027,.0018,.001,.0001],tint(c,1.48),.34,4,[0,1,0])
+   // Three-strand temple plait, caught under the ring.
+   for(let c=0;c<3;c++){
+     const pts:V[]=[]
+     for(let k=0;k<=18;k++){
+       const u=k/18,a=u*17+c*2.094,p=skullAt(s*(1.13+1.5*u),.2+.34*sin(PI*u*.8),.01)
+       pts.push([p[0]+s*.0045*cos(a),p[1]+.007*sin(a),p[2]+.002*cos(2*a)])
      }
+     pts.push(knot)
+     path(g,pts,pts.map((_,k)=>.0062-.0014*k/18),tint(c?copper:h,1.12+.14*c),5)
    }
-   // Broken strands, partly stuck to the temple and catching the edge light.
-   for(let i=0;i<4;i++){
-     const dx=i*.006,z=.089-.01*i,tip=(s>0?.026:-.006)-i*.013
-     lock(g,[[.028*s,.242,.084],[.063*s,.201-.007*i,.089],[s*(.064+dx),.166,z],
-       [s*(.068+dx),.128,z-.005],[s*(.071+dx+.006*cos(i*3)),.094,z+.001],[s*(.078+dx+.004*cos(i*5)),.067,z-.003],
-       [s*(.083+dx),tip+.017,z-.009],[s*(.068+dx),tip,z-.003]],
-       [.001,.0022,.0028,.0025,.0029,.002,.0013,.0001],tint(h,1.11+.36*cos(4.3*i)),.45,4)
-   }
- }
- // Wavy locks lie over the part and change direction near the temple.
- // Their irregular tips rest in front of the wet cheek rather than
- // running straight down the profile in a curtain.
- for(const s of [-1,1]){
-   const left=s>0
-   for(let i=0;i<18;i++){
-     const a=i*7.368+.84*s,q=i/18,noise=sin(2.17*a),k=.005*noise
-     const x=(left?.034:.046)+.025*q
-     const line:V[]=[
-       [.009+.008*k,.252-.02*q,.071-k],
-       [s*(.018+.016*q),.227-.037*q+(left?.016:0),.118-.007*q+k],
-       [s*(.041+.024*q),.206-.042*q+(left?.001:.011)+.004*cos(a),.111-.007*q+k],
-       [s*(x+.023-.004*q),.164-.021*q,.085+.014*sin(a)-.038*q],
-       [s*(.069+.017*q),.126-.035*q,.071+.013*sin(a)-.041*q],
-       [s*(.062+.031*q)+k,.101-.056*q,.078+.013*sin(a)-.053*q],
-       [s*(.075+.033*q),.065-.084*q+k,.077+.017*cos(a)-.077*q],
-       [s*(.086+.028*q+k),.032-.104*q,.043+.013*sin(a)-.097*q]]
-     if(i<3&&left){
-       line[1]=[.018+.002*i,.234,.102]
-       line[2]=[.024+.001*i,.213,.115+.0013*i]
-       line[3]=[.033+.0021*i,.201-.0032*i,.118]
-       line[4]=[.036+.0028*i,.182-.003*i,.112]
-       line[5]=[.032+.003*i,.174-.003*i,.115]
-       line[6]=[.024+.002*i,.169-.002*i,.123]
-       line.length=7
-     }
-     const width=(i%4===3?.00301:.00103)*(1+.37*noise)
-     const a1=line.map((_,j)=>j===line.length-1?.00007:j===0?.0004:width*(1+.14*cos(a+3*j)))
-     lock(g,line,a1,tint(h,.987+.41*sin(a)+.38*cos(a*.319)),.53,i%3===0?4:3)
+   // A few short strands worked loose by the wind.
+   for(let i=0;i<7;i++){
+     const r=i*2.77+s,q=i/7
+     lock(g,[skullAt(s*(1.05+.4*q),line(1.05+.4*q)-.01,.003),[s*(.083+.006*q),.158-.02*q,.062-.05*q],[s*(.09+.008*sin(r)),.112-.03*q,.056-.05*q],
+       [s*(.093+.012*sin(r*2)),.062-.02*q,.052-.05*q],[s*(.089+.018*sin(r)),.03-.03*q,.061-.05*q]],
+       [.0006,.0019,.0021,.0016,.0001],tint(copper,1.15+.3*sin(r)),.6,3)
    }
  }
- // Overlapping locks bend with the head and gather at the moving tail.
- // Fine flyaways over the dark roots break the hard hairline.
- for(let i=0;i<24;i++){
-   const a=2.39*i,s=i%2?1:-1,r=.005*cos(3*i),v=i/24
-   lock(g,[[.013,.25+r,.067],[s*.032+.008,.237-.037*v,.112+r],[s*.062,.203-.039*v,.102+r],
-     [s*(.078+.006*sin(a)),.161-.035*v,.073+r],[s*(.092+.006*cos(a)),.117-.04*v,.026+r],
-     [s*.098,.047-.043*v,-.012+r]],
-     [.001,.0018,.0014,.0017,.0011,.0001],tint(h,1.19+.52*sin(i*3.2)),.57,4,[0,1,0])
- }
- for(let i=0;i<=17;i++){
-   const a=i/17*PI+PI*.5,dx=sin(a),dz=cos(a)
-   const c=tint(h,1.19+.27*cos(i*4))
-   lock(g,[[dx*.016,.265,-.038],[dx*.062,.249,-.036+.057*dz],[dx*.096,.198,-.027+.104*dz],
-     [dx*.103,.127,-.024+.128*dz],[dx*.097,.044,-.046+.115*dz],[dx*.081,-.049,-.083+.096*dz],
-     [dx*.076,-.108-.031*sin(i),-.124+.082*dz],[.098*dx,-.171-.035*cos(i),-.17+.073*dz]],
-     [.009,.018,.023,.022,.024,.019,.011,.0004],c,.52,5,[cos(a),0,-sin(a)])
- }
+ g.beam([0,.212,-.12],[0,.222,-.152],.024,bronze,12,.021)
+ for(const d of [0,1])g.beam([0,.213+.0075*d,-.123-.022*d],[0,.2145+.0075*d,-.128-.022*d],.0265,pin,12)
  g.joint=20
- for(let i=0;i<3;i++){
-   const chain:V[]=[],width:number[]=[]
-   for(let j=0;j<=20;j++){
-     const f=j/20,a=i*2.094+f*15,r=.018*(1-.61*f)
-     chain.push([r*sin(a)+.046*f,-f*.342,-.142*f+r*cos(a)+.018*sin(f*5)])
-     width.push(r*.87)
-   }
-   path(g,chain,width,tint(h,1.05+.27*i),5,true)
- }
- for(const f of [.076,.81,.86]){
-   const x=.046*f,y=-.342*f,z=-.142*f+.018*sin(f*5)
-   g.loft([[y-.008,.035-.016*f,.027-.01*f,z,x],[y+.006, .033-.015*f,.025-.008*f,z+.004,x]],f<.1?bronze:pin,9)
+ // The bound tail follows the same moving joint as before.
+ for(let i=0;i<22;i++){
+   const a=i*2.399,r=.006+.013*(i/22),k=sin(a*3)
+   lock(g,[[-.02+.4*r*sin(a),.139+.3*r*cos(a),-.012],[-.017+r*sin(a),.118+r*cos(a),-.052],[-.01+1.5*r*sin(a),.05+r*cos(a),-.08],
+     [1.6*r*sin(a),-.05,-.094+r*cos(a)],[.012+1.5*r*sin(a),-.16-.03*k,-.107+r*cos(a)],[.024+1.7*r*sin(a),-.275-.045*k,-.125+r*cos(a)]],
+     [.004,.0095,.0112,.0104,.0078,.0002],tint(i%3?h:copper,1.08+.36*k),.6,4)
  }
  g.joint=2
 }

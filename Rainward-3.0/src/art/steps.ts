@@ -36,7 +36,7 @@ export function planFeet(p:Pose,k:number,hip:number,shift:number,s:number,runAmo
   const sx=p.slopeX??0,sz=p.slopeZ??0,grade=abs(lateral*sx+forward*sz)
   const normalLength=sqrt(1+sx*sx+sz*sz)
   // Match the walk-to-run stride used by the fixed-step simulation.
-  const step=mix(1.17,p.style===0?2.55:2.27,ease((s-.22)/.74))/scale
+  const step=mix(1.17,p.style===0?2.55:2.27,ease((s-.22)/.74))/scale*max(1,(p.scale??1)/1.1)
   const moving=ease((s-.019)/.218)
   const maxSpan=(.625+.198*runAmount)*(1-.222*abs(lateral))/(1+.546*grade)
   const stance=min(.572-.235*runAmount,maxSpan/step)
