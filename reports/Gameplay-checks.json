@@ -1,0 +1,657 @@
+{
+  "method": "The local input controller drives the game on two passes. Images are taken one per 30 Hz step. Hero choice pauses the battle and repeats the still. The second pass captures the game mixer on the AudioContext clock. Its final state is checked against the picture pass. Scheduling delay is measured relative to the intended 30 Hz command. It does not measure speaker latency.",
+  "sha256": "7669fb8bf8a9b074939c8a86009bc11dc970c841da8134e0e691515974292aa2",
+  "programs": [],
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "87.033333",
+      "nb_frames": "2611"
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "87.033000",
+      "nb_frames": "4081"
+    }
+  ],
+  "format": {
+    "duration": "87.033333",
+    "size": "241592096"
+  },
+  "takes": [
+    {
+      "key": "rain-warden",
+      "startSeconds": 0,
+      "frames": 180,
+      "settings": {
+        "phase": "rain",
+        "role": "warden",
+        "skip": 5.2,
+        "pick": "none",
+        "total": 180
+      },
+      "simulationMatched": true,
+      "source": "deployment",
+      "heroPanelStart": null,
+      "choiceInClip": false,
+      "inputDelayMaxMs": 38.7,
+      "audioPassMs": 7368.6,
+      "sampledActionsShown": [
+        "idle"
+      ],
+      "initial": {
+        "time": 5.2,
+        "phase": "rain",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -27.2509768752633,
+          8,
+          -2.9743844319074877
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Take your post"
+      },
+      "terminal": {
+        "time": 11.2,
+        "phase": "wall",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -27.054780990393564,
+          8,
+          -1.2222308988311679
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 2.700000000000001,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Throw back the ladder"
+      }
+    },
+    {
+      "key": "wall-raider",
+      "startSeconds": 6,
+      "frames": 306,
+      "settings": {
+        "phase": "wall",
+        "role": "raider",
+        "skip": 0,
+        "pick": "none",
+        "total": 315
+      },
+      "simulationMatched": true,
+      "source": "deployment",
+      "heroPanelStart": null,
+      "choiceInClip": false,
+      "inputDelayMaxMs": 10.7,
+      "audioPassMs": 12800,
+      "sampledActionsShown": [
+        "idle",
+        "climb",
+        "cast",
+        "swing",
+        "hit"
+      ],
+      "initial": {
+        "time": 0,
+        "phase": "wall",
+        "role": "raider",
+        "health": 136,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -26,
+          0,
+          18
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Take the parapet"
+      },
+      "terminal": {
+        "time": 10.5,
+        "phase": "wall",
+        "role": "raider",
+        "health": 28.847999999999985,
+        "kills": 5,
+        "deaths": 0,
+        "position": [
+          -25.234101908835097,
+          8,
+          0.6314471354953929
+        ],
+        "swaps": 0,
+        "action": "hit",
+        "mounted": false,
+        "renown": 57.3316666666671,
+        "climbs": 1,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Take the parapet"
+      }
+    },
+    {
+      "key": "wall-warden",
+      "startSeconds": 16.2,
+      "frames": 268,
+      "settings": {
+        "phase": "wall",
+        "role": "warden",
+        "skip": 21.4,
+        "pick": "kesh",
+        "total": 288
+      },
+      "simulationMatched": true,
+      "source": "earned kesh",
+      "heroPanelStart": 121,
+      "choiceInClip": true,
+      "inputDelayMaxMs": 21.3,
+      "audioPassMs": 9804.4,
+      "sampledActionsShown": [
+        "idle",
+        "cast",
+        "swing",
+        "hit"
+      ],
+      "initial": {
+        "time": 21.4,
+        "phase": "wall",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -21.23912458946632,
+          8,
+          0.23924537511271768
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 94.90833333333372,
+        "climbs": 0,
+        "repels": 1,
+        "available": false,
+        "panel": "play",
+        "order": 1,
+        "instruction": "Throw back the ladder"
+      },
+      "terminal": {
+        "time": 29,
+        "phase": "wall",
+        "role": "kesh",
+        "health": 167,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -5.102105599860892,
+          8,
+          0.6358697714080944
+        ],
+        "swaps": 1,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 2,
+        "available": false,
+        "panel": "play",
+        "order": 1,
+        "instruction": "Throw back the ladder"
+      }
+    },
+    {
+      "key": "vault",
+      "startSeconds": 25.133,
+      "frames": 100,
+      "settings": {
+        "phase": "wall",
+        "role": "warden",
+        "skip": 38.23,
+        "pick": "kesh",
+        "total": 168
+      },
+      "simulationMatched": true,
+      "source": "earned kesh",
+      "heroPanelStart": 0,
+      "choiceInClip": false,
+      "inputDelayMaxMs": 9.3,
+      "audioPassMs": 5804.9,
+      "sampledActionsShown": [
+        "idle",
+        "leap"
+      ],
+      "initial": {
+        "time": 38.233333333333334,
+        "phase": "wall",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -5.36153293005666,
+          8,
+          0.6846331372776691
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 100,
+        "climbs": 0,
+        "repels": 2,
+        "available": true,
+        "panel": "play",
+        "order": 1,
+        "instruction": "Throw back the ladder"
+      },
+      "terminal": {
+        "time": 41.833333333333336,
+        "phase": "wall",
+        "role": "kesh",
+        "health": 167,
+        "kills": 1,
+        "deaths": 0,
+        "position": [
+          -42.736945282798224,
+          8,
+          1.9164354732265214
+        ],
+        "swaps": 1,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 3,
+        "available": false,
+        "panel": "play",
+        "order": 2,
+        "instruction": "Throw back the ladder"
+      }
+    },
+    {
+      "key": "fuse-raider",
+      "startSeconds": 28.467,
+      "frames": 210,
+      "settings": {
+        "phase": "fuse",
+        "role": "raider",
+        "skip": 0,
+        "pick": "none",
+        "total": 225
+      },
+      "simulationMatched": true,
+      "source": "deployment",
+      "heroPanelStart": null,
+      "choiceInClip": false,
+      "inputDelayMaxMs": 28,
+      "audioPassMs": 7695.3,
+      "sampledActionsShown": [
+        "idle",
+        "swing",
+        "block"
+      ],
+      "initial": {
+        "time": 0,
+        "phase": "fuse",
+        "role": "raider",
+        "health": 136,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -10,
+          1.21857748309348,
+          66
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Watch the arch"
+      },
+      "terminal": {
+        "time": 7.5,
+        "phase": "fuse",
+        "role": "raider",
+        "health": 132.28815999999998,
+        "kills": 3,
+        "deaths": 0,
+        "position": [
+          -12.870518755471801,
+          0,
+          50.42337487948187
+        ],
+        "swaps": 0,
+        "action": "swing",
+        "mounted": false,
+        "renown": 22.186666666666564,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Escort the lantern"
+      }
+    },
+    {
+      "key": "fuse-warden",
+      "startSeconds": 35.467,
+      "frames": 159,
+      "settings": {
+        "phase": "fuse",
+        "role": "warden",
+        "skip": 0,
+        "pick": "none",
+        "total": 159
+      },
+      "simulationMatched": true,
+      "source": "deployment",
+      "heroPanelStart": null,
+      "choiceInClip": false,
+      "inputDelayMaxMs": 25.3,
+      "audioPassMs": 5509.6,
+      "sampledActionsShown": [
+        "idle",
+        "shoot"
+      ],
+      "initial": {
+        "time": 0,
+        "phase": "fuse",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -13,
+          8,
+          -1.7
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Watch the arch"
+      },
+      "terminal": {
+        "time": 5.3,
+        "phase": "fuse",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -12.522136408033006,
+          8,
+          0.5669055237316302
+        ],
+        "swaps": 0,
+        "action": "shoot",
+        "mounted": false,
+        "renown": 22.599999999999937,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Stop the lantern"
+      }
+    },
+    {
+      "key": "breach-warden",
+      "startSeconds": 40.767,
+      "frames": 623,
+      "settings": {
+        "phase": "breach",
+        "role": "warden",
+        "skip": 0,
+        "pick": "tor",
+        "total": 630
+      },
+      "simulationMatched": true,
+      "source": "earned tor",
+      "heroPanelStart": 377,
+      "choiceInClip": true,
+      "inputDelayMaxMs": 21.3,
+      "audioPassMs": 21201.1,
+      "sampledActionsShown": [
+        "idle",
+        "cast",
+        "swing",
+        "hit"
+      ],
+      "initial": {
+        "time": 0,
+        "phase": "breach",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          -13,
+          0,
+          -8
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Hold the standard"
+      },
+      "terminal": {
+        "time": 19,
+        "phase": "breach",
+        "role": "tor",
+        "health": 308.308,
+        "kills": 43,
+        "deaths": 0,
+        "position": [
+          -14.06846221007381,
+          0,
+          6.740303922330908
+        ],
+        "swaps": 1,
+        "action": "swing",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Hold the standard"
+      }
+    },
+    {
+      "key": "sortie-serin",
+      "startSeconds": 61.533,
+      "frames": 435,
+      "settings": {
+        "phase": "sortie",
+        "role": "serin",
+        "skip": 1.8,
+        "pick": "none",
+        "total": 456
+      },
+      "simulationMatched": true,
+      "source": "deployment",
+      "heroPanelStart": null,
+      "choiceInClip": false,
+      "inputDelayMaxMs": 53.3,
+      "audioPassMs": 15396.1,
+      "sampledActionsShown": [
+        "idle",
+        "ride",
+        "cast",
+        "swing",
+        "hit"
+      ],
+      "initial": {
+        "time": 1.8,
+        "phase": "sortie",
+        "role": "serin",
+        "health": 248,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          27.691103013320777,
+          8,
+          -19.715445984386736
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Sound the bronze horn"
+      },
+      "terminal": {
+        "time": 17,
+        "phase": "sortie",
+        "role": "serin",
+        "health": 232.51600000000002,
+        "kills": 30,
+        "deaths": 0,
+        "position": [
+          24.03994079307308,
+          7.1905457764667835,
+          8.237816894132866
+        ],
+        "swaps": 0,
+        "action": "swing",
+        "mounted": true,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 1,
+        "instruction": "Ride through the gate"
+      }
+    },
+    {
+      "key": "dawn-warden",
+      "startSeconds": 76.033,
+      "frames": 330,
+      "settings": {
+        "phase": "dawn",
+        "role": "warden",
+        "skip": 0,
+        "pick": "none",
+        "total": 330
+      },
+      "simulationMatched": true,
+      "source": "deployment",
+      "heroPanelStart": null,
+      "choiceInClip": false,
+      "inputDelayMaxMs": 28,
+      "audioPassMs": 11196.3,
+      "sampledActionsShown": [
+        "idle",
+        "cast",
+        "swing",
+        "hit",
+        "block"
+      ],
+      "initial": {
+        "time": 0,
+        "phase": "dawn",
+        "role": "warden",
+        "health": 130,
+        "kills": 0,
+        "deaths": 0,
+        "position": [
+          22,
+          0,
+          39
+        ],
+        "swaps": 0,
+        "action": "idle",
+        "mounted": false,
+        "renown": 0,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Meet the ridge riders"
+      },
+      "terminal": {
+        "time": 11,
+        "phase": "dawn",
+        "role": "warden",
+        "health": 59.84799999999996,
+        "kills": 10,
+        "deaths": 0,
+        "position": [
+          20.863404242154765,
+          0,
+          47.6019367156606
+        ],
+        "swaps": 0,
+        "action": "swing",
+        "mounted": false,
+        "renown": 85.89999999999971,
+        "climbs": 0,
+        "repels": 0,
+        "available": false,
+        "panel": "play",
+        "order": 0,
+        "instruction": "Meet the ridge riders"
+      }
+    }
+  ]
+}

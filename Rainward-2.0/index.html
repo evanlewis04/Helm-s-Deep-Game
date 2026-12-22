@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1014"><title>Rainward · Helm’s Deep</title>
+<link rel="icon" href="/sun.svg">
+<script>
+// Auto-deployed local replays bypass the normal Enter battle gesture.
+// Wake the game mix on first input and skip sounds from before that input.
+{
+ const q=new URLSearchParams(location.search)
+ if(q.get('debug')==='1'&&q.get('auto')==='1'){
+   function onInput(e){
+     const game=window.rainward
+     if(!e.isTrusted||!game?.ready||game.panel!=='play')return
+     if(!game.sound.ctx)game.sound.last=game.b.fxId
+     if(game.sound.ctx?.state!=='running')game.toggleSound()
+     if(!game.sound.ctx)return
+     document.removeEventListener('pointerdown',onInput,true)
+     document.removeEventListener('keydown',onInput,true)
+   }
+   document.addEventListener('pointerdown',onInput,true)
+   document.addEventListener('keydown',onInput,true)
+ }
+}
+</script>
+</head>
+<body>
+<canvas id="field" aria-label="Helm’s Deep, the defence of the Hornburg" tabindex="0"></canvas>
+<div id="hud"></div><main id="menu"></main>
+<div id="load" style="position:fixed;inset:0;background:#0b1318;color:#e5d5af;display:grid;place-content:center;text-align:center;z-index:50;opacity:.986"><img src="/sun.svg" style="margin:0 auto 24px;width:69px" alt=""><div style="letter-spacing:.38em;font:20px Georgia"> H E L M ’ S &nbsp; D E E P </div><div id="load-stage" style="margin-top:18px;color:#aec4c8;letter-spacing:.05em">Lighting the wall…</div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

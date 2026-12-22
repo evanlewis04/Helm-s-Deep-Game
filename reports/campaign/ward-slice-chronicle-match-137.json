@@ -1,0 +1,266 @@
+{
+  "match": {
+    "side": "ward",
+    "mode": "chronicle",
+    "length": "slice",
+    "seed": 137,
+    "density": 1
+  },
+  "style": "match",
+  "lantern": {
+    "seconds": 5.37,
+    "near": 0,
+    "threat": 0,
+    "guard": 0,
+    "covered": 0,
+    "hp": 0
+  },
+  "seconds": 205.67,
+  "outcome": {
+    "winner": "ward",
+    "win": true,
+    "title": "Sector secured",
+    "detail": "The fight for the outer works is over. Dawn Guard won the sector.",
+    "duration": 205.66666666666666,
+    "score": 9
+  },
+  "phases": [
+    "rain",
+    "wall",
+    "fuse",
+    "breach"
+  ],
+  "orders": 9,
+  "score": 9,
+  "raids": 0,
+  "raidTarget": 0,
+  "peak": 122,
+  "lanes": [
+    1,
+    2,
+    0,
+    3
+  ],
+  "gateFight": true,
+  "intercept": true,
+  "everBroke": true,
+  "crossed": 74,
+  "grants": 33.266666666666666,
+  "swaps": 2,
+  "deaths": 1,
+  "climbs": 0,
+  "pushes": 4,
+  "carries": 0,
+  "saved": 0,
+  "lost": 0,
+  "hornAt": -1,
+  "mounted": false,
+  "ridersAtFord": 0,
+  "kills": 121,
+  "ledger": [
+    {
+      "time": 33.266666666666666,
+      "phase": "wall",
+      "name": "Bell stair",
+      "winner": "ward",
+      "present": 23.266666666666982,
+      "assisted": true
+    },
+    {
+      "time": 52.733333333333334,
+      "phase": "wall",
+      "name": "Split tower",
+      "winner": "ward",
+      "present": 17.533333333333363,
+      "assisted": true
+    },
+    {
+      "time": 80.93333333333334,
+      "phase": "wall",
+      "name": "West spur",
+      "winner": "ward",
+      "present": 28.166666666667226,
+      "assisted": true
+    },
+    {
+      "time": 104.2,
+      "phase": "wall",
+      "name": "Bell stair",
+      "winner": "ward",
+      "present": 14.666666666666625,
+      "assisted": true
+    },
+    {
+      "time": 109.6,
+      "phase": "fuse",
+      "name": "Lantern stopped",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 144.1,
+      "phase": "breach",
+      "name": "The breach",
+      "winner": "ward",
+      "present": 11.266666666666637,
+      "assisted": true
+    },
+    {
+      "time": 166.63333333333333,
+      "phase": "breach",
+      "name": "Fallen arch",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 184.56666666666666,
+      "phase": "breach",
+      "name": "Rain court",
+      "winner": "ward",
+      "present": 17.16666666666668,
+      "assisted": true
+    },
+    {
+      "time": 205.66666666666666,
+      "phase": "breach",
+      "name": "Low road",
+      "winner": "ward",
+      "present": 14.733333333333292,
+      "assisted": true
+    }
+  ],
+  "measurements": [
+    {
+      "order": "rain-0 Bell stair",
+      "task": "rain",
+      "start": 0,
+      "player": "warden",
+      "duration": 10,
+      "near": 0,
+      "fighting": 0,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false
+    },
+    {
+      "order": "wall-0 Bell stair",
+      "task": "ladder",
+      "start": 10,
+      "player": "warden",
+      "duration": 23.2,
+      "near": 23.2,
+      "fighting": 11.5,
+      "defended": 23.5,
+      "enemy": 11.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-1 Split tower",
+      "task": "ladder",
+      "start": 33.3,
+      "player": "warden",
+      "duration": 19.5,
+      "near": 17.6,
+      "fighting": 3,
+      "defended": 19.5,
+      "enemy": 5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-2 West spur",
+      "task": "ladder",
+      "start": 52.7,
+      "player": "serin",
+      "duration": 28.2,
+      "near": 28.2,
+      "fighting": 28,
+      "defended": 28,
+      "enemy": 28,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-3 Bell stair",
+      "task": "ladder",
+      "start": 80.9,
+      "player": "serin",
+      "duration": 23.3,
+      "near": 14.7,
+      "fighting": 10.5,
+      "defended": 23.5,
+      "enemy": 7.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "fuse-0 Spillway",
+      "task": "fuse",
+      "start": 104.2,
+      "player": "serin",
+      "duration": 18.4,
+      "near": 0,
+      "fighting": 2.5,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-0 The breach",
+      "task": "post",
+      "start": 122.6,
+      "player": "serin",
+      "duration": 21.5,
+      "near": 11.9,
+      "fighting": 20,
+      "defended": 21.5,
+      "enemy": 21,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-1 Fallen arch",
+      "task": "colours",
+      "start": 144.1,
+      "player": "serin",
+      "duration": 22.5,
+      "near": 0,
+      "fighting": 22.5,
+      "defended": 22.5,
+      "enemy": 0.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-2 Rain court",
+      "task": "rescue",
+      "start": 166.6,
+      "player": "serin",
+      "duration": 17.9,
+      "near": 17.2,
+      "fighting": 4,
+      "defended": 18,
+      "enemy": 6,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-3 Low road",
+      "task": "post",
+      "start": 184.6,
+      "player": "warden",
+      "duration": 21.1,
+      "near": 18.2,
+      "fighting": 12,
+      "defended": 21,
+      "enemy": 4.5,
+      "acted": true,
+      "winner": "ward"
+    }
+  ],
+  "cpuSeconds": 8.19
+}

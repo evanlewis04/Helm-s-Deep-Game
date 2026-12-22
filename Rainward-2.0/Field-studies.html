@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainward 2.0 · Helm’s Deep field studies</title>
+<link rel="icon" href="public/sun.svg">
+<style>
+@font-face{font-family:Display;src:url('dist/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Field;src:url('dist/assets/barlow-semi-condensed-latin-500-normal-G0uxJNrM.woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Field;src:url('dist/assets/barlow-semi-condensed-latin-600-normal-BkLiAYu4.woff2');font-weight:600;font-display:swap}
+:root{color-scheme:dark;--paper:#f5edda;--gold:#f1ca8d;--rust:#db945c;--teal:#90d9cb;--muted:#acbec2;--line:#9ab2b939;--sea:#0b171f;font:500 clamp(16px,1.03vw,21px)/1.34 Field,Arial,sans-serif;background:#09141b;color:var(--paper)}
+*{box-sizing:border-box}body,figure,p,h1,h2,h3,ul{margin:0}body{min-height:100vh;background:radial-gradient(ellipse 80% 42% at 16% 3%,#152733,transparent),#09141b}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit;cursor:pointer}button,a{touch-action:manipulation}button{border:0;background:none;padding:0;line-height:1.18}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:hover,a:hover{color:#fff}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.19em}
+nav,main,footer{max-width:min(96%,max(99rem,85%));margin:auto}nav,.brand,.links,.right,.head,.tools,.controls,.mode,.open,.section-name,footer{display:flex;align-items:center;gap:1em}
+nav{justify-content:space-between;padding:.88em 0;border-bottom:1px solid var(--line)}.brand{font:600 1.19rem Display,Georgia,serif;gap:.58em;letter-spacing:.05em}.brand img{width:2em;height:2em}.brand small{padding-left:1em;border-left:1px solid #ab946a6b;color:var(--gold);font:600 .69em Field,sans-serif;text-transform:uppercase;letter-spacing:.15em}
+.links{gap:1.6em}.links a{color:#d6e1df}.links .play{padding:.58em 1.1em;background:#e5c283;color:#1b2122;font-weight:600}
+.head{justify-content:space-between;align-items:flex-end;padding:clamp(.82em,1.6vh,1.4em) 0}
+.kicker,.tag{display:block;font-size:.81rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--gold)}
+h1{font:600 clamp(1.5rem,2.15vw,2.8rem)/1.2 Display,Georgia,serif;letter-spacing:.02em;margin-top:.17em}
+.mode{gap:0}.mode button,.controls button,.expand{padding:.57em 1.1em;border:1px solid var(--line);color:var(--muted)}.mode button+button,.controls button+button{margin-left:-1px}
+.mode button[aria-pressed=true],.controls button[aria-pressed=true]{color:var(--gold);background:#9b744e24;border-color:#b79e705c}
+.mode button:hover,.controls button:hover,.expand:hover{color:white;background:#cedbef0d}
+.main{display:grid;grid-template-columns:minmax(0,1fr) clamp(16.5rem,20vw,23rem);gap:clamp(1.1rem,1.8vw,2.3rem)}
+.media{position:relative;align-self:start;aspect-ratio:16/9;overflow:hidden;background:#050b11;box-shadow:0 0 0 1px #b4bdae29,0 14px 42px #0003;isolation:isolate}
+#still,video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.media img{user-select:none;pointer-events:none}.media:fullscreen{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+.media:fullscreen #still{position:relative;height:auto;width:min(100vw,177.77778vh);aspect-ratio:16/9}
+#still{--cut:38%;touch-action:pan-y;cursor:ew-resize}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#slider{opacity:0;position:absolute;z-index:4;margin:0;inset:0;width:100%;height:100%;cursor:ew-resize}
+#slider:focus-visible~.divider .handle{box-shadow:0 0 0 4px #fff}
+.divider{position:absolute;left:var(--cut);height:100%;width:2px;background:#ffedc7;box-shadow:0 0 7px #000b;pointer-events:none;transform:translateX(-50%)}
+.handle{display:flex;position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);align-items:center;justify-content:center;width:2.38em;height:2.38em;background:#13252ddb;border:2px solid #fcdfae;border-radius:50%}.handle svg{width:1.4em;stroke:#ffe8bd;stroke-width:2;fill:none}
+.chip{pointer-events:none;position:absolute;left:1em;top:57%;font-size:.77em;letter-spacing:.12em;line-height:1;background:#09141bea;color:#f9e9cc;text-transform:uppercase;padding:.54em .68em;font-weight:600}.chip.new{left:auto;right:1em;color:#bdf2e1}
+.rail{position:relative;background:#0b171f66;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rail-inner{display:flex;flex-direction:column;position:absolute;inset:0}.section-name{justify-content:space-between;color:var(--muted);padding:.72em .25em;border-bottom:1px solid var(--line)}.section-name button{font-size:1.35rem;min-width:1.59em;color:var(--paper)}.section-name button:hover{color:var(--gold)}#count{font-variant-numeric:tabular-nums}
+#rail{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#576368 transparent;scrollbar-width:thin}
+#rail button{display:flex;gap:.75em;align-items:center;flex-shrink:0;text-align:left;padding:.6em .35em;border-bottom:1px solid #8ba6ae1d;border-left:3px solid transparent}
+#rail button[aria-current=true]{border-left-color:var(--gold);background:#d2984c19;color:var(--gold)}
+#rail button:hover{background:#91b3c117}#rail img{width:31%;display:block;aspect-ratio:16/9;object-fit:cover;border:1px solid #ffffff11}
+#rail b{display:block;font-weight:600;font-size:1.02em}#rail small{display:block;color:var(--muted);margin-top:.22em;font-size:.83em}
+.no{color:#8fbab9;width:2.2em;text-align:center;font:600 1.2rem Display,Georgia,serif}.movie em{font-style:normal}
+.tools{justify-content:space-between;margin-top:.9em;flex-wrap:wrap}.controls{gap:0}.right{gap:.75em}.right span,.open{color:var(--muted)}.open{font-size:.94em}.expand{display:flex;gap:.42em;padding:.58em .8em;align-items:center}.expand svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.55}
+.notes{border-top:1px solid var(--line);margin:1.2em 0 1.8em;padding-top:1.2em;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+.notes p,footer{color:var(--muted)}.notes h2{font:600 1.15em Display,Georgia,serif;margin-bottom:.5em}#body{max-width:61ch;color:#e0e6e1}#method{margin-top:.54em;font-size:.91em}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;align-self:start}td,th{padding:.4em .6em;text-align:right;border-bottom:1px solid #93c1c328}th{font-weight:500;color:#afc3c7}tr> :first-child{text-align:left}tbody tr:last-child{color:var(--gold)}
+footer{border-top:1px solid var(--line);gap:1.2rem;padding:1em 0 1.9em;flex-wrap:wrap;font-size:.9rem}footer span{margin-right:auto}
+@media(min-width:1150px) and (min-aspect-ratio:19/10){.main,.head,.tools,.notes{max-width:calc(129vh + 18rem);margin-inline:auto}}
+@media(max-width:960px){nav,main,footer{max-width:94%}.main{display:block}.rail{margin-top:.85em}.rail-inner{position:relative}.section-name{display:none}#rail{flex-direction:row;overflow:auto}#rail button{width:12.25em;border-bottom:3px solid transparent;border-left:0}#rail button[aria-current=true]{border-bottom-color:var(--gold)}.brand small{display:none}.notes{gap:1em}.right span{display:none}}
+@media(max-width:730px){.head{align-items:flex-start;flex-direction:column-reverse;gap:1rem}.mode button,.controls button{padding:.5em .79em}.notes{display:block}.notes table{margin-top:1em}.links{gap:.9em;font-size:.9rem}.brand{font-size:1rem}.brand img{width:1.62em;height:1.62em}.links .play{padding:.6em}.links a:nth-child(2){display:none}.tools,.open{gap:.65em}.chip{font-size:.68rem}.handle{width:1.98em;height:1.98em}.notes{margin-bottom:1em}.expand{padding:.56em}nav{gap:.4em}footer{gap:.8em}}
+#rail .portrait{aspect-ratio:1/1;width:3.1em;object-position:50% 21%;background:#121d23}
+.mode{white-space:nowrap}.open{flex-wrap:wrap}.open .deploy{color:#191f23;background:var(--gold);font-weight:600;padding:.58em 1.1em}.open .deploy:hover{background:#ffe0ac;text-decoration:none}
+#moves{display:grid;gap:.6em;align-self:start}.bind{display:flex;align-items:center;gap:1em;padding-bottom:.55em;border-bottom:1px solid var(--line)}.bind kbd{flex-shrink:0;width:5.35em;padding:.24em;text-align:center;border:1px solid #93c1c350;color:#bde5e0;background:#78d5d310;font:600 .95em Field,Arial,sans-serif}#result{color:var(--gold);font-size:1.06em}
+@media(max-width:730px){.mode{width:100%}.mode button{flex:1;padding-inline:.32em}#moves{margin-top:1.3em}.open .deploy{padding:.5em .63em}.tools{align-items:center}}
+@media(max-width:425px){.links a:first-child{display:none}.expand{font-size:.85rem}table{font-size:.9rem}.handle{top:41%}.mode{font-size:.94em}}
+</style>
+</head>
+<body>
+<nav><div class="brand"><img src="public/sun.svg" alt="">Rainward <small>Field studies</small></div>
+<div class="links"><a href="Breach-replays.html">Tactical replay</a><a href="reports/Performance.html">Performance</a><a class="play" href="Rainward-2.0.html">Play offline ↗</a></div></nav>
+<main>
+<div class="head"><div><span class="kicker" id="where"></span><h1 id="title"></h1></div>
+<div class="mode" role="group" aria-label="Media"><button id="views" aria-pressed="true">Matched views</button><button id="videos" aria-pressed="false">Motion</button><button id="champions" aria-pressed="false">Champions</button></div></div>
+<div class="main">
+<figure class="media" id="media">
+  <div id="still">
+    <img id="new" alt=""><img id="old" alt="">
+    <input type="range" id="slider" min="0" max="100" step="1" value="38" aria-label="Original build visible percentage">
+    <div class="divider" id="divider"><div class="handle"><svg viewBox="0 0 32 32"><path d="M12 8l-8 8 8 8M20 8l8 8-8 8"/></svg></div></div>
+    <span class="chip" id="left">Original</span><span class="chip new" id="right">2.0</span>
+  </div>
+  <video id="movie" controls playsinline hidden preload="metadata"></video>
+</figure>
+<aside class="rail">
+<div class="rail-inner"><div class="section-name"><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div>
+<div id="rail" aria-label="Studies"></div></div>
+</aside>
+</div>
+<div class="tools">
+<div class="controls" id="controls" role="group" aria-label="Comparison">
+<button data-cut="100">Original</button><button data-cut="50">Split</button><button data-cut="0">2.0</button>
+</div>
+<div class="open" id="files"><a id="fileOne" href="">Original JPEG ↗</a><a id="fileTwo" href="">2.0 JPEG ↗</a></div>
+<div class="right"><span id="explain">Drag to compare</span><button class="expand" id="expand"><svg viewBox="0 0 16 16"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg>Fullscreen</button></div>
+</div>
+<div class="notes">
+<section><h2 id="context"></h2><p id="body"></p><p id="method"></p></section>
+<table id="counts" aria-label="Simulation and background population"><thead><tr><th>Build</th><th>Full AI</th><th>Reduced AI</th><th>Background</th></tr></thead><tbody id="numbers"></tbody></table>
+<section id="moves" hidden aria-label="Try this move"><p id="result"></p><div id="bindings"></div><a id="capture" href="">Run details ↗</a></section>
+</div>
+</main>
+<footer><span>Rainward 2.0 &nbsp; / &nbsp; Helm’s Deep</span><a href="reports/studies/before.json">Original cameras</a><a href="reports/studies/after.json">2.0 cameras</a><a href="Breach-replays.html">Replay</a><a href="reports/Performance.html">Performance</a><a href="HANDOFF.md">Handoff</a></footer>
+<script type="application/json" id="data">{"views":[{"id":"contact","title":"Sword distance","place":"The west landing","body":"Look beside the reticle at the climber’s jaw and teeth, then at the helmet and shoulders of the fighter coming over the hooks. The guard walks forward for 0.70 s, then blocks. The nearest opponent is 1.35 m away in the original and 1.42 m in 2.0.","before":"evidence/before/contact.jpg","after":"evidence/after/contact.jpg","phase":"wall","tick":339,"team":"Rohan","counts":[[72,68,1531],[72,68,1531]]},{"id":"ladders","title":"The Deeping Wall","place":"The west landing","body":"Watch the torch pool on the coping, the gaps between stones and the crest of the new flanking ladder.","before":"evidence/before/ladders.jpg","after":"evidence/after/ladders.jpg","phase":"wall","tick":218,"team":"Rohan","counts":[[62,83,1585],[63,81,1585]]},{"id":"blades","title":"The assault line","place":"The west landing","body":"Look to the left of the guard. The pike, hooked blade and twin axes have different silhouettes. Compare the proportions of the nearest Uruk-hai with the original soldiers. The guard walks forward for 0.87 s, then blocks. The nearest opponent is 1.33 m away in the original and 1.35 m in 2.0.","before":"evidence/before/blades.jpg","after":"evidence/after/blades.jpg","phase":"wall","tick":361,"team":"Rohan","counts":[[76,62,1578],[76,63,1578]]},{"id":"pike","title":"A blow from the left","place":"The Deeping Wall","body":"The red highlight and directional guard cue identify an incoming swing in the crowd. Notice which side of the player is threatened. The guard walks forward for 0.63 s, then blocks. The nearest opponent is 1.51 m away in the original and 1.31 m in 2.0.","before":"evidence/before/pike.jpg","after":"evidence/after/pike.jpg","phase":"wall","tick":376,"team":"Rohan","counts":[[72,65,1545],[67,68,1545]]},{"id":"hooks","title":"Hooks over the coping","place":"The Deeping Wall","body":"The two games follow the same watch. The fifth crew changes where and when attackers get over the parapet.","before":"evidence/before/hooks.jpg","after":"evidence/after/hooks.jpg","phase":"wall","tick":185,"team":"Rohan","counts":[[59,87,1075],[64,82,1070]]},{"id":"walk","title":"The wall walk","place":"The Deeping Wall","body":"Follow the wall to the east and look at the layers of the gatehouse behind it.","before":"evidence/before/walk.jpg","after":"evidence/after/walk.jpg","phase":"wall","tick":355,"team":"Rohan","counts":[[71,67,989],[71,67,985]]},{"id":"advance","title":"The torch line","place":"First watch","body":"Look up the approach from Isengard’s ranks as the assault forms.","before":"evidence/before/advance.jpg","after":"evidence/after/advance.jpg","phase":"rain","tick":244,"team":"Isengard","counts":[[43,113,0],[50,106,0]]},{"id":"host","title":"At the foot of the wall","place":"Assault line","body":"The overlapping ladders, pikes and helmets make thin edges especially visible here.","before":"evidence/before/host.jpg","after":"evidence/after/host.jpg","phase":"wall","tick":48,"team":"Isengard","counts":[[54,94,0],[59,89,0]]},{"id":"gate","title":"The Hornburg gate","place":"Causeway","body":"Look along the ram into the gate. Compare the wood, ironwork, wet stone and entrances beside the road.","before":"evidence/before/gate.jpg","after":"evidence/after/gate.jpg","phase":"wall","tick":64,"team":"Isengard","counts":[[51,97,0],[61,87,0]]},{"id":"gatehouse","title":"The inner gate","place":"The Hornburg","body":"The retreat is seen from the keep, looking back toward the gate.","before":"evidence/before/gatehouse.jpg","after":"evidence/after/gatehouse.jpg","phase":"retreat","tick":40,"team":"Rohan","counts":[[28,129,1555],[28,129,1555]]},{"id":"breach","title":"The breach","place":"Spillway","body":"Compare the edges of the broken wall and the path through the rubble.","before":"evidence/before/breach.jpg","after":"evidence/after/breach.jpg","phase":"breach","tick":85,"team":"Rohan","counts":[[106,55,1515],[98,63,1515]]},{"id":"ruin","title":"The fracture","place":"Stream Court","body":"Look from the court to the exposed interior of the wall and the water coming through it.","before":"evidence/before/ruin.jpg","after":"evidence/after/ruin.jpg","phase":"breach","tick":74,"team":"Rohan","counts":[[80,81,1582],[77,84,1582]]},{"id":"flank","title":"Into the gap","place":"Spillway","body":"The assault line faces the opening from outside. Watch the separation between the nearest faces and the crowd.","before":"evidence/before/flank.jpg","after":"evidence/after/flank.jpg","phase":"breach","tick":86,"team":"Isengard","counts":[[121,40,0],[121,40,0]]},{"id":"dawn","title":"First light","place":"The ford","body":"Read the depth of the valley in the silhouettes behind the mounted column.","before":"evidence/before/dawn.jpg","after":"evidence/after/dawn.jpg","phase":"dawn","tick":52,"team":"Rohan","counts":[[133,43,1016],[134,42,959]]},{"id":"charge","title":"The relief column","place":"The ford","body":"Compare the horses, tack, weapons and shadows as the first riders enter the low ground.","before":"evidence/before/charge.jpg","after":"evidence/after/charge.jpg","phase":"dawn","tick":185,"team":"Rohan","counts":[[133,30,826],[129,32,790]]},{"id":"dawn-host","title":"Facing the riders","place":"Isengard at dawn","body":"The arrival from the attackers’ side gives a second view of the light on the ridge.","before":"evidence/before/dawn-host.jpg","after":"evidence/after/dawn-host.jpg","phase":"dawn","tick":123,"team":"Isengard","counts":[[125,47,279],[123,48,283]]}],"videos":[{"id":"signals","title":"Holding the wall","place":"Continuous play","video":"Rainward-2.0-Gameplay.mp4","body":"A guard takes the west landing, earns a choice of champion and stays in the fight. One input sequence drives the live game at 30 steps per second. The roster pauses the battle for two seconds. The same inputs supply the game audio on a second pass.","details":"reports/studies/gameplay.json"},{"id":"turning","title":"Edges in motion","place":"Anti-aliasing","video":"reports/studies/turning.mp4","body":"Look for shimmer along helmets, rain and ladder rails during the turn. All three views use the same ticks and camera. The lower panels show the marked regions at one source pixel per pixel of the video. View fullscreen at 1080p.","details":"reports/studies/smoothing-time.json"},{"id":"distance","title":"Shoulder distance","place":"Camera framing","video":"reports/studies/distance.mp4","body":"The same movements in wide, standard and close views. Press V during a battle to cycle through the distances. The ladder has a common climbing view.","details":"reports/studies/shoulder-capture.json"},{"id":"shadows","title":"Shadows at range","place":"Crowd rendering","video":"reports/studies/shadows.mp4","body":"The visible fighters keep their normal detail in both views. Watch the ground as nearby soldiers and horses start casting shadows from their medium-detail models.","details":"reports/studies/shadows-time.json"},{"id":"rig","title":"Weight and contact","place":"Character study","video":"reports/studies/art/rig-comparison.mp4","body":"Compare the original and revised movement cycles. Look for a supporting foot sliding on the floor, hands on ladder rungs and hoof contact during the stride.","details":"reports/studies/art.md"},{"id":"court","title":"The wet court","place":"Reflection study","video":"reports/studies/lighting/court-planar.mp4","body":"Look below the barrels and torches as the guard approaches. These intermediate builds compare a local reflection probe and a second, mirrored rendering of the court. The released game uses the probe.","details":"reports/studies/lighting/court-planar.json"},{"id":"joints","title":"The climb","place":"Surface study","video":"reports/studies/lighting/climb-pom.mp4","body":"Watch the joints beside the torch during the ascent. These intermediate builds compare normal mapping with a height trace through ten layers. The released game uses normal maps and modelled edges.","details":"reports/studies/lighting/climb-pom.json"}],"champions":[{"id":"marshal","title":"Caelan","place":"Parry and rally","role":"Marshal","sector":"Deeping Wall","team":"Rohan","avatar":"serin","phase":"wall","portrait":"public/portraits/serin.webp","play":"Rainward-2.0.html?debug=1&auto=1&role=serin&phase=wall&side=ward&length=short&mode=chronicle&seed=137&density=1&preset=balanced&aa=fxaa&renderer=webgl","video":"reports/studies/champions/marshal.mp4","details":"reports/studies/champions/marshal.json","body":"Stand at the lip of the wall. Face the warning, catch the blade on guard and answer while the attacker is off balance. Rally near a cluster of injured defenders.","hints":[["K","Guard just before the blow lands"],["J","Release guard and strike within a second"],["Q","Heal and strengthen the line"]],"report":"1 parry, 1 riposte and 17 allies supported","time":6.1,"seconds":7.4},{"id":"vault","title":"Liswen","place":"Vault and shoot","role":"Pathfinder","sector":"The breach","team":"Rohan","avatar":"kesh","phase":"breach","portrait":"public/portraits/kesh.webp","play":"Rainward-2.0.html?debug=1&auto=1&role=kesh&phase=breach&side=ward&length=short&mode=chronicle&seed=137&density=1&preset=balanced&aa=fxaa&renderer=webgl","video":"reports/studies/champions/vault.mp4","details":"reports/studies/champions/vault.json","body":"Run through the broken arch toward the first pikes. Look for the number of possible leaps under the reticle. Check the landing before jumping. A full group can leave you behind the enemy line.","hints":[["W","Approach the front rank"],["Q","Vault a line of up to three Uruk-hai"],["K + J","Steady the bow and fire"]],"report":"3 enemies vaulted and 3 takedowns","time":0,"seconds":7},{"id":"slide","title":"Liswen","place":"Slide down the stair","role":"Pathfinder","sector":"Deeping Wall","team":"Rohan","avatar":"kesh","phase":"wall","portrait":"public/portraits/kesh.webp","play":"Rainward-2.0.html?debug=1&auto=1&role=kesh&phase=wall&side=ward&length=short&mode=chronicle&seed=137&density=1&preset=balanced&aa=fxaa&renderer=webgl","video":"reports/studies/champions/slide.mp4","details":"reports/studies/champions/slide.json","body":"Turn left and run west along the Deeping Wall. At the west stair, turn toward the court. The regroup key becomes a shield slide on the stair. Wait for the prompt before using it.","hints":[["W","Run to the stair west of the landing"],["F","Ride the shield down the steps"],["J","Shoot after landing"]],"report":"1 takedown on the descent","time":0,"seconds":6},{"id":"quake","title":"Durn Brassbound","place":"Break the circle","role":"Gate knight","sector":"The breach","team":"Rohan","avatar":"tor","phase":"breach","portrait":"public/portraits/tor.webp","play":"Rainward-2.0.html?debug=1&auto=1&role=tor&phase=breach&side=ward&length=short&mode=chronicle&seed=137&density=1&preset=balanced&aa=fxaa&renderer=webgl","video":"reports/studies/champions/quake.mp4","details":"reports/studies/champions/quake.json","body":"Let the front rank close the last few steps. The hammer has short reach and a long recovery. Strike the ground as the second rank arrives, then follow with a swing before they find their feet.","hints":[["W","Close the gap under the arch"],["Q","Stagger the surrounding rank"],["J","Swing at close range"]],"report":"15 contacts and 5 takedowns","time":0,"seconds":6.2},{"id":"light","title":"Ysra","place":"Clear the ford","role":"Beacon keeper","sector":"Dawn","team":"Rohan","avatar":"vela","phase":"dawn","portrait":"public/portraits/vela.webp","play":"Rainward-2.0.html?debug=1&auto=1&role=vela&phase=dawn&side=ward&length=short&mode=chronicle&seed=137&density=1&preset=balanced&aa=fxaa&renderer=webgl","video":"reports/studies/champions/light.mp4","details":"reports/studies/champions/light.json","body":"Dawn brings the relief column over the ridge. Stand among the defenders and let the enemy surround them. The pulse pushes the front rank away while it heals the company. Follow with aimed staff shots.","hints":[["W","Enter the crowd beside the ford"],["Q","Push the line back and heal allies"],["J","Fire the staff"]],"report":"43 allies supported and 16 takedowns","time":0,"seconds":7},{"id":"lance","title":"Hildred","place":"Ride the charge","role":"Rohirrim captain","sector":"Dawn","team":"Rohan","avatar":"rider","phase":"dawn","portrait":"public/portraits/rider.webp","play":"Rainward-2.0.html?debug=1&auto=1&role=rider&phase=dawn&side=ward&length=short&mode=chronicle&seed=137&density=1&preset=balanced&aa=fxaa&renderer=webgl","video":"reports/studies/champions/lance.mp4","details":"reports/studies/champions/lance.json","body":"Pick a gap on the slope before lowering the lance. The horse carries speed through a turn. Brake and wheel around after the pass, then line up the next run.","hints":[["W + Shift","Gallop in a straight line"],["Q","Lower the lance at speed"],["S","Check the horse before turning"]],"report":"15.4 m/s at full gallop and 5 takedowns","time":0,"seconds":6.4},{"id":"rush","title":"Grâsh Blacktusk","place":"Lead the rush","role":"Break captain","sector":"The breach","team":"Isengard","avatar":"vark","phase":"breach","portrait":"public/portraits/vark.webp","play":"Rainward-2.0.html?debug=1&auto=1&role=vark&phase=breach&side=ash&length=short&mode=chronicle&seed=137&density=1&preset=balanced&aa=fxaa&renderer=webgl","video":"reports/studies/champions/rush.mp4","details":"reports/studies/champions/rush.json","body":"Grâsh is an original alternate champion for Isengard. Fight through the arch with the twin axes. Save the rush until there is ground to cross and you have taken damage. Only hits during the five-second window restore health, up to 72.","hints":[["W","Push toward the breach"],["J","Chain axe blows"],["Q","Rush, then strike to recover health"]],"report":"49 health recovered and 6 takedowns","time":0,"seconds":7.3}]}</script>
+<script>
+'use strict'
+const $=key=>document.getElementById(key)
+const rows=JSON.parse($('data').textContent)
+const all=Object.values(rows).flat()
+const cursor={views:0,videos:0,champions:0}
+const put=(id,text)=>{$(id).textContent=text}
+let current=null
+function setCut(c){
+ const percent=Math.min(100,Math.max(0,Math.round(c)))
+ $('slider').value=percent
+ $('slider').setAttribute('aria-valuetext',percent+'% original, '+(100-percent)+'% Rainward 2.0')
+ $('still').style.setProperty('--cut',percent+'%')
+ $('divider').hidden=percent===0||percent===100
+ $('left').hidden=percent<24||percent===100
+ $('right').hidden=percent>76||percent===0
+ for(const ctl of $('controls').children){
+   const v=Number(ctl.dataset.cut)
+   ctl.setAttribute('aria-pressed',String(v===50?percent>0&&percent<100:percent===v))
+ }
+}
+$('slider').oninput=e=>setCut(e.target.value)
+for(const control of $('controls').children)control.onclick=()=>setCut(control.dataset.cut)
+function rail(mode){
+ $('rail').replaceChildren()
+ for(const other of Object.keys(rows))$(other).setAttribute('aria-pressed',String(other===mode))
+ rows[mode].forEach((item,i)=>{
+   const picture=item.after||item.portrait
+   const button=document.createElement('button'),thumb=document.createElement(picture?'img':'span')
+   if(picture){thumb.src=picture;thumb.alt='';if(item.portrait)thumb.className='portrait'}
+   else{thumb.textContent=String(i+1).padStart(2,'0');thumb.className='no'}
+   const caption=document.createElement('span')
+   for(const [tag,message] of [['b',item.title],['small',item.place]]){
+     const word=document.createElement(tag)
+     word.textContent=message;caption.append(word)
+   }
+   button.append(thumb,caption);button.onclick=()=>jump(item.id)
+   $('rail').append(button)
+ })
+}
+function jump(id){
+ if(location.hash.slice(1)!==id)location.hash=id
+}
+function revealActive(){
+ const group=$('rail'),focus=group.children[cursor[current]]
+ if(!focus)return
+ const rel=focus.getBoundingClientRect(),box=group.getBoundingClientRect()
+ if(rel.top<box.top)group.scrollTop+=rel.top-box.top
+ if(rel.bottom>box.bottom)group.scrollTop+=rel.bottom-box.bottom
+ if(rel.left<box.left)group.scrollLeft+=rel.left-box.left
+ if(rel.right>box.right)group.scrollLeft+=rel.right-box.right
+}
+function show(){
+ const item=all.find(e=>e.id===location.hash.slice(1))||all[0]
+ const video=!!item.video,hero=!!item.play,mode=hero?'champions':video?'videos':'views'
+ if(current!==mode)rail(mode)
+ current=mode
+ const n=cursor[mode]=rows[mode].indexOf(item)
+ const group=$('rail'),focus=group.children[n]
+ for(const tile of group.children)tile.setAttribute('aria-current',String(tile===focus))
+ revealActive()
+ put('count',String(n+1).padStart(2,'0')+'   /   '+String(rows[mode].length).padStart(2,'0'))
+ put('where',hero?[item.team,item.role,item.sector].join('   /   '):video?'In motion   /   '+item.place:item.team+'   /   '+item.place+'   /   '+(item.tick/30).toFixed(2)+' s')
+ put('title',item.title)
+ put('body',item.body)
+ document.title=item.title+' · Rainward field studies'
+ for(const id of ['still','controls','counts'])$(id).hidden=video
+ $('movie').pause();$('movie').hidden=!video
+ $('movie').removeAttribute('src')
+ $('movie').loop=hero
+ $('movie').muted=hero
+ $('fileOne').classList.toggle('deploy',hero)
+ $('moves').hidden=!hero
+ $('capture').href=item.details||'HANDOFF.md'
+ if(hero){
+   $('movie').src=item.video
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('movie').play().catch(()=>{})
+   $('fileOne').href=item.play;$('fileTwo').href=item.video
+   put('fileOne','Play as '+item.title.split(' ')[0]+' ↗');put('fileTwo','Open video ↗')
+   put('context',item.place);put('explain','F2 to change deployment')
+   put('result',item.report)
+   $('bindings').replaceChildren()
+   for(const [key,tip] of item.hints){
+     const el=document.createElement('div'),kbd=document.createElement('kbd')
+     kbd.textContent=key;el.append(kbd,tip);el.className='bind'
+     $('bindings').append(el)
+   }
+   put('method','This '+item.seconds.toFixed(1)+' s demonstration uses scripted controls with the game HUD and no sound. Play opens the same offline deployment'+(item.time?', '+item.time.toFixed(1)+' s before the clip begins.':'.')+' Click inside the game for mouse control. Press Esc to pause.')
+ }else if(video){
+   $('movie').src=item.video
+   $('fileOne').href=item.video;$('fileTwo').href=item.details
+   put('fileOne','Open video ↗');put('fileTwo','Capture notes ↗')
+   put('context',item.place);put('explain','')
+   put('method',item.id==='signals'?'Recorded from the production renderer with the HUD on, using a scripted controller. Playback cadence is fixed. The browser timings are measured separately.':'These controlled comparisons isolate a change during development. They are separate from the final gameplay recording.')
+ }else{
+   $('movie').load()
+   $('old').src=item.before;$('new').src=item.after
+   $('old').alt='Original Rainward · '+item.title
+   $('new').alt='Rainward 2.0 · '+item.title
+   $('fileOne').href=item.before;$('fileTwo').href=item.after
+   put('fileOne','Original JPEG ↗');put('fileTwo','2.0 JPEG ↗')
+   put('context','1920 × 1080   /   Balanced   /   FXAA   /   WebGL 2')
+   put('explain','Drag to compare')
+   put('method','Both views use seed 137 and the original eye position, direction and field of view at tick '+item.tick+'. Changes to movement and AI can put fighters in different places. Only the first two columns of fighters are simulated.')
+   $('numbers').replaceChildren()
+   item.counts.forEach((counts,i)=>{
+     const row=document.createElement('tr')
+     for(const value of [i?'2.0':'Original',...counts]){
+       const cell=document.createElement('td');cell.textContent=value.toLocaleString('en-US');row.append(cell)
+     }
+     $('numbers').append(row)
+   })
+ }
+}
+function step(d){
+ const group=rows[current]
+ jump(group[(cursor[current]+d+group.length)%group.length].id)
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+for(const t of Object.keys(rows))$(t).onclick=()=>jump(rows[t][cursor[t]].id)
+$('expand').onclick=async()=>{
+ if(!document.fullscreenElement)await $(current==='views'?'media':'movie').requestFullscreen()
+ else await document.exitFullscreen()
+}
+if(!document.fullscreenEnabled)$('expand').hidden=true
+window.addEventListener('keydown',e=>{
+ if(['INPUT','VIDEO'].includes(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+ if(current==='views'&&['1','2','3'].includes(e.key))setCut((3-Number(e.key))*50)
+})
+window.addEventListener('hashchange',show)
+setCut(38);show()
+new ResizeObserver(revealActive).observe($('rail'))
+document.fonts.ready.then(revealActive)
+
+</script>
+</body>
+</html>

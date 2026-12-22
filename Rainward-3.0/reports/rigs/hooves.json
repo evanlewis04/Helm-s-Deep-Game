@@ -1,0 +1,311 @@
+{
+  "before": null,
+  "after": {
+    "drift": {
+      "min": 0.0299,
+      "mean": 0.0326,
+      "max": 0.036
+    },
+    "support": {
+      "min": 0.6042,
+      "mean": 0.7709,
+      "max": 1
+    },
+    "penetration": 0,
+    "cases": [
+      {
+        "player": true,
+        "speed": 0.18,
+        "stride": 1.44,
+        "support": 1,
+        "duty": [
+          0.5875,
+          0.5875,
+          0.5625,
+          0.5625
+        ],
+        "planted": 548,
+        "slip": {
+          "min": 0,
+          "mean": 0.0332,
+          "max": 0.965
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.0446,
+          "max": 0.2096
+        }
+      },
+      {
+        "player": true,
+        "speed": 0.31,
+        "stride": 1.4583,
+        "support": 1,
+        "duty": [
+          0.5875,
+          0.5875,
+          0.5625,
+          0.5625
+        ],
+        "planted": 548,
+        "slip": {
+          "min": 0,
+          "mean": 0.036,
+          "max": 1.0246
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.0449,
+          "max": 0.2102
+        }
+      },
+      {
+        "player": true,
+        "speed": 0.49,
+        "stride": 2.7864,
+        "support": 0.6917,
+        "duty": [
+          0.3333,
+          0.3458,
+          0.3333,
+          0.3333
+        ],
+        "planted": 319,
+        "slip": {
+          "min": 0,
+          "mean": 0.0333,
+          "max": 0.4343
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.09,
+          "max": 0.2544
+        }
+      },
+      {
+        "player": true,
+        "speed": 0.65,
+        "stride": 4.4201,
+        "support": 0.6042,
+        "duty": [
+          0.2292,
+          0.2292,
+          0.2208,
+          0.2208
+        ],
+        "planted": 212,
+        "slip": {
+          "min": 0,
+          "mean": 0.0312,
+          "max": 0.2761
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.1349,
+          "max": 0.3091
+        }
+      },
+      {
+        "player": true,
+        "speed": 0.83,
+        "stride": 4.9,
+        "support": 0.6542,
+        "duty": [
+          0.2125,
+          0.2083,
+          0.1958,
+          0.2
+        ],
+        "planted": 192,
+        "slip": {
+          "min": 0,
+          "mean": 0.0305,
+          "max": 0.261
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.149,
+          "max": 0.3252
+        }
+      },
+      {
+        "player": true,
+        "speed": 1,
+        "stride": 4.9,
+        "support": 0.6542,
+        "duty": [
+          0.2125,
+          0.2083,
+          0.1958,
+          0.2
+        ],
+        "planted": 192,
+        "slip": {
+          "min": 0,
+          "mean": 0.0317,
+          "max": 0.3668
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.1489,
+          "max": 0.3252
+        }
+      },
+      {
+        "player": false,
+        "speed": 0.18,
+        "stride": 1.44,
+        "support": 1,
+        "duty": [
+          0.5875,
+          0.5875,
+          0.5625,
+          0.5625
+        ],
+        "planted": 548,
+        "slip": {
+          "min": 0,
+          "mean": 0.0332,
+          "max": 0.965
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.0446,
+          "max": 0.2096
+        }
+      },
+      {
+        "player": false,
+        "speed": 0.31,
+        "stride": 1.4575,
+        "support": 1,
+        "duty": [
+          0.5875,
+          0.5875,
+          0.5625,
+          0.5625
+        ],
+        "planted": 548,
+        "slip": {
+          "min": 0,
+          "mean": 0.036,
+          "max": 1.0252
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.0449,
+          "max": 0.2102
+        }
+      },
+      {
+        "player": false,
+        "speed": 0.49,
+        "stride": 2.728,
+        "support": 0.7,
+        "duty": [
+          0.3375,
+          0.3542,
+          0.3375,
+          0.3375
+        ],
+        "planted": 324,
+        "slip": {
+          "min": 0,
+          "mean": 0.0321,
+          "max": 0.4315
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.0891,
+          "max": 0.2544
+        }
+      },
+      {
+        "player": false,
+        "speed": 0.65,
+        "stride": 4.2909,
+        "support": 0.6125,
+        "duty": [
+          0.2375,
+          0.2375,
+          0.225,
+          0.2292
+        ],
+        "planted": 219,
+        "slip": {
+          "min": 0,
+          "mean": 0.0333,
+          "max": 0.2925
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.1335,
+          "max": 0.3091
+        }
+      },
+      {
+        "player": false,
+        "speed": 0.83,
+        "stride": 4.75,
+        "support": 0.6667,
+        "duty": [
+          0.2125,
+          0.2167,
+          0.2042,
+          0.2042
+        ],
+        "planted": 197,
+        "slip": {
+          "min": 0,
+          "mean": 0.0305,
+          "max": 0.2626
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.1472,
+          "max": 0.3252
+        }
+      },
+      {
+        "player": false,
+        "speed": 1,
+        "stride": 4.75,
+        "support": 0.6667,
+        "duty": [
+          0.2125,
+          0.2167,
+          0.2,
+          0.2042
+        ],
+        "planted": 196,
+        "slip": {
+          "min": 0,
+          "mean": 0.0299,
+          "max": 0.3
+        },
+        "floor": {
+          "min": 0,
+          "mean": 0.1471,
+          "max": 0.3252
+        }
+      }
+    ]
+  },
+  "tack": {
+    "boot": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+    },
+    "rein": {
+      "min": 0.012,
+      "mean": 0.012,
+      "max": 0.012
+    },
+    "pole": {
+      "min": 0.3615,
+      "mean": 0.9453,
+      "max": 2.0148
+    }
+  }
+}

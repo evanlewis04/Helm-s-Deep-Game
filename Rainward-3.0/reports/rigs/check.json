@@ -1,0 +1,287 @@
+{
+  "geometry": {
+    "before": [],
+    "after": [
+      {
+        "role": "warden",
+        "lod": 0,
+        "vertices": 19684,
+        "triangles": 26690,
+        "bytes": 1026236
+      },
+      {
+        "role": "warden",
+        "lod": 1,
+        "vertices": 1528,
+        "triangles": 1810,
+        "bytes": 78092
+      },
+      {
+        "role": "warden",
+        "lod": 2,
+        "vertices": 219,
+        "triangles": 212,
+        "bytes": 10908
+      },
+      {
+        "role": "raider",
+        "lod": 0,
+        "vertices": 22250,
+        "triangles": 28613,
+        "bytes": 1150678
+      },
+      {
+        "role": "raider",
+        "lod": 1,
+        "vertices": 2525,
+        "triangles": 2857,
+        "bytes": 128242
+      },
+      {
+        "role": "raider",
+        "lod": 2,
+        "vertices": 228,
+        "triangles": 214,
+        "bytes": 11316
+      },
+      {
+        "role": "pikeman",
+        "lod": 0,
+        "vertices": 15741,
+        "triangles": 21432,
+        "bytes": 821196
+      },
+      {
+        "role": "pikeman",
+        "lod": 1,
+        "vertices": 2367,
+        "triangles": 2828,
+        "bytes": 121116
+      },
+      {
+        "role": "pikeman",
+        "lod": 2,
+        "vertices": 220,
+        "triangles": 210,
+        "bytes": 10940
+      },
+      {
+        "role": "climber",
+        "lod": 0,
+        "vertices": 15648,
+        "triangles": 21946,
+        "bytes": 820188
+      },
+      {
+        "role": "climber",
+        "lod": 1,
+        "vertices": 2023,
+        "triangles": 2482,
+        "bytes": 103904
+      },
+      {
+        "role": "climber",
+        "lod": 2,
+        "vertices": 220,
+        "triangles": 198,
+        "bytes": 10868
+      },
+      {
+        "role": "serin",
+        "lod": 0,
+        "vertices": 27651,
+        "triangles": 39870,
+        "bytes": 1455864
+      },
+      {
+        "role": "serin",
+        "lod": 1,
+        "vertices": 1355,
+        "triangles": 1688,
+        "bytes": 69748
+      },
+      {
+        "role": "serin",
+        "lod": 2,
+        "vertices": 243,
+        "triangles": 212,
+        "bytes": 11964
+      },
+      {
+        "role": "kesh",
+        "lod": 0,
+        "vertices": 22356,
+        "triangles": 31628,
+        "bytes": 1173432
+      },
+      {
+        "role": "kesh",
+        "lod": 1,
+        "vertices": 1641,
+        "triangles": 1880,
+        "bytes": 83484
+      },
+      {
+        "role": "kesh",
+        "lod": 2,
+        "vertices": 252,
+        "triangles": 206,
+        "bytes": 12324
+      },
+      {
+        "role": "tor",
+        "lod": 0,
+        "vertices": 25015,
+        "triangles": 35572,
+        "bytes": 1314092
+      },
+      {
+        "role": "tor",
+        "lod": 1,
+        "vertices": 1610,
+        "triangles": 1770,
+        "bytes": 81460
+      },
+      {
+        "role": "tor",
+        "lod": 2,
+        "vertices": 225,
+        "triangles": 210,
+        "bytes": 11160
+      },
+      {
+        "role": "vela",
+        "lod": 0,
+        "vertices": 16835,
+        "triangles": 26406,
+        "bytes": 899176
+      },
+      {
+        "role": "vela",
+        "lod": 1,
+        "vertices": 1606,
+        "triangles": 2270,
+        "bytes": 84284
+      },
+      {
+        "role": "vela",
+        "lod": 2,
+        "vertices": 203,
+        "triangles": 202,
+        "bytes": 10144
+      },
+      {
+        "role": "rider",
+        "lod": 0,
+        "vertices": 19293,
+        "triangles": 26636,
+        "bytes": 1008708
+      },
+      {
+        "role": "rider",
+        "lod": 1,
+        "vertices": 1499,
+        "triangles": 1808,
+        "bytes": 76804
+      },
+      {
+        "role": "rider",
+        "lod": 2,
+        "vertices": 237,
+        "triangles": 226,
+        "bytes": 11784
+      },
+      {
+        "role": "vark",
+        "lod": 0,
+        "vertices": 20273,
+        "triangles": 27878,
+        "bytes": 1059280
+      },
+      {
+        "role": "vark",
+        "lod": 1,
+        "vertices": 2201,
+        "triangles": 2576,
+        "bytes": 112300
+      },
+      {
+        "role": "vark",
+        "lod": 2,
+        "vertices": 262,
+        "triangles": 228,
+        "bytes": 12896
+      },
+      {
+        "role": "runner",
+        "lod": 0,
+        "vertices": 12528,
+        "triangles": 16887,
+        "bytes": 652554
+      },
+      {
+        "role": "runner",
+        "lod": 1,
+        "vertices": 1690,
+        "triangles": 2068,
+        "bytes": 86768
+      },
+      {
+        "role": "runner",
+        "lod": 2,
+        "vertices": 247,
+        "triangles": 214,
+        "bytes": 12152
+      },
+      {
+        "role": "rusk",
+        "lod": 0,
+        "vertices": 18164,
+        "triangles": 23902,
+        "bytes": 942628
+      },
+      {
+        "role": "rusk",
+        "lod": 1,
+        "vertices": 2245,
+        "triangles": 2559,
+        "bytes": 114134
+      },
+      {
+        "role": "rusk",
+        "lod": 2,
+        "vertices": 217,
+        "triangles": 192,
+        "bytes": 10700
+      },
+      {
+        "role": "horse",
+        "lod": 0,
+        "vertices": 7994,
+        "triangles": 11656,
+        "bytes": 421672
+      },
+      {
+        "role": "horse",
+        "lod": 1,
+        "vertices": 875,
+        "triangles": 1092,
+        "bytes": 45052
+      },
+      {
+        "role": "horse",
+        "lod": 2,
+        "vertices": 239,
+        "triangles": 228,
+        "bytes": 11884
+      }
+    ]
+  },
+  "samples": 10725,
+  "swings": 6588,
+  "gripGap": 6.125530295960679e-8,
+  "pikeGap": 7.551183550562649e-8,
+  "clearance": 0.15714232650053062,
+  "lanceClearance": 0.31378755957719967,
+  "railGap": 0.00914873859908552
+}

@@ -1,0 +1,887 @@
+{
+  "settings": {
+    "samplesPerStride": 240,
+    "flatTolerance": 0.023,
+    "rungTolerance": 0.035,
+    "slip": "Mean horizontal sole movement in metres per metre of body travel, over adjacent flat contact frames only.",
+    "coverage": "Fraction of samples with at least one flat-contact foot or one effector on a rung."
+  },
+  "after": {
+    "summary": {
+      "walk": {
+        "min": 0.0134,
+        "mean": 0.03,
+        "peak": 0.0622
+      },
+      "coverage": {
+        "min": 0.6266,
+        "mean": 0.8485,
+        "peak": 1
+      },
+      "reverse": {
+        "min": 0.0201,
+        "mean": 0.0325,
+        "peak": 0.0645
+      },
+      "slope": {
+        "min": 0.6017,
+        "mean": 0.6805,
+        "peak": 0.7676
+      },
+      "hand": {
+        "min": 1,
+        "mean": 1,
+        "peak": 1
+      },
+      "foot": {
+        "min": 1,
+        "mean": 1,
+        "peak": 1
+      }
+    },
+    "walk": [
+      {
+        "look": "warden",
+        "speed": 0.29,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 1,
+        "slip": {
+          "min": 0,
+          "mean": 0.0382,
+          "peak": 0.8528
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0288,
+          "peak": 0.0959
+        }
+      },
+      {
+        "look": "warden",
+        "speed": 0.5,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.9087,
+        "slip": {
+          "min": 0,
+          "mean": 0.0448,
+          "peak": 0.6665
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0397,
+          "peak": 0.1038
+        }
+      },
+      {
+        "look": "warden",
+        "speed": 0.73,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7427,
+        "slip": {
+          "min": 0,
+          "mean": 0.0199,
+          "peak": 0.5085
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0775,
+          "peak": 0.1797
+        }
+      },
+      {
+        "look": "warden",
+        "speed": 1,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7095,
+        "slip": {
+          "min": 0,
+          "mean": 0.0182,
+          "peak": 0.5596
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.1019,
+          "peak": 0.2315
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.29,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 1,
+        "slip": {
+          "min": 0,
+          "mean": 0.034,
+          "peak": 0.909
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0284,
+          "peak": 0.1038
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.5,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.9502,
+        "slip": {
+          "min": 0,
+          "mean": 0.032,
+          "peak": 0.6075
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0406,
+          "peak": 0.1125
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.73,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7925,
+        "slip": {
+          "min": 0,
+          "mean": 0.019,
+          "peak": 0.5593
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0804,
+          "peak": 0.1946
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 1,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7261,
+        "slip": {
+          "min": 0,
+          "mean": 0.0134,
+          "peak": 0.6448
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.108,
+          "peak": 0.2507
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.29,
+        "style": 37,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 1,
+        "slip": {
+          "min": 0,
+          "mean": 0.0263,
+          "peak": 0.8292
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0289,
+          "peak": 0.1083
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.5,
+        "style": 37,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 1,
+        "slip": {
+          "min": 0,
+          "mean": 0.0301,
+          "peak": 0.6316
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.039,
+          "peak": 0.1173
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.73,
+        "style": 37,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.9004,
+        "slip": {
+          "min": 0,
+          "mean": 0.0177,
+          "peak": 0.7455
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0764,
+          "peak": 0.203
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 1,
+        "style": 37,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7261,
+        "slip": {
+          "min": 0,
+          "mean": 0.0149,
+          "peak": 0.7616
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.1126,
+          "peak": 0.2615
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.29,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 1,
+        "slip": {
+          "min": 0,
+          "mean": 0.061,
+          "peak": 0.9303
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0285,
+          "peak": 0.0824
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.5,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.8257,
+        "slip": {
+          "min": 0,
+          "mean": 0.0622,
+          "peak": 0.7109
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0372,
+          "peak": 0.0892
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.73,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.668,
+        "slip": {
+          "min": 0,
+          "mean": 0.0285,
+          "peak": 0.3876
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0713,
+          "peak": 0.1544
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 1,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.6266,
+        "slip": {
+          "min": 0,
+          "mean": 0.0202,
+          "peak": 0.4496
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0934,
+          "peak": 0.1989
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "look": "warden",
+        "speed": 0.51,
+        "style": 0,
+        "travel": 3.1416,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.8921,
+        "slip": {
+          "min": 0,
+          "mean": 0.0425,
+          "peak": 0.6546
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0408,
+          "peak": 0.1058
+        }
+      },
+      {
+        "look": "warden",
+        "speed": 0.51,
+        "style": 0,
+        "travel": 1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7012,
+        "slip": {
+          "min": 0,
+          "mean": 0.0292,
+          "peak": 0.4085
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0706,
+          "peak": 0.1566
+        }
+      },
+      {
+        "look": "warden",
+        "speed": 0.51,
+        "style": 0,
+        "travel": -1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7012,
+        "slip": {
+          "min": 0,
+          "mean": 0.0292,
+          "peak": 0.4085
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0706,
+          "peak": 0.1566
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.51,
+        "style": 0,
+        "travel": 3.1416,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.9419,
+        "slip": {
+          "min": 0,
+          "mean": 0.0336,
+          "peak": 0.6001
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0418,
+          "peak": 0.1146
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.51,
+        "style": 0,
+        "travel": 1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7427,
+        "slip": {
+          "min": 0,
+          "mean": 0.0254,
+          "peak": 0.4617
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0737,
+          "peak": 0.1696
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.51,
+        "style": 0,
+        "travel": -1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.7427,
+        "slip": {
+          "min": 0,
+          "mean": 0.0254,
+          "peak": 0.4617
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0737,
+          "peak": 0.1696
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.51,
+        "style": 37,
+        "travel": 3.1416,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 1,
+        "slip": {
+          "min": 0,
+          "mean": 0.0313,
+          "peak": 0.6728
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0401,
+          "peak": 0.1195
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.51,
+        "style": 37,
+        "travel": 1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.8008,
+        "slip": {
+          "min": 0,
+          "mean": 0.0201,
+          "peak": 0.5317
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0728,
+          "peak": 0.1769
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.51,
+        "style": 37,
+        "travel": -1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.8008,
+        "slip": {
+          "min": 0,
+          "mean": 0.0201,
+          "peak": 0.5317
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0728,
+          "peak": 0.1769
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.51,
+        "style": 0,
+        "travel": 3.1416,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.8174,
+        "slip": {
+          "min": 0,
+          "mean": 0.0645,
+          "peak": 0.6959
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0382,
+          "peak": 0.0909
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.51,
+        "style": 0,
+        "travel": 1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.6266,
+        "slip": {
+          "min": 0,
+          "mean": 0.0344,
+          "peak": 0.3703
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0644,
+          "peak": 0.1345
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.51,
+        "style": 0,
+        "travel": -1.5708,
+        "slopeX": 0,
+        "slopeZ": 0,
+        "coverage": 0.6266,
+        "slip": {
+          "min": 0,
+          "mean": 0.0344,
+          "peak": 0.3703
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0644,
+          "peak": 0.1345
+        }
+      }
+    ],
+    "slope": [
+      {
+        "look": "warden",
+        "speed": 0.62,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": -0.5,
+        "coverage": 0.6598,
+        "slip": {
+          "min": 0,
+          "mean": 0.0366,
+          "peak": 0.4755
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0599,
+          "peak": 0.127
+        }
+      },
+      {
+        "look": "warden",
+        "speed": 0.62,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0.5,
+        "coverage": 0.6598,
+        "slip": {
+          "min": 0,
+          "mean": 0.0323,
+          "peak": 0.3863
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0599,
+          "peak": 0.127
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.62,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": -0.5,
+        "coverage": 0.6929,
+        "slip": {
+          "min": 0,
+          "mean": 0.0297,
+          "peak": 0.5106
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0628,
+          "peak": 0.1375
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.62,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0.5,
+        "coverage": 0.6929,
+        "slip": {
+          "min": 0,
+          "mean": 0.0262,
+          "peak": 0.3648
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0628,
+          "peak": 0.1375
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.62,
+        "style": 37,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": -0.5,
+        "coverage": 0.7676,
+        "slip": {
+          "min": 0,
+          "mean": 0.0282,
+          "peak": 0.6356
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0617,
+          "peak": 0.1434
+        }
+      },
+      {
+        "look": "raider",
+        "speed": 0.62,
+        "style": 37,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0.5,
+        "coverage": 0.7676,
+        "slip": {
+          "min": 0,
+          "mean": 0.0238,
+          "peak": 0.4235
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0617,
+          "peak": 0.1434
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.62,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": -0.5,
+        "coverage": 0.6017,
+        "slip": {
+          "min": 0,
+          "mean": 0.0482,
+          "peak": 0.4258
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0543,
+          "peak": 0.1091
+        }
+      },
+      {
+        "look": "tor",
+        "speed": 0.62,
+        "style": 0,
+        "travel": 0,
+        "slopeX": 0,
+        "slopeZ": 0.5,
+        "coverage": 0.6017,
+        "slip": {
+          "min": 0,
+          "mean": 0.0436,
+          "peak": 0.4264
+        },
+        "clearance": {
+          "min": 0,
+          "mean": 0.0543,
+          "peak": 0.1091
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "look": "raider",
+        "style": 0,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5405,
+        "right": 0.5135
+      },
+      {
+        "look": "warden",
+        "style": 0,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5281,
+        "right": 0.5218
+      },
+      {
+        "look": "raider",
+        "style": 37,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5405,
+        "right": 0.5135
+      },
+      {
+        "look": "tor",
+        "style": 0,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5135,
+        "right": 0.5385
+      },
+      {
+        "look": "climber",
+        "style": 0,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5343,
+        "right": 0.5135
+      },
+      {
+        "look": "climber",
+        "style": 11,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5343,
+        "right": 0.5135
+      },
+      {
+        "look": "climber",
+        "style": 57,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5343,
+        "right": 0.5135
+      },
+      {
+        "look": "climber",
+        "style": 81,
+        "samples": 481,
+        "hands": {
+          "min": 0.0305,
+          "mean": 0.0305,
+          "peak": 0.0305
+        },
+        "boots": {
+          "min": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        "handCoverage": 1,
+        "footCoverage": 1,
+        "left": 0.5343,
+        "right": 0.5135
+      }
+    ]
+  }
+}

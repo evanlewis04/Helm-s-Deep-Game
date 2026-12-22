@@ -1,0 +1,795 @@
+{
+  "match": {
+    "side": "ward",
+    "mode": "chronicle",
+    "length": "full",
+    "seed": 137,
+    "density": 1
+  },
+  "method": "30 Hz fixed steps. Uncapped simulation, no graphics or audio.",
+  "log": [
+    {
+      "phase": "rain",
+      "time": 0,
+      "bodies": 156,
+      "alive": 156,
+      "orders": 0,
+      "score": 0,
+      "swaps": 0
+    },
+    {
+      "phase": "wall",
+      "time": 21,
+      "bodies": 156,
+      "alive": 156,
+      "orders": 0,
+      "score": 0,
+      "swaps": 0
+    },
+    {
+      "phase": "fuse",
+      "time": 417.067,
+      "bodies": 174,
+      "alive": 151,
+      "orders": 18,
+      "score": 17,
+      "swaps": 2
+    },
+    {
+      "phase": "breach",
+      "time": 524.967,
+      "bodies": 204,
+      "alive": 173,
+      "orders": 24,
+      "score": 23,
+      "swaps": 2
+    },
+    {
+      "phase": "retreat",
+      "time": 893.667,
+      "bodies": 216,
+      "alive": 176,
+      "orders": 42,
+      "score": 41,
+      "swaps": 6
+    },
+    {
+      "phase": "sortie",
+      "time": 1310.533,
+      "bodies": 250,
+      "alive": 184,
+      "orders": 61,
+      "score": 60,
+      "swaps": 9
+    },
+    {
+      "phase": "dawn",
+      "time": 1566.2,
+      "bodies": 287,
+      "alive": 184,
+      "orders": 71,
+      "score": 70,
+      "swaps": 10
+    }
+  ],
+  "peak": 288,
+  "peakSimultaneousClimbers": 14,
+  "roles": [
+    "warden",
+    "serin",
+    "tor"
+  ],
+  "breakAt": 524.9666666666667,
+  "rideAt": 1323.6666666666667,
+  "ridgeAt": 1566.2,
+  "final": {
+    "time": 1747.2666666666667,
+    "phase": "dawn",
+    "phaseTime": 181.06666666665896,
+    "order": 7,
+    "objective": {
+      "x": -13.315899243355652,
+      "z": 54.95961003221155,
+      "label": "Helm’s Deep stands",
+      "hint": "Rohan controls the field at first light.",
+      "tag": "Orders",
+      "status": "77 / 78",
+      "progress": 1
+    },
+    "result": {
+      "winner": "ward",
+      "win": true,
+      "title": "Helm’s Deep stands",
+      "detail": "Rohan controls the field at first light.",
+      "duration": 1747.2666666666667,
+      "score": 77
+    },
+    "look": "serin",
+    "name": "Caelan",
+    "roles": [
+      "serin",
+      "kesh",
+      "tor",
+      "vela",
+      "rider"
+    ],
+    "role": "serin",
+    "hp": 229.24466666666615,
+    "max": 248,
+    "position": [
+      -13.315899243355652,
+      0.350459742192285,
+      54.95961003221155
+    ],
+    "yaw": -0.8109350958185582,
+    "pitch": 0.26999999999999985,
+    "link": null,
+    "action": "swing",
+    "aiming": false,
+    "mounted": true,
+    "unlocked": false,
+    "renown": 0,
+    "cooldown": 5.666666666666696,
+    "gallop": -2.2493333333333334,
+    "charge": 0,
+    "swaps": 10,
+    "kills": 1939,
+    "deaths": 9,
+    "climbs": 0,
+    "pushes": 21,
+    "firstUnlock": 47.266666666666666,
+    "gate": 0,
+    "open": true,
+    "breach": true,
+    "runner": 0,
+    "stopped": true,
+    "visits": [
+      "rain",
+      "wall",
+      "fuse",
+      "breach",
+      "retreat",
+      "sortie",
+      "dawn"
+    ],
+    "active": 146,
+    "squads": 9,
+    "all": 288,
+    "evacuated": 9,
+    "lost": 0,
+    "treated": 4,
+    "carrying": false,
+    "barred": false,
+    "orders": 78,
+    "raids": 0,
+    "raidTarget": 0,
+    "score": 77,
+    "seed": 137
+  },
+  "ledger": [
+    {
+      "time": 47.266666666666666,
+      "phase": "wall",
+      "name": "East ladder",
+      "winner": "ward",
+      "present": 26.26666666666713,
+      "assisted": true
+    },
+    {
+      "time": 73.1,
+      "phase": "wall",
+      "name": "Culvert watch",
+      "winner": "ward",
+      "present": 21.366666666666887,
+      "assisted": true
+    },
+    {
+      "time": 95.46666666666667,
+      "phase": "wall",
+      "name": "West watch",
+      "winner": "ward",
+      "present": 21.200000000000212,
+      "assisted": true
+    },
+    {
+      "time": 113.76666666666667,
+      "phase": "wall",
+      "name": "Banner through",
+      "winner": "ash",
+      "present": 6.099999999999988,
+      "assisted": true
+    },
+    {
+      "time": 142.73333333333332,
+      "phase": "wall",
+      "name": "Hornburg gate",
+      "winner": "ward",
+      "present": 1.4333333333333345,
+      "assisted": true
+    },
+    {
+      "time": 157.16666666666666,
+      "phase": "wall",
+      "name": "West watch",
+      "winner": "ward",
+      "present": 11.799999999999969,
+      "assisted": true
+    },
+    {
+      "time": 176.36666666666667,
+      "phase": "wall",
+      "name": "Culvert watch",
+      "winner": "ward",
+      "present": 13.133333333333297,
+      "assisted": true
+    },
+    {
+      "time": 195.16666666666666,
+      "phase": "wall",
+      "name": "Banner through",
+      "winner": "ward",
+      "present": 13.46666666666663,
+      "assisted": true
+    },
+    {
+      "time": 213.1,
+      "phase": "wall",
+      "name": "East ladder",
+      "winner": "ward",
+      "present": 17.933333333333383,
+      "assisted": true
+    },
+    {
+      "time": 235.96666666666667,
+      "phase": "wall",
+      "name": "East spur",
+      "winner": "ward",
+      "present": 21.800000000000242,
+      "assisted": true
+    },
+    {
+      "time": 252.73333333333332,
+      "phase": "wall",
+      "name": "East stair",
+      "winner": "ward",
+      "present": 16.76666666666666,
+      "assisted": true
+    },
+    {
+      "time": 276.6666666666667,
+      "phase": "wall",
+      "name": "East ladder",
+      "winner": "ward",
+      "present": 23.433333333333657,
+      "assisted": true
+    },
+    {
+      "time": 307.6666666666667,
+      "phase": "wall",
+      "name": "Culvert watch",
+      "winner": "ward",
+      "present": 23.200000000000312,
+      "assisted": true
+    },
+    {
+      "time": 321.1333333333333,
+      "phase": "wall",
+      "name": "West watch",
+      "winner": "ward",
+      "present": 12.399999999999967,
+      "assisted": true
+    },
+    {
+      "time": 349.43333333333334,
+      "phase": "wall",
+      "name": "Hornburg gate",
+      "winner": "ward",
+      "present": 10.766666666666639,
+      "assisted": true
+    },
+    {
+      "time": 370.7,
+      "phase": "wall",
+      "name": "West postern",
+      "winner": "ward",
+      "present": 6.966666666666652,
+      "assisted": true
+    },
+    {
+      "time": 393.2,
+      "phase": "wall",
+      "name": "Culvert watch",
+      "winner": "ward",
+      "present": 21.500000000000227,
+      "assisted": true
+    },
+    {
+      "time": 417.06666666666666,
+      "phase": "wall",
+      "name": "East ladder",
+      "winner": "ward",
+      "present": 21.800000000000242,
+      "assisted": true
+    },
+    {
+      "time": 431.2,
+      "phase": "fuse",
+      "name": "The spillway",
+      "winner": "ward",
+      "present": 14.133333333333294,
+      "assisted": true
+    },
+    {
+      "time": 445.8,
+      "phase": "fuse",
+      "name": "Banner through",
+      "winner": "ward",
+      "present": 13.799999999999962,
+      "assisted": true
+    },
+    {
+      "time": 467.8333333333333,
+      "phase": "fuse",
+      "name": "Culvert watch",
+      "winner": "ward",
+      "present": 22.033333333333587,
+      "assisted": true
+    },
+    {
+      "time": 484.59999999999997,
+      "phase": "fuse",
+      "name": "Archers’ stand",
+      "winner": "ward",
+      "present": 16.76666666666666,
+      "assisted": true
+    },
+    {
+      "time": 498.73333333333335,
+      "phase": "fuse",
+      "name": "Cinder store",
+      "winner": "ward",
+      "present": 12.766666666666632,
+      "assisted": true
+    },
+    {
+      "time": 500.96666666666664,
+      "phase": "fuse",
+      "name": "Lantern stopped",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 549.4333333333333,
+      "phase": "breach",
+      "name": "The breach",
+      "winner": "ward",
+      "present": 16.43333333333331,
+      "assisted": true
+    },
+    {
+      "time": 562.6,
+      "phase": "breach",
+      "name": "Fallen arch",
+      "winner": "ward",
+      "present": 2.7666666666666666,
+      "assisted": true
+    },
+    {
+      "time": 575,
+      "phase": "breach",
+      "name": "Column broken",
+      "winner": "ward",
+      "present": 5.59999999999999,
+      "assisted": true
+    },
+    {
+      "time": 599.7333333333333,
+      "phase": "breach",
+      "name": "Sluice house",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 625.4333333333333,
+      "phase": "breach",
+      "name": "The breach",
+      "winner": "ward",
+      "present": 20.100000000000158,
+      "assisted": true
+    },
+    {
+      "time": 646.8333333333334,
+      "phase": "breach",
+      "name": "Fallen arch",
+      "winner": "ward",
+      "present": 2.1000000000000023,
+      "assisted": true
+    },
+    {
+      "time": 664.3666666666667,
+      "phase": "breach",
+      "name": "Cistern",
+      "winner": "ward",
+      "present": 16.9,
+      "assisted": true
+    },
+    {
+      "time": 691.8,
+      "phase": "breach",
+      "name": "West stair",
+      "winner": "ward",
+      "present": 2.7666666666666666,
+      "assisted": true
+    },
+    {
+      "time": 716.7,
+      "phase": "breach",
+      "name": "Stream court",
+      "winner": "ward",
+      "present": 13.899999999999961,
+      "assisted": true
+    },
+    {
+      "time": 741.5333333333333,
+      "phase": "breach",
+      "name": "Spillway",
+      "winner": "ward",
+      "present": 17.03333333333334,
+      "assisted": true
+    },
+    {
+      "time": 760.5333333333333,
+      "phase": "breach",
+      "name": "The breach",
+      "winner": "ward",
+      "present": 19.000000000000103,
+      "assisted": true
+    },
+    {
+      "time": 783.3333333333334,
+      "phase": "breach",
+      "name": "East vault",
+      "winner": "ward",
+      "present": 3.466666666666664,
+      "assisted": true
+    },
+    {
+      "time": 798.2333333333333,
+      "phase": "breach",
+      "name": "Bell store",
+      "winner": "ward",
+      "present": 14.49999999999996,
+      "assisted": true
+    },
+    {
+      "time": 814.7,
+      "phase": "breach",
+      "name": "Banner through",
+      "winner": "ward",
+      "present": 0.6666666666666666,
+      "assisted": false
+    },
+    {
+      "time": 832.5333333333333,
+      "phase": "breach",
+      "name": "East court",
+      "winner": "ward",
+      "present": 17.83333333333338,
+      "assisted": true
+    },
+    {
+      "time": 856.1999999999999,
+      "phase": "breach",
+      "name": "Stream court",
+      "winner": "ward",
+      "present": 23.466666666666992,
+      "assisted": true
+    },
+    {
+      "time": 872.1333333333333,
+      "phase": "breach",
+      "name": "Stream court",
+      "winner": "ward",
+      "present": 15.933333333333287,
+      "assisted": true
+    },
+    {
+      "time": 893.6666666666666,
+      "phase": "breach",
+      "name": "Low road",
+      "winner": "ward",
+      "present": 4.966666666666659,
+      "assisted": true
+    },
+    {
+      "time": 920.9666666666667,
+      "phase": "retreat",
+      "name": "Refuge road",
+      "winner": "ward",
+      "present": 27.300000000000516,
+      "assisted": true
+    },
+    {
+      "time": 944.1666666666666,
+      "phase": "retreat",
+      "name": "Upper ramp",
+      "winner": "ward",
+      "present": 3.3999999999999977,
+      "assisted": true
+    },
+    {
+      "time": 959.6666666666666,
+      "phase": "retreat",
+      "name": "Banner through",
+      "winner": "ward",
+      "present": 5.266666666666658,
+      "assisted": true
+    },
+    {
+      "time": 985.6999999999999,
+      "phase": "retreat",
+      "name": "Linden court",
+      "winner": "ward",
+      "present": 16.49999999999998,
+      "assisted": true
+    },
+    {
+      "time": 1011.6,
+      "phase": "retreat",
+      "name": "Watch gate",
+      "winner": "ward",
+      "present": 25.900000000000446,
+      "assisted": true
+    },
+    {
+      "time": 1035.5333333333333,
+      "phase": "retreat",
+      "name": "Hornburg gate",
+      "winner": "ward",
+      "present": 23.93333333333368,
+      "assisted": true
+    },
+    {
+      "time": 1055.3,
+      "phase": "retreat",
+      "name": "Ram wagon",
+      "winner": "ward",
+      "present": 19.766666666666808,
+      "assisted": true
+    },
+    {
+      "time": 1066.3,
+      "phase": "retreat",
+      "name": "Column broken",
+      "winner": "ward",
+      "present": 9.43333333333331,
+      "assisted": true
+    },
+    {
+      "time": 1089.4666666666667,
+      "phase": "retreat",
+      "name": "Hornburg gate",
+      "winner": "ward",
+      "present": 16.066666666666624,
+      "assisted": true
+    },
+    {
+      "time": 1115.4666666666667,
+      "phase": "retreat",
+      "name": "Watch gate",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 1139.3333333333333,
+      "phase": "retreat",
+      "name": "Linden court",
+      "winner": "ward",
+      "present": 9.066666666666645,
+      "assisted": true
+    },
+    {
+      "time": 1165.1666666666667,
+      "phase": "retreat",
+      "name": "Upper ramp",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 1186,
+      "phase": "retreat",
+      "name": "The cloister",
+      "winner": "ward",
+      "present": 8.666666666666647,
+      "assisted": true
+    },
+    {
+      "time": 1192.5,
+      "phase": "retreat",
+      "name": "Column broken",
+      "winner": "ward",
+      "present": 4.66666666666666,
+      "assisted": true
+    },
+    {
+      "time": 1215.4333333333334,
+      "phase": "retreat",
+      "name": "Kingless hall",
+      "winner": "ward",
+      "present": 1.8333333333333357,
+      "assisted": true
+    },
+    {
+      "time": 1239.2,
+      "phase": "retreat",
+      "name": "Linden court",
+      "winner": "ward",
+      "present": 16.83333333333333,
+      "assisted": true
+    },
+    {
+      "time": 1260.9,
+      "phase": "retreat",
+      "name": "Hornburg gate",
+      "winner": "ward",
+      "present": 21.700000000000237,
+      "assisted": true
+    },
+    {
+      "time": 1290.4666666666667,
+      "phase": "retreat",
+      "name": "The high span",
+      "winner": "ward",
+      "present": 18.333333333333403,
+      "assisted": true
+    },
+    {
+      "time": 1310.5333333333333,
+      "phase": "retreat",
+      "name": "Keep approach",
+      "winner": "ward",
+      "present": 6.699999999999986,
+      "assisted": true
+    },
+    {
+      "time": 1323.7,
+      "phase": "sortie",
+      "name": "Signal court",
+      "winner": "ward",
+      "present": 7.46666666666665,
+      "assisted": true
+    },
+    {
+      "time": 1354.4,
+      "phase": "sortie",
+      "name": "Keep approach",
+      "winner": "ward",
+      "present": 29.433333333333955,
+      "assisted": true
+    },
+    {
+      "time": 1385,
+      "phase": "sortie",
+      "name": "Inner gate",
+      "winner": "ward",
+      "present": 30.60000000000068,
+      "assisted": true
+    },
+    {
+      "time": 1415.8333333333333,
+      "phase": "sortie",
+      "name": "Hornburg gate",
+      "winner": "ward",
+      "present": 30.833333333334025,
+      "assisted": true
+    },
+    {
+      "time": 1440.8666666666666,
+      "phase": "sortie",
+      "name": "The high span",
+      "winner": "ward",
+      "present": 11.19999999999997,
+      "assisted": true
+    },
+    {
+      "time": 1458.8333333333333,
+      "phase": "sortie",
+      "name": "Banner through",
+      "winner": "ward",
+      "present": 13.033333333333298,
+      "assisted": true
+    },
+    {
+      "time": 1489.4333333333334,
+      "phase": "sortie",
+      "name": "Middle span",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 1515.7333333333333,
+      "phase": "sortie",
+      "name": "Chain piers",
+      "winner": "ward",
+      "present": 26.300000000000466,
+      "assisted": true
+    },
+    {
+      "time": 1541.0666666666666,
+      "phase": "sortie",
+      "name": "Foot of the bridge",
+      "winner": "ward",
+      "present": 24.73333333333372,
+      "assisted": true
+    },
+    {
+      "time": 1566.2,
+      "phase": "sortie",
+      "name": "Chain piers",
+      "winner": "ward",
+      "present": 25.13333333333374,
+      "assisted": true
+    },
+    {
+      "time": 1597.9333333333334,
+      "phase": "dawn",
+      "name": "Deeping-coomb",
+      "winner": "ward",
+      "present": 21.966666666666917,
+      "assisted": true
+    },
+    {
+      "time": 1628.5666666666666,
+      "phase": "dawn",
+      "name": "East ford",
+      "winner": "ward",
+      "present": 8.69999999999998,
+      "assisted": true
+    },
+    {
+      "time": 1634.8,
+      "phase": "dawn",
+      "name": "Column broken",
+      "winner": "ward",
+      "present": 5.133333333333325,
+      "assisted": true
+    },
+    {
+      "time": 1663.6,
+      "phase": "dawn",
+      "name": "Banner ground",
+      "winner": "ward",
+      "present": 28.500000000000576,
+      "assisted": true
+    },
+    {
+      "time": 1696.7,
+      "phase": "dawn",
+      "name": "White stone",
+      "winner": "ward",
+      "present": 24.500000000000377,
+      "assisted": true
+    },
+    {
+      "time": 1721.2,
+      "phase": "dawn",
+      "name": "White stone",
+      "winner": "ward",
+      "present": 1.9000000000000026,
+      "assisted": true
+    },
+    {
+      "time": 1747.2666666666667,
+      "phase": "dawn",
+      "name": "The ford",
+      "winner": "ward",
+      "present": 1.400000000000001,
+      "assisted": false
+    }
+  ]
+}

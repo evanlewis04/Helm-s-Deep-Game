@@ -1,0 +1,724 @@
+{
+  "before": {
+    "stats": {
+      "drift": {
+        "lo": 0.9891,
+        "mean": 0.9954,
+        "hi": 1
+      },
+      "coverage": {
+        "lo": 1,
+        "mean": 1,
+        "hi": 1
+      },
+      "separation": {
+        "lo": 0.4442,
+        "mean": 0.4917,
+        "hi": 0.5731
+      },
+      "lift": {
+        "lo": 0,
+        "mean": 0,
+        "hi": 0
+      },
+      "step": {
+        "lo": 0.0037,
+        "mean": 0.0042,
+        "hi": 0.0048
+      }
+    },
+    "cases": [
+      {
+        "role": "warden",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4492,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "warden",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.9891,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4487,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "warden",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4492,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "warden",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.9891,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4487,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "warden",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4492,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "warden",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.9891,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4487,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "raider",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5731,
+        "lift": 0,
+        "step": 0.0048
+      },
+      {
+        "role": "raider",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.9921,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5726,
+        "lift": 0,
+        "step": 0.0048
+      },
+      {
+        "role": "raider",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5731,
+        "lift": 0,
+        "step": 0.0048
+      },
+      {
+        "role": "raider",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.9921,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5726,
+        "lift": 0,
+        "step": 0.0048
+      },
+      {
+        "role": "raider",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5731,
+        "lift": 0,
+        "step": 0.0048
+      },
+      {
+        "role": "raider",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.9921,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5726,
+        "lift": 0,
+        "step": 0.0048
+      },
+      {
+        "role": "tor",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4446,
+        "lift": 0,
+        "step": 0.0037
+      },
+      {
+        "role": "tor",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.9918,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4442,
+        "lift": 0,
+        "step": 0.0038
+      },
+      {
+        "role": "tor",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4446,
+        "lift": 0,
+        "step": 0.0037
+      },
+      {
+        "role": "tor",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.9918,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4442,
+        "lift": 0,
+        "step": 0.0038
+      },
+      {
+        "role": "tor",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4446,
+        "lift": 0,
+        "step": 0.0037
+      },
+      {
+        "role": "tor",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.9918,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4442,
+        "lift": 0,
+        "step": 0.0038
+      },
+      {
+        "role": "climber",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5456,
+        "lift": 0,
+        "step": 0.0046
+      },
+      {
+        "role": "climber",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.9921,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5451,
+        "lift": 0,
+        "step": 0.0046
+      },
+      {
+        "role": "climber",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5456,
+        "lift": 0,
+        "step": 0.0046
+      },
+      {
+        "role": "climber",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.9921,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5451,
+        "lift": 0,
+        "step": 0.0046
+      },
+      {
+        "role": "climber",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5456,
+        "lift": 0,
+        "step": 0.0046
+      },
+      {
+        "role": "climber",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.9921,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.5451,
+        "lift": 0,
+        "step": 0.0046
+      },
+      {
+        "role": "kesh",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.447,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "kesh",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.9891,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4465,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "kesh",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.447,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "kesh",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.9891,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4465,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "kesh",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 1,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.447,
+        "lift": 0,
+        "step": 0.0039
+      },
+      {
+        "role": "kesh",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.9891,
+        "planted": 840,
+        "coverage": 1,
+        "separation": 0.4465,
+        "lift": 0,
+        "step": 0.0039
+      }
+    ]
+  },
+  "after": {
+    "stats": {
+      "drift": {
+        "lo": 0.0301,
+        "mean": 0.0416,
+        "hi": 0.0535
+      },
+      "coverage": {
+        "lo": 1,
+        "mean": 1,
+        "hi": 1
+      },
+      "separation": {
+        "lo": 0.3831,
+        "mean": 0.4235,
+        "hi": 0.4943
+      },
+      "lift": {
+        "lo": 0.0819,
+        "mean": 0.0947,
+        "hi": 0.1033
+      },
+      "step": {
+        "lo": 0.0176,
+        "mean": 0.0197,
+        "hi": 0.0227
+      }
+    },
+    "cases": [
+      {
+        "role": "warden",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 0.0371,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3857,
+        "lift": 0.0954,
+        "step": 0.0182
+      },
+      {
+        "role": "warden",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.0464,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3858,
+        "lift": 0.0953,
+        "step": 0.0183
+      },
+      {
+        "role": "warden",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 0.0372,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3857,
+        "lift": 0.0954,
+        "step": 0.0182
+      },
+      {
+        "role": "warden",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.0465,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3858,
+        "lift": 0.0953,
+        "step": 0.0183
+      },
+      {
+        "role": "warden",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 0.0372,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3857,
+        "lift": 0.0954,
+        "step": 0.0182
+      },
+      {
+        "role": "warden",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.0465,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3858,
+        "lift": 0.0953,
+        "step": 0.0183
+      },
+      {
+        "role": "raider",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 0.0301,
+        "planted": 588,
+        "coverage": 1,
+        "separation": 0.4942,
+        "lift": 0.1033,
+        "step": 0.0226
+      },
+      {
+        "role": "raider",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.0383,
+        "planted": 588,
+        "coverage": 1,
+        "separation": 0.4943,
+        "lift": 0.1032,
+        "step": 0.0227
+      },
+      {
+        "role": "raider",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 0.0309,
+        "planted": 588,
+        "coverage": 1,
+        "separation": 0.4942,
+        "lift": 0.1033,
+        "step": 0.0227
+      },
+      {
+        "role": "raider",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.039,
+        "planted": 588,
+        "coverage": 1,
+        "separation": 0.4943,
+        "lift": 0.1033,
+        "step": 0.0227
+      },
+      {
+        "role": "raider",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 0.0309,
+        "planted": 588,
+        "coverage": 1,
+        "separation": 0.4942,
+        "lift": 0.1033,
+        "step": 0.0227
+      },
+      {
+        "role": "raider",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.039,
+        "planted": 588,
+        "coverage": 1,
+        "separation": 0.4943,
+        "lift": 0.1033,
+        "step": 0.0227
+      },
+      {
+        "role": "tor",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 0.0452,
+        "planted": 600,
+        "coverage": 1,
+        "separation": 0.3831,
+        "lift": 0.0819,
+        "step": 0.0176
+      },
+      {
+        "role": "tor",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.0533,
+        "planted": 600,
+        "coverage": 1,
+        "separation": 0.3832,
+        "lift": 0.0819,
+        "step": 0.0177
+      },
+      {
+        "role": "tor",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 0.0454,
+        "planted": 600,
+        "coverage": 1,
+        "separation": 0.3831,
+        "lift": 0.0819,
+        "step": 0.0176
+      },
+      {
+        "role": "tor",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.0535,
+        "planted": 600,
+        "coverage": 1,
+        "separation": 0.3832,
+        "lift": 0.0819,
+        "step": 0.0177
+      },
+      {
+        "role": "tor",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 0.0454,
+        "planted": 600,
+        "coverage": 1,
+        "separation": 0.3831,
+        "lift": 0.0819,
+        "step": 0.0176
+      },
+      {
+        "role": "tor",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.0535,
+        "planted": 600,
+        "coverage": 1,
+        "separation": 0.3832,
+        "lift": 0.0819,
+        "step": 0.0177
+      },
+      {
+        "role": "climber",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 0.0363,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.4705,
+        "lift": 0.0983,
+        "step": 0.0216
+      },
+      {
+        "role": "climber",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.0443,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.4706,
+        "lift": 0.0983,
+        "step": 0.0216
+      },
+      {
+        "role": "climber",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 0.0364,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.4705,
+        "lift": 0.0983,
+        "step": 0.0216
+      },
+      {
+        "role": "climber",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.0444,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.4706,
+        "lift": 0.0983,
+        "step": 0.0216
+      },
+      {
+        "role": "climber",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 0.0364,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.4705,
+        "lift": 0.0983,
+        "step": 0.0216
+      },
+      {
+        "role": "climber",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.0444,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.4706,
+        "lift": 0.0983,
+        "step": 0.0216
+      },
+      {
+        "role": "kesh",
+        "turn": -3.2,
+        "slope": false,
+        "drift": 0.0371,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3837,
+        "lift": 0.0949,
+        "step": 0.0181
+      },
+      {
+        "role": "kesh",
+        "turn": -3.2,
+        "slope": true,
+        "drift": 0.0464,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3839,
+        "lift": 0.0948,
+        "step": 0.0182
+      },
+      {
+        "role": "kesh",
+        "turn": 1.54,
+        "slope": false,
+        "drift": 0.0372,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3837,
+        "lift": 0.0949,
+        "step": 0.0182
+      },
+      {
+        "role": "kesh",
+        "turn": 1.54,
+        "slope": true,
+        "drift": 0.0465,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3839,
+        "lift": 0.0949,
+        "step": 0.0182
+      },
+      {
+        "role": "kesh",
+        "turn": 5.81,
+        "slope": false,
+        "drift": 0.0372,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3837,
+        "lift": 0.0949,
+        "step": 0.0182
+      },
+      {
+        "role": "kesh",
+        "turn": 5.81,
+        "slope": true,
+        "drift": 0.0465,
+        "planted": 592,
+        "coverage": 1,
+        "separation": 0.3839,
+        "lift": 0.0949,
+        "step": 0.0182
+      }
+    ]
+  }
+}

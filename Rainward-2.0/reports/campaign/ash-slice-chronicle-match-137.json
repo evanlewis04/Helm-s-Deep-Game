@@ -1,0 +1,267 @@
+{
+  "match": {
+    "side": "ash",
+    "mode": "chronicle",
+    "length": "slice",
+    "seed": 137,
+    "density": 1
+  },
+  "style": "match",
+  "lantern": {
+    "seconds": 22.97,
+    "near": 19.8,
+    "threat": 9.67,
+    "guard": 9.37,
+    "covered": 8,
+    "hp": 74
+  },
+  "seconds": 252.83,
+  "outcome": {
+    "winner": "ash",
+    "win": true,
+    "title": "Sector secured",
+    "detail": "The fight for the outer works is over. Isengard won the sector.",
+    "duration": 252.83333333333334,
+    "score": 9
+  },
+  "phases": [
+    "rain",
+    "wall",
+    "fuse",
+    "breach"
+  ],
+  "orders": 9,
+  "score": 9,
+  "raids": 0,
+  "raidTarget": 0,
+  "peak": 116,
+  "lanes": [
+    1,
+    4,
+    2,
+    0,
+    3
+  ],
+  "gateFight": true,
+  "intercept": false,
+  "everBroke": true,
+  "crossed": 77,
+  "grants": 24.233333333333334,
+  "swaps": 1,
+  "deaths": 0,
+  "climbs": 2,
+  "pushes": 0,
+  "carries": 1,
+  "saved": 0,
+  "lost": 0,
+  "hornAt": -1,
+  "mounted": false,
+  "ridersAtFord": 0,
+  "kills": 201,
+  "ledger": [
+    {
+      "time": 47.03333333333333,
+      "phase": "wall",
+      "name": "West ladder",
+      "winner": "ash",
+      "present": 31.46666666666739,
+      "assisted": true
+    },
+    {
+      "time": 77.26666666666667,
+      "phase": "wall",
+      "name": "Culvert watch",
+      "winner": "ash",
+      "present": 21.366666666666887,
+      "assisted": true
+    },
+    {
+      "time": 104.73333333333333,
+      "phase": "wall",
+      "name": "West spur",
+      "winner": "ash",
+      "present": 15.399999999999956,
+      "assisted": true
+    },
+    {
+      "time": 134.23333333333332,
+      "phase": "wall",
+      "name": "West ladder",
+      "winner": "ash",
+      "present": 15.199999999999957,
+      "assisted": true
+    },
+    {
+      "time": 157.23333333333332,
+      "phase": "fuse",
+      "name": "Lantern delivered",
+      "winner": "ash",
+      "present": 22.933333333333632,
+      "assisted": true
+    },
+    {
+      "time": 184.33333333333334,
+      "phase": "breach",
+      "name": "The breach",
+      "winner": "ash",
+      "present": 22.100000000000257,
+      "assisted": true
+    },
+    {
+      "time": 191.1,
+      "phase": "breach",
+      "name": "Fallen arch",
+      "winner": "ash",
+      "present": 5.633333333333323,
+      "assisted": true
+    },
+    {
+      "time": 216.26666666666665,
+      "phase": "breach",
+      "name": "Stream court",
+      "winner": "ash",
+      "present": 23.200000000000312,
+      "assisted": true
+    },
+    {
+      "time": 252.83333333333334,
+      "phase": "breach",
+      "name": "Low road",
+      "winner": "ash",
+      "present": 6.233333333333321,
+      "assisted": true
+    }
+  ],
+  "measurements": [
+    {
+      "order": "rain-0 West ladder",
+      "task": "rain",
+      "start": 0,
+      "player": "raider",
+      "duration": 10,
+      "near": 0,
+      "fighting": 0,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false
+    },
+    {
+      "order": "wall-0 West ladder",
+      "task": "ladder",
+      "start": 10,
+      "player": "raider",
+      "duration": 37,
+      "near": 31.6,
+      "fighting": 27.5,
+      "defended": 33,
+      "enemy": 35,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "wall-1 Culvert watch",
+      "task": "ladder",
+      "start": 47,
+      "player": "vark",
+      "duration": 30.2,
+      "near": 22.8,
+      "fighting": 21,
+      "defended": 30.5,
+      "enemy": 16,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "wall-2 West spur",
+      "task": "ladder",
+      "start": 77.3,
+      "player": "vark",
+      "duration": 27.5,
+      "near": 24.2,
+      "fighting": 18.5,
+      "defended": 27.5,
+      "enemy": 18,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "wall-3 West ladder",
+      "task": "ladder",
+      "start": 104.7,
+      "player": "vark",
+      "duration": 29.5,
+      "near": 25.5,
+      "fighting": 10.5,
+      "defended": 29.5,
+      "enemy": 7,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "fuse-0 Spillway",
+      "task": "fuse",
+      "start": 134.2,
+      "player": "vark",
+      "duration": 27.8,
+      "near": 0,
+      "fighting": 7.5,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "breach-0 The breach",
+      "task": "post",
+      "start": 162,
+      "player": "vark",
+      "duration": 22.3,
+      "near": 22.2,
+      "fighting": 12,
+      "defended": 22,
+      "enemy": 13,
+      "acted": true,
+      "winner": "ash"
+    },
+    {
+      "order": "breach-1 Fallen arch",
+      "task": "colours",
+      "start": 184.3,
+      "player": "vark",
+      "duration": 6.8,
+      "near": 5.7,
+      "fighting": 5.5,
+      "defended": 7,
+      "enemy": 5,
+      "acted": true,
+      "winner": "ash"
+    },
+    {
+      "order": "breach-2 Stream court",
+      "task": "rescue",
+      "start": 191.1,
+      "player": "vark",
+      "duration": 25.2,
+      "near": 23.3,
+      "fighting": 24.5,
+      "defended": 23,
+      "enemy": 25,
+      "acted": true,
+      "winner": "ash"
+    },
+    {
+      "order": "breach-3 Low road",
+      "task": "post",
+      "start": 216.3,
+      "player": "vark",
+      "duration": 36.6,
+      "near": 8.9,
+      "fighting": 36.5,
+      "defended": 33.5,
+      "enemy": 36.5,
+      "acted": false,
+      "winner": "ash"
+    }
+  ],
+  "cpuSeconds": 13.49
+}

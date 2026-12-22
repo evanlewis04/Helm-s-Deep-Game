@@ -1,0 +1,42 @@
+import { Forge } from './mesh'
+import type { Look, Lod, Model } from './types'
+import { horseMesh } from './horse'
+import { personMesh } from './person'
+export { pose, sizes } from './motion'
+export { JOINTS } from './types'
+export type { Look, Pose, Model, Lod } from './types'
+
+export function buildModel(look:Look,lod:Lod):Model {
+  const g=new Forge(lod)
+  if(look==='horse')horseMesh(g)
+  else personMesh(g,look)
+  return g.done()
+}
+
+/** Read the active weapon's striking end after pose(). Coordinates precede
+ * actor yaw, world translation and instance scale. Keep a previous sample
+ * for a trail. The caller determines when the attack is active. */
+export function bladeTip(look:Look,variant:number,matrix:Float32Array,offset:number,
+                         out:{x:number,y:number,z:number}):boolean {
+  if(look==='horse'||look==='runner'||offset<0||offset+24*12>matrix.length)return false
+  const m=matrix,b=offset+21*12
+  const bow=m[b]*m[b]+m[b+4]*m[b+4]+m[b+8]*m[b+8]>.01
+  let i=offset+15*12,x=0,y=.968,z=0
+  if(bow){i=b;y=.804;z=-.11}
+  else if(look==='kesh'||look==='rusk')return false
+  else if(look==='serin'){x=.141;y=.968}
+  else if(look==='raider'){x=.124;y=.901}
+  else if(look==='pikeman')y=2.02
+  else if(look==='rider')y=2.38
+  else if(look==='climber'){x=.207;y=.768}
+  else if(look==='vark'){
+    if(Math.abs(variant)%3===1)i+=12
+    x=.236;y=.676
+  }else if(look==='tor'){x=.231;y=.828}
+  else if(look==='vela'){y=1.106}
+  if(!(m[i]*m[i]+m[i+4]*m[i+4]+m[i+8]*m[i+8]>.01))return false
+  out.x=m[i]*x+m[i+1]*y+m[i+2]*z+m[i+3]
+  out.y=m[i+4]*x+m[i+5]*y+m[i+6]*z+m[i+7]
+  out.z=m[i+8]*x+m[i+9]*y+m[i+10]*z+m[i+11]
+  return true
+}

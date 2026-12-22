@@ -1,0 +1,970 @@
+
+> rainward@3.0.0 test
+> tsx --test tests/*.test.ts tools/perf/*.test.ts
+
+TAP version 13
+# Subtest: impact instruments have a finite transient and decay without clip or loop clicks
+ok 1 - impact instruments have a finite transient and decay without clip or loop clicks
+  ---
+  duration_ms: 92.1374
+  type: 'test'
+  ...
+# Subtest: hoof contacts match the four support starts over a loop and separate at speed
+ok 2 - hoof contacts match the four support starts over a loop and separate at speed
+  ---
+  duration_ms: 1.4737
+  type: 'test'
+  ...
+# Subtest: the same 96-second orchestration plays through the watch, a break at impact and the cavalry
+ok 3 - the same 96-second orchestration plays through the watch, a break at impact and the cavalry
+  ---
+  duration_ms: 4.1242
+  type: 'test'
+  ...
+# Subtest: footsteps follow the bent road, gate timbers, breach and valley
+ok 4 - footsteps follow the bent road, gate timbers, breach and valley
+  ---
+  duration_ms: 1.3053
+  type: 'test'
+  ...
+# Subtest: the foley sheet leaves a guard between all one-shots
+ok 5 - the foley sheet leaves a guard between all one-shots
+  ---
+  duration_ms: 0.5554
+  type: 'test'
+  ...
+# Subtest: a close riposte, ordinary shield catch and long-range arrow carry distinct feedback
+ok 6 - a close riposte, ordinary shield catch and long-range arrow carry distinct feedback
+  ---
+  duration_ms: 113.2149
+  type: 'test'
+  ...
+# Subtest: the tip of a banner clears a leaping or mounted fighter even if its pole is off axis
+ok 7 - the tip of a banner clears a leaping or mounted fighter even if its pole is off axis
+  ---
+  duration_ms: 1.7126
+  type: 'test'
+  ...
+# Subtest: standing clear of the banner restores it gradually
+ok 8 - standing clear of the banner restores it gradually
+  ---
+  duration_ms: 1.177
+  type: 'test'
+  ...
+# Subtest: warden bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 9 - warden bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 159.681
+  type: 'test'
+  ...
+# Subtest: serin bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 10 - serin bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 16.0752
+  type: 'test'
+  ...
+# Subtest: kesh bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 11 - kesh bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 11.0707
+  type: 'test'
+  ...
+# Subtest: tor bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 12 - tor bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 14.572
+  type: 'test'
+  ...
+# Subtest: rider bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 13 - rider bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 8.7089
+  type: 'test'
+  ...
+# Subtest: raider bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 14 - raider bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 13.4048
+  type: 'test'
+  ...
+# Subtest: vark bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 15 - vark bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 16.0264
+  type: 'test'
+  ...
+# Subtest: runner bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 16 - runner bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 3.748
+  type: 'test'
+  ...
+# Subtest: rusk bow kills standard infantry with one body or head hit from 1.8 to 69 m
+ok 17 - rusk bow kills standard infantry with one body or head hit from 1.8 to 69 m
+  ---
+  duration_ms: 6.3738
+  type: 'test'
+  ...
+# Subtest: only a board covering the impact can turn a shot, on either side
+ok 18 - only a board covering the impact can turn a shot, on either side
+  ---
+  duration_ms: 51.1451
+  type: 'test'
+  ...
+# Subtest: a real target above an idle board or carrying a ladder is vulnerable
+ok 19 - a real target above an idle board or carrying a ladder is vulnerable
+  ---
+  duration_ms: 2.329
+  type: 'test'
+  ...
+# Subtest: a named captain, a named guard and a hero keep normal damage rules
+ok 20 - a named captain, a named guard and a hero keep normal damage rules
+  ---
+  duration_ms: 5.0535
+  type: 'test'
+  ...
+# Subtest: an AI bow keeps the separate damage scale against either player
+ok 21 - an AI bow keeps the separate damage scale against either player
+  ---
+  duration_ms: 3.5515
+  type: 'test'
+  ...
+# Subtest: draw commits at release, flight is visible, a late sidestep dodges it
+ok 22 - draw commits at release, flight is visible, a late sidestep dodges it
+  ---
+  duration_ms: 5.4457
+  type: 'test'
+  ...
+# Subtest: a nearer body or shield intercepts a shot before its intended target
+ok 23 - a nearer body or shield intercepts a shot before its intended target
+  ---
+  duration_ms: 3.7552
+  type: 'test'
+  ...
+# Subtest: a high arc clears the same guard and hits the exposed head
+ok 24 - a high arc clears the same guard and hits the exposed head
+  ---
+  duration_ms: 5.7542
+  type: 'test'
+  ...
+# Subtest: a free shot to one side misses, a solid wall stops even a locked shot
+ok 25 - a free shot to one side misses, a solid wall stops even a locked shot
+  ---
+  duration_ms: 1.9484
+  type: 'test'
+  ...
+# Subtest: the parapet supports a downward body shot and the valley an upward one
+ok 26 - the parapet supports a downward body shot and the valley an upward one
+  ---
+  duration_ms: 3.3581
+  type: 'test'
+  ...
+# Subtest: a steady reticle above the shield selects the exposed head
+ok 27 - a steady reticle above the shield selects the exposed head
+  ---
+  duration_ms: 2.3542
+  type: 'test'
+  ...
+# Subtest: both shoulders of the causeway lead around to its foot from below
+ok 28 - both shoulders of the causeway lead around to its foot from below
+  ---
+  duration_ms: 301.4528
+  type: 'test'
+  ...
+# Subtest: after the wall falls AI companies can reach the keep even with all five ladders up
+ok 29 - after the wall falls AI companies can reach the keep even with all five ladders up
+  ---
+  duration_ms: 57.1881
+  type: 'test'
+  ...
+# Subtest: ward direct deployments keep the same commands and contacts after path preparation
+ok 30 - ward direct deployments keep the same commands and contacts after path preparation
+  ---
+  duration_ms: 2669.6262
+  type: 'test'
+  ...
+# Subtest: ash direct deployments keep the same commands and contacts after path preparation
+ok 31 - ash direct deployments keep the same commands and contacts after path preparation
+  ---
+  duration_ms: 822.4508
+  type: 'test'
+  ...
+# Subtest: danger includes the back corners of the falling span even outside the radius
+ok 32 - danger includes the back corners of the falling span even outside the radius
+  ---
+  duration_ms: 1.6253
+  type: 'test'
+  ...
+# Subtest: courier, breach, decisions and bodies are identical with and without the countdown cache
+ok 33 - courier, breach, decisions and bodies are identical with and without the countdown cache
+  ---
+  duration_ms: 2738.9106
+  type: 'test'
+  ...
+# Subtest: regroup clears the whole explosive radius from both sides and still faces the wall
+ok 34 - regroup clears the whole explosive radius from both sides and still faces the wall
+  ---
+  duration_ms: 39.806
+  type: 'test'
+  ...
+# Subtest: gate state invalidates a preview, ladder changes cannot leak between battles
+ok 35 - gate state invalidates a preview, ladder changes cannot leak between battles
+  ---
+  duration_ms: 2.1303
+  type: 'test'
+  ...
+# Subtest: phase lows use the slowest ceil(1 percent), including frames over 400 ms
+ok 36 - phase lows use the slowest ceil(1 percent), including frames over 400 ms
+  ---
+  duration_ms: 7.7638
+  type: 'test'
+  ...
+# Subtest: joining the escort faces down the road in guard range without steering the player
+ok 37 - joining the escort faces down the road in guard range without steering the player
+  ---
+  duration_ms: 932.0963
+  type: 'test'
+  ...
+# Subtest: a fuse already burning sends the assault clear of the spillway
+ok 38 - a fuse already burning sends the assault clear of the spillway
+  ---
+  duration_ms: 47.0885
+  type: 'test'
+  ...
+# Subtest: standing between the lantern and an attacker absorbs one swing at the guard rate
+ok 39 - standing between the lantern and an attacker absorbs one swing at the guard rate
+  ---
+  duration_ms: 14.1478
+  type: 'test'
+  ...
+# Subtest: a timed guard stuns the interceptor and does not wound the courier
+ok 40 - a timed guard stuns the interceptor and does not wound the courier
+  ---
+  duration_ms: 11.3858
+  type: 'test'
+  ...
+# Subtest: the courier is vulnerable to rear strikes, broken formation and an absent guard
+ok 41 - the courier is vulnerable to rear strikes, broken formation and an absent guard
+  ---
+  duration_ms: 93.5908
+  type: 'test'
+  ...
+# Subtest: the warning lasts from the bow draw until the arrow actually hits the shield
+ok 42 - the warning lasts from the bow draw until the arrow actually hits the shield
+  ---
+  duration_ms: 11.2623
+  type: 'test'
+  ...
+# Subtest: a lantern cannot be protected from another level or after delivery
+ok 43 - a lantern cannot be protected from another level or after delivery
+  ---
+  duration_ms: 31.1653
+  type: 'test'
+  ...
+# Subtest: the Ash route has two exposed flanks and the view from the wall keeps its original patrol
+ok 44 - the Ash route has two exposed flanks and the view from the wall keeps its original patrol
+  ---
+  duration_ms: 64.863
+  type: 'test'
+  ...
+# Subtest: the gate is solid to melee and arrows, the lit side door admits both sides before the horn
+ok 45 - the gate is solid to melee and arrows, the lit side door admits both sides before the horn
+  ---
+  duration_ms: 90.9168
+  type: 'test'
+  ...
+# Subtest: side walls of both stairs stop feet, camera and close strikes while the steps remain traversable
+ok 46 - side walls of both stairs stop feet, camera and close strikes while the steps remain traversable
+  ---
+  duration_ms: 16.9759
+  type: 'test'
+  ...
+# Subtest: guard feedback uses direction at impact and grouped damage never leaks into the next tick
+ok 47 - guard feedback uses direction at impact and grouped damage never leaks into the next tick
+  ---
+  duration_ms: 3.4141
+  type: 'test'
+  ...
+# Subtest: crossing the western ford cannot trap a rider on horseback or grant endless protection
+ok 48 - crossing the western ford cannot trap a rider on horseback or grant endless protection
+  ---
+  duration_ms: 73.301
+  type: 'test'
+  ...
+# Subtest: the gate and steps never let a single high-speed push pass through masonry
+ok 49 - the gate and steps never let a single high-speed push pass through masonry
+  ---
+  duration_ms: 0.5655
+  type: 'test'
+  ...
+# Subtest: the entire relief ground beyond the last kerb is contiguous and rideable
+ok 50 - the entire relief ground beyond the last kerb is contiguous and rideable
+  ---
+  duration_ms: 115.9387
+  type: 'test'
+  ...
+# Subtest: both pairs stay under the rails until the rear hands pass overhead
+ok 51 - both pairs stay under the rails until the rear hands pass overhead
+  ---
+  duration_ms: 763.9179
+  type: 'test'
+  ...
+# Subtest: a committed swing cannot also push a ladder, one held action repels it exactly once
+ok 52 - a committed swing cannot also push a ladder, one held action repels it exactly once
+  ---
+  duration_ms: 21.8668
+  type: 'test'
+  ...
+# Subtest: lifting faces the rising rung and releases immediately when the player lets go
+ok 53 - lifting faces the rising rung and releases immediately when the player lets go
+  ---
+  duration_ms: 9.4638
+  type: 'test'
+  ...
+# Subtest: the front grip stays on the line from the rear hand to the rung across selectable rigs
+ok 54 - the front grip stays on the line from the rear hand to the rung across selectable rigs
+  ---
+  duration_ms: 50.8957
+  type: 'test'
+  ...
+# Subtest: a shut gate leads both armies through the side arch, an open gate clears the detour
+ok 55 - a shut gate leads both armies through the side arch, an open gate clears the detour
+  ---
+  duration_ms: 80.0978
+  type: 'test'
+  ...
+# Subtest: ladder guidance ends at the foot of a real hook and expires on a repel
+ok 56 - ladder guidance ends at the foot of a real hook and expires on a repel
+  ---
+  duration_ms: 108.1178
+  type: 'test'
+  ...
+# Subtest: the broken wall invalidates the long approach, stair and upper ramp lead to the keep
+ok 57 - the broken wall invalidates the long approach, stair and upper ramp lead to the keep
+  ---
+  duration_ms: 5.2418
+  type: 'test'
+  ...
+# Subtest: the first order points at the foot, landing or return stair according to the actual approach
+ok 58 - the first order points at the foot, landing or return stair according to the actual approach
+  ---
+  duration_ms: 61.6042
+  type: 'test'
+  ...
+# Subtest: the relief ridge keeps every axial and diagonal edge inside the nav step limit
+ok 59 - the relief ridge keeps every axial and diagonal edge inside the nav step limit
+  ---
+  duration_ms: 11.7797
+  type: 'test'
+  ...
+# Subtest: the survey, player chart, ladders and two slopes agree on handedness
+ok 60 - the survey, player chart, ladders and two slopes agree on handedness
+  ---
+  duration_ms: 125.573
+  type: 'test'
+  ...
+# Subtest: continuous descent and ascent pass the ram, bend and foot in five files
+ok 61 - continuous descent and ascent pass the ram, bend and foot in five files
+  ---
+  duration_ms: 89.4528
+  type: 'test'
+  ...
+# Subtest: a closed gate diverts to the postern, breaking the wall opens a separate low route
+ok 62 - a closed gate diverts to the postern, breaking the wall opens a separate low route
+  ---
+  duration_ms: 46.1964
+  type: 'test'
+  ...
+# Subtest: the four west carriers clear the outside coping for their entire approach
+ok 63 - the four west carriers clear the outside coping for their entire approach
+  ---
+  duration_ms: 1239.5588
+  type: 'test'
+  ...
+# Subtest: a soldier approaching the middle of a parapet cannot slide off a raised rail
+ok 64 - a soldier approaching the middle of a parapet cannot slide off a raised rail
+  ---
+  duration_ms: 1.0806
+  type: 'test'
+  ...
+# Subtest: cloud and raindrop channels repeat deterministically with both damp and dry areas
+ok 65 - cloud and raindrop channels repeat deterministically with both damp and dry areas
+  ---
+  duration_ms: 326.1745
+  type: 'test'
+  ...
+# Subtest: light field opens the spillway and removes its broken brazier while preserving other lamps
+ok 66 - light field opens the spillway and removes its broken brazier while preserving other lamps
+  ---
+  duration_ms: 169.8859
+  type: 'test'
+  ...
+# Subtest: packed shadow depth stays within 1.13 mm and handles both clip intervals
+ok 67 - packed shadow depth stays within 1.13 mm and handles both clip intervals
+  ---
+  duration_ms: 5.2472
+  type: 'test'
+  ...
+# Subtest: moving the camera and sun keeps all three shadow maps on the texel grid
+ok 68 - moving the camera and sun keeps all three shadow maps on the texel grid
+  ---
+  duration_ms: 15.8833
+  type: 'test'
+  ...
+# Subtest: small interpolation errors leave cloak dye and threat cues unchanged
+ok 69 - small interpolation errors leave cloak dye and threat cues unchanged
+  ---
+  duration_ms: 0.6667
+  type: 'test'
+  ...
+# Subtest: capsules follow grounded fighters and lamps fade on ties, breakage and courier movement
+ok 70 - capsules follow grounded fighters and lamps fade on ties, breakage and courier movement
+  ---
+  duration_ms: 2.1419
+  type: 'test'
+  ...
+# Subtest: a late landscape program holds the loading veil even with textures and characters ready
+ok 71 - a late landscape program holds the loading veil even with textures and characters ready
+  ---
+  duration_ms: 0.667
+  type: 'test'
+  ...
+# Subtest: landscape materials keep the entire pixel quad through the last normal derivative
+ok 72 - landscape materials keep the entire pixel quad through the last normal derivative
+  ---
+  duration_ms: 0.4347
+  type: 'test'
+  ...
+# 42 shader stages compiled to SPIR-V and translated to WGSL with the bundled toolchain.
+# Subtest: Babylon preprocesses the GLSL and the offline toolchain converts all 42 stages to WGSL
+ok 73 - Babylon preprocesses the GLSL and the offline toolchain converts all 42 stages to WGSL
+  ---
+  duration_ms: 3548.5714
+  type: 'test'
+  ...
+# Subtest: a decision starts an AI swing, the windup survives locomotion, and contact deals damage
+ok 74 - a decision starts an AI swing, the windup survives locomotion, and contact deals damage
+  ---
+  duration_ms: 147.1354
+  type: 'test'
+  ...
+# Subtest: a last-second block parries and interrupts, a held guard mitigates, the rear stays open
+ok 75 - a last-second block parries and interrupts, a held guard mitigates, the rear stays open
+  ---
+  duration_ms: 13.3999
+  type: 'test'
+  ...
+# Subtest: defeating an isolated opponent pays no renown, advancing a field objective does
+ok 76 - defeating an isolated opponent pays no renown, advancing a field objective does
+  ---
+  duration_ms: 35.9994
+  type: 'test'
+  ...
+# Subtest: falling clears the hit flash and the hero returns to infantry
+ok 77 - falling clears the hit flash and the hero returns to infantry
+  ---
+  duration_ms: 34.2239
+  type: 'test'
+  ...
+# Subtest: hero eligibility, side and late support are gated independently from debug spawns
+ok 78 - hero eligibility, side and late support are gated independently from debug spawns
+  ---
+  duration_ms: 7.8178
+  type: 'test'
+  ...
+# Subtest: assault ladders add distinct directed paths and remove paths immediately on collapse
+ok 79 - assault ladders add distinct directed paths and remove paths immediately on collapse
+  ---
+  duration_ms: 130.2849
+  type: 'test'
+  ...
+# Subtest: hold to raise, climb and land once even if E is held past the top
+ok 80 - hold to raise, climb and land once even if E is held past the top
+  ---
+  duration_ms: 74.4435
+  type: 'test'
+  ...
+# Subtest: repelling a ladder keeps the defender on the wall and deposits climbers outside
+ok 81 - repelling a ladder keeps the defender on the wall and deposits climbers outside
+  ---
+  duration_ms: 14.7703
+  type: 'test'
+  ...
+# Subtest: intact stone blocks the spillway, a blast opens the same line, flanks stay solid
+ok 82 - intact stone blocks the spillway, a blast opens the same line, flanks stay solid
+  ---
+  duration_ms: 10.8707
+  type: 'test'
+  ...
+# Subtest: the courier can be stopped in either rule set, only What If saves the wall
+ok 83 - the courier can be stopped in either rule set, only What If saves the wall
+  ---
+  duration_ms: 345.9811
+  type: 'test'
+  ...
+# Subtest: courier reaches the spillway and the escort gains credit
+ok 84 - courier reaches the spillway and the escort gains credit
+  ---
+  duration_ms: 77.4607
+  type: 'test'
+  ...
+# Subtest: Kesh vault chains three heads and lands on a walkable surface, then enforces cooldown
+ok 85 - Kesh vault chains three heads and lands on a walkable surface, then enforces cooldown
+  ---
+  duration_ms: 2.6819
+  type: 'test'
+  ...
+# Subtest: F on stairs starts a shooting slide even while a regroup is offered
+ok 86 - F on stairs starts a shooting slide even while a regroup is offered
+  ---
+  duration_ms: 16.2117
+  type: 'test'
+  ...
+# Subtest: Tor trades windup for stagger, distance reduces impact, a hero cannot erase an entire rank
+ok 87 - Tor trades windup for stagger, distance reduces impact, a hero cannot erase an entire rank
+  ---
+  duration_ms: 2.5973
+  type: 'test'
+  ...
+# Subtest: rally and first light support allies, Vark actually moves through a line
+ok 88 - rally and first light support allies, Vark actually moves through a line
+  ---
+  duration_ms: 4.9881
+  type: 'test'
+  ...
+# Subtest: the horn raises the grating once and allows infantry to mount, dismount, or stay on foot
+ok 89 - the horn raises the grating once and allows infantry to mount, dismount, or stay on foot
+  ---
+  duration_ms: 51.7277
+  type: 'test'
+  ...
+# Subtest: the fallen standard can be recovered or captured and is dropped after death
+ok 90 - the fallen standard can be recovered or captured and is dropped after death
+  ---
+  duration_ms: 19.5982
+  type: 'test'
+  ...
+# Subtest: fresh seeded battles agree after steering, with no progression carried between them
+ok 91 - fresh seeded battles agree after steering, with no progression carried between them
+  ---
+  duration_ms: 691.7093
+  type: 'test'
+  ...
+# Subtest: reserve posts fit on the high court without blocking the path back to the horn
+ok 92 - reserve posts fit on the high court without blocking the path back to the horn
+  ---
+  duration_ms: 152.8651
+  type: 'test'
+  ...
+# Subtest: the counterattack does not resurrect its captains in reach of an enemy at the arch
+ok 93 - the counterattack does not resurrect its captains in reach of an enemy at the arch
+  ---
+  duration_ms: 15.5555
+  type: 'test'
+  ...
+# Subtest: a living captain in view must not blink out when the counterattack starts
+ok 94 - a living captain in view must not blink out when the counterattack starts
+  ---
+  duration_ms: 3.4745
+  type: 'test'
+  ...
+# Subtest: neither a wave on the causeway nor a mounted column can appear on a camping opponent
+ok 95 - neither a wave on the causeway nor a mounted column can appear on a camping opponent
+  ---
+  duration_ms: 1122.0943
+  type: 'test'
+  ...
+# Subtest: the relief column clears a player on the ridge and keeps its riders and both captains
+ok 96 - the relief column clears a player on the ridge and keeps its riders and both captains
+  ---
+  duration_ms: 9.4441
+  type: 'test'
+  ...
+# Subtest: each playable captain has one identity across selection and return to the infantry
+ok 97 - each playable captain has one identity across selection and return to the infantry
+  ---
+  duration_ms: 265.3875
+  type: 'test'
+  ...
+# Subtest: the mounted captain is reserved for dawn with direct test deployments available earlier
+ok 98 - the mounted captain is reserved for dawn with direct test deployments available earlier
+  ---
+  duration_ms: 10.1433
+  type: 'test'
+  ...
+# Subtest: F at the stairs rejoins unless a slide can actually start
+ok 99 - F at the stairs rejoins unless a slide can actually start
+  ---
+  duration_ms: 37.7086
+  type: 'test'
+  ...
+# Subtest: a light burst splashes nearby foes on the wall and leaves those below unharmed
+ok 100 - a light burst splashes nearby foes on the wall and leaves those below unharmed
+  ---
+  duration_ms: 3.1445
+  type: 'test'
+  ...
+# Subtest: an unattended start cannot earn a hero and passive objective credit expires after active play
+ok 101 - an unattended start cannot earn a hero and passive objective credit expires after active play
+  ---
+  duration_ms: 187.6639
+  type: 'test'
+  ...
+# Subtest: a ladder travels with living troops and cannot raise itself on an empty field
+ok 102 - a ladder travels with living troops and cannot raise itself on an empty field
+  ---
+  duration_ms: 564.8487
+  type: 'test'
+  ...
+# Subtest: ordinary interaction steps onto the ladder, clears the prompt, and rewards each ascent only once per raise
+ok 103 - ordinary interaction steps onto the ladder, clears the prompt, and rewards each ascent only once per raise
+  ---
+  duration_ms: 112.5704
+  type: 'test'
+  ...
+# Subtest: an incoming swing becomes legible at the crest while the last hand is on the ladder
+ok 104 - an incoming swing becomes legible at the crest while the last hand is on the ladder
+  ---
+  duration_ms: 34.4832
+  type: 'test'
+  ...
+# Subtest: between overlapping hooks, E pushes the nearest raised ladder
+ok 105 - between overlapping hooks, E pushes the nearest raised ladder
+  ---
+  duration_ms: 6.7873
+  type: 'test'
+  ...
+# Subtest: holding E to descend reserves a turn until the ascending column clears
+ok 106 - holding E to descend reserves a turn until the ascending column clears
+  ---
+  duration_ms: 53.7402
+  type: 'test'
+  ...
+# Subtest: the west hook keeps feeding the wall when a packed column blocks the first queued climber
+ok 107 - the west hook keeps feeding the wall when a packed column blocks the first queued climber
+  ---
+  duration_ms: 364.3831
+  type: 'test'
+  ...
+# Subtest: a perfectly parried attack cannot continue through a nearby bystander
+ok 108 - a perfectly parried attack cannot continue through a nearby bystander
+  ---
+  duration_ms: 179.5158
+  type: 'test'
+  ...
+# Subtest: if the primary target actually evades, the exposed neighbour receives a cue and can be hit
+ok 109 - if the primary target actually evades, the exposed neighbour receives a cue and can be hit
+  ---
+  duration_ms: 3.4382
+  type: 'test'
+  ...
+# Subtest: guard every banner departure with and without a soldier to promote in place
+ok 110 - guard every banner departure with and without a soldier to promote in place
+  ---
+  duration_ms: 313.8782
+  type: 'test'
+  ...
+# Subtest: reinforcements disperse even when the opposing player stands on the fallback point
+ok 111 - reinforcements disperse even when the opposing player stands on the fallback point
+  ---
+  duration_ms: 134.0261
+  type: 'test'
+  ...
+# Subtest: the descending grate frees both companies on their nearer side and leaves the player in control
+ok 112 - the descending grate frees both companies on their nearer side and leaves the player in control
+  ---
+  duration_ms: 170.9309
+  type: 'test'
+  ...
+# Subtest: blast survivors step off both newly blocked shoulders or drop through the opening
+ok 113 - blast survivors step off both newly blocked shoulders or drop through the opening
+  ---
+  duration_ms: 7.5471
+  type: 'test'
+  ...
+# Subtest: a flight already in progress checks the new landing when terrain changes
+ok 114 - a flight already in progress checks the new landing when terrain changes
+  ---
+  duration_ms: 5.2355
+  type: 'test'
+  ...
+# Subtest: a slide needs a downhill command and never fires on its own
+ok 115 - a slide needs a downhill command and never fires on its own
+  ---
+  duration_ms: 171.42
+  type: 'test'
+  ...
+# Subtest: the vault ignores a nearer flank and follows the aimed line
+ok 116 - the vault ignores a nearer flank and follows the aimed line
+  ---
+  duration_ms: 42.8621
+  type: 'test'
+  ...
+# Subtest: a vault visits each planned enemy once even in a close formation
+ok 117 - a vault visits each planned enemy once even in a close formation
+  ---
+  duration_ms: 25.2182
+  type: 'test'
+  ...
+# Subtest: a vault along the parapet never strikes a nearer enemy below the wall
+ok 118 - a vault along the parapet never strikes a nearer enemy below the wall
+  ---
+  duration_ms: 14.6158
+  type: 'test'
+  ...
+# Subtest: a moving vault target can escape without transferring the blow to a bystander
+ok 119 - a moving vault target can escape without transferring the blow to a bystander
+  ---
+  duration_ms: 7.2851
+  type: 'test'
+  ...
+# Subtest: a perfect deflection locks attacks, power and evade until the player recovers
+ok 120 - a perfect deflection locks attacks, power and evade until the player recovers
+  ---
+  duration_ms: 70.9858
+  type: 'test'
+  ...
+# Subtest: the R hint names the actual melee kit on every switchable fighter
+ok 121 - the R hint names the actual melee kit on every switchable fighter
+  ---
+  duration_ms: 1.9773
+  type: 'test'
+  ...
+# Subtest: the developer firebrand can draw a visible bow and put the lantern away
+ok 122 - the developer firebrand can draw a visible bow and put the lantern away
+  ---
+  duration_ms: 124.0234
+  type: 'test'
+  ...
+# Subtest: near combatants, stairs in reach, heroes, and attacking the player keep full frequency
+ok 123 - near combatants, stairs in reach, heroes, and attacking the player keep full frequency
+  ---
+  duration_ms: 0.8559
+  type: 'test'
+  ...
+# Subtest: distant poses allow row compaction while keeping impact, model and respawn changes immediate
+ok 124 - distant poses allow row compaction while keeping impact, model and respawn changes immediate
+  ---
+  duration_ms: 5.0336
+  type: 'test'
+  ...
+# Subtest: the horse and rider always share a phase and mounting invalidates the previous pose
+ok 125 - the horse and rider always share a phase and mounting invalidates the previous pose
+  ---
+  duration_ms: 2.0723
+  type: 'test'
+  ...
+# Subtest: the Orc earns a bow after his infantry life and Quickdraw never fires for him
+ok 126 - the Orc earns a bow after his infantry life and Quickdraw never fires for him
+  ---
+  duration_ms: 121.122
+  type: 'test'
+  ...
+# Subtest: the arrow begins at the drawing hand, with yaw and the rig scale applied exactly once
+ok 127 - the arrow begins at the drawing hand, with yaw and the rig scale applied exactly once
+  ---
+  duration_ms: 31.5224
+  type: 'test'
+  ...
+# Subtest: a stopped firebrand sends both armies to the west watch only when the wall survives
+ok 128 - a stopped firebrand sends both armies to the west watch only when the wall survives
+  ---
+  duration_ms: 1309.6377
+  type: 'test'
+  ...
+# Subtest: the final HUD tick never uses a fighter as its objective marker
+ok 129 - the final HUD tick never uses a fighter as its objective marker
+  ---
+  duration_ms: 15.322
+  type: 'test'
+  ...
+# Subtest: a horse builds speed, cannot reverse on the spot and can brake
+ok 130 - a horse builds speed, cannot reverse on the spot and can brake
+  ---
+  duration_ms: 124.0495
+  type: 'test'
+  ...
+# Subtest: a galloping charge passes through the file once per target and can be cancelled
+ok 131 - a galloping charge passes through the file once per target and can be cancelled
+  ---
+  duration_ms: 24.3371
+  type: 'test'
+  ...
+# Subtest: a front-facing braced pike stops a lance, while an exposed flank does not
+ok 132 - a front-facing braced pike stops a lance, while an exposed flank does not
+  ---
+  duration_ms: 5.2015
+  type: 'test'
+  ...
+# Subtest: a closed portal denies charging without spending the cooldown
+ok 133 - a closed portal denies charging without spending the cooldown
+  ---
+  duration_ms: 7.4562
+  type: 'test'
+  ...
+# Subtest: a direct Chronicle dawn deployment on the attacking side has no invented quota
+ok 134 - a direct Chronicle dawn deployment on the attacking side has no invented quota
+  ---
+  duration_ms: 3.7654
+  type: 'test'
+  ...
+# Subtest: a cache buff alone cannot activate blood rush, or extend it after five seconds
+ok 135 - a cache buff alone cannot activate blood rush, or extend it after five seconds
+  ---
+  duration_ms: 87.8518
+  type: 'test'
+  ...
+# Subtest: blood rush spends its allowance only on wounds and actual missing health
+ok 136 - blood rush spends its allowance only on wounds and actual missing health
+  ---
+  duration_ms: 4.5058
+  type: 'test'
+  ...
+# Subtest: redeployment removes pending blood rush credit and life steal
+ok 137 - redeployment removes pending blood rush credit and life steal
+  ---
+  duration_ms: 3.358
+  type: 'test'
+  ...
+# Subtest: Chronicle counts pre-dawn Ash orders with personal participation and ends at the guard victory
+ok 138 - Chronicle counts pre-dawn Ash orders with personal participation and ends at the guard victory
+  ---
+  duration_ms: 94.5843
+  type: 'test'
+  ...
+# Subtest: the number of available attack orders determines the raid goal, with no quota in other modes
+ok 139 - the number of available attack orders determines the raid goal, with no quota in other modes
+  ---
+  duration_ms: 9.5705
+  type: 'test'
+  ...
+# Subtest: What If counts the last charge twice, resolves a tie in favour of the holder, and shows defeat on either side
+ok 140 - What If counts the last charge twice, resolves a tie in favour of the holder, and shows defeat on either side
+  ---
+  duration_ms: 9.3489
+  type: 'test'
+  ...
+# Subtest: a draw and released arrow share one direction and a rising countdown until the sidestep
+ok 141 - a draw and released arrow share one direction and a rising countdown until the sidestep
+  ---
+  duration_ms: 95.9824
+  type: 'test'
+  ...
+# Subtest: an ally keeps a neighboring swing busy until they leave the attack arc
+ok 142 - an ally keeps a neighboring swing busy until they leave the attack arc
+  ---
+  duration_ms: 4.3647
+  type: 'test'
+  ...
+# Subtest: the first strike leads the nearest one and the display merges one arc across the heading seam
+ok 143 - the first strike leads the nearest one and the display merges one arc across the heading seam
+  ---
+  duration_ms: 3.8829
+  type: 'test'
+  ...
+# Subtest: a cut that must end during a dodge or spawn protection cannot crowd out a real threat
+ok 144 - a cut that must end during a dodge or spawn protection cannot crowd out a real threat
+  ---
+  duration_ms: 4.1412
+  type: 'test'
+  ...
+# Subtest: a sealed gate blocks false bow alerts and a fallen player gets a clear screen
+ok 145 - a sealed gate blocks false bow alerts and a fallen player gets a clear screen
+  ---
+  duration_ms: 2.7886
+  type: 'test'
+  ...
+# Subtest: the marshal gets one short, committed counter after a timely parry
+ok 146 - the marshal gets one short, committed counter after a timely parry
+  ---
+  duration_ms: 92.4066
+  type: 'test'
+  ...
+# Subtest: a held guard, a slow follow-up and a shield soldier never get a counter strike
+ok 147 - a held guard, a slow follow-up and a shield soldier never get a counter strike
+  ---
+  duration_ms: 25.674
+  type: 'test'
+  ...
+# Subtest: Durn gives up reach for a committed hammer blow that staggers survivors
+ok 148 - Durn gives up reach for a committed hammer blow that staggers survivors
+  ---
+  duration_ms: 3.5494
+  type: 'test'
+  ...
+# Subtest: an orc pike reaches the second rank in a narrow lane, with more warning than a hook
+ok 149 - an orc pike reaches the second rank in a narrow lane, with more warning than a hook
+  ---
+  duration_ms: 6.599
+  type: 'test'
+  ...
+# Subtest: the shield hooks two front fighters, the climber takes one and the pike breaks a narrow file
+ok 150 - the shield hooks two front fighters, the climber takes one and the pike breaks a narrow file
+  ---
+  duration_ms: 9.7033
+  type: 'test'
+  ...
+# Subtest: a left shoulder reticle keeps its target in a narrow stairwell
+ok 151 - a left shoulder reticle keeps its target in a narrow stairwell
+  ---
+  duration_ms: 2.3802
+  type: 'test'
+  ...
+# Subtest: precision rewards a steady head shot but still checks for a sidestep before impact
+ok 152 - precision rewards a steady head shot but still checks for a sidestep before impact
+  ---
+  duration_ms: 12.5056
+  type: 'test'
+  ...
+# Subtest: once the parapet is taken, the order teaches defence and reverse travel stays optional
+ok 153 - once the parapet is taken, the order teaches defence and reverse travel stays optional
+  ---
+  duration_ms: 5.0724
+  type: 'test'
+  ...
+# { queries: 87012, steps: 6229915, early: 77825, ladder: 7452 }
+# Subtest: flow costs, tie breaks and every returned step agree with exhaustive search
+ok 154 - flow costs, tie breaks and every returned step agree with exhaustive search
+  ---
+  duration_ms: 1237.7756
+  type: 'test'
+  ...
+# Subtest: interleaved route requests survive removal, gate, breach and eviction
+ok 155 - interleaved route requests survive removal, gate, breach and eviction
+  ---
+  duration_ms: 762.9115
+  type: 'test'
+  ...
+# Subtest: interval attribution, independent counts and reused input objects
+ok 156 - interval attribution, independent counts and reused input objects
+  ---
+  duration_ms: 9.5442
+  type: 'test'
+  ...
+# Subtest: explicit pauses are separated, unpaused hitches are retained
+ok 157 - explicit pauses are separated, unpaused hitches are retained
+  ---
+  duration_ms: 4.5399
+  type: 'test'
+  ...
+# Subtest: restart clears interval history and keeps load markers
+ok 158 - restart clears interval history and keeps load markers
+  ---
+  duration_ms: 2.4499
+  type: 'test'
+  ...
+# Subtest: synthetic 30-minute timeline accounts for all windows without a sliding cutoff
+ok 159 - synthetic 30-minute timeline accounts for all windows without a sliding cutoff
+  ---
+  duration_ms: 154.4257
+  type: 'test'
+  ...
+1..159
+# tests 159
+# suites 0
+# pass 159
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8389.3394

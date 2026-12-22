@@ -1,0 +1,557 @@
+import {army,at,cap,dist,hero,kits,mix,phases,soldier,sq,STEP,type Fighter,type Match,type Objective,type Outcome,type Phase,type Pt,type Role,type Side} from './core'
+import {FORD,FUSE,GATE,KEEP,LADDERS,SIDE_ARCH} from './field'
+import type {Battle} from './battle'
+
+type Task='ladder'|'gate'|'post'|'rescue'|'cache'|'ride'|'horn'|'rally'|'colours'|'counter'|'escort'|'convoy'
+export interface Order extends Pt {task:Task;ward:string;ash:string;place:string;seconds:number;lane:number;route?:{to:Pt;side:Side}}
+export interface RecordEntry {phase:Phase; time:number; name:string; winner:Side; present:number; assisted:boolean}
+export const titles:Record<Phase,string>={
+ rain:'A hush of steel',wall:'The high wall',fuse:'The lantern run',breach:'The floodgate',
+ retreat:'The long withdrawal',sortie:'Open the gates',dawn:'First light'
+}
+export const zones=['West spur','Bell stair','Split tower','East watch']
+export const phaseOrder=(length:Match['length'])=>length==='slice'?phases.slice(0,4):[...phases]
+
+function orders(phase:Phase,m:Match,intact:boolean):Order[]{
+ const full=m.length==='full',slice=m.length==='slice'
+ const o:Order[]=[]
+ const secs=full?32.5:slice?30:26.5
+ const add=(task:Task,pt:Pt,place:string,ward:string,ash:string,seconds=secs,lane=-1)=>o.push({...pt,task,ward,ash,place,seconds,lane})
+ const moving=(team:Side,from:Pt,to:Pt,place:string,ward:string,ash:string,seconds=34)=>{
+   add('convoy',from,place,ward,ash,seconds)
+   o[o.length-1].route={to,side:team}
+ }
+ const lad=(lane:number)=>add('ladder',at(LADDERS[lane],1),zones[lane],'Throw back the ladder','Take the parapet',secs,lane)
+ const gate=()=>add('gate',GATE,'Gatehouse','Silence the ram','Drive the ram')
+ const cache=(p:Pt,s:string)=>add('cache',p,s,'Douse the pitch','Light the pitch',secs*.8)
+ const aide=(p:Pt,s:string)=>add('rescue',p,s,'Recover the wounded','Cut off the guard',secs*.85)
+ const fort=(p:Pt,s:string)=>add('post',p,s,'Hold the standard','Overrun the standard')
+ const regroup=(p:Pt,s:string)=>add('rally',p,s,'Rally the company','Raise the tusk banner',secs*.75)
+ if(phase==='wall'){
+   lad(1);lad(2)
+   if(full){
+     lad(3)
+     moving('ash',at(27,34.5),at(27,4.84),'Chain piers','Stop the ram crew','Escort the ram crew')
+     gate();cache(at(12,-2),'East watch');fort(at(-3,-2),'Split tower')
+     moving('ward',at(11,-2.7),at(-27,-2.7),'Bell stair','Escort the relief bowmen','Break the relief column',37)
+     aide(at(-27,-2),'Bell stair');lad(0);fort(at(-37,-2),'West stair');lad(1)
+     lad(2);regroup(at(11,-2),'East watch');gate();fort(at(13,-1),'East postern');lad(2)
+   }else lad(0)
+   lad(1)
+ }
+ if(phase==='fuse'&&full){
+   cache(at(-20,-1),'The spillway')
+   moving('ward',at(-37,-2),at(-4,-2),'Split tower','Bring arrows east','Cut the supply line')
+   lad(2);fort(at(-1,-2),'Archers’ stand');cache(at(-21,0),'Cinder store')
+ }
+ if(phase==='breach'){
+   if(intact){
+     lad(2);lad(3);gate()
+     if(full)for(let i=0;i<3;i++){
+       fort(at(13,-2),'East postern')
+       if(i!==1)moving('ash',at(27,35),at(27,4.7),'Chain piers','Turn back the vanguard','Lead the vanguard')
+       gate();lad(3);lad(2)
+     }
+     fort(at(13,-1),'East postern')
+   }else{
+     fort(at(-13,0),'The breach')
+     if(m.mode==='chronicle')add('colours',at(-13,-6.9),'Fallen arch','Recover Ione’s colours','Steal the colours',full?35:25)
+     else fort(at(-13,-8),'Spillway')
+     if(full){
+       moving('ash',at(-13,16),at(-13,-17),'Rain court','Stop the spear column','Escort the spear column')
+       cache(at(-18,-13),'Sluice house');fort(at(-13,0),'The breach');aide(at(-7,-9),'Fallen arch')
+       fort(at(2,-12),'Cistern');fort(at(9,-22),'East stair');regroup(at(-7,-20),'Rain court')
+       fort(at(-13,-8),'Spillway');cache(at(-13,1),'The breach');fort(at(-22,-11),'West vault')
+       aide(at(-30,-16),'Bell store')
+       moving('ward',at(-32,-18),at(0,-28),'Refuge road','Guard the stretcher party','Hunt the guard escort')
+       fort(at(-19,-21),'West court');fort(at(-13,-12),'Rain court')
+     }
+     aide(at(-8,-15),'Rain court');fort(at(0,-23),'Low road')
+   }
+ }
+ if(phase==='retreat'){
+   if(intact){add('escort',at(13,-2),'East postern','Cover the bell guard','Cut off the bell guard');aide(at(23,-8),'Watch gate')}
+   else {add('escort',at(1,-28),'Refuge road','Cover the bell guard','Cut off the bell guard');fort(at(17,-29),'Upper ramp')}
+   if(full){
+     if(!intact)moving('ward',at(-4,-29),at(26,-25),'The cloister','Guide the last patrol','Cut off the last patrol')
+     regroup(at(26,-19),'Linden court');fort(at(26,-6),'Watch gate');gate()
+     cache(at(27,7),'Ram wagon')
+     moving('ash',at(27,21),at(27,-12),'Watch gate','Stop their banner','Breach the high court',39)
+     gate()
+     aide(at(26,-7),'Watch gate');fort(at(27,-13),'Linden court');cache(at(18,-29),'Upper ramp')
+     fort(at(20,-29),'The cloister')
+     moving('ash',at(12,-29),at(30,-6),'Linden court','Block the flank attack','Outflank the guard',36)
+     regroup(at(29,-26),'Kingless hall');fort(at(29,-12),'Linden court')
+   }
+   gate()
+   add('counter',at(27,14),'The high span','Clear the causeway','Break the counterattack',full?36:27)
+   add('post',at(27,-10),'Keep approach','Hold the inner gate','Take the inner gate')
+ }
+ if(phase==='sortie'){
+   add('horn',KEEP,'Signal court','Sound the bronze horn','Seize the bronze horn',full?24:17)
+   if(full){fort(at(27,-11),'Keep approach');fort(at(26,-3),'Inner gate');gate()}
+   add('ride',at(27,10),'The high span','Ride through the gate','Break the riders',full?26:20)
+   if(full){
+     moving('ward',at(26,2.6),at(27,37),'Chain piers','Carry the sun standard','Bring down the standard')
+     fort(at(27,20),'Middle span');aide(at(27,25),'Chain piers');regroup(at(27,30),'Foot of the bridge')}
+   add('ride',at(27,36),'Chain piers','Lead the sortie','Check the advance',full?26:20)
+ }
+ if(phase==='dawn'){
+   add('ride',at(21,45),'Field of reeds','Meet the ridge riders','Divide the companies',full?28:18)
+   if(full){fort(at(8,48),'West ford')
+     moving('ash',at(-8,53),at(27,43),'Banner ground','Turn their flank','Save the Host colours')
+     cache(at(0,53),'Banner ground');fort(at(10,55),'White stone')}
+   add('post',at(2,54),'White stone','Break the shield line','Regroup the shield line',full?26:20)
+   add('post',FORD,'The ford','Secure the ford','Hold the ford',full?27:20)
+ }
+ return o
+}
+
+export class Director {
+ phase:Phase='rain'; elapsed=0; index=0; list:Order[]=[]; ledger:RecordEntry[]=[]
+ elapsedOrder=0;ward=0;ash=0;participation=0;use=0;used=false;captured=false
+ visited:Phase[]=[];last:'ward'|'ash'|null=null;window=0; gateHP=100;ram=0; gateBroken=false
+ carrier:Fighter|null=null;convoyLength=0;convoyArrived=false;convoyAt=0
+ courier:Fighter|null=null;launchTime=-1;ignition=-1;intercept=false;blownAt=-100;held=false
+ firstArrow=false;hornAt=-1;fallen=false;reinforced=false;saved=0;lost=0;treated=0
+ carried=false;delivered=false;barred=false;hornDenied=false;hornPrepared=false;freeLook=false;counterKills=0;countered=false
+ lastRam=-100;fieldFx=-100;scroll:Pt|null=null
+ result:Outcome|null=null;dawn=0;startTime=0
+ raidTarget=0;raids=0
+ get raid(){return this.b.m.mode==='chronicle'&&!this.b.ward&&this.b.m.length!=='slice'&&this.raidTarget>0}
+ private voiceIndex=0
+ constructor(public b:Battle){}
+ get order(){return this.list[this.index]}
+ get current(){return this.b.m.side==='ward'?this.ward:this.ash}
+ get opposing(){return this.b.m.side==='ward'?this.ash:this.ward}
+ get charge(){return this.phase==='dawn'||this.phase==='sortie'&&this.hornAt>=0}
+ get short(){return this.b.m.length!=='full'}
+ get rainTime(){return this.short?10:21}
+ get runnerLive(){return this.phase==='fuse'&&!this.order&&this.launchTime>=0}
+ get timeToBlast(){return this.ignition<0?-1:Math.max(0,this.ignition-this.b.time)}
+ get opening(){return this.phase==='breach'&&!this.held&&this.b.time-this.blownAt<6}
+ get score(){return this.ledger.filter(x=>x.winner===this.b.m.side).length}
+ start(p:Phase,manual=false){
+   const b=this.b,field=b.field
+   if(!manual&&this.visited.includes(p))return
+   if(!this.visited.length&&!b.ward&&b.m.mode==='chronicle'&&b.m.length!=='slice'){
+     // A direct deployment scores only the orders actually available to play.
+     const route=phases.slice(phases.indexOf(p),phases.indexOf('dawn'))
+     const count=route.reduce((n,key)=>n+orders(key,b.m,false).length+Number(key==='fuse'),0)
+     this.raidTarget=Math.ceil(count*.45)
+   }
+   this.phase=p;this.elapsed=0;this.visited.push(p);this.index=0;this.startTime=b.time;this.voiceIndex=0
+   if(manual){
+     this.held=false;field.broken=['breach','retreat','sortie','dawn'].includes(p)
+     field.open=p==='dawn'||p==='retreat';this.gateHP=field.open?0:100;this.gateBroken=field.open
+     this.dawn=p==='dawn'?.78:p==='sortie'?.28:0
+     for(const l of field.ladders){
+       l.locked=p!=='rain'&&p!=='wall'
+       l.lift=l.locked?1:0
+     }
+     field.rebuild()
+   }
+   if(p==='sortie'){
+     this.barred=true
+     if(field.open){field.open=false;field.rebuild()}
+   }
+   this.list=orders(p,b.m,this.held)
+   this.begin()
+   if(p==='rain'){b.ward?b.say('Captain Ione','No more lights on the parapet. Look how many answer below.',5):b.say('Vark','Close ranks. When the arrow falls, take your ladders to the wall.',5)}
+   if(p==='wall'){
+     b.ward?b.say('Serin','An arrow! Shields to the teeth. They’re moving.',4):b.say('Vark','Push on! Climb before the hooks come loose!',4)
+     b.emit('start',b.player,1)
+   }
+   if(p==='fuse'){
+     this.launchTime=-1;this.ignition=-1
+     b.say('Lookout',this.order?'Pitch pots on the wall! Clear them.':'A lantern under a red pennant. They’re coming for the sluice!',4)
+   }
+   if(p==='breach'){
+     if(!this.held)this.blast()
+     else b.say('Serin','The sluice held. Turn every spear towards the gate!',5)
+   }
+   if(p==='retreat'){
+     b.startRetreat()
+     b.say(b.ward?'Tor':'Vark',b.ward?'The bell guard is falling back. Get them to the high court.':'Take the road. No one reaches the high court.',5)
+   }
+   if(p==='sortie'){
+     b.say('Serin','The marsh is brightening. How many horses are left?',2.9)
+     if(!manual)b.offerRegroup()
+   }
+   if(p==='dawn'){
+     this.hornAt=Math.max(0,this.hornAt);this.barred=false;field.open=true;field.rebuild()
+     b.reinforce();this.reinforced=true;b.emit('horn',{x:16,z:83,y:14},.92)
+     b.say('Vela','Look east, Greywake! We rode the storm all night.',4.5)
+   }
+   if(p!=='rain'&&!manual)b.message(titles[p],2.8,'chapter')
+ }
+ begin(){
+   this.ward=0;this.ash=0;this.elapsedOrder=0;this.participation=0;this.use=0;this.used=false;this.captured=false
+   this.carried=this.delivered=false;this.scroll=null;this.convoyArrived=false
+   if(this.carrier){
+     const u=this.carrier
+     u.elite=false;u.company='line';u.max=u.side==='ash'?74:86
+     u.hp=Math.min(u.hp,u.max);u.intent=at(0,0);u.fixed=false
+     this.carrier=null
+   }
+   for(const u of this.b.units)u.decision=0
+   const o=this.order,b=this.b
+   if(o?.route){
+     this.carrier=b.standardBearer(o,o.route.side)
+     this.convoyLength=Math.max(1,dist(o,o.route.to));this.convoyAt=b.time
+     b.say(o.route.side==='ward'?'Bell guard':'Vark',o.route.side===b.m.side?'Keep our banner moving. Close ranks around the pole.':'The banner is moving. Cut off the bearer!',3.9)
+   }
+   if(o&&this.phase==='retreat'&&b.m.length==='full')b.flankingWave(o)
+   if(o?.task==='colours'&&!this.fallen){
+     this.fallen=true
+     const flag=b.fallOfIone()
+     o.x=flag.x;o.z=flag.z
+   }
+   if(o?.task==='counter'&&!this.countered){
+     this.countered=true;b.counterAttack();b.offerRegroup()
+     b.say(b.ward?'Serin':'Vark',b.ward?'Out by the side arch! Tor, clear the bridge with me.':'A sortie from the side arch. Pin them against the gate!',4.6)
+   }
+   if(this.phase==='retreat'&&o?.place==='Keep approach'){
+     this.barred=true
+     if(b.field.open){b.field.open=false;b.field.rebuild()}
+     b.emit('gate',{...GATE,y:9},1.3)
+     b.say('Tor','Drop the second grate! Use the narrow arch on the west.',4.5)
+     b.offerRegroup()
+   }
+   if(this.order?.task==='ladder'){
+     const l=this.b.field.ladders[this.order.lane]; l.cooldown=Math.min(1,l.cooldown)
+   }
+ }
+ private blast(){
+   const b=this.b
+   this.blownAt=b.time;b.field.broken=true;b.field.rebuild()
+   b.emit('blast',{x:-13,y:3,z:1},1)
+   b.say('Tor','Water through the arch! Form up under the broken stones.',5)
+   for(const u of b.units)if(u.alive){
+     if(Math.abs(u.x+13)<5&&u.z>-5.1&&u.z<3.1&&u.y>=7){
+       b.drop(u,{x:u.x,z:-6.7});u.shield=Math.max(u.shield,1.8)
+     }else if(dist(u,FUSE)<6){
+       b.hit(u,null,u.player?Math.min(u.hp-1,26):100,1)
+     }
+   }
+   b.breachWave()
+   b.offerRegroup()
+ }
+ private sound(){
+   const b=this.b
+   this.hornAt=b.time;this.barred=false;b.field.open=true;b.field.rebuild()
+   b.emit('horn',{...KEEP,y:10},1);b.emit('gate',{...GATE,y:10},1)
+   if(this.order?.task==='horn'&&!this.hornDenied&&this.hornPrepared)this.bonus('ward',.86)
+   b.say('Tor',this.hornDenied?'They have the court. Give the signal from the tower!':'Unbar the oak! Let them hear what bronze remembers.',5)
+   b.sortie()
+ }
+ private event(id:string,at:number,name:string,words:string,dur=4){
+   if(this.elapsed>=at&&this.elapsed-at<STEP&&!this.b.eventLog.has(id)){
+     this.b.eventLog.add(id);this.b.say(name,words,dur)
+   }
+ }
+ private story(dt:number){
+   const b=this.b
+   if(this.phase==='rain'){
+     this.event('reinforcements',this.short?5.12:9.2,b.ward?'Bell guard':'Vark',b.ward?'Second company, up the west stair. Take the gaps.':'Their second line is on the wall. Bring the hooks forward.',this.short?3.49:4.5)
+     if(this.elapsed>this.rainTime-1.15&&!this.firstArrow){
+       this.firstArrow=true
+       b.looseArrow()
+     }
+     if(this.elapsed>=this.rainTime)this.start('wall')
+     return
+   }
+   if(this.phase==='wall'){
+     this.event('tally',12,'Kesh','Three on my stair. How’s your end?')
+     this.event('answer',17,'Tor','Four. Though one was the same fool twice.')
+     this.event('gatewarn',39,'Ione','Watch the bridge. That ram has a long reach.')
+   }
+   if(this.phase==='breach'&&b.m.mode==='chronicle'&&!this.fallen&&this.elapsed>10){
+     this.event('colours',10,'Ione','I’ll hold the arch. Take the wounded up the steps!',4)
+   }
+   if(this.phase==='retreat'){
+     this.event('guard',10,'Serin','Keep the road open until the last shield is through.')
+     if(this.elapsed>1)this.dawn=Math.max(this.dawn,.21*cap((this.index+this.elapsedOrder/(this.order?.seconds||20))/this.list.length))
+   }
+   if(this.phase==='sortie'){
+     if(this.hornAt<0){
+       this.event('horse',3,'Tor','Six in the yard. More along the east ridge.',2.75)
+       this.event('reply',5.85,'Serin','Wake the valley. I’ll take the road.',2.6)
+     }
+     this.dawn=Math.max(this.dawn,.21+.55*cap((this.index+this.elapsedOrder/(this.order?.seconds||20))/this.list.length))
+   }
+   if(this.phase==='dawn')this.dawn=Math.min(1,Math.max(.76,this.dawn)+dt*.012)
+ }
+ private fuse(dt:number){
+   const b=this.b
+   if(this.launchTime<0){
+     this.launchTime=b.time
+     this.courier=b.deployRunner()
+     b.emit('fire',this.courier,1);b.offerRegroup()
+     b.message(b.ward?'Stop the lantern':'Escort the lantern',3,'chapter')
+     return
+   }
+   const elapsed=b.time-this.launchTime
+   const u=this.courier!
+   if(this.ignition>=0){
+     if(b.time>=this.ignition){
+       if(u.alive)b.removeCourier(u)
+       this.start('breach')
+     }
+     return
+   }
+   const near=dist(b.player,u)<10&&b.player.alive
+   if(near&&!b.ward){this.participation+=dt;b.earn(1.9*dt,'Escort')}
+   if(b.ward&&b.player.alive&&dist(b.player,FUSE)<14)b.earn(1.2*dt,'Intercept')
+   if(!u.alive||elapsed>51){
+     this.intercept=true;this.held=b.m.mode==='free'
+     this.mark('ward','Lantern stopped')
+     if(b.ward)b.earn(32,'Courier stopped')
+     b.say('Ione',this.held?'Lantern out. The wall will stand!':'Lantern out, but the second fuse is buried! Back from the sluice!',5)
+     this.ignition=b.time+(this.held?4:this.short?13:24);b.offerRegroup()
+   }else if(dist(u,FUSE)<1.7){
+     this.mark('ash','Lantern delivered')
+     if(!b.ward)b.earn(34,'Lantern delivered')
+     this.ignition=b.time+4.75;b.offerRegroup()
+     b.say('Vark','The flame is in. Clear the stones!',3.5)
+     b.emit('fire',u,1)
+   }
+ }
+ private gate(dt:number){
+   const b=this.b
+   if(b.field.open||this.barred||this.phase==='rain')return
+   let block=0,push=0
+   for(const u of b.units)if(u.alive&&sq(u,GATE)<30&&u.y>6){
+     if(u.side==='ward')block+=u.player?3:1;else push+=u.player?3:1
+   }
+   this.ram+=dt*cap((push-block*.75)*.12,0,1)*(this.short?.12:.041)
+   if(this.ram>=1){this.ram=0;this.lastRam=b.time;this.gateHP-=10;b.emit('gate',{...GATE,y:9},.8)}
+   if(this.gateHP<=0){
+     this.gateHP=0;this.gateBroken=true;b.field.open=true;b.field.rebuild()
+     b.say('Lookout','The gate chains have snapped! Fight for the high court.',4.5)
+     b.emit('gate',{...GATE,y:9},1.45)
+   }
+ }
+ update(dt:number){
+   if(this.result)return
+   this.elapsed+=dt;this.elapsedOrder+=dt;this.window=Math.max(0,this.window-dt)
+   this.story(dt);this.gate(dt)
+   if(this.phase==='rain')return
+   if(this.phase==='fuse'&&!this.order){this.fuse(dt);return}
+   const b=this.b,o=this.order
+   if(!o)return
+   if(o.route&&this.carrier){
+     const carrier=this.carrier,side=o.route.side
+     const remain=dist(carrier,o.route.to)
+     const safe=carrier.alive&&remain<2.28&&Math.abs(carrier.y-b.field.height(o.route.to.x,o.route.to.z))<1.5
+     this.convoyArrived=safe
+     // Use rounded positions for group navigation, exact positions for contact.
+     o.x=carrier.x;o.z=carrier.z
+     const progress=cap(1-remain/this.convoyLength,0,.992)
+     const denial=cap(1-carrier.hp/carrier.max)
+     this.ward=side==='ward'?progress:denial
+     this.ash=side==='ash'?progress:denial
+     const p=b.player
+     if(p.alive&&dist(p,carrier)<8.44&&Math.abs(p.y-carrier.y)<3.2){
+       this.participation+=dt;b.earn(2.81*dt,b.m.side===side?'Protect':'Intercept')
+     }else if(b.advancing&&dist(p,carrier)<36)b.earn(.97*dt,'Advance')
+     if(!this.b.stress&&(!carrier.alive||safe||this.elapsedOrder>=o.seconds)){
+       const winner=safe?side:side==='ward'?'ash':'ward'
+       this.mark(winner,safe?'Banner through':'Column broken')
+       if(this.participation>1.5&&winner===b.m.side)b.earn(26,'Column secured')
+       if(this.phase==='wall'&&side==='ash'&&safe)this.gateHP=Math.max(0,this.gateHP-18)
+       this.index++;this.begin()
+       if(this.order&&dist(p,this.order)>18)b.offerRegroup()
+     }
+     return
+   }
+   if(o.task==='colours'&&this.carried){
+     const player=b.player
+     if(!player.alive){
+       const pt=b.field.nearest(player.x,player.z)
+       this.carried=false;this.used=false;o.x=pt.x;o.z=pt.z
+       b.message('Colours dropped',1.7)
+     }else if(dist(player,o)<3&&Math.abs(player.y-b.field.height(o.x,o.z))<1.9){
+       this.delivered=true;this.carried=false
+       this.bonus(player.side,1);b.emit('heal',player,.9);b.earn(22,'Colours secured')
+       b.message(b.ward?'Colours recovered':'Colours captured',2.5)
+     }
+   }
+   let w=0,a=0
+   const x=o.x,z=o.z,y=b.field.height(x,z)
+   const isL=o.task==='ladder'
+   for(const u of b.units){
+     if(!u.alive||u.link||Math.abs(u.y-y)>2.65||sq(u,o)>44)continue
+     if(u.side==='ward')w+=u.player?3.6:1
+     else a+=u.player?3.6:1
+   }
+   const p=b.player,inRange=p.alive&&sq(p,o)<55&&Math.abs(p.y-y)<2.9
+   const base=isL&&b.field.ladders[o.lane].locked?.12:0
+   const force=cap((w-a)*.065-base,-.28,.28)
+   const pressure=dt/o.seconds*(this.b.m.length==='full'?.90:.94)
+   // A flank with nobody physically present cannot win from a passive tick.
+   // The time limit settles an unattended engagement using accumulated pressure.
+   const rate=(n:number,weight:number)=>n>0?.678+weight+Math.min(n*.024,.223):0
+   const secured=this.used&&inRange&&this.elapsedOrder>8&&b.m.length==='full'&&o.task!=='horn'
+   this.ward+=pressure*rate(w,force)*(secured&&!a&&b.ward?1.81:1)
+   this.ash+=pressure*rate(a,.02-force)*(secured&&!w&&!b.ward?1.81:1)
+   if(inRange){
+     this.participation+=dt;b.earn(dt*(o.task==='ride'?2.9:2.25),'Objective')
+   }else if(p.alive&&b.advancing&&dist(p,o)<32)b.earn(.85*dt,'Advance')
+   if(this.phase==='sortie'&&o.task==='horn'&&this.hornAt<0&&
+     (this.elapsedOrder>o.seconds*.89||this.hornPrepared&&this.elapsedOrder>=8.46))this.sound()
+   if(b.stress)return
+   if(Math.max(this.ward,this.ash)>=1||this.elapsedOrder>o.seconds*1.235){
+     const winner=this.ward===this.ash?(b.field.open?'ash':'ward'):this.ward>this.ash?'ward':'ash'
+     this.mark(winner,o.place)
+     if(this.participation>2&&b.m.side===winner)b.earn(14,'Standard taken')
+     if(o.task==='horn'&&this.hornAt<0)this.sound()
+     if(o.task==='counter'&&winner==='ward'){
+       b.emit('gate',{...GATE,y:9},.68)
+       for(const u of b.units)if(u.company==='refuge'&&u.alive)u.shield=8
+     }
+     this.index++
+     this.begin()
+     if(!this.order&&this.phase!=='fuse'){
+       if(b.m.length==='slice'&&this.phase==='breach'||this.phase==='dawn')this.finish()
+       else this.start(phases[phases.indexOf(this.phase)+1])
+     }else if(this.order&&(dist(p,this.order)>25||Math.abs(p.y-b.field.height(this.order.x,this.order.z))>4))b.offerRegroup()
+   }
+ }
+ mark(winner:Side,name:string){
+   const assisted=this.used||this.participation>=1.5
+   this.ledger.push({time:this.b.time,phase:this.phase,name,winner,present:this.participation,assisted})
+   if(this.raid&&this.phase!=='dawn'&&winner==='ash'&&assisted)this.raids++
+   this.last=winner;this.window=2.8
+   this.b.emit('chime',this.b.player,winner===this.b.m.side?.8:.32)
+ }
+ bonus(side:Side,amount:number){
+   if(side==='ward')this.ward+=amount;else this.ash+=amount
+ }
+ interactable(){
+   const b=this.b,p=b.player,o=this.order
+   return o&&!this.used&&o.task!=='ladder'&&o.task!=='ride'&&o.task!=='escort'&&o.task!=='counter'&&!o.route&&dist(p,o)<3.5&&Math.abs(p.y-b.field.height(o.x,o.z))<2
+ }
+ interact(dt:number){
+   if(!this.interactable())return
+   this.use+=dt/(this.order.task==='horn'?1.75:1.4)
+   if(this.use<1)return
+   this.use=0;this.used=true
+   const b=this.b,p=b.player,o=this.order
+   this.fieldFx=b.time
+   if(o.task==='colours'){
+     this.carried=true;this.scroll=at(o.x,o.z)
+     const dest=b.ward?at(-3,-20):at(-13,9.5)
+     o.x=dest.x;o.z=dest.z
+     b.emit('chime',p,.9);b.earn(10,'Standard bearer')
+     b.rallyAvailable=false
+     b.message(b.ward?'Carry the colours to Rain Court':'Get the colours out through the breach',2.5)
+     for(const u of b.units)u.decision=0
+     return
+   }
+   this.bonus(p.side,.22);b.earn(24,'Field action');b.emit('chime',p,.8)
+   if(o.task==='horn'&&this.hornAt<0){
+     if(b.ward){
+       this.hornPrepared=true
+       if(this.elapsedOrder>=8.46)this.sound()
+       else b.message('Horn ready  ·  Move to the gate',2.4)
+     }
+     else{this.hornDenied=true;this.bonus('ash',.21);b.message('Signal delayed  ·  fewer riders',2.6)}
+   }
+   if(o.task==='gate'&&!b.field.open){this.gateHP=cap(this.gateHP+(b.ward?27:-32),0,100);b.emit('gate',p,1)}
+   if(o.task==='cache'){
+     b.emit(b.ward?'splash':'fire',p,.9)
+     for(const v of b.units)if(v.alive&&v.side!==p.side&&Math.abs(v.y-p.y)<2.6&&sq(v,o)<35){
+       v.stun=.67
+       if(!b.ward)b.hit(v,p,28,5)
+     }
+   }
+   if(o.task==='rescue'&&b.ward){
+     this.treated++;b.emit('heal',{...o,y:p.y},.7)
+     const v=b.create('warden',o.x,o.z,'line',1)
+     v.buff=7;v.shield=2.2
+   }
+   if(o.task==='rally'){
+     for(let j=0;j<4;j++){
+       const a=b.field.nearest(o.x+Math.cos(j*1.57)*3,o.z+Math.sin(j*1.57)*3,p.y)
+       const soldier=b.create(b.ward?'warden':'raider',a.x,a.z,'reserve',j)
+       soldier.buff=7
+     }
+   }
+   b.heal(p,42)
+   for(const u of b.units)if(u.alive&&u.side===p.side&&sq(u,p)<64){b.heal(u,22);u.buff=5}
+ }
+ objective():Objective{
+   const b=this.b,def=b.ward,p=b.player,o=this.order
+   if(this.phase==='rain')return {x:-26,z:def?1:9,label:def?'Take your post':'Form the assault line',hint:def?'Look over the wall. Watch the torch line.':'Move up with the lanterns. Wait for the signal.',tag:'Bell stair',status:'First watch',progress:this.elapsed/this.rainTime}
+   if(this.runnerLive){
+     const u=this.courier!
+     if(this.ignition>=0)return {x:this.held?12:-13,z:this.held?1:def?-9.5:10.5,label:this.held?'Turn to the gate':'Clear the spillway',hint:this.held?'The wall stands. Hold the east watch.':dist(p,FUSE)>8?'Stay clear of the red blast marker.':'Back away from the red marker. Get 8 m clear!',tag:this.held?'East watch':def?'Rain court':'Regroup here',status:Math.ceil(this.timeToBlast)+' s',progress:cap(1-this.timeToBlast/(this.held?4:this.intercept?this.short?13:24:4.75))}
+     return {x:u.x,z:u.z,label:def?'Stop the lantern':'Escort the lantern',hint:def?(b.aiming?'Focus with RMB. Shoot the lantern bearer.':'Press R for a bow. Shoot the lantern bearer.'):dist(b.player,u)<4?'Face attackers. Hold K or RMB to shield the courier.':'Get within 4 m of the courier to block attacks.',tag:'Courier',target:u.id,status:Math.ceil(u.hp)+' HP',progress:cap(1-dist(u,FUSE)/65)}
+   }
+   if(this.result)return {...p,label:this.result.title,hint:this.result.detail,tag:'Orders',status:this.score+' / '+this.ledger.length,progress:1}
+   if(!o)return {...FUSE,label:'Watch the arch',hint:'The fire courier is coming.',tag:'Spillway',progress:0,status:''}
+   if(o.route&&this.carrier){
+     const protect=o.route.side===b.m.side
+     return {x:this.carrier.x,z:this.carrier.z,label:def?o.ward:o.ash,
+       hint:protect?'Keep enemies off our bearer until the banner reaches '+o.place+'.':'Attack the banner bearer before the column reaches '+o.place+'.',
+       tag:protect?'Protect':'Intercept',target:this.carrier.id,status:Math.ceil(this.carrier.hp)+' HP',progress:cap(this.current)}
+   }
+   let target:Pt=o
+   let act=def?o.ward:o.ash
+   let hint=def?'Keep enemies away from the banner.':'Fight inside the banner ring to take ground.'
+   if(o.task==='ladder'){
+     const ladder=b.field.ladders[o.lane]
+     if(!def&&p.y<6&&!p.link)target=ladder.foot
+     hint=def?(ladder.locked?'Hold E to push. Keep the top until Guard reaches 100%.':'Defend the landing to fill the Guard bar first.'):(ladder.locked?'E at the base to climb. Hold the landing.':'Reach the foot and hold E to help raise the ladder.')
+   }else if(o.task==='colours'){
+     if(this.carried){act=def?'Carry the colours home':'Escape with the colours'
+       hint=def?'Sprint to the company in Rain Court.':'Sprint out through the broken wall.'}
+     else hint='Hold E to lift the banner. Carry it to your company.'
+   }else if(o.task==='escort'){
+     hint=(def?'Protect the moving guards.':'Intercept the retreating guards.')+'  '+this.saved+' safe · '+this.lost+' lost'
+   }else if(o.task==='counter'){
+     hint=def?'Fight alongside Serin and Tor on the span.':'Stop the counterattack on the span.'
+   }else if(o.task==='gate'&&b.field.open){
+     act=def?'Seal the gate road':'Force the high road'
+     hint=this.used?'Hold the gate road.':'Hold E to '+this.verb().toLowerCase()+'.'
+   }else if(o.task==='horn'&&this.used){
+     hint=def?'The horn is ready. Face the gate.':'Their reserve signal is in the tower. Pull back to the gate.'
+     target=at(27,-4)
+     act=def?'Form up at the gate':'Block the sortie'
+   }else if(o.task==='ride')hint=def?'M to mount or dismount. Break through to the standard.':'Stop the mounted column. Guard the standard.'
+   else if(!this.used)hint='Hold E at the marker to '+this.verb().toLowerCase()+'.'
+   else hint='Order carried out. Keep control of this ground.'
+   const entering=p.z>2.75&&target.z< -2.45
+   const leaving=p.z< -2.6&&target.z>2.45
+   const arch=!b.field.open&&p.x>13&&p.y>1.2&&target.x>19&&(entering||leaving)
+   if(arch){
+     target=at(SIDE_ARCH,entering?2.22:-2.31)
+     hint=entering?'Use the lit passage to the right of the gate.':'Use the lit passage to the left of the gate.'
+   }
+   return {...target,label:act,hint,tag:arch?'Side passage':o.task==='horn'&&this.used?'Inner gate':this.carried?def?'Rain court':'Outer camp':o.place,status:(this.index+1)+' / '+this.list.length,progress:cap(this.current)}
+ }
+ verb(){
+   const o=this.order,b=this.b
+   if(!o)return ''
+   if(o.task==='colours')return 'Lift the colours'
+   if(o.task==='gate'&&!b.field.open)return b.ward?'Brace the gate':'Strike the chains'
+   if(o.task==='horn'||o.task==='cache'||o.task==='rescue'||o.task==='rally')return b.ward?o.ward:o.ash
+   return b.ward?'Reinforce the standard':this.ash>this.ward+.07?'Secure the tusk banner':'Plant the tusk banner'
+ }
+ finish(){
+   if(this.result)return
+   const b=this.b, l=this.ledger, slice=b.m.length==='slice'
+   const weighted=l.reduce((sum,v)=>sum+(v.winner==='ash'?1:-1)*(v.phase==='dawn'?2:1),0)
+   const fated=b.m.mode==='chronicle'&&!slice
+   let winner:Side=fated?'ward':weighted>0?'ash':'ward'
+   const tactical=fated&&!b.ward
+   const raids=this.raids,target=this.raidTarget
+   const win=tactical?target>0&&raids>=target:winner===b.m.side
+   const title=tactical?(win?'Raiders’ victory':'The host scatters'):win?(slice?'Sector secured':b.ward?'Greywake stands':'Greywake falls'):(slice?'Sector lost':b.ward?'The city falls':'The ford holds')
+   const detail=tactical?'The Dawn Guard holds Greywake. You helped secure '+raids+' orders before daylight. You needed '+target+'.':slice?'The fight for the outer works is over. '+army(winner)+' won the sector.':army(winner)+' controls the field at first light.'
+   this.result={winner,win,title,detail,duration:b.time,score:this.score}
+   b.emit('horn',b.player,1.2)
+ }
+}
+

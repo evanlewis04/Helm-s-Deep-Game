@@ -1,0 +1,500 @@
+{
+  "match": {
+    "side": "ash",
+    "mode": "chronicle",
+    "length": "short",
+    "seed": 137,
+    "density": 1
+  },
+  "style": "idle",
+  "lantern": {
+    "seconds": 13.1,
+    "near": 0,
+    "threat": 0,
+    "guard": 0,
+    "covered": 0,
+    "hp": 0
+  },
+  "seconds": 456.6,
+  "outcome": {
+    "winner": "ward",
+    "win": false,
+    "title": "The host scatters",
+    "detail": "The Dawn Guard holds Greywake. You helped secure 0 orders before daylight. You needed 8.",
+    "duration": 456.59999999999997,
+    "score": 8
+  },
+  "phases": [
+    "rain",
+    "wall",
+    "fuse",
+    "breach",
+    "retreat",
+    "sortie",
+    "dawn"
+  ],
+  "orders": 20,
+  "score": 8,
+  "raids": 0,
+  "raidTarget": 8,
+  "peak": 185,
+  "lanes": [
+    1,
+    2,
+    0,
+    3
+  ],
+  "gateFight": true,
+  "intercept": true,
+  "everBroke": true,
+  "crossed": 81,
+  "grants": -1,
+  "swaps": 0,
+  "deaths": 4,
+  "climbs": 0,
+  "pushes": 0,
+  "carries": 0,
+  "saved": 9,
+  "lost": 0,
+  "hornAt": 366.1333333333333,
+  "mounted": false,
+  "ridersAtFord": 54,
+  "kills": 0,
+  "ledger": [
+    {
+      "time": 33.9,
+      "phase": "wall",
+      "name": "Bell stair",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 57.8,
+      "phase": "wall",
+      "name": "Split tower",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 86.06666666666666,
+      "phase": "wall",
+      "name": "West spur",
+      "winner": "ash",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 109.96666666666667,
+      "phase": "wall",
+      "name": "Bell stair",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 123.1,
+      "phase": "fuse",
+      "name": "Lantern stopped",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 163.53333333333333,
+      "phase": "breach",
+      "name": "The breach",
+      "winner": "ash",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 192.46666666666667,
+      "phase": "breach",
+      "name": "Fallen arch",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 212.76666666666665,
+      "phase": "breach",
+      "name": "Rain court",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 236.66666666666666,
+      "phase": "breach",
+      "name": "Low road",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 257.96666666666664,
+      "phase": "retreat",
+      "name": "Refuge road",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 281.93333333333334,
+      "phase": "retreat",
+      "name": "Upper ramp",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 305.56666666666666,
+      "phase": "retreat",
+      "name": "Gatehouse",
+      "winner": "ash",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 327,
+      "phase": "retreat",
+      "name": "The high span",
+      "winner": "ash",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 351,
+      "phase": "retreat",
+      "name": "Keep approach",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 366.3333333333333,
+      "phase": "sortie",
+      "name": "Signal court",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 384.06666666666666,
+      "phase": "sortie",
+      "name": "The high span",
+      "winner": "ash",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 401.8,
+      "phase": "sortie",
+      "name": "Chain piers",
+      "winner": "ash",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 417.76666666666665,
+      "phase": "dawn",
+      "name": "Field of reeds",
+      "winner": "ash",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 438.46666666666664,
+      "phase": "dawn",
+      "name": "White stone",
+      "winner": "ash",
+      "present": 18.600000000000083,
+      "assisted": true
+    },
+    {
+      "time": 456.59999999999997,
+      "phase": "dawn",
+      "name": "The ford",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    }
+  ],
+  "measurements": [
+    {
+      "order": "rain-0 Bell stair",
+      "task": "rain",
+      "start": 0,
+      "player": "raider",
+      "duration": 10,
+      "near": 0,
+      "fighting": 0,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false
+    },
+    {
+      "order": "wall-0 Bell stair",
+      "task": "ladder",
+      "start": 10,
+      "player": "raider",
+      "duration": 23.9,
+      "near": 0,
+      "fighting": 0,
+      "defended": 17.5,
+      "enemy": 24,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-1 Split tower",
+      "task": "ladder",
+      "start": 33.9,
+      "player": "raider",
+      "duration": 23.9,
+      "near": 0,
+      "fighting": 0,
+      "defended": 22.5,
+      "enemy": 24,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-2 West spur",
+      "task": "ladder",
+      "start": 57.8,
+      "player": "raider",
+      "duration": 28.3,
+      "near": 0,
+      "fighting": 0,
+      "defended": 28.5,
+      "enemy": 18.5,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "wall-3 Bell stair",
+      "task": "ladder",
+      "start": 86.1,
+      "player": "raider",
+      "duration": 23.9,
+      "near": 0,
+      "fighting": 0,
+      "defended": 22,
+      "enemy": 23.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "fuse-0 Spillway",
+      "task": "fuse",
+      "start": 110,
+      "player": "raider",
+      "duration": 26.1,
+      "near": 0,
+      "fighting": 0,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-0 The breach",
+      "task": "post",
+      "start": 136.1,
+      "player": "raider",
+      "duration": 27.4,
+      "near": 0,
+      "fighting": 0,
+      "defended": 26.5,
+      "enemy": 26.5,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "breach-1 Fallen arch",
+      "task": "colours",
+      "start": 163.5,
+      "player": "raider",
+      "duration": 28.9,
+      "near": 0,
+      "fighting": 0,
+      "defended": 29,
+      "enemy": 29,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-2 Rain court",
+      "task": "rescue",
+      "start": 192.5,
+      "player": "raider",
+      "duration": 20.3,
+      "near": 0,
+      "fighting": 0,
+      "defended": 6.5,
+      "enemy": 20.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-3 Low road",
+      "task": "post",
+      "start": 212.8,
+      "player": "raider",
+      "duration": 23.9,
+      "near": 0,
+      "fighting": 0,
+      "defended": 11,
+      "enemy": 24,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "retreat-0 Refuge road",
+      "task": "escort",
+      "start": 236.7,
+      "player": "raider",
+      "duration": 21.3,
+      "near": 0,
+      "fighting": 0,
+      "defended": 5,
+      "enemy": 21,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "retreat-1 Upper ramp",
+      "task": "post",
+      "start": 258,
+      "player": "raider",
+      "duration": 24,
+      "near": 0,
+      "fighting": 0,
+      "defended": 20.5,
+      "enemy": 24,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "retreat-2 Gatehouse",
+      "task": "gate",
+      "start": 281.9,
+      "player": "raider",
+      "duration": 23.6,
+      "near": 0,
+      "fighting": 0,
+      "defended": 24,
+      "enemy": 11.5,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "retreat-3 The high span",
+      "task": "counter",
+      "start": 305.6,
+      "player": "raider",
+      "duration": 21.4,
+      "near": 21.4,
+      "fighting": 0,
+      "defended": 21,
+      "enemy": 8.5,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "retreat-4 Side passage",
+      "task": "post",
+      "start": 327,
+      "player": "raider",
+      "duration": 24,
+      "near": 0,
+      "fighting": 0,
+      "defended": 3,
+      "enemy": 24,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "sortie-0 Side passage",
+      "task": "horn",
+      "start": 351,
+      "player": "raider",
+      "duration": 15.3,
+      "near": 0,
+      "fighting": 0,
+      "defended": 0,
+      "enemy": 15.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "sortie-1 The high span",
+      "task": "ride",
+      "start": 366.3,
+      "player": "raider",
+      "duration": 17.7,
+      "near": 0,
+      "fighting": 0,
+      "defended": 18,
+      "enemy": 18,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "sortie-2 Chain piers",
+      "task": "ride",
+      "start": 384.1,
+      "player": "raider",
+      "duration": 17.7,
+      "near": 0,
+      "fighting": 8,
+      "defended": 17.5,
+      "enemy": 0,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "dawn-0 Field of reeds",
+      "task": "ride",
+      "start": 401.8,
+      "player": "raider",
+      "duration": 16,
+      "near": 0,
+      "fighting": 13.5,
+      "defended": 16,
+      "enemy": 1,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "dawn-1 White stone",
+      "task": "post",
+      "start": 417.8,
+      "player": "raider",
+      "duration": 20.7,
+      "near": 18.6,
+      "fighting": 19.5,
+      "defended": 18.5,
+      "enemy": 17,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "dawn-2 The ford",
+      "task": "post",
+      "start": 438.5,
+      "player": "raider",
+      "duration": 18.1,
+      "near": 0,
+      "fighting": 15.5,
+      "defended": 4,
+      "enemy": 18.5,
+      "acted": false,
+      "winner": "ward"
+    }
+  ],
+  "cpuSeconds": 15.01
+}

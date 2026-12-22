@@ -1,0 +1,15 @@
+159.0.8154.110 ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11) WebGL 2 1920 1080 balanced
+serin Caelan ward false
+kesh Liswen ward false
+tor Durn Brassbound ward false
+vela Ysra ward false
+rider Hildred ward false
+warden Rohan guard ward false
+raider Uruk shield ash false
+pikeman Uruk pikeman ash false
+climber Uruk climber ash false
+runner Uruk firebrand ash false
+rusk Rusk Reedeye ash false
+vark Grâsh Blacktusk ash false
+Turn, zoom, reset, clean view, attack, deploy and pause/resume passed.
+Direct offline model viewer passed

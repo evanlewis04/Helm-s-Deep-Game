@@ -1,0 +1,280 @@
+{
+  "quake": {
+    "ground": {
+      "low": 0.0261,
+      "mean": 0.0261,
+      "peak": 0.0261
+    },
+    "height": {
+      "low": 0.931,
+      "mean": 0.931,
+      "peak": 0.931
+    },
+    "reach": {
+      "low": 1.0557,
+      "mean": 1.0761,
+      "peak": 1.0973
+    }
+  },
+  "firstLight": {
+    "ground": {
+      "low": -0.0037,
+      "mean": 0.0118,
+      "peak": 0.0325
+    },
+    "height": {
+      "low": 2.0963000000000003,
+      "mean": 2.1118,
+      "peak": 2.1325000000000003
+    },
+    "reach": {
+      "low": 0.30260000000000004,
+      "mean": 0.31570000000000004,
+      "peak": 0.32580000000000003
+    }
+  },
+  "brace": {
+    "ground": {
+      "low": 0.8734000000000001,
+      "mean": 0.9068,
+      "peak": 0.9590000000000001
+    },
+    "height": {
+      "low": 1.4202000000000001,
+      "mean": 1.4535,
+      "peak": 1.5058
+    },
+    "reach": {
+      "low": 2.9008000000000003,
+      "mean": 3.0014000000000003,
+      "peak": 3.1062000000000003
+    },
+    "spread": {
+      "low": 0.0002,
+      "mean": 0.0129,
+      "peak": 0.0383
+    }
+  },
+  "rally": {
+    "ground": {
+      "low": 1.5546,
+      "mean": 1.6073000000000002,
+      "peak": 1.6414
+    },
+    "height": {
+      "low": 2.6531000000000002,
+      "mean": 2.7059,
+      "peak": 2.7399
+    },
+    "reach": {
+      "low": 0.41140000000000004,
+      "mean": 0.4379,
+      "peak": 0.48260000000000003
+    }
+  },
+  "riposte": {
+    "ground": {
+      "low": 1.0711,
+      "mean": 1.1098000000000001,
+      "peak": 1.1452
+    },
+    "height": {
+      "low": 1.3504,
+      "mean": 1.3891,
+      "peak": 1.4245
+    },
+    "reach": {
+      "low": 1.8042,
+      "mean": 1.8631,
+      "peak": 1.923
+    }
+  },
+  "rush": {
+    "ground": {
+      "low": 1.1704,
+      "mean": 1.202,
+      "peak": 1.2533
+    },
+    "height": {
+      "low": 1.3852,
+      "mean": 1.4168,
+      "peak": 1.4681
+    },
+    "reach": {
+      "low": 1.3315000000000001,
+      "mean": 1.4037000000000002,
+      "peak": 1.4789
+    },
+    "spread": {
+      "low": 2.1629,
+      "mean": 2.1629,
+      "peak": 2.1629
+    }
+  },
+  "slide": {
+    "board": {
+      "low": -0.007,
+      "mean": -0.007,
+      "peak": -0.007
+    },
+    "lead": {
+      "low": 0.1267,
+      "mean": 0.1267,
+      "peak": 0.1267
+    },
+    "trail": {
+      "low": 0.1081,
+      "mean": 0.1081,
+      "peak": 0.1081
+    }
+  },
+  "vault": {
+    "plant": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "distance": {
+      "low": 0.049300000000000004,
+      "mean": 0.049300000000000004,
+      "peak": 0.049300000000000004
+    },
+    "free": {
+      "low": 0.3337,
+      "mean": 0.3337,
+      "peak": 0.3337
+    }
+  },
+  "bow": {
+    "draw": {
+      "low": 0.6206,
+      "mean": 0.6471,
+      "peak": 0.6546000000000001
+    },
+    "hand": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "rest": {
+      "low": 0.07050000000000001,
+      "mean": 0.07050000000000001,
+      "peak": 0.07050000000000001
+    }
+  },
+  "standing": {
+    "samples": 384,
+    "gap": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "atRelease": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "hand": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "pitchError": {
+      "low": 0,
+      "mean": 0.0013000000000000002,
+      "peak": 0.0059
+    }
+  },
+  "saddle": {
+    "samples": 384,
+    "gap": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "atRelease": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "hand": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "pitchError": {
+      "low": 0,
+      "mean": 0.0019,
+      "peak": 0.0076
+    }
+  },
+  "sliding": {
+    "samples": 384,
+    "gap": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "atRelease": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "hand": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "pitchError": {
+      "low": 0,
+      "mean": 0.0017000000000000001,
+      "peak": 0.0067
+    }
+  },
+  "orc": {
+    "samples": 384,
+    "gap": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "atRelease": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "hand": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "pitchError": {
+      "low": 0,
+      "mean": 0.0008,
+      "peak": 0.0041
+    }
+  },
+  "mountedOrc": {
+    "samples": 384,
+    "gap": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "atRelease": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "hand": {
+      "low": 0,
+      "mean": 0,
+      "peak": 0
+    },
+    "pitchError": {
+      "low": 0,
+      "mean": 0.0019,
+      "peak": 0.0076
+    }
+  }
+}

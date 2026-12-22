@@ -1,0 +1,644 @@
+{
+  "base": 9391.9821,
+  "browser": "159.0.8154.110",
+  "url": "http://127.0.0.1:4184/?debug=1&auto=1&side=ash&length=short&role=raider&phase=fuse&replay=match&density=1&mode=chronicle&seed=137&renderer=webgl&preset=balanced&aa=fxaa&manual=1",
+  "config": {
+    "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "backend": "WebGL 2",
+    "preset": "balanced",
+    "aa": "fxaa",
+    "width": 1920,
+    "height": 1080
+  },
+  "track": {
+    "role": "raider",
+    "duration": 33,
+    "from": [
+      -15.3,
+      3.9,
+      17.6
+    ],
+    "to": [
+      -10,
+      2.7,
+      9
+    ],
+    "target": [
+      -13,
+      4.5,
+      1
+    ],
+    "end": [
+      -13,
+      1.6,
+      -4
+    ]
+  },
+  "phase": "fuse",
+  "sign": -1,
+  "warmup": 2,
+  "events": [
+    {
+      "type": "long-animation-frame",
+      "start": 22947.9,
+      "duration": 79.9,
+      "blocking": 0,
+      "js": [
+        [
+          "FrameRequestCallback",
+          5.299999982118607,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 23470.4,
+      "duration": 93.6,
+      "blocking": 0,
+      "js": [
+        [
+          "FrameRequestCallback",
+          8.400000005960464,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 23834.8,
+      "duration": 68.9,
+      "blocking": 0,
+      "js": [
+        [
+          "FrameRequestCallback",
+          5.5999999940395355,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 27635.6,
+      "duration": 53.1,
+      "blocking": 0,
+      "js": [
+        [
+          "FrameRequestCallback",
+          34.30000001192093,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "stalls": [
+    {
+      "start": 40.6,
+      "duration": 47.7
+    },
+    {
+      "start": 27640.6,
+      "duration": 49.3
+    }
+  ],
+  "count": 1646,
+  "worst": [
+    {
+      "at": 23465.5,
+      "clock": 23.4,
+      "tick": 703,
+      "phase": "fuse",
+      "sim": 0,
+      "render": 3.9,
+      "voices": 18,
+      "tri": 965,
+      "actors": 163,
+      "view": 46,
+      "ram": 184,
+      "ms": 89.5,
+      "delta": 93.3,
+      "other": 85.6
+    },
+    {
+      "at": 22940.6,
+      "clock": 22.9,
+      "tick": 688,
+      "phase": "fuse",
+      "sim": 2.8,
+      "render": 3.8,
+      "voices": 20,
+      "tri": 895,
+      "actors": 163,
+      "view": 44,
+      "ram": 186,
+      "ms": 81.6,
+      "delta": 80,
+      "other": 75
+    },
+    {
+      "at": 23832,
+      "clock": 23.8,
+      "tick": 714,
+      "phase": "fuse",
+      "sim": 0,
+      "render": 2.3,
+      "voices": 21,
+      "tri": 960,
+      "actors": 163,
+      "view": 45,
+      "ram": 195,
+      "ms": 63.9,
+      "delta": 64,
+      "other": 61.6
+    },
+    {
+      "at": 27648.4,
+      "clock": 27.6,
+      "tick": 829,
+      "phase": "breach",
+      "sim": 8.9,
+      "render": 25,
+      "voices": 17,
+      "tri": 1073,
+      "actors": 176,
+      "view": 36,
+      "ram": 215,
+      "ms": 41.7,
+      "delta": 21.3,
+      "other": 7.8
+    },
+    {
+      "at": 26614,
+      "clock": 26.6,
+      "tick": 798,
+      "phase": "fuse",
+      "sim": 0.6,
+      "render": 4,
+      "voices": 13,
+      "tri": 965,
+      "actors": 163,
+      "view": 33,
+      "ram": 206,
+      "ms": 20.9,
+      "delta": 18.7,
+      "other": 16.3
+    },
+    {
+      "at": 27823.4,
+      "clock": 27.8,
+      "tick": 834,
+      "phase": "breach",
+      "sim": 0,
+      "render": 2.9,
+      "voices": 15,
+      "tri": 1069,
+      "actors": 176,
+      "view": 47,
+      "ram": 194,
+      "ms": 19.4,
+      "delta": 18.7,
+      "other": 16.5
+    },
+    {
+      "at": 28298,
+      "clock": 28.3,
+      "tick": 848,
+      "phase": "breach",
+      "sim": 0,
+      "render": 2.6,
+      "voices": 20,
+      "tri": 1067,
+      "actors": 176,
+      "view": 49,
+      "ram": 191,
+      "ms": 18.8,
+      "delta": 21.3,
+      "other": 16.2
+    },
+    {
+      "at": 21131.4,
+      "clock": 21.1,
+      "tick": 633,
+      "phase": "fuse",
+      "sim": 0,
+      "render": 2,
+      "voices": 13,
+      "tri": 884,
+      "actors": 163,
+      "view": 49,
+      "ram": 189,
+      "ms": 18.7,
+      "delta": 18.7,
+      "other": 16.7
+    },
+    {
+      "at": 21556,
+      "clock": 21.5,
+      "tick": 646,
+      "phase": "fuse",
+      "sim": 0,
+      "render": 2.5,
+      "voices": 18,
+      "tri": 882,
+      "actors": 163,
+      "view": 48,
+      "ram": 199,
+      "ms": 18.7,
+      "delta": 21.3,
+      "other": 16.2
+    },
+    {
+      "at": 21362.4,
+      "clock": 21.3,
+      "tick": 640,
+      "phase": "fuse",
+      "sim": 0,
+      "render": 2.1,
+      "voices": 13,
+      "tri": 886,
+      "actors": 163,
+      "view": 49,
+      "ram": 194,
+      "ms": 18.5,
+      "delta": 21.3,
+      "other": 16.4
+    }
+  ],
+  "blast": 27.633333333333333,
+  "atBlast": [
+    {
+      "at": 27648.4,
+      "clock": 27.6,
+      "tick": 829,
+      "phase": "breach",
+      "sim": 8.9,
+      "render": 25,
+      "voices": 17,
+      "tri": 1073,
+      "actors": 176,
+      "view": 36,
+      "ram": 215,
+      "ms": 41.7,
+      "delta": 21.3,
+      "other": 7.8
+    },
+    {
+      "at": 27690.1,
+      "clock": 27.7,
+      "tick": 830,
+      "phase": "breach",
+      "sim": 4.1,
+      "render": 8.9,
+      "voices": 15,
+      "tri": 1081,
+      "actors": 176,
+      "view": 40,
+      "ram": 215,
+      "ms": 14.2,
+      "delta": 8,
+      "other": 1.2
+    },
+    {
+      "at": 27704.3,
+      "clock": 27.7,
+      "tick": 831,
+      "phase": "breach",
+      "sim": 2.8,
+      "render": 5,
+      "voices": 18,
+      "tri": 1084,
+      "actors": 176,
+      "view": 42,
+      "ram": 215,
+      "ms": 14.1,
+      "delta": 10.7,
+      "other": 6.3
+    }
+  ],
+  "maxBlast": [
+    {
+      "at": 27648.4,
+      "clock": 27.6,
+      "tick": 829,
+      "phase": "breach",
+      "sim": 8.9,
+      "render": 25,
+      "voices": 17,
+      "tri": 1073,
+      "actors": 176,
+      "view": 36,
+      "ram": 215,
+      "ms": 41.7,
+      "delta": 21.3,
+      "other": 7.8
+    },
+    {
+      "at": 27823.4,
+      "clock": 27.8,
+      "tick": 834,
+      "phase": "breach",
+      "sim": 0,
+      "render": 2.9,
+      "voices": 15,
+      "tri": 1069,
+      "actors": 176,
+      "view": 47,
+      "ram": 194,
+      "ms": 19.4,
+      "delta": 18.7,
+      "other": 16.5
+    },
+    {
+      "at": 28298,
+      "clock": 28.3,
+      "tick": 848,
+      "phase": "breach",
+      "sim": 0,
+      "render": 2.6,
+      "voices": 20,
+      "tri": 1067,
+      "actors": 176,
+      "view": 49,
+      "ram": 191,
+      "ms": 18.8,
+      "delta": 21.3,
+      "other": 16.2
+    },
+    {
+      "at": 27156.1,
+      "clock": 27.1,
+      "tick": 814,
+      "phase": "fuse",
+      "sim": 0,
+      "render": 2.9,
+      "voices": 14,
+      "tri": 959,
+      "actors": 163,
+      "view": 31,
+      "ram": 195,
+      "ms": 18.3,
+      "delta": 21.3,
+      "other": 15.4
+    }
+  ],
+  "blastEvents": 1,
+  "tailEvents": 1,
+  "slowCPU": [
+    {
+      "at": 27648.4,
+      "clock": 27.6,
+      "tick": 829,
+      "phase": "breach",
+      "sim": 8.9,
+      "render": 25,
+      "voices": 17,
+      "tri": 1073,
+      "actors": 176,
+      "view": 36,
+      "ram": 215,
+      "ms": 41.7,
+      "delta": 21.3,
+      "other": 7.8
+    },
+    {
+      "at": 27690.1,
+      "clock": 27.7,
+      "tick": 830,
+      "phase": "breach",
+      "sim": 4.1,
+      "render": 8.9,
+      "voices": 15,
+      "tri": 1081,
+      "actors": 176,
+      "view": 40,
+      "ram": 215,
+      "ms": 14.2,
+      "delta": 8,
+      "other": 1.2
+    },
+    {
+      "at": 30301,
+      "clock": 30.3,
+      "tick": 909,
+      "phase": "breach",
+      "sim": 4.1,
+      "render": 6.1,
+      "voices": 18,
+      "tri": 994,
+      "actors": 176,
+      "view": 50,
+      "ram": 193,
+      "ms": 17.6,
+      "delta": 8,
+      "other": 7.4
+    }
+  ],
+  "slowSubmit": [
+    {
+      "at": 27648.4,
+      "clock": 27.6,
+      "tick": 829,
+      "phase": "breach",
+      "sim": 8.9,
+      "render": 25,
+      "voices": 17,
+      "tri": 1073,
+      "actors": 176,
+      "view": 36,
+      "ram": 215,
+      "ms": 41.7,
+      "delta": 21.3,
+      "other": 7.8
+    },
+    {
+      "at": 27690.1,
+      "clock": 27.7,
+      "tick": 830,
+      "phase": "breach",
+      "sim": 4.1,
+      "render": 8.9,
+      "voices": 15,
+      "tri": 1081,
+      "actors": 176,
+      "view": 40,
+      "ram": 215,
+      "ms": 14.2,
+      "delta": 8,
+      "other": 1.2
+    },
+    {
+      "at": 3249.6,
+      "clock": 3.2,
+      "tick": 97,
+      "phase": "fuse",
+      "sim": 3.3,
+      "render": 8.7,
+      "voices": 16,
+      "tri": 906,
+      "actors": 163,
+      "view": 51,
+      "ram": 186,
+      "ms": 17.7,
+      "delta": 10.7,
+      "other": 5.7
+    }
+  ],
+  "elapsed": 31008.30000001192,
+  "failure": 3,
+  "probe": "Wall-time between actual frame starts. Estimated remainder includes waiting for the next frame. Heap is approximate. No GPU fence, VSync changes, screenshots or profilers.",
+  "nvidia": {
+    "scope": "whole device, including page load and other processes",
+    "peakMiB": 408,
+    "values": [
+      {
+        "elapsedMs": 130,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 347,
+        "utilizationPercent": 0,
+        "temperatureC": 57
+      },
+      {
+        "elapsedMs": 2134,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 373,
+        "utilizationPercent": 51,
+        "temperatureC": 62
+      },
+      {
+        "elapsedMs": 4136,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 362,
+        "utilizationPercent": 51,
+        "temperatureC": 63
+      },
+      {
+        "elapsedMs": 6139,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 357,
+        "utilizationPercent": 53,
+        "temperatureC": 63
+      },
+      {
+        "elapsedMs": 8153,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 358,
+        "utilizationPercent": 49,
+        "temperatureC": 64
+      },
+      {
+        "elapsedMs": 10158,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 358,
+        "utilizationPercent": 52,
+        "temperatureC": 65
+      },
+      {
+        "elapsedMs": 12163,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 355,
+        "utilizationPercent": 56,
+        "temperatureC": 66
+      },
+      {
+        "elapsedMs": 14179,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 359,
+        "utilizationPercent": 63,
+        "temperatureC": 67
+      },
+      {
+        "elapsedMs": 16181,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 358,
+        "utilizationPercent": 58,
+        "temperatureC": 67
+      },
+      {
+        "elapsedMs": 18186,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 349,
+        "utilizationPercent": 59,
+        "temperatureC": 68
+      },
+      {
+        "elapsedMs": 20196,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 349,
+        "utilizationPercent": 60,
+        "temperatureC": 68
+      },
+      {
+        "elapsedMs": 22199,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 358,
+        "utilizationPercent": 67,
+        "temperatureC": 69
+      },
+      {
+        "elapsedMs": 24212,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 384,
+        "utilizationPercent": 82,
+        "temperatureC": 69
+      },
+      {
+        "elapsedMs": 26217,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 386,
+        "utilizationPercent": 70,
+        "temperatureC": 70
+      },
+      {
+        "elapsedMs": 28227,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 408,
+        "utilizationPercent": 97,
+        "temperatureC": 70
+      },
+      {
+        "elapsedMs": 30240,
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "totalMiB": 4096,
+        "usedMiB": 376,
+        "utilizationPercent": 73,
+        "temperatureC": 70
+      }
+    ]
+  },
+  "nodeLate": []
+}

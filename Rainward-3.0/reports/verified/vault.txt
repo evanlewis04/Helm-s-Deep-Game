@@ -1,0 +1,52 @@
+159.0.8154.110 ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11) WebGL 2 1920 1080 balanced
+coast {
+  count: 1,
+  yaw: 3.141592653589793,
+  pitch: 0.392,
+  focus: 1,
+  canSlide: true
+} 0 {
+  i: 59,
+  type: undefined,
+  draw: undefined,
+  z: -22,
+  y: 0,
+  landed: true,
+  focus: 1,
+  hp: [ 74 ],
+  shots: 0,
+  feedback: '',
+  kills: 0
+}
+slide {
+  count: 1,
+  yaw: 3.141592653589793,
+  pitch: 0.392,
+  focus: 1,
+  canSlide: true
+} 8 {
+  i: 59,
+  type: undefined,
+  draw: undefined,
+  z: -22,
+  y: 0,
+  landed: true,
+  focus: undefined,
+  hp: [ 0 ],
+  shots: 0,
+  feedback: 'Arrow  ·  Down',
+  kills: 1
+}
+vault { count: 3, yaw: 0, pitch: 0.213, focus: 1, canSlide: false } 0 {
+  i: 59,
+  type: undefined,
+  draw: undefined,
+  z: -19.4,
+  y: 0.8000000000000007,
+  landed: true,
+  focus: undefined,
+  hp: [ 20, 20, 20 ],
+  shots: 0,
+  feedback: '54',
+  kills: 0
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 137,
+    "control": "match",
+    "seconds": 23,
+    "withinCoverRange": 23,
+    "enemyWithin7m": 10.1,
+    "warningSeconds": 12.9,
+    "guardSeconds": 11.3,
+    "coveredHits": 10,
+    "hp": 100,
+    "delivered": true
+  },
+  {
+    "seed": 137,
+    "control": "idle",
+    "seconds": 13,
+    "withinCoverRange": 0.6,
+    "enemyWithin7m": 0,
+    "warningSeconds": 0,
+    "guardSeconds": 0,
+    "coveredHits": 0,
+    "hp": 0,
+    "delivered": false
+  },
+  {
+    "seed": 42,
+    "control": "match",
+    "seconds": 23,
+    "withinCoverRange": 20.9,
+    "enemyWithin7m": 4.1,
+    "warningSeconds": 12.2,
+    "guardSeconds": 12.2,
+    "coveredHits": 11,
+    "hp": 87,
+    "delivered": true
+  },
+  {
+    "seed": 42,
+    "control": "idle",
+    "seconds": 12.2,
+    "withinCoverRange": 0.6,
+    "enemyWithin7m": 0,
+    "warningSeconds": 0,
+    "guardSeconds": 0,
+    "coveredHits": 0,
+    "hp": 0,
+    "delivered": false
+  },
+  {
+    "seed": 470,
+    "control": "match",
+    "seconds": 22.9,
+    "withinCoverRange": 20.4,
+    "enemyWithin7m": 8.6,
+    "warningSeconds": 8.3,
+    "guardSeconds": 7.7,
+    "coveredHits": 8,
+    "hp": 87,
+    "delivered": true
+  },
+  {
+    "seed": 470,
+    "control": "idle",
+    "seconds": 22.9,
+    "withinCoverRange": 0.6,
+    "enemyWithin7m": 0,
+    "warningSeconds": 0,
+    "guardSeconds": 0,
+    "coveredHits": 0,
+    "hp": 22,
+    "delivered": true
+  },
+  {
+    "seed": 21,
+    "control": "match",
+    "seconds": 22.9,
+    "withinCoverRange": 22.9,
+    "enemyWithin7m": 5.3,
+    "warningSeconds": 8.4,
+    "guardSeconds": 7.9,
+    "coveredHits": 8,
+    "hp": 100,
+    "delivered": true
+  },
+  {
+    "seed": 21,
+    "control": "idle",
+    "seconds": 22.9,
+    "withinCoverRange": 0.6,
+    "enemyWithin7m": 0,
+    "warningSeconds": 0,
+    "guardSeconds": 0,
+    "coveredHits": 0,
+    "hp": 9,
+    "delivered": true
+  },
+  {
+    "seed": 7,
+    "control": "match",
+    "seconds": 23,
+    "withinCoverRange": 21.7,
+    "enemyWithin7m": 5.4,
+    "warningSeconds": 12.1,
+    "guardSeconds": 12.1,
+    "coveredHits": 11,
+    "hp": 100,
+    "delivered": true
+  },
+  {
+    "seed": 7,
+    "control": "idle",
+    "seconds": 13,
+    "withinCoverRange": 0.6,
+    "enemyWithin7m": 0,
+    "warningSeconds": 0,
+    "guardSeconds": 0,
+    "coveredHits": 0,
+    "hp": 0,
+    "delivered": false
+  }
+]

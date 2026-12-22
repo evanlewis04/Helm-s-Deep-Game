@@ -1,0 +1,501 @@
+{
+  "match": {
+    "side": "ward",
+    "mode": "chronicle",
+    "length": "short",
+    "seed": 137,
+    "density": 1
+  },
+  "style": "match",
+  "lantern": {
+    "seconds": 5.4,
+    "near": 0,
+    "threat": 0,
+    "guard": 0,
+    "covered": 0,
+    "hp": 0
+  },
+  "seconds": 404.13,
+  "outcome": {
+    "winner": "ward",
+    "win": true,
+    "title": "Helm’s Deep stands",
+    "detail": "Rohan controls the field at first light.",
+    "duration": 404.1333333333333,
+    "score": 18
+  },
+  "phases": [
+    "rain",
+    "wall",
+    "fuse",
+    "breach",
+    "retreat",
+    "sortie",
+    "dawn"
+  ],
+  "orders": 20,
+  "score": 18,
+  "raids": 0,
+  "raidTarget": 0,
+  "peak": 166,
+  "lanes": [
+    4,
+    1,
+    2,
+    0,
+    3
+  ],
+  "gateFight": true,
+  "intercept": true,
+  "everBroke": true,
+  "crossed": 81,
+  "grants": 30.53333333333333,
+  "swaps": 3,
+  "deaths": 2,
+  "climbs": 0,
+  "pushes": 6,
+  "carries": 1,
+  "saved": 9,
+  "lost": 0,
+  "hornAt": 300,
+  "mounted": true,
+  "ridersAtFord": 49,
+  "kills": 477,
+  "ledger": [
+    {
+      "time": 30.53333333333333,
+      "phase": "wall",
+      "name": "West ladder",
+      "winner": "ward",
+      "present": 20.500000000000178,
+      "assisted": true
+    },
+    {
+      "time": 50.8,
+      "phase": "wall",
+      "name": "Culvert watch",
+      "winner": "ward",
+      "present": 17.066666666666674,
+      "assisted": true
+    },
+    {
+      "time": 71.33333333333333,
+      "phase": "wall",
+      "name": "West spur",
+      "winner": "ward",
+      "present": 20.500000000000178,
+      "assisted": true
+    },
+    {
+      "time": 88.86666666666666,
+      "phase": "wall",
+      "name": "West ladder",
+      "winner": "ward",
+      "present": 16.666666666666654,
+      "assisted": true
+    },
+    {
+      "time": 94.3,
+      "phase": "fuse",
+      "name": "Lantern stopped",
+      "winner": "ward",
+      "present": 0,
+      "assisted": false
+    },
+    {
+      "time": 126.33333333333333,
+      "phase": "breach",
+      "name": "The breach",
+      "winner": "ward",
+      "present": 13.399999999999963,
+      "assisted": true
+    },
+    {
+      "time": 145.7,
+      "phase": "breach",
+      "name": "Fallen arch",
+      "winner": "ward",
+      "present": 2.6333333333333337,
+      "assisted": true
+    },
+    {
+      "time": 161.53333333333333,
+      "phase": "breach",
+      "name": "Stream court",
+      "winner": "ward",
+      "present": 15.833333333333288,
+      "assisted": true
+    },
+    {
+      "time": 183.03333333333333,
+      "phase": "breach",
+      "name": "Low road",
+      "winner": "ward",
+      "present": 2.1000000000000023,
+      "assisted": true
+    },
+    {
+      "time": 204.93333333333334,
+      "phase": "retreat",
+      "name": "Refuge road",
+      "winner": "ward",
+      "present": 21.733333333333572,
+      "assisted": true
+    },
+    {
+      "time": 223.43333333333334,
+      "phase": "retreat",
+      "name": "Upper ramp",
+      "winner": "ward",
+      "present": 16.666666666666654,
+      "assisted": true
+    },
+    {
+      "time": 251.29999999999998,
+      "phase": "retreat",
+      "name": "Hornburg gate",
+      "winner": "ward",
+      "present": 27.833333333333876,
+      "assisted": true
+    },
+    {
+      "time": 272.73333333333335,
+      "phase": "retreat",
+      "name": "The high span",
+      "winner": "ash",
+      "present": 20.366666666666838,
+      "assisted": true
+    },
+    {
+      "time": 291.5333333333333,
+      "phase": "retreat",
+      "name": "Keep approach",
+      "winner": "ward",
+      "present": 2.233333333333335,
+      "assisted": true
+    },
+    {
+      "time": 300,
+      "phase": "sortie",
+      "name": "Signal court",
+      "winner": "ward",
+      "present": 4.399999999999994,
+      "assisted": true
+    },
+    {
+      "time": 324.06666666666666,
+      "phase": "sortie",
+      "name": "The high span",
+      "winner": "ward",
+      "present": 17.800000000000043,
+      "assisted": true
+    },
+    {
+      "time": 346.1,
+      "phase": "sortie",
+      "name": "Chain piers",
+      "winner": "ash",
+      "present": 14.966666666666624,
+      "assisted": true
+    },
+    {
+      "time": 365.9,
+      "phase": "dawn",
+      "name": "Deeping-coomb",
+      "winner": "ward",
+      "present": 8.79999999999998,
+      "assisted": true
+    },
+    {
+      "time": 385.6,
+      "phase": "dawn",
+      "name": "White stone",
+      "winner": "ward",
+      "present": 6.699999999999986,
+      "assisted": true
+    },
+    {
+      "time": 404.1333333333333,
+      "phase": "dawn",
+      "name": "The ford",
+      "winner": "ward",
+      "present": 2.6000000000000005,
+      "assisted": true
+    }
+  ],
+  "measurements": [
+    {
+      "order": "rain-0 West ladder",
+      "task": "rain",
+      "start": 0,
+      "player": "warden",
+      "duration": 10,
+      "near": 0,
+      "fighting": 0,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false
+    },
+    {
+      "order": "wall-0 West ladder",
+      "task": "ladder",
+      "start": 10,
+      "player": "warden",
+      "duration": 20.5,
+      "near": 20.5,
+      "fighting": 12.5,
+      "defended": 20.5,
+      "enemy": 15,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-1 Culvert watch",
+      "task": "ladder",
+      "start": 30.5,
+      "player": "warden",
+      "duration": 20.3,
+      "near": 17.1,
+      "fighting": 6.5,
+      "defended": 20.5,
+      "enemy": 7,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-2 West spur",
+      "task": "ladder",
+      "start": 50.8,
+      "player": "serin",
+      "duration": 20.5,
+      "near": 20.5,
+      "fighting": 19,
+      "defended": 20.5,
+      "enemy": 19,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "wall-3 West ladder",
+      "task": "ladder",
+      "start": 71.3,
+      "player": "serin",
+      "duration": 17.5,
+      "near": 16.7,
+      "fighting": 13.5,
+      "defended": 17.5,
+      "enemy": 15,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "fuse-0 Spillway",
+      "task": "fuse",
+      "start": 88.9,
+      "player": "serin",
+      "duration": 18.4,
+      "near": 0,
+      "fighting": 5.5,
+      "defended": 0,
+      "enemy": 0,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-0 The breach",
+      "task": "post",
+      "start": 107.3,
+      "player": "serin",
+      "duration": 19,
+      "near": 15.6,
+      "fighting": 17.5,
+      "defended": 18.5,
+      "enemy": 18.5,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-1 Fallen arch",
+      "task": "colours",
+      "start": 126.3,
+      "player": "serin",
+      "duration": 19.4,
+      "near": 2.7,
+      "fighting": 15.5,
+      "defended": 19.5,
+      "enemy": 0,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-2 Stream court",
+      "task": "rescue",
+      "start": 145.7,
+      "player": "warden",
+      "duration": 15.8,
+      "near": 15.8,
+      "fighting": 7.5,
+      "defended": 15.5,
+      "enemy": 9.5,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "breach-3 Low road",
+      "task": "post",
+      "start": 161.5,
+      "player": "tor",
+      "duration": 21.5,
+      "near": 2.2,
+      "fighting": 19.5,
+      "defended": 21.5,
+      "enemy": 0,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "retreat-0 Refuge road",
+      "task": "escort",
+      "start": 183,
+      "player": "tor",
+      "duration": 21.9,
+      "near": 21.8,
+      "fighting": 10,
+      "defended": 22,
+      "enemy": 9.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "retreat-1 Upper ramp",
+      "task": "post",
+      "start": 204.9,
+      "player": "tor",
+      "duration": 18.5,
+      "near": 16.7,
+      "fighting": 8.5,
+      "defended": 18.5,
+      "enemy": 1,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "retreat-2 Hornburg gate",
+      "task": "gate",
+      "start": 223.4,
+      "player": "tor",
+      "duration": 27.9,
+      "near": 27.8,
+      "fighting": 28,
+      "defended": 28,
+      "enemy": 28,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "retreat-3 The high span",
+      "task": "counter",
+      "start": 251.3,
+      "player": "tor",
+      "duration": 21.4,
+      "near": 21.3,
+      "fighting": 21.5,
+      "defended": 21.5,
+      "enemy": 21.5,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "retreat-4 Side passage",
+      "task": "post",
+      "start": 272.7,
+      "player": "tor",
+      "duration": 18.8,
+      "near": 2.2,
+      "fighting": 16.5,
+      "defended": 18.5,
+      "enemy": 7,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "sortie-0 Signal court",
+      "task": "horn",
+      "start": 291.5,
+      "player": "warden",
+      "duration": 8.5,
+      "near": 4.6,
+      "fighting": 2.5,
+      "defended": 8.5,
+      "enemy": 0,
+      "acted": true,
+      "winner": "ward"
+    },
+    {
+      "order": "sortie-1 The high span",
+      "task": "ride",
+      "start": 300,
+      "player": "warden",
+      "duration": 24.1,
+      "near": 20.5,
+      "fighting": 24.5,
+      "defended": 22.5,
+      "enemy": 20.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "sortie-2 Chain piers",
+      "task": "ride",
+      "start": 324.1,
+      "player": "serin",
+      "duration": 22,
+      "near": 15.1,
+      "fighting": 21.5,
+      "defended": 15.5,
+      "enemy": 22,
+      "acted": false,
+      "winner": "ash"
+    },
+    {
+      "order": "dawn-0 Deeping-coomb",
+      "task": "ride",
+      "start": 346.1,
+      "player": "serin",
+      "duration": 19.8,
+      "near": 10.9,
+      "fighting": 19.5,
+      "defended": 19,
+      "enemy": 14,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "dawn-1 White stone",
+      "task": "post",
+      "start": 365.9,
+      "player": "serin",
+      "duration": 19.7,
+      "near": 7.1,
+      "fighting": 20,
+      "defended": 18.5,
+      "enemy": 11.5,
+      "acted": false,
+      "winner": "ward"
+    },
+    {
+      "order": "dawn-2 The ford",
+      "task": "post",
+      "start": 385.6,
+      "player": "serin",
+      "duration": 18.5,
+      "near": 3.4,
+      "fighting": 18.5,
+      "defended": 18.5,
+      "enemy": 10.5,
+      "acted": false,
+      "winner": "ward"
+    }
+  ],
+  "cpuSeconds": 21.91
+}

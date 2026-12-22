@@ -1,0 +1,3955 @@
+{
+  "format": "rainward-benchmark-v1",
+  "timestamp": "2026-12-21T09:41:40.443Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "dpr": 1,
+  "launch": {
+    "channel": "msedge",
+    "headless": true,
+    "chromiumSandbox": true,
+    "args": [
+      "--enable-gpu",
+      "--disable-background-timer-throttling",
+      "--use-angle=d3d11",
+      "--force_high_performance_gpu"
+    ]
+  },
+  "warmup": 0,
+  "seconds": 108,
+  "timeout": 354,
+  "runs": [
+    {
+      "iteration": 1,
+      "url": "http://127.0.0.1:4173/?debug=1&auto=1&replay=match&length=slice&renderer=webgl&side=ward&mode=chronicle&seed=137&preset=balanced&density=1&aa=fxaa",
+      "issues": [],
+      "logs": [],
+      "browserVersion": "159.0.4402.72",
+      "audio": "running",
+      "gpu": {
+        "angle": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1074)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "devices": [
+          {
+            "vendorString": "",
+            "deviceString": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "driverVersion": "32.0.16.1074"
+          },
+          {
+            "vendorString": "",
+            "deviceString": "Intel(R) Iris(R) Xe Graphics",
+            "driverVersion": "32.0.101.7088"
+          },
+          {
+            "vendorString": "",
+            "deviceString": "Microsoft Basic Render Driver",
+            "driverVersion": "10.0.26100.10248"
+          }
+        ]
+      },
+      "verification": {
+        "samples": 1,
+        "effects": [
+          "Storm exposure",
+          "Final edge filter"
+        ],
+        "webGPUAdapter": null
+      },
+      "config": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "backend": "WebGL 2",
+        "preset": "balanced",
+        "aa": "fxaa",
+        "width": 1920,
+        "height": 1080
+      },
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "endedBy": "duration",
+      "initial": {
+        "time": 0.03333333333333333,
+        "phase": "rain",
+        "phaseTime": 0.03333333333333333,
+        "result": null,
+        "role": "warden",
+        "deaths": 0,
+        "kills": 0,
+        "swaps": 0,
+        "mounted": false,
+        "hp": 130,
+        "score": 0,
+        "orders": 0,
+        "breach": false,
+        "evacuated": 0,
+        "moves": [
+          0,
+          0
+        ],
+        "heardHorn": false,
+        "audio": "running"
+      },
+      "start": {
+        "time": 0.03333333333333333,
+        "phase": "rain",
+        "phaseTime": 0.03333333333333333,
+        "result": null,
+        "role": "warden",
+        "deaths": 0,
+        "kills": 0,
+        "swaps": 0,
+        "mounted": false,
+        "hp": 130,
+        "score": 0,
+        "orders": 0,
+        "breach": false,
+        "evacuated": 0,
+        "moves": [
+          0,
+          0
+        ],
+        "heardHorn": false,
+        "audio": "running"
+      },
+      "end": {
+        "time": 108,
+        "phase": "fuse",
+        "phaseTime": 2.233333333333335,
+        "result": null,
+        "role": "serin",
+        "deaths": 0,
+        "kills": 22,
+        "swaps": 1,
+        "mounted": false,
+        "hp": 248,
+        "score": 4,
+        "orders": 4,
+        "breach": false,
+        "evacuated": 0,
+        "moves": [
+          0,
+          4
+        ],
+        "heardHorn": false,
+        "audio": "running"
+      },
+      "warmupStats": null,
+      "checkpoints": [
+        {
+          "wallMs": 0,
+          "time": 0.03333333333333333,
+          "phase": "rain",
+          "phaseTime": 0.03333333333333333,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 5073,
+          "time": 5.133333333333333,
+          "phase": "rain",
+          "phaseTime": 5.133333333333325,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 10083,
+          "time": 10.133333333333333,
+          "phase": "wall",
+          "phaseTime": 0.1,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 15165,
+          "time": 15.2,
+          "phase": "wall",
+          "phaseTime": 5.166666666666658,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 20235,
+          "time": 20.266666666666666,
+          "phase": "wall",
+          "phaseTime": 10.233333333333308,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 25205,
+          "time": 25.266666666666666,
+          "phase": "wall",
+          "phaseTime": 15.23333333333329,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 30307,
+          "time": 30.366666666666667,
+          "phase": "wall",
+          "phaseTime": 20.333333333333503,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            1
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 35400,
+          "time": 35.43333333333333,
+          "phase": "wall",
+          "phaseTime": 25.40000000000042,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            1
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 40452,
+          "time": 40.5,
+          "phase": "wall",
+          "phaseTime": 30.46666666666734,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 2,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            2
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 45551,
+          "time": 45.6,
+          "phase": "wall",
+          "phaseTime": 35.56666666666721,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 2,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            2
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 50610,
+          "time": 50.666666666666664,
+          "phase": "wall",
+          "phaseTime": 40.63333333333359,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 2,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            2
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 55676,
+          "time": 55.733333333333334,
+          "phase": "wall",
+          "phaseTime": 45.69999999999997,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 7,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 60682,
+          "time": 60.733333333333334,
+          "phase": "wall",
+          "phaseTime": 50.69999999999968,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 65713,
+          "time": 65.76666666666667,
+          "phase": "wall",
+          "phaseTime": 55.73333333333273,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 70719,
+          "time": 70.76666666666667,
+          "phase": "wall",
+          "phaseTime": 60.733333333332446,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 75786,
+          "time": 75.83333333333333,
+          "phase": "wall",
+          "phaseTime": 65.79999999999883,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 80820,
+          "time": 80.86666666666666,
+          "phase": "wall",
+          "phaseTime": 70.83333333333188,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 85851,
+          "time": 85.9,
+          "phase": "wall",
+          "phaseTime": 75.86666666666493,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 16,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 189.53999999999996,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 90916,
+          "time": 90.96666666666667,
+          "phase": "wall",
+          "phaseTime": 80.9333333333313,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 95967,
+          "time": 96,
+          "phase": "wall",
+          "phaseTime": 85.96666666666435,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            4
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 100969,
+          "time": 101.03333333333333,
+          "phase": "wall",
+          "phaseTime": 90.9999999999974,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            4
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 105724,
+          "time": 105.76666666666667,
+          "phase": "fuse",
+          "phaseTime": 0,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 4,
+          "orders": 4,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            4
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        }
+      ],
+      "ledger": [
+        {
+          "time": 33.266666666666666,
+          "phase": "wall",
+          "name": "Bell stair",
+          "winner": "ward",
+          "present": 23.266666666666982,
+          "assisted": true
+        },
+        {
+          "time": 52.733333333333334,
+          "phase": "wall",
+          "name": "Split tower",
+          "winner": "ward",
+          "present": 17.533333333333363,
+          "assisted": true
+        },
+        {
+          "time": 82.5,
+          "phase": "wall",
+          "name": "West spur",
+          "winner": "ward",
+          "present": 29.73333333333397,
+          "assisted": true
+        },
+        {
+          "time": 105.76666666666667,
+          "phase": "wall",
+          "name": "Bell stair",
+          "winner": "ward",
+          "present": 16.266666666666634,
+          "assisted": true
+        }
+      ],
+      "visited": [
+        "rain",
+        "wall",
+        "fuse"
+      ],
+      "firstUnlock": 33.266666666666666,
+      "browserViewport": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "network": {
+        "resources": 22,
+        "transferBytes": 12993376
+      },
+      "version": 1,
+      "load": {
+        "initializedMs": 178.3,
+        "readyMs": 5306.9,
+        "firstFrameMs": 5330.3
+      },
+      "pausedMs": 0,
+      "total": {
+        "frames": 6055,
+        "durationMs": 107998.7,
+        "fps": 56.07,
+        "frameMs": {
+          "mean": 17.84,
+          "p50": 17.8,
+          "p95": 18.4,
+          "p99": 19.1,
+          "p999": 35.7,
+          "worst": 63.2
+        },
+        "slow": {
+          "over34": 7,
+          "over50": 2,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.55,
+          "p50": 0.5,
+          "p95": 1.4,
+          "p99": 3.1,
+          "p999": 8.9,
+          "worst": 18.9
+        },
+        "renderMs": {
+          "mean": 6.61,
+          "p50": 6.4,
+          "p95": 8.7,
+          "p99": 10.3,
+          "p999": 14,
+          "worst": 20.5
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 39,
+            "mean": 64.87,
+            "max": 88
+          },
+          "visible": {
+            "min": 21,
+            "mean": 1113.52,
+            "max": 1691
+          },
+          "background": {
+            "min": 0,
+            "mean": 1054.76,
+            "max": 1591
+          },
+          "squads": {
+            "min": 45,
+            "mean": 74.7,
+            "max": 111
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 46,
+            "mean": 58.48,
+            "max": 78
+          },
+          "triangles": {
+            "min": 534542,
+            "mean": 1049600.64,
+            "max": 1456624
+          }
+        }
+      },
+      "phases": {
+        "rain": {
+          "frames": 564,
+          "durationMs": 10031,
+          "fps": 56.23,
+          "frameMs": {
+            "mean": 17.79,
+            "p50": 17.8,
+            "p95": 18.4,
+            "p99": 19.3,
+            "p999": 30.3,
+            "worst": 30.3
+          },
+          "slow": {
+            "over34": 0,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.35,
+            "p50": 0.3,
+            "p95": 0.8,
+            "p99": 4.2,
+            "p999": 11,
+            "worst": 11
+          },
+          "renderMs": {
+            "mean": 7.57,
+            "p50": 7.4,
+            "p95": 9.3,
+            "p99": 13.6,
+            "p999": 17.2,
+            "worst": 17.2
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 45,
+              "mean": 47.87,
+              "max": 50
+            },
+            "visible": {
+              "min": 1553,
+              "mean": 1659.74,
+              "max": 1691
+            },
+            "background": {
+              "min": 1436,
+              "mean": 1556.12,
+              "max": 1589
+            },
+            "squads": {
+              "min": 106,
+              "mean": 108.13,
+              "max": 111
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 46,
+              "mean": 48.79,
+              "max": 54
+            },
+            "triangles": {
+              "min": 969368,
+              "mean": 1179003.68,
+              "max": 1241880
+            }
+          }
+        },
+        "wall": {
+          "frames": 5366,
+          "durationMs": 95733.2,
+          "fps": 56.05,
+          "frameMs": {
+            "mean": 17.84,
+            "p50": 17.8,
+            "p95": 18.4,
+            "p99": 19,
+            "p999": 37.9,
+            "worst": 63.2
+          },
+          "slow": {
+            "over34": 7,
+            "over50": 2,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.56,
+            "p50": 0.6,
+            "p95": 1.4,
+            "p99": 3,
+            "p999": 8.7,
+            "worst": 18.9
+          },
+          "renderMs": {
+            "mean": 6.49,
+            "p50": 6.3,
+            "p95": 8.6,
+            "p99": 10,
+            "p999": 13.5,
+            "worst": 20.5
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 39,
+              "mean": 66.3,
+              "max": 88
+            },
+            "visible": {
+              "min": 21,
+              "mean": 1049.03,
+              "max": 1690
+            },
+            "background": {
+              "min": 0,
+              "mean": 995.16,
+              "max": 1591
+            },
+            "squads": {
+              "min": 45,
+              "mean": 71.25,
+              "max": 106
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 46,
+              "mean": 59.36,
+              "max": 78
+            },
+            "triangles": {
+              "min": 534542,
+              "mean": 1031972.96,
+              "max": 1456624
+            }
+          }
+        },
+        "fuse": {
+          "frames": 125,
+          "durationMs": 2234.5,
+          "fps": 55.94,
+          "frameMs": {
+            "mean": 17.88,
+            "p50": 17.7,
+            "p95": 18.4,
+            "p99": 24.4,
+            "p999": 30.2,
+            "worst": 30.2
+          },
+          "slow": {
+            "over34": 0,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.98,
+            "p50": 1,
+            "p95": 3,
+            "p99": 7.9,
+            "p999": 16,
+            "worst": 16
+          },
+          "renderMs": {
+            "mean": 7.14,
+            "p50": 7,
+            "p95": 9.9,
+            "p99": 11.9,
+            "p999": 12.2,
+            "worst": 12.2
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 74,
+              "mean": 80.35,
+              "max": 84
+            },
+            "visible": {
+              "min": 129,
+              "mean": 1417.33,
+              "max": 1612
+            },
+            "background": {
+              "min": 34,
+              "mean": 1351.15,
+              "max": 1551
+            },
+            "squads": {
+              "min": 68,
+              "mean": 72.13,
+              "max": 78
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 61,
+              "mean": 64.79,
+              "max": 74
+            },
+            "triangles": {
+              "min": 810328,
+              "mean": 1222455.09,
+              "max": 1340624
+            }
+          }
+        }
+      },
+      "windows": [
+        {
+          "startMs": 0,
+          "frames": 1682,
+          "durationMs": 30011,
+          "fps": 56.05,
+          "frameMs": {
+            "mean": 17.84,
+            "p50": 17.8,
+            "p95": 18.4,
+            "p99": 19.2,
+            "p999": 57.4,
+            "worst": 63.2
+          },
+          "slow": {
+            "over34": 2,
+            "over50": 2,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.6,
+            "p50": 0.3,
+            "p95": 1.8,
+            "p99": 4.3,
+            "p999": 17.1,
+            "worst": 18.9
+          },
+          "renderMs": {
+            "mean": 7.31,
+            "p50": 7.2,
+            "p95": 9.3,
+            "p99": 10.9,
+            "p999": 17.2,
+            "worst": 20.5
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 45,
+              "mean": 63.69,
+              "max": 80
+            },
+            "visible": {
+              "min": 1493,
+              "mean": 1620.97,
+              "max": 1691
+            },
+            "background": {
+              "min": 1413,
+              "mean": 1536.59,
+              "max": 1591
+            },
+            "squads": {
+              "min": 60,
+              "mean": 86.67,
+              "max": 111
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 46,
+              "mean": 55.3,
+              "max": 63
+            },
+            "triangles": {
+              "min": 969368,
+              "mean": 1275951.56,
+              "max": 1456624
+            }
+          }
+        },
+        {
+          "startMs": 30000,
+          "frames": 1684,
+          "durationMs": 29994.9,
+          "fps": 56.14,
+          "frameMs": {
+            "mean": 17.81,
+            "p50": 17.8,
+            "p95": 18.6,
+            "p99": 20.1,
+            "p999": 35.7,
+            "worst": 42.4
+          },
+          "slow": {
+            "over34": 2,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.58,
+            "p50": 0.6,
+            "p95": 1.4,
+            "p99": 3.2,
+            "p999": 12.1,
+            "worst": 16.1
+          },
+          "renderMs": {
+            "mean": 6.43,
+            "p50": 6.3,
+            "p95": 8.6,
+            "p99": 10.3,
+            "p999": 14.3,
+            "worst": 14.5
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 39,
+              "mean": 72.53,
+              "max": 88
+            },
+            "visible": {
+              "min": 22,
+              "mean": 1228.88,
+              "max": 1648
+            },
+            "background": {
+              "min": 1,
+              "mean": 1186.08,
+              "max": 1543
+            },
+            "squads": {
+              "min": 45,
+              "mean": 62.49,
+              "max": 94
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 53,
+              "mean": 57.24,
+              "max": 73
+            },
+            "triangles": {
+              "min": 534542,
+              "mean": 1035308.27,
+              "max": 1352262
+            }
+          }
+        },
+        {
+          "startMs": 60000,
+          "frames": 1681,
+          "durationMs": 30005,
+          "fps": 56.02,
+          "frameMs": {
+            "mean": 17.85,
+            "p50": 17.9,
+            "p95": 18.4,
+            "p99": 18.7,
+            "p999": 39.8,
+            "worst": 41
+          },
+          "slow": {
+            "over34": 2,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.47,
+            "p50": 0.6,
+            "p95": 1.1,
+            "p99": 2.2,
+            "p999": 3.2,
+            "worst": 4.4
+          },
+          "renderMs": {
+            "mean": 6.07,
+            "p50": 5.9,
+            "p95": 7.9,
+            "p99": 9.4,
+            "p999": 12.5,
+            "worst": 13.1
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 45,
+              "mean": 55.95,
+              "max": 62
+            },
+            "visible": {
+              "min": 21,
+              "mean": 729.72,
+              "max": 1673
+            },
+            "background": {
+              "min": 0,
+              "mean": 697.17,
+              "max": 1546
+            },
+            "squads": {
+              "min": 70,
+              "mean": 77.02,
+              "max": 90
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 54,
+              "mean": 57.09,
+              "max": 78
+            },
+            "triangles": {
+              "min": 674058,
+              "mean": 867153.55,
+              "max": 1174174
+            }
+          }
+        },
+        {
+          "startMs": 90000,
+          "frames": 1008,
+          "durationMs": 17987.8,
+          "fps": 56.04,
+          "frameMs": {
+            "mean": 17.85,
+            "p50": 17.8,
+            "p95": 18.4,
+            "p99": 18.8,
+            "p999": 30.2,
+            "worst": 37.9
+          },
+          "slow": {
+            "over34": 1,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.55,
+            "p50": 0.6,
+            "p95": 1.2,
+            "p99": 2.9,
+            "p999": 8.9,
+            "worst": 16
+          },
+          "renderMs": {
+            "mean": 6.62,
+            "p50": 6.5,
+            "p95": 8.4,
+            "p99": 9.5,
+            "p999": 11.9,
+            "worst": 12.2
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 52,
+              "mean": 68.96,
+              "max": 84
+            },
+            "visible": {
+              "min": 129,
+              "mean": 714.09,
+              "max": 1625
+            },
+            "background": {
+              "min": 34,
+              "mean": 627.68,
+              "max": 1565
+            },
+            "squads": {
+              "min": 62,
+              "mean": 71.26,
+              "max": 81
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 59,
+              "mean": 68.19,
+              "max": 76
+            },
+            "triangles": {
+              "min": 753314,
+              "mean": 1000036.8,
+              "max": 1373946
+            }
+          }
+        }
+      ],
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 50,
+          "visible": 1688,
+          "background": 1589,
+          "squads": 106,
+          "renderScale": 1,
+          "drawCalls": 50,
+          "triangles": 1202432,
+          "simMs": 0.09999999403953552,
+          "renderMs": 9.299999997019768,
+          "paused": false,
+          "frameMs": 63.2,
+          "elapsedMs": 10154.9,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 50,
+          "visible": 1689,
+          "background": 1589,
+          "squads": 106,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 1201150,
+          "simMs": 17.099999994039536,
+          "renderMs": 20.5,
+          "paused": false,
+          "frameMs": 57.4,
+          "elapsedMs": 10031,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 75,
+          "visible": 1503,
+          "background": 1451,
+          "squads": 62,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 1247834,
+          "simMs": 2.7999999970197678,
+          "renderMs": 9.300000011920929,
+          "paused": false,
+          "frameMs": 42.4,
+          "elapsedMs": 32047.8,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 59,
+          "visible": 734,
+          "background": 702,
+          "squads": 76,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 831210,
+          "simMs": 0,
+          "renderMs": 6.4000000059604645,
+          "paused": false,
+          "frameMs": 41,
+          "elapsedMs": 74215.5,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 46,
+          "visible": 498,
+          "background": 474,
+          "squads": 74,
+          "renderScale": 1,
+          "drawCalls": 55,
+          "triangles": 998892,
+          "simMs": 1.3999999910593033,
+          "renderMs": 6.9000000059604645,
+          "paused": false,
+          "frameMs": 39.8,
+          "elapsedMs": 85867.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 70,
+          "visible": 147,
+          "background": 40,
+          "squads": 70,
+          "renderScale": 1,
+          "drawCalls": 70,
+          "triangles": 755954,
+          "simMs": 0,
+          "renderMs": 6.9000000059604645,
+          "paused": false,
+          "frameMs": 37.9,
+          "elapsedMs": 98218.5,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 76,
+          "visible": 1506,
+          "background": 1453,
+          "squads": 61,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 1260162,
+          "simMs": 16.100000008940697,
+          "renderMs": 14.299999997019768,
+          "paused": false,
+          "frameMs": 35.7,
+          "elapsedMs": 33271.1,
+          "hidden": false
+        },
+        {
+          "phase": "rain",
+          "active": 45,
+          "visible": 1677,
+          "background": 1587,
+          "squads": 111,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 971680,
+          "simMs": 11,
+          "renderMs": 14.700000002980232,
+          "paused": false,
+          "frameMs": 30.3,
+          "elapsedMs": 35.2,
+          "hidden": false
+        },
+        {
+          "phase": "fuse",
+          "active": 77,
+          "visible": 129,
+          "background": 34,
+          "squads": 78,
+          "renderScale": 1,
+          "drawCalls": 73,
+          "triangles": 810328,
+          "simMs": 16,
+          "renderMs": 10.199999988079071,
+          "paused": false,
+          "frameMs": 30.2,
+          "elapsedMs": 105799.9,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 65,
+          "visible": 1493,
+          "background": 1413,
+          "squads": 91,
+          "renderScale": 1,
+          "drawCalls": 55,
+          "triangles": 1299476,
+          "simMs": 18.899999991059303,
+          "renderMs": 7.9000000059604645,
+          "paused": false,
+          "frameMs": 27.2,
+          "elapsedMs": 14208.7,
+          "hidden": false
+        }
+      ],
+      "nvidia": {
+        "scope": "whole device, including page load and other processes",
+        "peakMiB": 1716,
+        "values": [
+          {
+            "elapsedMs": 183,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1360,
+            "utilizationPercent": 0,
+            "temperatureC": 58
+          },
+          {
+            "elapsedMs": 2184,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1462,
+            "utilizationPercent": 3,
+            "temperatureC": 58
+          },
+          {
+            "elapsedMs": 4193,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1638,
+            "utilizationPercent": 25,
+            "temperatureC": 57
+          },
+          {
+            "elapsedMs": 6209,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1716,
+            "utilizationPercent": 44,
+            "temperatureC": 60
+          },
+          {
+            "elapsedMs": 8219,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1710,
+            "utilizationPercent": 43,
+            "temperatureC": 61
+          },
+          {
+            "elapsedMs": 10230,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1690,
+            "utilizationPercent": 44,
+            "temperatureC": 62
+          },
+          {
+            "elapsedMs": 12244,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1659,
+            "utilizationPercent": 46,
+            "temperatureC": 62
+          },
+          {
+            "elapsedMs": 14257,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1659,
+            "utilizationPercent": 42,
+            "temperatureC": 63
+          },
+          {
+            "elapsedMs": 16272,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1664,
+            "utilizationPercent": 43,
+            "temperatureC": 63
+          },
+          {
+            "elapsedMs": 18279,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1664,
+            "utilizationPercent": 44,
+            "temperatureC": 63
+          },
+          {
+            "elapsedMs": 20281,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1664,
+            "utilizationPercent": 41,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 22289,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1619,
+            "utilizationPercent": 44,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 24296,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1655,
+            "utilizationPercent": 45,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 26301,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1655,
+            "utilizationPercent": 43,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 28316,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1651,
+            "utilizationPercent": 44,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 30333,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1651,
+            "utilizationPercent": 39,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 32349,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1678,
+            "utilizationPercent": 47,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 34362,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1686,
+            "utilizationPercent": 43,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 36370,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1638,
+            "utilizationPercent": 39,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 38373,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1620,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 40379,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1651,
+            "utilizationPercent": 42,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 42382,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1708,
+            "utilizationPercent": 45,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 44388,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1687,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 46402,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1687,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 48408,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 50424,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 39,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 52434,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 38,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 54446,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 56456,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 42,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 58467,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1669,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 60479,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1669,
+            "utilizationPercent": 41,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 62489,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1669,
+            "utilizationPercent": 43,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 64496,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 36,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 66507,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 37,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 68513,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 36,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 70525,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 37,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 72532,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1656,
+            "utilizationPercent": 41,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 74544,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1657,
+            "utilizationPercent": 42,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 76560,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1657,
+            "utilizationPercent": 38,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 78565,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 34,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 80575,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 38,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 82585,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 38,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 84594,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 48,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 86600,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1657,
+            "utilizationPercent": 39,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 88615,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1679,
+            "utilizationPercent": 45,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 90631,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1679,
+            "utilizationPercent": 46,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 92645,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1679,
+            "utilizationPercent": 43,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 94653,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1690,
+            "utilizationPercent": 42,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 96658,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1698,
+            "utilizationPercent": 47,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 98663,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1695,
+            "utilizationPercent": 47,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 100674,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1675,
+            "utilizationPercent": 45,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 102684,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1659,
+            "utilizationPercent": 44,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 104694,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1659,
+            "utilizationPercent": 43,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 106698,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1665,
+            "utilizationPercent": 43,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 108705,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1665,
+            "utilizationPercent": 43,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 110710,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1665,
+            "utilizationPercent": 38,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 112725,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1687,
+            "utilizationPercent": 43,
+            "temperatureC": 66
+          }
+        ]
+      }
+    },
+    {
+      "iteration": 2,
+      "url": "http://127.0.0.1:4173/?debug=1&auto=1&replay=match&length=slice&renderer=webgl&side=ward&mode=chronicle&seed=137&preset=balanced&density=1&aa=fxaa",
+      "issues": [],
+      "logs": [],
+      "browserVersion": "159.0.4402.72",
+      "audio": "running",
+      "gpu": {
+        "angle": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1074)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "devices": [
+          {
+            "vendorString": "",
+            "deviceString": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "driverVersion": "32.0.16.1074"
+          },
+          {
+            "vendorString": "",
+            "deviceString": "Intel(R) Iris(R) Xe Graphics",
+            "driverVersion": "32.0.101.7088"
+          },
+          {
+            "vendorString": "",
+            "deviceString": "Microsoft Basic Render Driver",
+            "driverVersion": "10.0.26100.10248"
+          }
+        ]
+      },
+      "verification": {
+        "samples": 1,
+        "effects": [
+          "Storm exposure",
+          "Final edge filter"
+        ],
+        "webGPUAdapter": null
+      },
+      "config": {
+        "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "backend": "WebGL 2",
+        "preset": "balanced",
+        "aa": "fxaa",
+        "width": 1920,
+        "height": 1080
+      },
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "endedBy": "duration",
+      "initial": {
+        "time": 0,
+        "phase": "rain",
+        "phaseTime": 0,
+        "result": null,
+        "role": "warden",
+        "deaths": 0,
+        "kills": 0,
+        "swaps": 0,
+        "mounted": false,
+        "hp": 130,
+        "score": 0,
+        "orders": 0,
+        "breach": false,
+        "evacuated": 0,
+        "moves": [
+          0,
+          0
+        ],
+        "heardHorn": false,
+        "audio": "running"
+      },
+      "start": {
+        "time": 0,
+        "phase": "rain",
+        "phaseTime": 0,
+        "result": null,
+        "role": "warden",
+        "deaths": 0,
+        "kills": 0,
+        "swaps": 0,
+        "mounted": false,
+        "hp": 130,
+        "score": 0,
+        "orders": 0,
+        "breach": false,
+        "evacuated": 0,
+        "moves": [
+          0,
+          0
+        ],
+        "heardHorn": false,
+        "audio": "running"
+      },
+      "end": {
+        "time": 108,
+        "phase": "fuse",
+        "phaseTime": 2.233333333333335,
+        "result": null,
+        "role": "serin",
+        "deaths": 0,
+        "kills": 22,
+        "swaps": 1,
+        "mounted": false,
+        "hp": 248,
+        "score": 4,
+        "orders": 4,
+        "breach": false,
+        "evacuated": 0,
+        "moves": [
+          0,
+          4
+        ],
+        "heardHorn": false,
+        "audio": "running"
+      },
+      "warmupStats": null,
+      "checkpoints": [
+        {
+          "wallMs": 1,
+          "time": 0,
+          "phase": "rain",
+          "phaseTime": 0,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 5072,
+          "time": 5.1,
+          "phase": "rain",
+          "phaseTime": 5.099999999999992,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 10121,
+          "time": 10.133333333333333,
+          "phase": "wall",
+          "phaseTime": 0.1,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 15210,
+          "time": 15.233333333333333,
+          "phase": "wall",
+          "phaseTime": 5.199999999999991,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 20317,
+          "time": 20.333333333333332,
+          "phase": "wall",
+          "phaseTime": 10.299999999999974,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 25340,
+          "time": 25.366666666666667,
+          "phase": "wall",
+          "phaseTime": 15.33333333333329,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            0
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 30416,
+          "time": 30.433333333333334,
+          "phase": "wall",
+          "phaseTime": 20.400000000000173,
+          "result": null,
+          "role": "warden",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 0,
+          "mounted": false,
+          "hp": 130,
+          "score": 0,
+          "orders": 0,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            1
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 35451,
+          "time": 35.46666666666667,
+          "phase": "wall",
+          "phaseTime": 25.433333333333756,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 0,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            1
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 40432,
+          "time": 40.46666666666667,
+          "phase": "wall",
+          "phaseTime": 30.433333333334005,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 2,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            2
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 45450,
+          "time": 45.46666666666667,
+          "phase": "wall",
+          "phaseTime": 35.433333333333884,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 2,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            2
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 50477,
+          "time": 50.5,
+          "phase": "wall",
+          "phaseTime": 40.46666666666693,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 2,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 1,
+          "orders": 1,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            2
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 55523,
+          "time": 55.53333333333333,
+          "phase": "wall",
+          "phaseTime": 45.49999999999998,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 7,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 60544,
+          "time": 60.56666666666666,
+          "phase": "wall",
+          "phaseTime": 50.533333333333026,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 65583,
+          "time": 65.6,
+          "phase": "wall",
+          "phaseTime": 55.56666666666607,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 70612,
+          "time": 70.63333333333333,
+          "phase": "wall",
+          "phaseTime": 60.59999999999912,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 75626,
+          "time": 75.63333333333333,
+          "phase": "wall",
+          "phaseTime": 65.59999999999884,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 80687,
+          "time": 80.7,
+          "phase": "wall",
+          "phaseTime": 70.66666666666522,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 8,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 2,
+          "orders": 2,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 85700,
+          "time": 85.73333333333333,
+          "phase": "wall",
+          "phaseTime": 75.69999999999827,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 16,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 189.53999999999996,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 90778,
+          "time": 90.8,
+          "phase": "wall",
+          "phaseTime": 80.76666666666465,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            3
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 95773,
+          "time": 95.8,
+          "phase": "wall",
+          "phaseTime": 85.76666666666436,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            4
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 100809,
+          "time": 100.83333333333333,
+          "phase": "wall",
+          "phaseTime": 90.79999999999741,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 3,
+          "orders": 3,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            4
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        },
+        {
+          "wallMs": 105848,
+          "time": 105.86666666666666,
+          "phase": "fuse",
+          "phaseTime": 0.1,
+          "result": null,
+          "role": "serin",
+          "deaths": 0,
+          "kills": 22,
+          "swaps": 1,
+          "mounted": false,
+          "hp": 248,
+          "score": 4,
+          "orders": 4,
+          "breach": false,
+          "evacuated": 0,
+          "moves": [
+            0,
+            4
+          ],
+          "heardHorn": false,
+          "audio": "running"
+        }
+      ],
+      "ledger": [
+        {
+          "time": 33.266666666666666,
+          "phase": "wall",
+          "name": "Bell stair",
+          "winner": "ward",
+          "present": 23.266666666666982,
+          "assisted": true
+        },
+        {
+          "time": 52.733333333333334,
+          "phase": "wall",
+          "name": "Split tower",
+          "winner": "ward",
+          "present": 17.533333333333363,
+          "assisted": true
+        },
+        {
+          "time": 82.5,
+          "phase": "wall",
+          "name": "West spur",
+          "winner": "ward",
+          "present": 29.73333333333397,
+          "assisted": true
+        },
+        {
+          "time": 105.76666666666667,
+          "phase": "wall",
+          "name": "Bell stair",
+          "winner": "ward",
+          "present": 16.266666666666634,
+          "assisted": true
+        }
+      ],
+      "visited": [
+        "rain",
+        "wall",
+        "fuse"
+      ],
+      "firstUnlock": 33.266666666666666,
+      "browserViewport": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1
+      },
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "network": {
+        "resources": 22,
+        "transferBytes": 12993376
+      },
+      "version": 1,
+      "load": {
+        "initializedMs": 177,
+        "readyMs": 5460.4,
+        "firstFrameMs": 5485.3
+      },
+      "pausedMs": 0,
+      "total": {
+        "frames": 6047,
+        "durationMs": 108008.4,
+        "fps": 55.99,
+        "frameMs": {
+          "mean": 17.86,
+          "p50": 17.8,
+          "p95": 18.5,
+          "p99": 19.1,
+          "p999": 28.7,
+          "worst": 59.6
+        },
+        "slow": {
+          "over34": 4,
+          "over50": 3,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.53,
+          "p50": 0.4,
+          "p95": 1.3,
+          "p99": 3.1,
+          "p999": 11.3,
+          "worst": 17.2
+        },
+        "renderMs": {
+          "mean": 6.44,
+          "p50": 6.3,
+          "p95": 8.4,
+          "p99": 9.8,
+          "p999": 14.3,
+          "worst": 20
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 39,
+            "mean": 64.87,
+            "max": 88
+          },
+          "visible": {
+            "min": 21,
+            "mean": 1112.95,
+            "max": 1691
+          },
+          "background": {
+            "min": 0,
+            "mean": 1054.18,
+            "max": 1591
+          },
+          "squads": {
+            "min": 45,
+            "mean": 74.7,
+            "max": 111
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 46,
+            "mean": 58.49,
+            "max": 78
+          },
+          "triangles": {
+            "min": 534318,
+            "mean": 1049569.39,
+            "max": 1456624
+          }
+        }
+      },
+      "phases": {
+        "rain": {
+          "frames": 562,
+          "durationMs": 10039.5,
+          "fps": 55.98,
+          "frameMs": {
+            "mean": 17.86,
+            "p50": 17.8,
+            "p95": 18.6,
+            "p99": 19.1,
+            "p999": 55.1,
+            "worst": 55.1
+          },
+          "slow": {
+            "over34": 1,
+            "over50": 1,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.32,
+            "p50": 0.3,
+            "p95": 0.7,
+            "p99": 3.4,
+            "p999": 11.3,
+            "worst": 11.3
+          },
+          "renderMs": {
+            "mean": 7.36,
+            "p50": 7.2,
+            "p95": 8.9,
+            "p99": 10.9,
+            "p999": 16.2,
+            "worst": 16.2
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 45,
+              "mean": 47.87,
+              "max": 50
+            },
+            "visible": {
+              "min": 1553,
+              "mean": 1659.72,
+              "max": 1691
+            },
+            "background": {
+              "min": 1436,
+              "mean": 1556.09,
+              "max": 1589
+            },
+            "squads": {
+              "min": 106,
+              "mean": 108.13,
+              "max": 111
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 46,
+              "mean": 48.79,
+              "max": 54
+            },
+            "triangles": {
+              "min": 969370,
+              "mean": 1179188.38,
+              "max": 1241878
+            }
+          }
+        },
+        "wall": {
+          "frames": 5359,
+          "durationMs": 95727.4,
+          "fps": 55.98,
+          "frameMs": {
+            "mean": 17.86,
+            "p50": 17.8,
+            "p95": 18.5,
+            "p99": 19.1,
+            "p999": 28.7,
+            "worst": 59.6
+          },
+          "slow": {
+            "over34": 3,
+            "over50": 2,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.54,
+            "p50": 0.6,
+            "p95": 1.3,
+            "p99": 2.9,
+            "p999": 8.6,
+            "worst": 17.2
+          },
+          "renderMs": {
+            "mean": 6.32,
+            "p50": 6.1,
+            "p95": 8.3,
+            "p99": 9.6,
+            "p999": 13.3,
+            "worst": 20
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 39,
+              "mean": 66.29,
+              "max": 88
+            },
+            "visible": {
+              "min": 21,
+              "mean": 1048.4,
+              "max": 1690
+            },
+            "background": {
+              "min": 0,
+              "mean": 994.49,
+              "max": 1591
+            },
+            "squads": {
+              "min": 45,
+              "mean": 71.25,
+              "max": 106
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 46,
+              "mean": 59.36,
+              "max": 78
+            },
+            "triangles": {
+              "min": 534318,
+              "mean": 1031919.47,
+              "max": 1456624
+            }
+          }
+        },
+        "fuse": {
+          "frames": 126,
+          "durationMs": 2241.5,
+          "fps": 56.21,
+          "frameMs": {
+            "mean": 17.79,
+            "p50": 17.7,
+            "p95": 18.5,
+            "p99": 22.3,
+            "p999": 27.3,
+            "worst": 27.3
+          },
+          "slow": {
+            "over34": 0,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.93,
+            "p50": 0.9,
+            "p95": 3.3,
+            "p99": 6.1,
+            "p999": 13.9,
+            "worst": 13.9
+          },
+          "renderMs": {
+            "mean": 7.23,
+            "p50": 7,
+            "p95": 9.8,
+            "p99": 11.1,
+            "p999": 12.8,
+            "worst": 12.8
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 74,
+              "mean": 80.37,
+              "max": 84
+            },
+            "visible": {
+              "min": 129,
+              "mean": 1420.02,
+              "max": 1612
+            },
+            "background": {
+              "min": 34,
+              "mean": 1353.98,
+              "max": 1551
+            },
+            "squads": {
+              "min": 68,
+              "mean": 72.12,
+              "max": 78
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 61,
+              "mean": 64.75,
+              "max": 74
+            },
+            "triangles": {
+              "min": 810324,
+              "mean": 1222109.51,
+              "max": 1340628
+            }
+          }
+        }
+      },
+      "windows": [
+        {
+          "startMs": 0,
+          "frames": 1678,
+          "durationMs": 30013.2,
+          "fps": 55.91,
+          "frameMs": {
+            "mean": 17.89,
+            "p50": 17.8,
+            "p95": 18.6,
+            "p99": 19.4,
+            "p999": 55.1,
+            "worst": 56.4
+          },
+          "slow": {
+            "over34": 2,
+            "over50": 2,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.6,
+            "p50": 0.3,
+            "p95": 1.9,
+            "p99": 4.2,
+            "p999": 15.1,
+            "worst": 16
+          },
+          "renderMs": {
+            "mean": 7.18,
+            "p50": 7,
+            "p95": 8.9,
+            "p99": 10.9,
+            "p999": 16.2,
+            "worst": 20
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 45,
+              "mean": 63.69,
+              "max": 80
+            },
+            "visible": {
+              "min": 1493,
+              "mean": 1620.92,
+              "max": 1691
+            },
+            "background": {
+              "min": 1413,
+              "mean": 1536.55,
+              "max": 1591
+            },
+            "squads": {
+              "min": 60,
+              "mean": 86.66,
+              "max": 111
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 46,
+              "mean": 55.31,
+              "max": 63
+            },
+            "triangles": {
+              "min": 969370,
+              "mean": 1276046.81,
+              "max": 1456624
+            }
+          }
+        },
+        {
+          "startMs": 30000,
+          "frames": 1677,
+          "durationMs": 30004.1,
+          "fps": 55.89,
+          "frameMs": {
+            "mean": 17.89,
+            "p50": 17.9,
+            "p95": 18.5,
+            "p99": 19.2,
+            "p999": 31.1,
+            "worst": 59.6
+          },
+          "slow": {
+            "over34": 1,
+            "over50": 1,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.56,
+            "p50": 0.7,
+            "p95": 1.4,
+            "p99": 3.1,
+            "p999": 11.5,
+            "worst": 17.2
+          },
+          "renderMs": {
+            "mean": 6.31,
+            "p50": 6.1,
+            "p95": 8.2,
+            "p99": 10.2,
+            "p999": 14.9,
+            "worst": 16.5
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 39,
+              "mean": 72.54,
+              "max": 88
+            },
+            "visible": {
+              "min": 22,
+              "mean": 1228.78,
+              "max": 1647
+            },
+            "background": {
+              "min": 1,
+              "mean": 1185.98,
+              "max": 1543
+            },
+            "squads": {
+              "min": 45,
+              "mean": 62.48,
+              "max": 94
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 53,
+              "mean": 57.24,
+              "max": 73
+            },
+            "triangles": {
+              "min": 534318,
+              "mean": 1035299.59,
+              "max": 1352040
+            }
+          }
+        },
+        {
+          "startMs": 60000,
+          "frames": 1682,
+          "durationMs": 29986,
+          "fps": 56.09,
+          "frameMs": {
+            "mean": 17.83,
+            "p50": 17.8,
+            "p95": 18.5,
+            "p99": 19,
+            "p999": 29.2,
+            "worst": 42.8
+          },
+          "slow": {
+            "over34": 1,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.45,
+            "p50": 0.6,
+            "p95": 1,
+            "p99": 1.7,
+            "p999": 3.1,
+            "worst": 3.8
+          },
+          "renderMs": {
+            "mean": 5.91,
+            "p50": 5.7,
+            "p95": 7.6,
+            "p99": 9,
+            "p999": 12.7,
+            "worst": 13.3
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 45,
+              "mean": 55.94,
+              "max": 62
+            },
+            "visible": {
+              "min": 21,
+              "mean": 729.42,
+              "max": 1673
+            },
+            "background": {
+              "min": 0,
+              "mean": 696.88,
+              "max": 1546
+            },
+            "squads": {
+              "min": 70,
+              "mean": 77.01,
+              "max": 90
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 54,
+              "mean": 57.09,
+              "max": 78
+            },
+            "triangles": {
+              "min": 674058,
+              "mean": 867432.04,
+              "max": 1174172
+            }
+          }
+        },
+        {
+          "startMs": 90000,
+          "frames": 1010,
+          "durationMs": 18005.1,
+          "fps": 56.1,
+          "frameMs": {
+            "mean": 17.83,
+            "p50": 17.8,
+            "p95": 18.4,
+            "p99": 18.9,
+            "p999": 27.3,
+            "worst": 27.7
+          },
+          "slow": {
+            "over34": 0,
+            "over50": 0,
+            "over100": 0,
+            "over250": 0
+          },
+          "hidden": 0,
+          "simMs": {
+            "mean": 0.51,
+            "p50": 0.6,
+            "p95": 1.2,
+            "p99": 2.8,
+            "p999": 8.4,
+            "worst": 13.9
+          },
+          "renderMs": {
+            "mean": 6.29,
+            "p50": 6.2,
+            "p95": 8.4,
+            "p99": 9.6,
+            "p999": 11.2,
+            "worst": 12.8
+          },
+          "gpuMs": null,
+          "counts": {
+            "active": {
+              "min": 52,
+              "mean": 68.97,
+              "max": 84
+            },
+            "visible": {
+              "min": 129,
+              "mean": 715.41,
+              "max": 1625
+            },
+            "background": {
+              "min": 34,
+              "mean": 628.95,
+              "max": 1565
+            },
+            "squads": {
+              "min": 62,
+              "mean": 71.26,
+              "max": 81
+            },
+            "renderScale": {
+              "min": 1,
+              "mean": 1,
+              "max": 1
+            },
+            "drawCalls": {
+              "min": 59,
+              "mean": 68.2,
+              "max": 76
+            },
+            "triangles": {
+              "min": 753318,
+              "mean": 1000318.27,
+              "max": 1373944
+            }
+          }
+        }
+      ],
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 77,
+          "visible": 1570,
+          "background": 1534,
+          "squads": 57,
+          "renderScale": 1,
+          "drawCalls": 53,
+          "triangles": 1117418,
+          "simMs": 0.9000000059604645,
+          "renderMs": 7.299999997019768,
+          "paused": false,
+          "frameMs": 59.6,
+          "elapsedMs": 40340.7,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 50,
+          "visible": 1689,
+          "background": 1589,
+          "squads": 106,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 1201140,
+          "simMs": 16,
+          "renderMs": 20,
+          "paused": false,
+          "frameMs": 56.4,
+          "elapsedMs": 10039.5,
+          "hidden": false
+        },
+        {
+          "phase": "rain",
+          "active": 46,
+          "visible": 1679,
+          "background": 1587,
+          "squads": 110,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 1029758,
+          "simMs": 0.10000000894069672,
+          "renderMs": 5.5999999940395355,
+          "paused": false,
+          "frameMs": 55.1,
+          "elapsedMs": 949.5,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 56,
+          "visible": 732,
+          "background": 708,
+          "squads": 81,
+          "renderScale": 1,
+          "drawCalls": 56,
+          "triangles": 730976,
+          "simMs": 0.9000000059604645,
+          "renderMs": 8.799999997019768,
+          "paused": false,
+          "frameMs": 42.8,
+          "elapsedMs": 64711.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 76,
+          "visible": 1506,
+          "background": 1453,
+          "squads": 61,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 1257720,
+          "simMs": 17.200000002980232,
+          "renderMs": 12.599999994039536,
+          "paused": false,
+          "frameMs": 31.1,
+          "elapsedMs": 33260.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 61,
+          "visible": 714,
+          "background": 682,
+          "squads": 77,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 938120,
+          "simMs": 0,
+          "renderMs": 7.100000008940697,
+          "paused": false,
+          "frameMs": 29.2,
+          "elapsedMs": 79485.2,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 48,
+          "visible": 842,
+          "background": 815,
+          "squads": 72,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 1074254,
+          "simMs": 0,
+          "renderMs": 6.4000000059604645,
+          "paused": false,
+          "frameMs": 28.7,
+          "elapsedMs": 86542.7,
+          "hidden": false
+        },
+        {
+          "phase": "rain",
+          "active": 45,
+          "visible": 1677,
+          "background": 1587,
+          "squads": 111,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 971676,
+          "simMs": 11.299999997019768,
+          "renderMs": 16.200000002980232,
+          "paused": false,
+          "frameMs": 28.4,
+          "elapsedMs": 35.9,
+          "hidden": false
+        },
+        {
+          "phase": "rain",
+          "active": 46,
+          "visible": 1677,
+          "background": 1585,
+          "squads": 110,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 1140426,
+          "simMs": 0.19999998807907104,
+          "renderMs": 7.700000002980232,
+          "paused": false,
+          "frameMs": 27.9,
+          "elapsedMs": 1681.3,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 56,
+          "visible": 732,
+          "background": 708,
+          "squads": 81,
+          "renderScale": 1,
+          "drawCalls": 56,
+          "triangles": 730994,
+          "simMs": 0,
+          "renderMs": 5.5999999940395355,
+          "paused": false,
+          "frameMs": 27.8,
+          "elapsedMs": 64683.6,
+          "hidden": false
+        }
+      ],
+      "nvidia": {
+        "scope": "whole device, including page load and other processes",
+        "peakMiB": 1708,
+        "values": [
+          {
+            "elapsedMs": 211,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1359,
+            "utilizationPercent": 0,
+            "temperatureC": 62
+          },
+          {
+            "elapsedMs": 2215,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1462,
+            "utilizationPercent": 2,
+            "temperatureC": 61
+          },
+          {
+            "elapsedMs": 4226,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1632,
+            "utilizationPercent": 37,
+            "temperatureC": 60
+          },
+          {
+            "elapsedMs": 6236,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1708,
+            "utilizationPercent": 44,
+            "temperatureC": 63
+          },
+          {
+            "elapsedMs": 8248,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1702,
+            "utilizationPercent": 44,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 10257,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1685,
+            "utilizationPercent": 44,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 12268,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1634,
+            "utilizationPercent": 46,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 14271,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1634,
+            "utilizationPercent": 42,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 16277,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1631,
+            "utilizationPercent": 43,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 18283,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1631,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 20299,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1631,
+            "utilizationPercent": 45,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 22302,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1618,
+            "utilizationPercent": 43,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 24311,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1655,
+            "utilizationPercent": 46,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 26317,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1655,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 28323,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1651,
+            "utilizationPercent": 46,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 30337,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1651,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 32352,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1678,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 34361,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1686,
+            "utilizationPercent": 45,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 36367,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1638,
+            "utilizationPercent": 46,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 38373,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1620,
+            "utilizationPercent": 45,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 40382,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1650,
+            "utilizationPercent": 41,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 42393,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1707,
+            "utilizationPercent": 47,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 44412,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1687,
+            "utilizationPercent": 40,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 46419,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1687,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 48424,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 43,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 50428,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 41,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 52438,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 43,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 54441,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 56449,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1621,
+            "utilizationPercent": 38,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 58452,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1677,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 60461,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1677,
+            "utilizationPercent": 37,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 62464,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1677,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 64470,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 66481,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1623,
+            "utilizationPercent": 37,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 68483,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 70490,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 41,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 72503,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1656,
+            "utilizationPercent": 41,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 74515,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1657,
+            "utilizationPercent": 37,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 76530,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1657,
+            "utilizationPercent": 35,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 78536,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 34,
+            "temperatureC": 64
+          },
+          {
+            "elapsedMs": 80549,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 40,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 82553,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 36,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 84559,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1624,
+            "utilizationPercent": 36,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 86575,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1657,
+            "utilizationPercent": 43,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 88581,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1678,
+            "utilizationPercent": 44,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 90596,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1679,
+            "utilizationPercent": 42,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 92597,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1679,
+            "utilizationPercent": 40,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 94605,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1690,
+            "utilizationPercent": 41,
+            "temperatureC": 65
+          },
+          {
+            "elapsedMs": 96614,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1690,
+            "utilizationPercent": 42,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 98630,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1689,
+            "utilizationPercent": 45,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 100637,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1675,
+            "utilizationPercent": 45,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 102645,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1659,
+            "utilizationPercent": 42,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 104651,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1659,
+            "utilizationPercent": 43,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 106667,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1657,
+            "utilizationPercent": 41,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 108670,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1664,
+            "utilizationPercent": 43,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 110676,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1664,
+            "utilizationPercent": 41,
+            "temperatureC": 66
+          },
+          {
+            "elapsedMs": 112682,
+            "id": 0,
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "totalMiB": 4096,
+            "usedMiB": 1687,
+            "utilizationPercent": 44,
+            "temperatureC": 66
+          }
+        ]
+      }
+    }
+  ]
+}

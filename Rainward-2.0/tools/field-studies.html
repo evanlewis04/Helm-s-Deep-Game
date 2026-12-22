@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainward 2.0 · Helm’s Deep field studies</title>
+<link rel="icon" href="public/sun.svg">
+<style>
+@font-face{font-family:Display;src:url('__TITLE__');font-weight:600;font-display:swap}
+@font-face{font-family:Field;src:url('__TEXT__');font-weight:500;font-display:swap}
+@font-face{font-family:Field;src:url('__BOLD__');font-weight:600;font-display:swap}
+:root{color-scheme:dark;--paper:#f5edda;--gold:#f1ca8d;--rust:#db945c;--teal:#90d9cb;--muted:#acbec2;--line:#9ab2b939;--sea:#0b171f;font:500 clamp(16px,1.03vw,21px)/1.34 Field,Arial,sans-serif;background:#09141b;color:var(--paper)}
+*{box-sizing:border-box}body,figure,p,h1,h2,h3,ul{margin:0}body{min-height:100vh;background:radial-gradient(ellipse 80% 42% at 16% 3%,#152733,transparent),#09141b}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit;cursor:pointer}button,a{touch-action:manipulation}button{border:0;background:none;padding:0;line-height:1.18}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:hover,a:hover{color:#fff}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.19em}
+nav,main,footer{max-width:min(96%,max(99rem,85%));margin:auto}nav,.brand,.links,.right,.head,.tools,.controls,.mode,.open,.section-name,footer{display:flex;align-items:center;gap:1em}
+nav{justify-content:space-between;padding:.88em 0;border-bottom:1px solid var(--line)}.brand{font:600 1.19rem Display,Georgia,serif;gap:.58em;letter-spacing:.05em}.brand img{width:2em;height:2em}.brand small{padding-left:1em;border-left:1px solid #ab946a6b;color:var(--gold);font:600 .69em Field,sans-serif;text-transform:uppercase;letter-spacing:.15em}
+.links{gap:1.6em}.links a{color:#d6e1df}.links .play{padding:.58em 1.1em;background:#e5c283;color:#1b2122;font-weight:600}
+.head{justify-content:space-between;align-items:flex-end;padding:clamp(.82em,1.6vh,1.4em) 0}
+.kicker,.tag{display:block;font-size:.81rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--gold)}
+h1{font:600 clamp(1.5rem,2.15vw,2.8rem)/1.2 Display,Georgia,serif;letter-spacing:.02em;margin-top:.17em}
+.mode{gap:0}.mode button,.controls button,.expand{padding:.57em 1.1em;border:1px solid var(--line);color:var(--muted)}.mode button+button,.controls button+button{margin-left:-1px}
+.mode button[aria-pressed=true],.controls button[aria-pressed=true]{color:var(--gold);background:#9b744e24;border-color:#b79e705c}
+.mode button:hover,.controls button:hover,.expand:hover{color:white;background:#cedbef0d}
+.main{display:grid;grid-template-columns:minmax(0,1fr) clamp(16.5rem,20vw,23rem);gap:clamp(1.1rem,1.8vw,2.3rem)}
+.media{position:relative;align-self:start;aspect-ratio:16/9;overflow:hidden;background:#050b11;box-shadow:0 0 0 1px #b4bdae29,0 14px 42px #0003;isolation:isolate}
+#still,video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.media img{user-select:none;pointer-events:none}.media:fullscreen{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+.media:fullscreen #still{position:relative;height:auto;width:min(100vw,177.77778vh);aspect-ratio:16/9}
+#still{--cut:38%;touch-action:pan-y;cursor:ew-resize}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#slider{opacity:0;position:absolute;z-index:4;margin:0;inset:0;width:100%;height:100%;cursor:ew-resize}
+#slider:focus-visible~.divider .handle{box-shadow:0 0 0 4px #fff}
+.divider{position:absolute;left:var(--cut);height:100%;width:2px;background:#ffedc7;box-shadow:0 0 7px #000b;pointer-events:none;transform:translateX(-50%)}
+.handle{display:flex;position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);align-items:center;justify-content:center;width:2.38em;height:2.38em;background:#13252ddb;border:2px solid #fcdfae;border-radius:50%}.handle svg{width:1.4em;stroke:#ffe8bd;stroke-width:2;fill:none}
+.chip{pointer-events:none;position:absolute;left:1em;top:57%;font-size:.77em;letter-spacing:.12em;line-height:1;background:#09141bea;color:#f9e9cc;text-transform:uppercase;padding:.54em .68em;font-weight:600}.chip.new{left:auto;right:1em;color:#bdf2e1}
+.rail{position:relative;background:#0b171f66;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rail-inner{display:flex;flex-direction:column;position:absolute;inset:0}.section-name{justify-content:space-between;color:var(--muted);padding:.72em .25em;border-bottom:1px solid var(--line)}.section-name button{font-size:1.35rem;min-width:1.59em;color:var(--paper)}.section-name button:hover{color:var(--gold)}#count{font-variant-numeric:tabular-nums}
+#rail{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#576368 transparent;scrollbar-width:thin}
+#rail button{display:flex;gap:.75em;align-items:center;flex-shrink:0;text-align:left;padding:.6em .35em;border-bottom:1px solid #8ba6ae1d;border-left:3px solid transparent}
+#rail button[aria-current=true]{border-left-color:var(--gold);background:#d2984c19;color:var(--gold)}
+#rail button:hover{background:#91b3c117}#rail img{width:31%;display:block;aspect-ratio:16/9;object-fit:cover;border:1px solid #ffffff11}
+#rail b{display:block;font-weight:600;font-size:1.02em}#rail small{display:block;color:var(--muted);margin-top:.22em;font-size:.83em}
+.no{color:#8fbab9;width:2.2em;text-align:center;font:600 1.2rem Display,Georgia,serif}.movie em{font-style:normal}
+.tools{justify-content:space-between;margin-top:.9em;flex-wrap:wrap}.controls{gap:0}.right{gap:.75em}.right span,.open{color:var(--muted)}.open{font-size:.94em}.expand{display:flex;gap:.42em;padding:.58em .8em;align-items:center}.expand svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.55}
+.notes{border-top:1px solid var(--line);margin:1.2em 0 1.8em;padding-top:1.2em;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+.notes p,footer{color:var(--muted)}.notes h2{font:600 1.15em Display,Georgia,serif;margin-bottom:.5em}#body{max-width:61ch;color:#e0e6e1}#method{margin-top:.54em;font-size:.91em}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;align-self:start}td,th{padding:.4em .6em;text-align:right;border-bottom:1px solid #93c1c328}th{font-weight:500;color:#afc3c7}tr> :first-child{text-align:left}tbody tr:last-child{color:var(--gold)}
+footer{border-top:1px solid var(--line);gap:1.2rem;padding:1em 0 1.9em;flex-wrap:wrap;font-size:.9rem}footer span{margin-right:auto}
+@media(min-width:1150px) and (min-aspect-ratio:19/10){.main,.head,.tools,.notes{max-width:calc(129vh + 18rem);margin-inline:auto}}
+@media(max-width:960px){nav,main,footer{max-width:94%}.main{display:block}.rail{margin-top:.85em}.rail-inner{position:relative}.section-name{display:none}#rail{flex-direction:row;overflow:auto}#rail button{width:12.25em;border-bottom:3px solid transparent;border-left:0}#rail button[aria-current=true]{border-bottom-color:var(--gold)}.brand small{display:none}.notes{gap:1em}.right span{display:none}}
+@media(max-width:730px){.head{align-items:flex-start;flex-direction:column-reverse;gap:1rem}.mode button,.controls button{padding:.5em .79em}.notes{display:block}.notes table{margin-top:1em}.links{gap:.9em;font-size:.9rem}.brand{font-size:1rem}.brand img{width:1.62em;height:1.62em}.links .play{padding:.6em}.links a:nth-child(2){display:none}.tools,.open{gap:.65em}.chip{font-size:.68rem}.handle{width:1.98em;height:1.98em}.notes{margin-bottom:1em}.expand{padding:.56em}nav{gap:.4em}footer{gap:.8em}}
+#rail .portrait{aspect-ratio:1/1;width:3.1em;object-position:50% 21%;background:#121d23}
+.mode{white-space:nowrap}.open{flex-wrap:wrap}.open .deploy{color:#191f23;background:var(--gold);font-weight:600;padding:.58em 1.1em}.open .deploy:hover{background:#ffe0ac;text-decoration:none}
+#moves{display:grid;gap:.6em;align-self:start}.bind{display:flex;align-items:center;gap:1em;padding-bottom:.55em;border-bottom:1px solid var(--line)}.bind kbd{flex-shrink:0;width:5.35em;padding:.24em;text-align:center;border:1px solid #93c1c350;color:#bde5e0;background:#78d5d310;font:600 .95em Field,Arial,sans-serif}#result{color:var(--gold);font-size:1.06em}
+@media(max-width:730px){.mode{width:100%}.mode button{flex:1;padding-inline:.32em}#moves{margin-top:1.3em}.open .deploy{padding:.5em .63em}.tools{align-items:center}}
+@media(max-width:425px){.links a:first-child{display:none}.expand{font-size:.85rem}table{font-size:.9rem}.handle{top:41%}.mode{font-size:.94em}}
+</style>
+</head>
+<body>
+<nav><div class="brand"><img src="public/sun.svg" alt="">Rainward <small>Field studies</small></div>
+<div class="links"><a href="Breach-replays.html">Tactical replay</a><a href="reports/Performance.html">Performance</a><a class="play" href="Rainward-2.0.html">Play offline ↗</a></div></nav>
+<main>
+<div class="head"><div><span class="kicker" id="where"></span><h1 id="title"></h1></div>
+<div class="mode" role="group" aria-label="Media"><button id="views" aria-pressed="true">Matched views</button><button id="videos" aria-pressed="false">Motion</button><button id="champions" aria-pressed="false">Champions</button></div></div>
+<div class="main">
+<figure class="media" id="media">
+  <div id="still">
+    <img id="new" alt=""><img id="old" alt="">
+    <input type="range" id="slider" min="0" max="100" step="1" value="38" aria-label="Original build visible percentage">
+    <div class="divider" id="divider"><div class="handle"><svg viewBox="0 0 32 32"><path d="M12 8l-8 8 8 8M20 8l8 8-8 8"/></svg></div></div>
+    <span class="chip" id="left">Original</span><span class="chip new" id="right">2.0</span>
+  </div>
+  <video id="movie" controls playsinline hidden preload="metadata"></video>
+</figure>
+<aside class="rail">
+<div class="rail-inner"><div class="section-name"><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div>
+<div id="rail" aria-label="Studies"></div></div>
+</aside>
+</div>
+<div class="tools">
+<div class="controls" id="controls" role="group" aria-label="Comparison">
+<button data-cut="100">Original</button><button data-cut="50">Split</button><button data-cut="0">2.0</button>
+</div>
+<div class="open" id="files"><a id="fileOne" href="">Original JPEG ↗</a><a id="fileTwo" href="">2.0 JPEG ↗</a></div>
+<div class="right"><span id="explain">Drag to compare</span><button class="expand" id="expand"><svg viewBox="0 0 16 16"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg>Fullscreen</button></div>
+</div>
+<div class="notes">
+<section><h2 id="context"></h2><p id="body"></p><p id="method"></p></section>
+<table id="counts" aria-label="Simulation and background population"><thead><tr><th>Build</th><th>Full AI</th><th>Reduced AI</th><th>Background</th></tr></thead><tbody id="numbers"></tbody></table>
+<section id="moves" hidden aria-label="Try this move"><p id="result"></p><div id="bindings"></div><a id="capture" href="">Run details ↗</a></section>
+</div>
+</main>
+<footer><span>Rainward 2.0 &nbsp; / &nbsp; Helm’s Deep</span><a href="reports/studies/before.json">Original cameras</a><a href="reports/studies/after.json">2.0 cameras</a><a href="Breach-replays.html">Replay</a><a href="reports/Performance.html">Performance</a><a href="HANDOFF.md">Handoff</a></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

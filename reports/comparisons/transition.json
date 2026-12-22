@@ -1,0 +1,4609 @@
+{
+  "method": "Trace windows in a fresh Chrome profile at 1920 × 1080, WebGL 2, Balanced, FXAA, seed 137, density 1. Advance the Full scenario from rain to the specified start tick without drawing intermediate frames. Allow the browser to play in real time with sound and tracing until the end. The event peak measures successive probe animation callbacks during the 0.67 seconds either side of the order transition. The game meter measures intervals between render starts and may differ. Every interval over 34 ms is listed, including in the first frames after the jump. The nofilter condition suppresses filters and animations on marker, secondary, crest and invoke. The markers condition replaces only the primary and secondary marker drop shadow with an outline and small box shadow. Both are isolated experiments on the earlier build. The new revision includes the changes in source. This is a diagnostic, not the full campaign measurement.",
+  "runs": [
+    {
+      "revision": "Before moving marker change",
+      "label": "b12col",
+      "side": "ward",
+      "slot": "column",
+      "condition": "base",
+      "start": 87,
+      "end": 97,
+      "startTime": {
+        "state": 87,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 59,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [
+        [
+          "Split tower",
+          70.2
+        ],
+        [
+          "East watch",
+          92.3
+        ]
+      ],
+      "eventTime": 92.3,
+      "windowPeakMs": 249.6,
+      "wholeRun": {
+        "frames": 551,
+        "durationMs": 10070.1,
+        "fps": 54.72,
+        "frameMs": {
+          "mean": 18.28,
+          "p50": 17.8,
+          "p95": 18.6,
+          "p99": 20.2,
+          "p999": 239.1,
+          "worst": 239.1
+        },
+        "slow": {
+          "over34": 1,
+          "over50": 1,
+          "over100": 1,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.68,
+          "p50": 0.7,
+          "p95": 2.3,
+          "p99": 4.3,
+          "p999": 12.8,
+          "worst": 12.8
+        },
+        "renderMs": {
+          "mean": 7.33,
+          "p50": 7.2,
+          "p95": 10.1,
+          "p99": 12.3,
+          "p999": 14.4,
+          "worst": 14.4
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 56,
+            "mean": 75.71,
+            "max": 89
+          },
+          "visible": {
+            "min": 133,
+            "mean": 1376.13,
+            "max": 1597
+          },
+          "background": {
+            "min": 118,
+            "mean": 1327.82,
+            "max": 1540
+          },
+          "squads": {
+            "min": 48,
+            "mean": 64.4,
+            "max": 83
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 56,
+            "mean": 58.63,
+            "max": 74
+          },
+          "triangles": {
+            "min": 699044,
+            "mean": 1140942.31,
+            "max": 1362302
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 66,
+          "visible": 1538,
+          "background": 1483,
+          "squads": 78,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 779394,
+          "simMs": 1.6000000089406967,
+          "renderMs": 9.599999994039536,
+          "paused": false,
+          "frameMs": 239.1,
+          "elapsedMs": 5384.3,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 85,
+          "visible": 1473,
+          "background": 1430,
+          "squads": 58,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 1114600,
+          "simMs": 12.799999997019768,
+          "renderMs": 13.5,
+          "paused": false,
+          "frameMs": 27.2,
+          "elapsedMs": 5312.2,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 66,
+          "visible": 1458,
+          "background": 1309,
+          "squads": 78,
+          "renderScale": 1,
+          "drawCalls": 74,
+          "triangles": 739084,
+          "simMs": 7.899999991059303,
+          "renderMs": 13.700000002980232,
+          "paused": false,
+          "frameMs": 25.1,
+          "elapsedMs": 5623.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 84,
+          "visible": 1439,
+          "background": 1401,
+          "squads": 58,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 769300,
+          "simMs": 3.199999988079071,
+          "renderMs": 10,
+          "paused": false,
+          "frameMs": 23.8,
+          "elapsedMs": 5339.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 84,
+          "visible": 1439,
+          "background": 1401,
+          "squads": 58,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 769302,
+          "simMs": 0,
+          "renderMs": 9.099999994039536,
+          "paused": false,
+          "frameMs": 21.1,
+          "elapsedMs": 5363.2,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 66,
+          "visible": 1557,
+          "background": 1502,
+          "squads": 79,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1249460,
+          "simMs": 0.09999999403953552,
+          "renderMs": 8,
+          "paused": false,
+          "frameMs": 20.2,
+          "elapsedMs": 6788,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 298,
+          "now": 13673.59999999404,
+          "dt": 36.6,
+          "time": 92.3,
+          "tick": 2769,
+          "phase": "wall",
+          "order": 3,
+          "role": "serin",
+          "action": "idle",
+          "draws": 61,
+          "tri": 1114600,
+          "toast": "Ladder repelled",
+          "units": 1473,
+          "stalls": [
+            {
+              "ms": 26.99,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100081550.57,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 26.98,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100081550.579
+            },
+            {
+              "ms": 26.43,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100081550.644
+            },
+            {
+              "ms": 26.39,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100081550.666
+            },
+            {
+              "ms": 26.37,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100081550.688
+            },
+            {
+              "ms": 23.67,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100081577.791,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 23.66,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100081577.794
+            },
+            {
+              "ms": 18.4,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100081567.731,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.23,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100081567.822
+            },
+            {
+              "ms": 17.8,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100081532.48,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.63,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100081532.566
+            },
+            {
+              "ms": 17.43,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100081550.292,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.4,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100081515.072,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.28,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100081550.389
+            }
+          ],
+          "recent": [
+            [
+              298,
+              13673.59999999404,
+              92.3,
+              "3/serin/true/convoy/true/false/true//248.0//true//0/Vark",
+              "Ladder repelled"
+            ],
+            [
+              299,
+              13687.79999999702,
+              92.33333333333333,
+              "3/serin/true/convoy/true/false/false//248.0//false//0/Vark",
+              "Rejoined your company"
+            ]
+          ]
+        },
+        {
+          "i": 302,
+          "now": 13980.29999999702,
+          "dt": 249.6,
+          "time": 92.53333333333333,
+          "tick": 2776,
+          "phase": "wall",
+          "order": 3,
+          "role": "serin",
+          "action": "idle",
+          "draws": 74,
+          "tri": 739084,
+          "toast": "Rejoined your company",
+          "units": 1458,
+          "stalls": [
+            {
+              "ms": 238.36,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100081610.474,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 238.35,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100081610.478
+            },
+            {
+              "ms": 238.34,
+              "name": "GpuChannel::ExecuteDeferredRequest",
+              "thread": "CrGpuMain",
+              "at": 100081610.481
+            },
+            {
+              "ms": 238.33,
+              "name": "RendererRasterWorker",
+              "thread": "CrGpuMain",
+              "at": 100081610.487
+            },
+            {
+              "ms": 238.33,
+              "name": "CommandBuffer::Flush",
+              "thread": "CrGpuMain",
+              "at": 100081610.489
+            },
+            {
+              "ms": 238.32,
+              "name": "CommandBufferStub::OnAsyncFlush",
+              "thread": "CrGpuMain",
+              "at": 100081610.491
+            },
+            {
+              "ms": 238.29,
+              "name": "CommandBufferService:PutChanged",
+              "thread": "CrGpuMain",
+              "at": 100081610.498
+            },
+            {
+              "ms": 234.45,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+              "thread": "CrGpuMain",
+              "at": 100081611.047
+            },
+            {
+              "ms": 234.41,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+              "thread": "CrGpuMain",
+              "at": 100081611.05
+            },
+            {
+              "ms": 218.81,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100081625.378,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 218.75,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100081625.415
+            },
+            {
+              "ms": 64.63,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100081631.184,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 64.56,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100081631.235
+            },
+            {
+              "ms": 25.02,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100081861.67,
+              "task": "ScheduledActionSendBeginMainFrame"
+            }
+          ],
+          "recent": [
+            [
+              298,
+              13673.59999999404,
+              92.3,
+              "3/serin/true/convoy/true/false/true//248.0//true//0/Vark",
+              "Ladder repelled"
+            ],
+            [
+              299,
+              13687.79999999702,
+              92.33333333333333,
+              "3/serin/true/convoy/true/false/false//248.0//false//0/Vark",
+              "Rejoined your company"
+            ],
+            [
+              302,
+              13980.29999999702,
+              92.53333333333333,
+              "3/serin/true/convoy/true/false/false//248.0//false//3/Vark",
+              "Rejoined your company"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "Before moving marker change",
+      "label": "b12css",
+      "side": "ward",
+      "slot": "column",
+      "condition": "nofilter",
+      "start": 87,
+      "end": 97,
+      "startTime": {
+        "state": 87,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 59,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [
+        [
+          "Split tower",
+          70.2
+        ],
+        [
+          "East watch",
+          92.3
+        ]
+      ],
+      "eventTime": 92.3,
+      "windowPeakMs": 37.2,
+      "wholeRun": {
+        "frames": 560,
+        "durationMs": 9998.7,
+        "fps": 56.01,
+        "frameMs": {
+          "mean": 17.85,
+          "p50": 17.8,
+          "p95": 18.5,
+          "p99": 19.4,
+          "p999": 37,
+          "worst": 37
+        },
+        "slow": {
+          "over34": 1,
+          "over50": 0,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.73,
+          "p50": 0.8,
+          "p95": 2.7,
+          "p99": 4.9,
+          "p999": 13.8,
+          "worst": 13.8
+        },
+        "renderMs": {
+          "mean": 7.82,
+          "p50": 7.6,
+          "p95": 10.5,
+          "p99": 14.5,
+          "p999": 17,
+          "worst": 17
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 56,
+            "mean": 75.49,
+            "max": 89
+          },
+          "visible": {
+            "min": 133,
+            "mean": 1379.4,
+            "max": 1637
+          },
+          "background": {
+            "min": 118,
+            "mean": 1330.1,
+            "max": 1555
+          },
+          "squads": {
+            "min": 48,
+            "mean": 64.71,
+            "max": 83
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 56,
+            "mean": 58.78,
+            "max": 74
+          },
+          "triangles": {
+            "min": 699034,
+            "mean": 1135381,
+            "max": 1361802
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 85,
+          "visible": 1473,
+          "background": 1430,
+          "squads": 58,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 1114600,
+          "simMs": 13.799999997019768,
+          "renderMs": 14.5,
+          "paused": false,
+          "frameMs": 37,
+          "elapsedMs": 5302.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 67,
+          "visible": 1597,
+          "background": 1540,
+          "squads": 79,
+          "renderScale": 1,
+          "drawCalls": 63,
+          "triangles": 1171540,
+          "simMs": 1,
+          "renderMs": 16.900000005960464,
+          "paused": false,
+          "frameMs": 20.5,
+          "elapsedMs": 6162.3,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 84,
+          "visible": 1439,
+          "background": 1401,
+          "squads": 58,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 769306,
+          "simMs": 3.3999999910593033,
+          "renderMs": 12,
+          "paused": false,
+          "frameMs": 20.3,
+          "elapsedMs": 5339.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 65,
+          "visible": 1561,
+          "background": 1506,
+          "squads": 81,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1248042,
+          "simMs": 1.199999988079071,
+          "renderMs": 14.600000008940697,
+          "paused": false,
+          "frameMs": 20.1,
+          "elapsedMs": 6960.9,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 67,
+          "visible": 1170,
+          "background": 1037,
+          "squads": 78,
+          "renderScale": 1,
+          "drawCalls": 71,
+          "triangles": 1141710,
+          "simMs": 0,
+          "renderMs": 7.5,
+          "paused": false,
+          "frameMs": 19.5,
+          "elapsedMs": 5874.8,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 89,
+          "visible": 1467,
+          "background": 1428,
+          "squads": 48,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 1098124,
+          "simMs": 0.8999999910593033,
+          "renderMs": 15.600000008940697,
+          "paused": false,
+          "frameMs": 19.4,
+          "elapsedMs": 1735.9,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 297,
+          "now": 13806.40000000596,
+          "dt": 37.2,
+          "time": 92.3,
+          "tick": 2769,
+          "phase": "wall",
+          "order": 3,
+          "role": "serin",
+          "action": "idle",
+          "draws": 61,
+          "tri": 1114600,
+          "toast": "Ladder repelled",
+          "units": 1473,
+          "stalls": [
+            {
+              "ms": 36.8,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100111921.15,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 36.76,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100111921.186
+            },
+            {
+              "ms": 28.59,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100111921.266
+            },
+            {
+              "ms": 28.56,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100111921.293
+            },
+            {
+              "ms": 28.53,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100111921.32
+            },
+            {
+              "ms": 18.13,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100111938.81,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.06,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100111902.671,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.05,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100111920.741,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.94,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100111938.936
+            },
+            {
+              "ms": 17.91,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100111902.772
+            },
+            {
+              "ms": 17.87,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100111920.866
+            },
+            {
+              "ms": 14.59,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100111902.941,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 14.57,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100111902.95
+            },
+            {
+              "ms": 9.56,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100111903.01
+            }
+          ],
+          "recent": [
+            [
+              297,
+              13806.40000000596,
+              92.3,
+              "3/serin/true/convoy/true/false/true//248.0//false//0/Vark",
+              "Ladder repelled"
+            ],
+            [
+              298,
+              13830.59999999404,
+              92.33333333333333,
+              "3/serin/true/convoy/true/false/false//248.0//false//0/Vark",
+              "Rejoined your company"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "After marker and navigation change",
+      "label": "b13col",
+      "side": "ward",
+      "slot": "column",
+      "condition": "base",
+      "start": 87,
+      "end": 97,
+      "startTime": {
+        "state": 87,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 59,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [
+        [
+          "Split tower",
+          70.2
+        ],
+        [
+          "East watch",
+          92.3
+        ]
+      ],
+      "eventTime": 92.3,
+      "windowPeakMs": 45.4,
+      "wholeRun": {
+        "frames": 558,
+        "durationMs": 10001.8,
+        "fps": 55.79,
+        "frameMs": {
+          "mean": 17.92,
+          "p50": 17.8,
+          "p95": 18.5,
+          "p99": 20.4,
+          "p999": 37.9,
+          "worst": 37.9
+        },
+        "slow": {
+          "over34": 1,
+          "over50": 0,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.72,
+          "p50": 0.8,
+          "p95": 2.3,
+          "p99": 4.9,
+          "p999": 20.2,
+          "worst": 20.2
+        },
+        "renderMs": {
+          "mean": 7.67,
+          "p50": 7.4,
+          "p95": 10.2,
+          "p99": 14,
+          "p999": 16.5,
+          "worst": 16.5
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 56,
+            "mean": 75.54,
+            "max": 89
+          },
+          "visible": {
+            "min": 133,
+            "mean": 1380.57,
+            "max": 1636
+          },
+          "background": {
+            "min": 118,
+            "mean": 1331.2,
+            "max": 1555
+          },
+          "squads": {
+            "min": 48,
+            "mean": 64.66,
+            "max": 83
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 56,
+            "mean": 58.79,
+            "max": 74
+          },
+          "triangles": {
+            "min": 699042,
+            "mean": 1134936.18,
+            "max": 1361806
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 85,
+          "visible": 1472,
+          "background": 1430,
+          "squads": 58,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 1112134,
+          "simMs": 20.200000002980232,
+          "renderMs": 16.5,
+          "paused": false,
+          "frameMs": 37.9,
+          "elapsedMs": 5306.9,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 84,
+          "visible": 1439,
+          "background": 1401,
+          "squads": 58,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 769306,
+          "simMs": 6.0999999940395355,
+          "renderMs": 12.200000002980232,
+          "paused": false,
+          "frameMs": 29.7,
+          "elapsedMs": 5344.8,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 59,
+          "visible": 154,
+          "background": 139,
+          "squads": 81,
+          "renderScale": 1,
+          "drawCalls": 56,
+          "triangles": 982500,
+          "simMs": 1.2999999970197678,
+          "renderMs": 5.0999999940395355,
+          "paused": false,
+          "frameMs": 22.6,
+          "elapsedMs": 9476.6,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 66,
+          "visible": 1539,
+          "background": 1484,
+          "squads": 78,
+          "renderScale": 1,
+          "drawCalls": 61,
+          "triangles": 779616,
+          "simMs": 1.800000011920929,
+          "renderMs": 10.699999988079071,
+          "paused": false,
+          "frameMs": 21.3,
+          "elapsedMs": 5374.5,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 59,
+          "visible": 586,
+          "background": 554,
+          "squads": 80,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1138528,
+          "simMs": 3.7999999970197678,
+          "renderMs": 14,
+          "paused": false,
+          "frameMs": 20.6,
+          "elapsedMs": 9280.3,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 88,
+          "visible": 1470,
+          "background": 1430,
+          "squads": 49,
+          "renderScale": 1,
+          "drawCalls": 57,
+          "triangles": 1105780,
+          "simMs": 0.9000000059604645,
+          "renderMs": 16.299999997019768,
+          "paused": false,
+          "frameMs": 20.4,
+          "elapsedMs": 2143.5,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 297,
+          "now": 13193.20000000298,
+          "dt": 45.4,
+          "time": 92.3,
+          "tick": 2769,
+          "phase": "wall",
+          "order": 3,
+          "role": "serin",
+          "action": "idle",
+          "draws": 61,
+          "tri": 1112134,
+          "toast": "Ladder repelled",
+          "units": 1472,
+          "stalls": [
+            {
+              "ms": 37.7,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100475923.32,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 37.68,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100475923.329
+            },
+            {
+              "ms": 36.93,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100475923.4
+            },
+            {
+              "ms": 36.9,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100475923.423
+            },
+            {
+              "ms": 36.87,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100475923.448
+            },
+            {
+              "ms": 29.42,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100475961.344,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 29.42,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100475961.347
+            },
+            {
+              "ms": 18.52,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100475961.4
+            },
+            {
+              "ms": 18.5,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100475961.416
+            },
+            {
+              "ms": 18.47,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100475961.437
+            },
+            {
+              "ms": 17.86,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100475958.137,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.82,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100475940.307,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.7,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100475958.235
+            },
+            {
+              "ms": 17.68,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100475940.427
+            }
+          ],
+          "recent": [
+            [
+              297,
+              13193.20000000298,
+              92.3,
+              "3/serin/true/convoy/true/false/true//248.0//true//0/Vark",
+              "Ladder repelled"
+            ],
+            [
+              298,
+              13212.90000000596,
+              92.33333333333333,
+              "3/serin/true/convoy/true/false/false//248.0//false//0/Vark",
+              "Rejoined your company"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "Before moving marker change",
+      "label": "b12ashcol",
+      "side": "ash",
+      "slot": "column",
+      "condition": "base",
+      "start": 123,
+      "end": 134,
+      "startTime": {
+        "state": 123,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 59,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [
+        [
+          "Split tower",
+          95.83333333333333
+        ],
+        [
+          "East watch",
+          128.43333333333334
+        ]
+      ],
+      "eventTime": 128.43333333333334,
+      "windowPeakMs": 225.9,
+      "wholeRun": {
+        "frames": 603,
+        "durationMs": 11051.4,
+        "fps": 54.56,
+        "frameMs": {
+          "mean": 18.33,
+          "p50": 17.8,
+          "p95": 18.7,
+          "p99": 19.4,
+          "p999": 224,
+          "worst": 224
+        },
+        "slow": {
+          "over34": 4,
+          "over50": 2,
+          "over100": 1,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.54,
+          "p50": 0.7,
+          "p95": 1.1,
+          "p99": 2.7,
+          "p999": 14,
+          "worst": 14
+        },
+        "renderMs": {
+          "mean": 6.54,
+          "p50": 6.2,
+          "p95": 9.2,
+          "p99": 12.2,
+          "p999": 13.9,
+          "worst": 13.9
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 27,
+            "mean": 54.8,
+            "max": 84
+          },
+          "visible": {
+            "min": 29,
+            "mean": 338.48,
+            "max": 1135
+          },
+          "background": {
+            "min": 0,
+            "mean": 311.36,
+            "max": 1125
+          },
+          "squads": {
+            "min": 52,
+            "mean": 78.07,
+            "max": 107
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 49,
+            "mean": 53.47,
+            "max": 71
+          },
+          "triangles": {
+            "min": 454536,
+            "mean": 1007507.46,
+            "max": 1629568
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 54,
+          "visible": 1135,
+          "background": 1121,
+          "squads": 79,
+          "renderScale": 1,
+          "drawCalls": 54,
+          "triangles": 615366,
+          "simMs": 4.200000002980232,
+          "renderMs": 6.299999997019768,
+          "paused": false,
+          "frameMs": 224,
+          "elapsedMs": 5507.9,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 82,
+          "visible": 49,
+          "background": 0,
+          "squads": 54,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1236902,
+          "simMs": 1.5,
+          "renderMs": 7.5,
+          "paused": false,
+          "frameMs": 73.2,
+          "elapsedMs": 1967.7,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 69,
+          "visible": 32,
+          "background": 0,
+          "squads": 60,
+          "renderScale": 1,
+          "drawCalls": 53,
+          "triangles": 1501598,
+          "simMs": 0,
+          "renderMs": 6.299999997019768,
+          "paused": false,
+          "frameMs": 46,
+          "elapsedMs": 5222.3,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 68,
+          "visible": 83,
+          "background": 0,
+          "squads": 66,
+          "renderScale": 1,
+          "drawCalls": 71,
+          "triangles": 1299912,
+          "simMs": 14,
+          "renderMs": 13.900000005960464,
+          "paused": false,
+          "frameMs": 35,
+          "elapsedMs": 5437.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 67,
+          "visible": 1133,
+          "background": 1125,
+          "squads": 66,
+          "renderScale": 1,
+          "drawCalls": 54,
+          "triangles": 601436,
+          "simMs": 2.1000000089406967,
+          "renderMs": 12.200000002980232,
+          "paused": false,
+          "frameMs": 21.8,
+          "elapsedMs": 5472.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 82,
+          "visible": 48,
+          "background": 0,
+          "squads": 54,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1092510,
+          "simMs": 1,
+          "renderMs": 7.100000008940697,
+          "paused": false,
+          "frameMs": 19.5,
+          "elapsedMs": 1501.4,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 111,
+          "now": 11128.10000000894,
+          "dt": 72.1,
+          "time": 125.03333333333333,
+          "tick": 3751,
+          "phase": "wall",
+          "order": 2,
+          "role": "vark",
+          "action": "swing",
+          "draws": 59,
+          "tri": 1236886,
+          "toast": "Blood rush",
+          "units": 49,
+          "stalls": [
+            {
+              "ms": 189.1,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100159398.658,
+              "task": "void v8::internal::OptimizingCompileTaskExecutor::EnsureStarted()"
+            },
+            {
+              "ms": 72.76,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100159551.075,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 72.75,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100159551.08
+            },
+            {
+              "ms": 72.75,
+              "name": "GpuChannel::ExecuteDeferredRequest",
+              "thread": "CrGpuMain",
+              "at": 100159551.082
+            },
+            {
+              "ms": 72.73,
+              "name": "RendererRasterWorker",
+              "thread": "CrGpuMain",
+              "at": 100159551.089
+            },
+            {
+              "ms": 72.73,
+              "name": "CommandBuffer::Flush",
+              "thread": "CrGpuMain",
+              "at": 100159551.092
+            },
+            {
+              "ms": 72.72,
+              "name": "CommandBufferStub::OnAsyncFlush",
+              "thread": "CrGpuMain",
+              "at": 100159551.094
+            },
+            {
+              "ms": 72.72,
+              "name": "CommandBufferService:PutChanged",
+              "thread": "CrGpuMain",
+              "at": 100159551.101
+            },
+            {
+              "ms": 71.67,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+              "thread": "CrGpuMain",
+              "at": 100159551.744
+            },
+            {
+              "ms": 71.63,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+              "thread": "CrGpuMain",
+              "at": 100159551.748
+            },
+            {
+              "ms": 64.67,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100159558.546,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 64.61,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100159558.588
+            },
+            {
+              "ms": 18.12,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100159625.394,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.08,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100159571.515,
+              "task": "PostTaskIfNeeded"
+            }
+          ],
+          "recent": [
+            [
+              109,
+              11036.70000000298,
+              124.93333333333334,
+              "2/vark/true/ladder/false/false/true//288.0/flip/false//0/Ione",
+              "Blood rush"
+            ]
+          ]
+        },
+        {
+          "i": 290,
+          "now": 14358.10000000894,
+          "dt": 50.2,
+          "time": 128.26666666666665,
+          "tick": 3848,
+          "phase": "wall",
+          "order": 2,
+          "role": "vark",
+          "action": "swing",
+          "draws": 59,
+          "tri": 1441252,
+          "toast": "Blood rush",
+          "units": 34,
+          "stalls": [
+            {
+              "ms": 57.17,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100162797.125,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 57.16,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100162797.133
+            },
+            {
+              "ms": 55.7,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100162796.913,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 55.63,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100162796.963
+            },
+            {
+              "ms": 18.19,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100162808.358,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.04,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100162808.469
+            },
+            {
+              "ms": 18.04,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100162861.369,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.87,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100162861.49
+            },
+            {
+              "ms": 17.72,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100162790.622,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.57,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100162790.731
+            },
+            {
+              "ms": 17.55,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100162843.806,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.42,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100162843.896
+            },
+            {
+              "ms": 17.24,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100162826.555,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.1,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100162826.665
+            }
+          ],
+          "recent": []
+        },
+        {
+          "i": 300,
+          "now": 14544.60000000894,
+          "dt": 39.8,
+          "time": 128.43333333333334,
+          "tick": 3853,
+          "phase": "wall",
+          "order": 3,
+          "role": "vark",
+          "action": "idle",
+          "draws": 71,
+          "tri": 1299912,
+          "toast": "Blood rush",
+          "units": 83,
+          "stalls": [
+            {
+              "ms": 34.87,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100163023.893,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 34.85,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100163023.902
+            },
+            {
+              "ms": 28.14,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100163023.964
+            },
+            {
+              "ms": 28.06,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100163024.034
+            },
+            {
+              "ms": 28.02,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100163024.07
+            },
+            {
+              "ms": 18.18,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100162987.685,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.12,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100163023.545,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.99,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100162987.808
+            },
+            {
+              "ms": 17.98,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100163023.64
+            },
+            {
+              "ms": 17.66,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100163005.88,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.5,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100163005.992
+            },
+            {
+              "ms": 17.23,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100163041.676,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.07,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100163041.779
+            },
+            {
+              "ms": 14.98,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100163036.266,
+              "task": "v8::internal::maglev::MaglevConcurrentDispatcher::MaglevConcurrentDispatcher(Isolate *)"
+            }
+          ],
+          "recent": [
+            [
+              298,
+              14489.300000011921,
+              128.4,
+              "2/vark/true/ladder/false/false/false//288.0//false//2/Ione",
+              "Blood rush"
+            ],
+            [
+              300,
+              14544.60000000894,
+              128.43333333333334,
+              "3/vark/true/convoy/true/false/false//288.0//false//2/Vark",
+              "Blood rush"
+            ],
+            [
+              301,
+              14566,
+              128.46666666666667,
+              "3/vark/true/convoy/true/false/false//288.0//false//0/Vark",
+              "Rejoined your company"
+            ]
+          ]
+        },
+        {
+          "i": 304,
+          "now": 14823.60000000894,
+          "dt": 225.9,
+          "time": 128.66666666666666,
+          "tick": 3860,
+          "phase": "wall",
+          "order": 3,
+          "role": "vark",
+          "action": "idle",
+          "draws": 54,
+          "tri": 576762,
+          "toast": "Rejoined your company",
+          "units": 1090,
+          "stalls": [
+            {
+              "ms": 224.18,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100163086.885,
+              "task": "TryScheduleSequence"
+            },
+            {
+              "ms": 224.16,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100163086.893
+            },
+            {
+              "ms": 224.15,
+              "name": "GpuChannel::ExecuteDeferredRequest",
+              "thread": "CrGpuMain",
+              "at": 100163086.896
+            },
+            {
+              "ms": 224.14,
+              "name": "RendererRasterWorker",
+              "thread": "CrGpuMain",
+              "at": 100163086.903
+            },
+            {
+              "ms": 224.14,
+              "name": "CommandBuffer::Flush",
+              "thread": "CrGpuMain",
+              "at": 100163086.906
+            },
+            {
+              "ms": 224.13,
+              "name": "CommandBufferStub::OnAsyncFlush",
+              "thread": "CrGpuMain",
+              "at": 100163086.908
+            },
+            {
+              "ms": 224.12,
+              "name": "CommandBufferService:PutChanged",
+              "thread": "CrGpuMain",
+              "at": 100163086.916
+            },
+            {
+              "ms": 223.42,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+              "thread": "CrGpuMain",
+              "at": 100163087.521
+            },
+            {
+              "ms": 223.38,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+              "thread": "CrGpuMain",
+              "at": 100163087.523
+            },
+            {
+              "ms": 209.6,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100163101.139,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 209.54,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100163101.18
+            },
+            {
+              "ms": 20.08,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100163101.626,
+              "task": "void v8::internal::OptimizingCompileTaskExecutor::EnsureStarted()"
+            },
+            {
+              "ms": 19.16,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100163097.958,
+              "task": "void v8::internal::OptimizingCompileTaskExecutor::EnsureStarted()"
+            },
+            {
+              "ms": 18.21,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100163288.967,
+              "task": "PostTaskIfNeeded"
+            }
+          ],
+          "recent": [
+            [
+              298,
+              14489.300000011921,
+              128.4,
+              "2/vark/true/ladder/false/false/false//288.0//false//2/Ione",
+              "Blood rush"
+            ],
+            [
+              300,
+              14544.60000000894,
+              128.43333333333334,
+              "3/vark/true/convoy/true/false/false//288.0//false//2/Vark",
+              "Blood rush"
+            ],
+            [
+              301,
+              14566,
+              128.46666666666667,
+              "3/vark/true/convoy/true/false/false//288.0//false//0/Vark",
+              "Rejoined your company"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "Before moving marker change",
+      "label": "b12ashmark",
+      "side": "ash",
+      "slot": "column",
+      "condition": "markers",
+      "start": 123,
+      "end": 134,
+      "startTime": {
+        "state": 123,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 59,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [
+        [
+          "Split tower",
+          95.83333333333333
+        ],
+        [
+          "East watch",
+          128.43333333333334
+        ]
+      ],
+      "eventTime": 128.43333333333334,
+      "windowPeakMs": 47.2,
+      "wholeRun": {
+        "frames": 605,
+        "durationMs": 11078.4,
+        "fps": 54.61,
+        "frameMs": {
+          "mean": 18.31,
+          "p50": 17.9,
+          "p95": 18.5,
+          "p99": 19.1,
+          "p999": 262.4,
+          "worst": 262.4
+        },
+        "slow": {
+          "over34": 2,
+          "over50": 1,
+          "over100": 1,
+          "over250": 1
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.52,
+          "p50": 0.6,
+          "p95": 1.1,
+          "p99": 2.5,
+          "p999": 13,
+          "worst": 13
+        },
+        "renderMs": {
+          "mean": 6.37,
+          "p50": 6.1,
+          "p95": 8.8,
+          "p99": 10.9,
+          "p999": 13.1,
+          "worst": 13.1
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 27,
+            "mean": 54.57,
+            "max": 84
+          },
+          "visible": {
+            "min": 29,
+            "mean": 352.29,
+            "max": 1135
+          },
+          "background": {
+            "min": 0,
+            "mean": 325.48,
+            "max": 1125
+          },
+          "squads": {
+            "min": 52,
+            "mean": 78.32,
+            "max": 107
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 49,
+            "mean": 53.44,
+            "max": 71
+          },
+          "triangles": {
+            "min": 455396,
+            "mean": 1003867.03,
+            "max": 1627384
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 78,
+          "visible": 45,
+          "background": 0,
+          "squads": 55,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1002114,
+          "simMs": 0,
+          "renderMs": 8.700000002980232,
+          "paused": false,
+          "frameMs": 262.4,
+          "elapsedMs": 70.9,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 69,
+          "visible": 32,
+          "background": 0,
+          "squads": 60,
+          "renderScale": 1,
+          "drawCalls": 53,
+          "triangles": 1501588,
+          "simMs": 0.7999999970197678,
+          "renderMs": 6.200000002980232,
+          "paused": false,
+          "frameMs": 44.9,
+          "elapsedMs": 5275.6,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 68,
+          "visible": 83,
+          "background": 0,
+          "squads": 66,
+          "renderScale": 1,
+          "drawCalls": 71,
+          "triangles": 1299910,
+          "simMs": 13,
+          "renderMs": 10.5,
+          "paused": false,
+          "frameMs": 24.8,
+          "elapsedMs": 5506.7,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 78,
+          "visible": 45,
+          "background": 0,
+          "squads": 56,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 999642,
+          "simMs": 1,
+          "renderMs": 10.799999997019768,
+          "paused": false,
+          "frameMs": 20.4,
+          "elapsedMs": 352.7,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 78,
+          "visible": 35,
+          "background": 0,
+          "squads": 57,
+          "renderScale": 1,
+          "drawCalls": 53,
+          "triangles": 1547998,
+          "simMs": 0.8999999910593033,
+          "renderMs": 6.200000002980232,
+          "paused": false,
+          "frameMs": 19.5,
+          "elapsedMs": 3018.1,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 78,
+          "visible": 45,
+          "background": 0,
+          "squads": 56,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 999636,
+          "simMs": 4.200000002980232,
+          "renderMs": 13.100000008940697,
+          "paused": false,
+          "frameMs": 19.4,
+          "elapsedMs": 333.3,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 5,
+          "now": 9205.39999999106,
+          "dt": 271.1,
+          "time": 123.23333333333333,
+          "tick": 3697,
+          "phase": "wall",
+          "order": 2,
+          "role": "vark",
+          "action": "idle",
+          "draws": 59,
+          "tri": 999636,
+          "toast": "Blood rush",
+          "units": 45
+        },
+        {
+          "i": 282,
+          "now": 14184.39999999106,
+          "dt": 47.2,
+          "time": 128.23333333333332,
+          "tick": 3847,
+          "phase": "wall",
+          "order": 2,
+          "role": "vark",
+          "action": "swing",
+          "draws": 53,
+          "tri": 1501642,
+          "toast": "Blood rush",
+          "units": 32,
+          "stalls": [
+            {
+              "ms": 56.16,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100194054.612,
+              "task": "TryScheduleSequence"
+            },
+            {
+              "ms": 56.13,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100194054.634
+            },
+            {
+              "ms": 54.6,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100194054.505,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 54.54,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100194054.548
+            },
+            {
+              "ms": 26.18,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100194072.281,
+              "task": "void v8::internal::OptimizingCompileTaskExecutor::EnsureStarted()"
+            },
+            {
+              "ms": 25.26,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100194117.487,
+              "task": "void v8::internal::OptimizingCompileTaskExecutor::EnsureStarted()"
+            },
+            {
+              "ms": 18.56,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194066.092,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.4,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194066.214
+            },
+            {
+              "ms": 18.06,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194048.02,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.01,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194119.524,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.91,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194048.115
+            },
+            {
+              "ms": 17.73,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194119.723
+            },
+            {
+              "ms": 17.54,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194084.667,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.37,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194084.803
+            }
+          ],
+          "recent": [
+            [
+              262,
+              13798.29999999702,
+              127.86666666666666,
+              "2/vark/true/ladder/false/false/false//288.0//false//0/Ione",
+              "Blood rush"
+            ]
+          ]
+        },
+        {
+          "i": 293,
+          "now": 14384.89999999106,
+          "dt": 35.7,
+          "time": 128.43333333333334,
+          "tick": 3853,
+          "phase": "wall",
+          "order": 3,
+          "role": "vark",
+          "action": "idle",
+          "draws": 71,
+          "tri": 1299910,
+          "toast": "Blood rush",
+          "units": 83,
+          "stalls": [
+            {
+              "ms": 24.49,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100194297.89,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 24.47,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100194297.903
+            },
+            {
+              "ms": 23.77,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100194297.964
+            },
+            {
+              "ms": 23.74,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100194297.986
+            },
+            {
+              "ms": 23.71,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100194298.013
+            },
+            {
+              "ms": 20.6,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100194309.124,
+              "task": "v8::internal::maglev::MaglevConcurrentDispatcher::MaglevConcurrentDispatcher(Isolate *)"
+            },
+            {
+              "ms": 17.89,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194297.572,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.61,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194279.956,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.56,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194297.665
+            },
+            {
+              "ms": 17.56,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194315.473,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.48,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100194262.464,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.45,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194280.066
+            },
+            {
+              "ms": 17.41,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194315.582
+            },
+            {
+              "ms": 17.3,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100194262.59
+            }
+          ],
+          "recent": [
+            [
+              292,
+              14349.199999988079,
+              128.4,
+              "2/vark/true/ladder/false/false/false//288.0//false//2/Ione",
+              "Blood rush"
+            ],
+            [
+              293,
+              14384.89999999106,
+              128.43333333333334,
+              "3/vark/true/convoy/true/false/false//288.0//false//2/Vark",
+              "Blood rush"
+            ],
+            [
+              296,
+              14423.5,
+              128.46666666666667,
+              "3/vark/true/convoy/true/false/false//288.0//false//0/Vark",
+              "Rejoined your company"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "After marker and navigation change",
+      "label": "b13ashcol",
+      "side": "ash",
+      "slot": "column",
+      "condition": "base",
+      "start": 123,
+      "end": 134,
+      "startTime": {
+        "state": 123,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 59,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [
+        [
+          "Split tower",
+          95.83333333333333
+        ],
+        [
+          "East watch",
+          128.43333333333334
+        ]
+      ],
+      "eventTime": 128.43333333333334,
+      "windowPeakMs": 63.2,
+      "wholeRun": {
+        "frames": 616,
+        "durationMs": 10995.9,
+        "fps": 56.02,
+        "frameMs": {
+          "mean": 17.85,
+          "p50": 17.8,
+          "p95": 18.6,
+          "p99": 19.2,
+          "p999": 60.5,
+          "worst": 60.5
+        },
+        "slow": {
+          "over34": 1,
+          "over50": 1,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.53,
+          "p50": 0.6,
+          "p95": 1.2,
+          "p99": 3.2,
+          "p999": 13.1,
+          "worst": 13.1
+        },
+        "renderMs": {
+          "mean": 6.49,
+          "p50": 6.1,
+          "p95": 9.4,
+          "p99": 12.1,
+          "p999": 15.3,
+          "worst": 15.3
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 27,
+            "mean": 54.92,
+            "max": 84
+          },
+          "visible": {
+            "min": 29,
+            "mean": 348.51,
+            "max": 1135
+          },
+          "background": {
+            "min": 0,
+            "mean": 321.45,
+            "max": 1125
+          },
+          "squads": {
+            "min": 52,
+            "mean": 77.98,
+            "max": 107
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 49,
+            "mean": 53.52,
+            "max": 71
+          },
+          "triangles": {
+            "min": 455612,
+            "mean": 1003719.5,
+            "max": 1629578
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 69,
+          "visible": 32,
+          "background": 0,
+          "squads": 60,
+          "renderScale": 1,
+          "drawCalls": 53,
+          "triangles": 1501598,
+          "simMs": 0,
+          "renderMs": 6.0999999940395355,
+          "paused": false,
+          "frameMs": 60.5,
+          "elapsedMs": 5218.3,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 78,
+          "visible": 47,
+          "background": 0,
+          "squads": 57,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1002062,
+          "simMs": 0,
+          "renderMs": 12.799999997019768,
+          "paused": false,
+          "frameMs": 32.5,
+          "elapsedMs": 395,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 83,
+          "visible": 49,
+          "background": 0,
+          "squads": 53,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1094916,
+          "simMs": 1,
+          "renderMs": 9.399999991059303,
+          "paused": false,
+          "frameMs": 26.2,
+          "elapsedMs": 1812,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 68,
+          "visible": 83,
+          "background": 0,
+          "squads": 66,
+          "renderScale": 1,
+          "drawCalls": 71,
+          "triangles": 1299912,
+          "simMs": 13.100000008940697,
+          "renderMs": 10,
+          "paused": false,
+          "frameMs": 24.2,
+          "elapsedMs": 5432.7,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 84,
+          "visible": 41,
+          "background": 0,
+          "squads": 54,
+          "renderScale": 1,
+          "drawCalls": 56,
+          "triangles": 1610806,
+          "simMs": 0.9000000059604645,
+          "renderMs": 6.5,
+          "paused": false,
+          "frameMs": 19.6,
+          "elapsedMs": 2498.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 78,
+          "visible": 47,
+          "background": 0,
+          "squads": 57,
+          "renderScale": 1,
+          "drawCalls": 59,
+          "triangles": 1002054,
+          "simMs": 1.2000000029802322,
+          "renderMs": 10.299999997019768,
+          "paused": false,
+          "frameMs": 19.2,
+          "elapsedMs": 375.8,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 294,
+          "now": 13360.90000000596,
+          "dt": 63.2,
+          "time": 128.26666666666665,
+          "tick": 3848,
+          "phase": "wall",
+          "order": 2,
+          "role": "vark",
+          "action": "swing",
+          "draws": 59,
+          "tri": 1472694,
+          "toast": "Blood rush",
+          "units": 35,
+          "stalls": [
+            {
+              "ms": 53.46,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100505838.62,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 53.45,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100505838.627
+            },
+            {
+              "ms": 52.68,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100505837.861,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 52.62,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100505837.905
+            },
+            {
+              "ms": 18.26,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100505901.178,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.12,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100505901.266
+            },
+            {
+              "ms": 17.99,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100505813.444,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.8,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100505813.568
+            },
+            {
+              "ms": 17.53,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100505831.446,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.48,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100505866.247,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.43,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100505883.739,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.36,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100505831.57
+            },
+            {
+              "ms": 17.36,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100505866.337
+            },
+            {
+              "ms": 17.29,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100505883.837
+            }
+          ],
+          "recent": []
+        }
+      ]
+    },
+    {
+      "revision": "Before moving marker change",
+      "label": "b12firstguard",
+      "side": "ward",
+      "slot": "ladders",
+      "condition": "base",
+      "start": 16,
+      "end": 26,
+      "startTime": {
+        "state": 16,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 46,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [],
+      "eventTime": 21,
+      "windowPeakMs": 83.9,
+      "wholeRun": {
+        "frames": 549,
+        "durationMs": 9998.8,
+        "fps": 54.91,
+        "frameMs": {
+          "mean": 18.21,
+          "p50": 17.9,
+          "p95": 18.6,
+          "p99": 19.9,
+          "p999": 99.1,
+          "worst": 99.1
+        },
+        "slow": {
+          "over34": 3,
+          "over50": 3,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.67,
+          "p50": 0.3,
+          "p95": 1.9,
+          "p99": 4.8,
+          "p999": 55.7,
+          "worst": 55.7
+        },
+        "renderMs": {
+          "mean": 7.66,
+          "p50": 7.4,
+          "p95": 10,
+          "p99": 12.5,
+          "p999": 51.1,
+          "worst": 51.1
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 51,
+            "mean": 56.44,
+            "max": 66
+          },
+          "visible": {
+            "min": 1495,
+            "mean": 1636.06,
+            "max": 1691
+          },
+          "background": {
+            "min": 1415,
+            "mean": 1539.58,
+            "max": 1589
+          },
+          "squads": {
+            "min": 90,
+            "mean": 99.56,
+            "max": 105
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 46,
+            "mean": 50.22,
+            "max": 56
+          },
+          "triangles": {
+            "min": 1156166,
+            "mean": 1227740.75,
+            "max": 1301362
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 51,
+          "visible": 1680,
+          "background": 1570,
+          "squads": 105,
+          "renderScale": 1,
+          "drawCalls": 56,
+          "triangles": 1213774,
+          "simMs": 23.399999991059303,
+          "renderMs": 11.100000008940697,
+          "paused": false,
+          "frameMs": 99.1,
+          "elapsedMs": 5086,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 51,
+          "visible": 1581,
+          "background": 1461,
+          "squads": 105,
+          "renderScale": 1,
+          "drawCalls": 54,
+          "triangles": 1163298,
+          "simMs": 55.70000000298023,
+          "renderMs": 16.799999997019768,
+          "paused": false,
+          "frameMs": 90.4,
+          "elapsedMs": 4995.6,
+          "hidden": false
+        },
+        {
+          "phase": "rain",
+          "active": 51,
+          "visible": 1687,
+          "background": 1585,
+          "squads": 105,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 1233940,
+          "simMs": 0.5999999940395355,
+          "renderMs": 51.1000000089407,
+          "paused": false,
+          "frameMs": 54.2,
+          "elapsedMs": 36.1,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 65,
+          "visible": 1498,
+          "background": 1418,
+          "squads": 91,
+          "renderScale": 1,
+          "drawCalls": 55,
+          "triangles": 1300512,
+          "simMs": 16.799999997019768,
+          "renderMs": 7.799999997019768,
+          "paused": false,
+          "frameMs": 25.4,
+          "elapsedMs": 9178.8,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 52,
+          "visible": 1684,
+          "background": 1585,
+          "squads": 104,
+          "renderScale": 1,
+          "drawCalls": 50,
+          "triangles": 1199050,
+          "simMs": 1.4000000059604645,
+          "renderMs": 12.399999991059303,
+          "paused": false,
+          "frameMs": 20.9,
+          "elapsedMs": 5203.6,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 65,
+          "visible": 1500,
+          "background": 1421,
+          "squads": 91,
+          "renderScale": 1,
+          "drawCalls": 55,
+          "triangles": 1300942,
+          "simMs": 7.799999997019768,
+          "renderMs": 10,
+          "paused": false,
+          "frameMs": 19.9,
+          "elapsedMs": 9429.6,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 2,
+          "now": 6911.300000011921,
+          "dt": 57.3,
+          "time": 16.03333333333333,
+          "tick": 481,
+          "phase": "rain",
+          "order": 0,
+          "role": "warden",
+          "action": "idle",
+          "draws": 46,
+          "tri": 1233940,
+          "toast": "",
+          "units": 1687
+        },
+        {
+          "i": 277,
+          "now": 11891.10000000894,
+          "dt": 83.9,
+          "time": 21,
+          "tick": 630,
+          "phase": "wall",
+          "order": 0,
+          "role": "warden",
+          "action": "idle",
+          "draws": 54,
+          "tri": 1163298,
+          "toast": "The high wall",
+          "units": 1581,
+          "stalls": [
+            {
+              "ms": 154.3,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100257213.595,
+              "task": "void v8::internal::OptimizingCompileTaskExecutor::EnsureStarted()"
+            },
+            {
+              "ms": 89.78,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100257352.317,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 89.77,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100257352.325
+            },
+            {
+              "ms": 72.75,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100257352.385
+            },
+            {
+              "ms": 72.72,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100257352.41
+            },
+            {
+              "ms": 72.69,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100257352.431
+            },
+            {
+              "ms": 18.45,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100257333.497,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.87,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100257334.033
+            },
+            {
+              "ms": 17.6,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100257404.244,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.5,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100257386.732,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.48,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100257404.33
+            },
+            {
+              "ms": 17.46,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100257316.022,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.33,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100257316.113
+            },
+            {
+              "ms": 17.32,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100257386.876
+            }
+          ],
+          "recent": [
+            [
+              277,
+              11891.10000000894,
+              21,
+              "0/warden/true/ladder/false/false/false/chapter/130.0//false//0/Serin",
+              "The high wall"
+            ]
+          ]
+        },
+        {
+          "i": 278,
+          "now": 11943.70000000298,
+          "dt": 52.6,
+          "time": 21.066666666666666,
+          "tick": 632,
+          "phase": "wall",
+          "order": 0,
+          "role": "warden",
+          "action": "idle",
+          "draws": 56,
+          "tri": 1213774,
+          "toast": "The high wall",
+          "units": 1680,
+          "stalls": [
+            {
+              "ms": 89.78,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100257352.317,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 89.77,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100257352.325
+            },
+            {
+              "ms": 75.96,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100257453.587,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 75.95,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100257453.593
+            },
+            {
+              "ms": 75.9,
+              "name": "GpuChannel::ExecuteDeferredRequest",
+              "thread": "CrGpuMain",
+              "at": 100257453.595
+            },
+            {
+              "ms": 75.89,
+              "name": "RendererRasterWorker",
+              "thread": "CrGpuMain",
+              "at": 100257453.603
+            },
+            {
+              "ms": 75.89,
+              "name": "CommandBuffer::Flush",
+              "thread": "CrGpuMain",
+              "at": 100257453.606
+            },
+            {
+              "ms": 75.88,
+              "name": "CommandBufferStub::OnAsyncFlush",
+              "thread": "CrGpuMain",
+              "at": 100257453.608
+            },
+            {
+              "ms": 75.86,
+              "name": "CommandBufferService:PutChanged",
+              "thread": "CrGpuMain",
+              "at": 100257453.616
+            },
+            {
+              "ms": 72.75,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100257352.385
+            },
+            {
+              "ms": 72.72,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100257352.41
+            },
+            {
+              "ms": 72.69,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100257352.431
+            },
+            {
+              "ms": 71.45,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+              "thread": "CrGpuMain",
+              "at": 100257454.605
+            },
+            {
+              "ms": 71.38,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+              "thread": "CrGpuMain",
+              "at": 100257454.608
+            }
+          ],
+          "recent": [
+            [
+              277,
+              11891.10000000894,
+              21,
+              "0/warden/true/ladder/false/false/false/chapter/130.0//false//0/Serin",
+              "The high wall"
+            ]
+          ]
+        },
+        {
+          "i": 279,
+          "now": 12024.20000000298,
+          "dt": 80.5,
+          "time": 21.166666666666668,
+          "tick": 635,
+          "phase": "wall",
+          "order": 0,
+          "role": "warden",
+          "action": "idle",
+          "draws": 51,
+          "tri": 1202110,
+          "toast": "The high wall",
+          "units": 1688,
+          "stalls": [
+            {
+              "ms": 75.96,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100257453.587,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 75.95,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100257453.593
+            },
+            {
+              "ms": 75.9,
+              "name": "GpuChannel::ExecuteDeferredRequest",
+              "thread": "CrGpuMain",
+              "at": 100257453.595
+            },
+            {
+              "ms": 75.89,
+              "name": "RendererRasterWorker",
+              "thread": "CrGpuMain",
+              "at": 100257453.603
+            },
+            {
+              "ms": 75.89,
+              "name": "CommandBuffer::Flush",
+              "thread": "CrGpuMain",
+              "at": 100257453.606
+            },
+            {
+              "ms": 75.88,
+              "name": "CommandBufferStub::OnAsyncFlush",
+              "thread": "CrGpuMain",
+              "at": 100257453.608
+            },
+            {
+              "ms": 75.86,
+              "name": "CommandBufferService:PutChanged",
+              "thread": "CrGpuMain",
+              "at": 100257453.616
+            },
+            {
+              "ms": 71.45,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+              "thread": "CrGpuMain",
+              "at": 100257454.605
+            },
+            {
+              "ms": 71.38,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+              "thread": "CrGpuMain",
+              "at": 100257454.608
+            },
+            {
+              "ms": 63.51,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100257462.245,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 63.45,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100257462.291
+            },
+            {
+              "ms": 36.09,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100257442.782,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 36.08,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100257442.786
+            },
+            {
+              "ms": 34.97,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100257442.838
+            }
+          ],
+          "recent": [
+            [
+              277,
+              11891.10000000894,
+              21,
+              "0/warden/true/ladder/false/false/false/chapter/130.0//false//0/Serin",
+              "The high wall"
+            ]
+          ]
+        },
+        {
+          "i": 503,
+          "now": 16026.40000000596,
+          "dt": 35.6,
+          "time": 25.166666666666668,
+          "tick": 755,
+          "phase": "wall",
+          "order": 0,
+          "role": "warden",
+          "action": "idle",
+          "draws": 55,
+          "tri": 1300512,
+          "toast": "The high wall",
+          "units": 1498,
+          "stalls": [
+            {
+              "ms": 25.38,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100261535.538,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 25.36,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100261535.546
+            },
+            {
+              "ms": 24.84,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100261535.602
+            },
+            {
+              "ms": 24.8,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100261535.628
+            },
+            {
+              "ms": 24.78,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100261535.653
+            },
+            {
+              "ms": 18.76,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100261561.082,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 18.75,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100261561.085
+            },
+            {
+              "ms": 18.03,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100261535.199,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.95,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100261499.831,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.83,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100261535.279
+            },
+            {
+              "ms": 17.61,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100261553.252,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.6,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100261500.098
+            },
+            {
+              "ms": 17.46,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100261553.344
+            },
+            {
+              "ms": 17.4,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100261517.793,
+              "task": "PostTaskIfNeeded"
+            }
+          ],
+          "recent": []
+        }
+      ]
+    },
+    {
+      "revision": "After marker and navigation change",
+      "label": "b13firstguard",
+      "side": "ward",
+      "slot": "ladders",
+      "condition": "base",
+      "start": 16,
+      "end": 26,
+      "startTime": {
+        "state": 16,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 46,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [],
+      "eventTime": 21,
+      "windowPeakMs": 45.5,
+      "wholeRun": {
+        "frames": 557,
+        "durationMs": 9999.6,
+        "fps": 55.7,
+        "frameMs": {
+          "mean": 17.95,
+          "p50": 17.9,
+          "p95": 18.6,
+          "p99": 19.9,
+          "p999": 58.1,
+          "worst": 58.1
+        },
+        "slow": {
+          "over34": 1,
+          "over50": 1,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.64,
+          "p50": 0.3,
+          "p95": 2.2,
+          "p99": 4.8,
+          "p999": 13.2,
+          "worst": 13.2
+        },
+        "renderMs": {
+          "mean": 7.69,
+          "p50": 7.4,
+          "p95": 10.3,
+          "p99": 12.3,
+          "p999": 22.8,
+          "worst": 22.8
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 51,
+            "mean": 56.32,
+            "max": 66
+          },
+          "visible": {
+            "min": 1495,
+            "mean": 1636.89,
+            "max": 1691
+          },
+          "background": {
+            "min": 1415,
+            "mean": 1540.2,
+            "max": 1589
+          },
+          "squads": {
+            "min": 90,
+            "mean": 99.68,
+            "max": 105
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 46,
+            "mean": 50.25,
+            "max": 56
+          },
+          "triangles": {
+            "min": 1156170,
+            "mean": 1227540.5,
+            "max": 1301362
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 51,
+          "visible": 1581,
+          "background": 1461,
+          "squads": 105,
+          "renderScale": 1,
+          "drawCalls": 54,
+          "triangles": 1163298,
+          "simMs": 13.200000002980232,
+          "renderMs": 22.799999997019768,
+          "paused": false,
+          "frameMs": 58.1,
+          "elapsedMs": 4992.1,
+          "hidden": false
+        },
+        {
+          "phase": "rain",
+          "active": 51,
+          "visible": 1687,
+          "background": 1585,
+          "squads": 105,
+          "renderScale": 1,
+          "drawCalls": 46,
+          "triangles": 1231734,
+          "simMs": 0.5,
+          "renderMs": 7.899999991059303,
+          "paused": false,
+          "frameMs": 21.9,
+          "elapsedMs": 966.7,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 65,
+          "visible": 1498,
+          "background": 1418,
+          "squads": 91,
+          "renderScale": 1,
+          "drawCalls": 55,
+          "triangles": 1300508,
+          "simMs": 8.5,
+          "renderMs": 9,
+          "paused": false,
+          "frameMs": 21.7,
+          "elapsedMs": 9194.5,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 65,
+          "visible": 1500,
+          "background": 1421,
+          "squads": 91,
+          "renderScale": 1,
+          "drawCalls": 55,
+          "triangles": 1300944,
+          "simMs": 8.5,
+          "renderMs": 11.599999994039536,
+          "paused": false,
+          "frameMs": 21.4,
+          "elapsedMs": 9442,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 59,
+          "visible": 1685,
+          "background": 1587,
+          "squads": 97,
+          "renderScale": 1,
+          "drawCalls": 51,
+          "triangles": 1243590,
+          "simMs": 0,
+          "renderMs": 7.700000002980232,
+          "paused": false,
+          "frameMs": 20.9,
+          "elapsedMs": 6178,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 51,
+          "visible": 1650,
+          "background": 1535,
+          "squads": 105,
+          "renderScale": 1,
+          "drawCalls": 56,
+          "triangles": 1209652,
+          "simMs": 4.5,
+          "renderMs": 12.599999994039536,
+          "paused": false,
+          "frameMs": 19.9,
+          "elapsedMs": 5050.2,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 280,
+          "now": 11182.70000000298,
+          "dt": 45.5,
+          "time": 21,
+          "tick": 630,
+          "phase": "wall",
+          "order": 0,
+          "role": "warden",
+          "action": "idle",
+          "draws": 54,
+          "tri": 1163298,
+          "toast": "The high wall",
+          "units": 1581,
+          "stalls": [
+            {
+              "ms": 57.24,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100561525.392,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 57.21,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100561525.411
+            },
+            {
+              "ms": 36.21,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100561525.488
+            },
+            {
+              "ms": 36.17,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100561525.511
+            },
+            {
+              "ms": 36.14,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100561525.537
+            },
+            {
+              "ms": 18.46,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100561524.941,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.21,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100561525.088
+            },
+            {
+              "ms": 18.2,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100561560.938,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.04,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100561561.06
+            },
+            {
+              "ms": 17.9,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100561507.027,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.73,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100561507.127
+            },
+            {
+              "ms": 17.54,
+              "name": "Layout",
+              "thread": "CrRendererMain",
+              "at": 100561563.339
+            },
+            {
+              "ms": 17.5,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100561543.42,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.36,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100561543.541
+            }
+          ],
+          "recent": [
+            [
+              280,
+              11182.70000000298,
+              21,
+              "0/warden/true/ladder/false/false/false/chapter/130.0//false//0/Serin",
+              "The high wall"
+            ]
+          ]
+        },
+        {
+          "i": 281,
+          "now": 11222.20000000298,
+          "dt": 39.5,
+          "time": 21.03333333333333,
+          "tick": 631,
+          "phase": "wall",
+          "order": 0,
+          "role": "warden",
+          "action": "idle",
+          "draws": 56,
+          "tri": 1209652,
+          "toast": "The high wall",
+          "units": 1650,
+          "stalls": [
+            {
+              "ms": 57.24,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100561525.392,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 57.21,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100561525.411
+            },
+            {
+              "ms": 36.21,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100561525.488
+            },
+            {
+              "ms": 36.17,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100561525.511
+            },
+            {
+              "ms": 36.14,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100561525.537
+            },
+            {
+              "ms": 18.41,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100561583.627,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 18.4,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100561583.631
+            },
+            {
+              "ms": 18.2,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100561560.938,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.06,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100561597.087,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.04,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100561561.06
+            },
+            {
+              "ms": 18,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100561603.383,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 18,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100561603.388
+            },
+            {
+              "ms": 17.94,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100561579.144,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.87,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100561597.187
+            }
+          ],
+          "recent": [
+            [
+              280,
+              11182.70000000298,
+              21,
+              "0/warden/true/ladder/false/false/false/chapter/130.0//false//0/Serin",
+              "The high wall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "Before moving marker change",
+      "label": "b12first",
+      "side": "ash",
+      "slot": "ladders",
+      "condition": "base",
+      "start": 16,
+      "end": 26,
+      "startTime": {
+        "state": 16,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 40,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [],
+      "eventTime": 21,
+      "windowPeakMs": 83.6,
+      "wholeRun": {
+        "frames": 552,
+        "durationMs": 9990.4,
+        "fps": 55.25,
+        "frameMs": {
+          "mean": 18.1,
+          "p50": 17.8,
+          "p95": 18.5,
+          "p99": 19.3,
+          "p999": 97,
+          "worst": 97
+        },
+        "slow": {
+          "over34": 2,
+          "over50": 2,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.69,
+          "p50": 0.2,
+          "p95": 2.1,
+          "p99": 5.2,
+          "p999": 56.8,
+          "worst": 56.8
+        },
+        "renderMs": {
+          "mean": 6.22,
+          "p50": 5.9,
+          "p95": 9,
+          "p99": 12.2,
+          "p999": 14.3,
+          "worst": 14.3
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 48,
+            "mean": 55.54,
+            "max": 70
+          },
+          "visible": {
+            "min": 3,
+            "mean": 179.96,
+            "max": 797
+          },
+          "background": {
+            "min": 0,
+            "mean": 134.47,
+            "max": 697
+          },
+          "squads": {
+            "min": 86,
+            "mean": 100.46,
+            "max": 108
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 40,
+            "mean": 51.91,
+            "max": 68
+          },
+          "triangles": {
+            "min": 346214,
+            "mean": 505447.46,
+            "max": 821148
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "wall",
+          "active": 48,
+          "visible": 3,
+          "background": 0,
+          "squads": 108,
+          "renderScale": 1,
+          "drawCalls": 41,
+          "triangles": 363328,
+          "simMs": 26.899999991059303,
+          "renderMs": 6.9000000059604645,
+          "paused": false,
+          "frameMs": 97,
+          "elapsedMs": 5089.5,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 48,
+          "visible": 4,
+          "background": 0,
+          "squads": 108,
+          "renderScale": 1,
+          "drawCalls": 40,
+          "triangles": 348258,
+          "simMs": 56.79999999701977,
+          "renderMs": 14.299999997019768,
+          "paused": false,
+          "frameMs": 88.2,
+          "elapsedMs": 5001.3,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 62,
+          "visible": 69,
+          "background": 0,
+          "squads": 94,
+          "renderScale": 1,
+          "drawCalls": 63,
+          "triangles": 634218,
+          "simMs": 18.5,
+          "renderMs": 6.799999997019768,
+          "paused": false,
+          "frameMs": 26.2,
+          "elapsedMs": 7965.8,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 62,
+          "visible": 69,
+          "background": 0,
+          "squads": 94,
+          "renderScale": 1,
+          "drawCalls": 63,
+          "triangles": 658680,
+          "simMs": 3.2999999970197678,
+          "renderMs": 12.200000002980232,
+          "paused": false,
+          "frameMs": 20.9,
+          "elapsedMs": 7929.2,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 69,
+          "visible": 89,
+          "background": 0,
+          "squads": 87,
+          "renderScale": 1,
+          "drawCalls": 68,
+          "triangles": 761086,
+          "simMs": 0.8999999910593033,
+          "renderMs": 7,
+          "paused": false,
+          "frameMs": 19.6,
+          "elapsedMs": 9864.2,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 58,
+          "visible": 566,
+          "background": 479,
+          "squads": 98,
+          "renderScale": 1,
+          "drawCalls": 64,
+          "triangles": 587396,
+          "simMs": 1.300000011920929,
+          "renderMs": 8.5,
+          "paused": false,
+          "frameMs": 19.3,
+          "elapsedMs": 6659.9,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 281,
+          "now": 11842.40000000596,
+          "dt": 83.6,
+          "time": 21,
+          "tick": 630,
+          "phase": "wall",
+          "order": 0,
+          "role": "raider",
+          "action": "idle",
+          "draws": 40,
+          "tri": 348258,
+          "toast": "The high wall",
+          "units": 4,
+          "stalls": [
+            {
+              "ms": 86.55,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100229222.763,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 86.54,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100229222.776
+            },
+            {
+              "ms": 71.4,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100229222.845
+            },
+            {
+              "ms": 71.37,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100229222.868
+            },
+            {
+              "ms": 71.33,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100229222.906
+            },
+            {
+              "ms": 18.25,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100229204.129,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.09,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100229204.23
+            },
+            {
+              "ms": 18.03,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100229240.147,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.89,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100229240.259
+            },
+            {
+              "ms": 17.75,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100229222.389,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.61,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100229258.188,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.48,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100229275.81,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.47,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100229258.296
+            },
+            {
+              "ms": 17.36,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100229275.903
+            }
+          ],
+          "recent": [
+            [
+              281,
+              11842.40000000596,
+              21,
+              "0/raider/true/ladder/false/false/true/chapter/136.0/flip/false//0/Vark",
+              "The high wall"
+            ]
+          ]
+        },
+        {
+          "i": 282,
+          "now": 11893.60000000894,
+          "dt": 51.2,
+          "time": 21.1,
+          "tick": 633,
+          "phase": "wall",
+          "order": 0,
+          "role": "raider",
+          "action": "idle",
+          "draws": 41,
+          "tri": 363328,
+          "toast": "The high wall",
+          "units": 3,
+          "stalls": [
+            {
+              "ms": 86.55,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100229222.763,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 86.54,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100229222.776
+            },
+            {
+              "ms": 72.54,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100229321.408,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 72.53,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100229321.413
+            },
+            {
+              "ms": 72.52,
+              "name": "GpuChannel::ExecuteDeferredRequest",
+              "thread": "CrGpuMain",
+              "at": 100229321.416
+            },
+            {
+              "ms": 72.51,
+              "name": "RendererRasterWorker",
+              "thread": "CrGpuMain",
+              "at": 100229321.422
+            },
+            {
+              "ms": 72.51,
+              "name": "CommandBuffer::Flush",
+              "thread": "CrGpuMain",
+              "at": 100229321.424
+            },
+            {
+              "ms": 72.51,
+              "name": "CommandBufferStub::OnAsyncFlush",
+              "thread": "CrGpuMain",
+              "at": 100229321.427
+            },
+            {
+              "ms": 72.49,
+              "name": "CommandBufferService:PutChanged",
+              "thread": "CrGpuMain",
+              "at": 100229321.434
+            },
+            {
+              "ms": 71.4,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100229222.845
+            },
+            {
+              "ms": 71.37,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100229222.868
+            },
+            {
+              "ms": 71.33,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100229222.906
+            },
+            {
+              "ms": 68.95,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+              "thread": "CrGpuMain",
+              "at": 100229322.022
+            },
+            {
+              "ms": 68.91,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+              "thread": "CrGpuMain",
+              "at": 100229322.025
+            }
+          ],
+          "recent": [
+            [
+              281,
+              11842.40000000596,
+              21,
+              "0/raider/true/ladder/false/false/true/chapter/136.0/flip/false//0/Vark",
+              "The high wall"
+            ]
+          ]
+        },
+        {
+          "i": 283,
+          "now": 11964.5,
+          "dt": 70.9,
+          "time": 21.166666666666668,
+          "tick": 635,
+          "phase": "wall",
+          "order": 0,
+          "role": "raider",
+          "action": "idle",
+          "draws": 41,
+          "tri": 382870,
+          "toast": "The high wall",
+          "units": 9,
+          "stalls": [
+            {
+              "ms": 72.54,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100229321.408,
+              "task": "RunNextTask"
+            },
+            {
+              "ms": 72.53,
+              "name": "Scheduler::RunTask",
+              "thread": "CrGpuMain",
+              "at": 100229321.413
+            },
+            {
+              "ms": 72.52,
+              "name": "GpuChannel::ExecuteDeferredRequest",
+              "thread": "CrGpuMain",
+              "at": 100229321.416
+            },
+            {
+              "ms": 72.51,
+              "name": "RendererRasterWorker",
+              "thread": "CrGpuMain",
+              "at": 100229321.422
+            },
+            {
+              "ms": 72.51,
+              "name": "CommandBuffer::Flush",
+              "thread": "CrGpuMain",
+              "at": 100229321.424
+            },
+            {
+              "ms": 72.51,
+              "name": "CommandBufferStub::OnAsyncFlush",
+              "thread": "CrGpuMain",
+              "at": 100229321.427
+            },
+            {
+              "ms": 72.49,
+              "name": "CommandBufferService:PutChanged",
+              "thread": "CrGpuMain",
+              "at": 100229321.434
+            },
+            {
+              "ms": 68.95,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+              "thread": "CrGpuMain",
+              "at": 100229322.022
+            },
+            {
+              "ms": 68.91,
+              "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+              "thread": "CrGpuMain",
+              "at": 100229322.025
+            },
+            {
+              "ms": 62.58,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100229328.207,
+              "task": "PostWorkerTask"
+            },
+            {
+              "ms": 62.52,
+              "name": "DawnPlatformImpl::RunWorkerTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100229328.244
+            },
+            {
+              "ms": 36.08,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100229310.982,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 36.07,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100229310.987
+            },
+            {
+              "ms": 34.26,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100229311.049
+            }
+          ],
+          "recent": [
+            [
+              281,
+              11842.40000000596,
+              21,
+              "0/raider/true/ladder/false/false/true/chapter/136.0/flip/false//0/Vark",
+              "The high wall"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "After marker and navigation change",
+      "label": "b13first",
+      "side": "ash",
+      "slot": "ladders",
+      "condition": "base",
+      "start": 16,
+      "end": 26,
+      "startTime": {
+        "state": 16,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "draws": 40,
+        "panel": "play"
+      },
+      "errors": [],
+      "audio": "running",
+      "orders": [],
+      "eventTime": 21,
+      "windowPeakMs": 43.4,
+      "wholeRun": {
+        "frames": 560,
+        "durationMs": 10010,
+        "fps": 55.94,
+        "frameMs": {
+          "mean": 17.88,
+          "p50": 17.8,
+          "p95": 18.6,
+          "p99": 22.2,
+          "p999": 59.2,
+          "worst": 59.2
+        },
+        "slow": {
+          "over34": 2,
+          "over50": 1,
+          "over100": 0,
+          "over250": 0
+        },
+        "hidden": 0,
+        "simMs": {
+          "mean": 0.66,
+          "p50": 0.3,
+          "p95": 2.2,
+          "p99": 6.1,
+          "p999": 13.3,
+          "worst": 13.3
+        },
+        "renderMs": {
+          "mean": 6.24,
+          "p50": 5.8,
+          "p95": 8.9,
+          "p99": 12.7,
+          "p999": 17.5,
+          "worst": 17.5
+        },
+        "gpuMs": null,
+        "counts": {
+          "active": {
+            "min": 48,
+            "mean": 55.49,
+            "max": 70
+          },
+          "visible": {
+            "min": 3,
+            "mean": 178.51,
+            "max": 796
+          },
+          "background": {
+            "min": 0,
+            "mean": 133.32,
+            "max": 696
+          },
+          "squads": {
+            "min": 86,
+            "mean": 100.51,
+            "max": 108
+          },
+          "renderScale": {
+            "min": 1,
+            "mean": 1,
+            "max": 1
+          },
+          "drawCalls": {
+            "min": 40,
+            "mean": 51.85,
+            "max": 68
+          },
+          "triangles": {
+            "min": 346220,
+            "mean": 504853.21,
+            "max": 821154
+          }
+        }
+      },
+      "slowest": [
+        {
+          "phase": "rain",
+          "active": 50,
+          "visible": 8,
+          "background": 0,
+          "squads": 106,
+          "renderScale": 1,
+          "drawCalls": 40,
+          "triangles": 365388,
+          "simMs": 0.30000001192092896,
+          "renderMs": 5.399999991059303,
+          "paused": false,
+          "frameMs": 59.2,
+          "elapsedMs": 1327.7,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 48,
+          "visible": 4,
+          "background": 0,
+          "squads": 108,
+          "renderScale": 1,
+          "drawCalls": 40,
+          "triangles": 348260,
+          "simMs": 13.299999997019768,
+          "renderMs": 17.200000002980232,
+          "paused": false,
+          "frameMs": 47.1,
+          "elapsedMs": 5004,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 62,
+          "visible": 69,
+          "background": 0,
+          "squads": 94,
+          "renderScale": 1,
+          "drawCalls": 63,
+          "triangles": 634218,
+          "simMs": 12.700000002980232,
+          "renderMs": 11.599999994039536,
+          "paused": false,
+          "frameMs": 26.2,
+          "elapsedMs": 7972.3,
+          "hidden": false
+        },
+        {
+          "phase": "rain",
+          "active": 50,
+          "visible": 8,
+          "background": 0,
+          "squads": 106,
+          "renderScale": 1,
+          "drawCalls": 40,
+          "triangles": 367866,
+          "simMs": 5.600000008940697,
+          "renderMs": 7.5,
+          "paused": false,
+          "frameMs": 25.1,
+          "elapsedMs": 1043.4,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 48,
+          "visible": 3,
+          "background": 0,
+          "squads": 108,
+          "renderScale": 1,
+          "drawCalls": 42,
+          "triangles": 370588,
+          "simMs": 5.200000002980232,
+          "renderMs": 9.200000002980232,
+          "paused": false,
+          "frameMs": 24,
+          "elapsedMs": 5051.1,
+          "hidden": false
+        },
+        {
+          "phase": "wall",
+          "active": 62,
+          "visible": 69,
+          "background": 0,
+          "squads": 94,
+          "renderScale": 1,
+          "drawCalls": 63,
+          "triangles": 658678,
+          "simMs": 6.100000008940697,
+          "renderMs": 15.299999997019768,
+          "paused": false,
+          "frameMs": 22.2,
+          "elapsedMs": 7930.9,
+          "hidden": false
+        }
+      ],
+      "slowRaf": [
+        {
+          "i": 76,
+          "now": 7572.5999999940395,
+          "dt": 58.7,
+          "time": 17.366666666666667,
+          "tick": 521,
+          "phase": "rain",
+          "order": 0,
+          "role": "raider",
+          "action": "idle",
+          "draws": 40,
+          "tri": 365396,
+          "toast": "",
+          "units": 8,
+          "stalls": [
+            {
+              "ms": 43.86,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100530580.96,
+              "task": "void v8::internal::IncrementalMarkingJob::ScheduleTask()"
+            },
+            {
+              "ms": 43.74,
+              "name": "MajorGC",
+              "thread": "CrRendererMain",
+              "at": 100530581.049
+            },
+            {
+              "ms": 43.68,
+              "name": "V8.GCFinalizeMC",
+              "thread": "CrRendererMain",
+              "at": 100530581.061
+            },
+            {
+              "ms": 43.61,
+              "name": "V8.GC_MARK_COMPACTOR",
+              "thread": "CrRendererMain",
+              "at": 100530581.071
+            },
+            {
+              "ms": 18.36,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100530565.428,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 18.16,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100530565.568
+            },
+            {
+              "ms": 17.71,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100530618.966,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.66,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100530583.802,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.54,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100530619.089
+            },
+            {
+              "ms": 17.48,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100530583.929
+            },
+            {
+              "ms": 17.48,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100530601.474,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.45,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100530547.964,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.32,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100530601.582
+            },
+            {
+              "ms": 17.26,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100530548.068
+            }
+          ],
+          "recent": []
+        },
+        {
+          "i": 281,
+          "now": 11214.79999999702,
+          "dt": 43.4,
+          "time": 21,
+          "tick": 630,
+          "phase": "wall",
+          "order": 0,
+          "role": "raider",
+          "action": "idle",
+          "draws": 40,
+          "tri": 348260,
+          "toast": "The high wall",
+          "units": 4,
+          "stalls": [
+            {
+              "ms": 46.57,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "CrRendererMain",
+              "at": 100534242.185,
+              "task": "ScheduledActionSendBeginMainFrame"
+            },
+            {
+              "ms": 46.56,
+              "name": "ProxyMain::BeginMainFrame",
+              "thread": "CrRendererMain",
+              "at": 100534242.198
+            },
+            {
+              "ms": 30.69,
+              "name": "FireAnimationFrame",
+              "thread": "CrRendererMain",
+              "at": 100534242.28
+            },
+            {
+              "ms": 30.65,
+              "name": "v8.callFunction",
+              "thread": "CrRendererMain",
+              "at": 100534242.304
+            },
+            {
+              "ms": 30.62,
+              "name": "FunctionCall",
+              "thread": "CrRendererMain",
+              "at": 100534242.33
+            },
+            {
+              "ms": 19.31,
+              "name": "ThreadPool_RunTask",
+              "thread": "ThreadPoolForegroundWorker",
+              "at": 100534252.472,
+              "task": "v8::internal::maglev::MaglevConcurrentDispatcher::MaglevConcurrentDispatcher(Isolate *)"
+            },
+            {
+              "ms": 18.27,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100534276.607,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.94,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100534276.893
+            },
+            {
+              "ms": 17.72,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100534223.962,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.57,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100534224.054
+            },
+            {
+              "ms": 17.49,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100534206.459,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.47,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100534241.699,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.42,
+              "name": "ThreadControllerImpl::RunTask",
+              "thread": "GpuVSyncThread",
+              "at": 100534259.181,
+              "task": "PostTaskIfNeeded"
+            },
+            {
+              "ms": 17.34,
+              "name": "WaitForVSync Sleep",
+              "thread": "GpuVSyncThread",
+              "at": 100534206.558
+            }
+          ],
+          "recent": [
+            [
+              281,
+              11214.79999999702,
+              21,
+              "0/raider/true/ladder/false/false/true/chapter/136.0/flip/false//0/Vark",
+              "The high wall"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

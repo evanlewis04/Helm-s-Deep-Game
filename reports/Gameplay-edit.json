@@ -1,0 +1,74 @@
+[
+ {
+  "i": 0,
+  "source": "rain-warden",
+  "startFrame": 0,
+  "endExclusive": 180,
+  "frames": 180,
+  "offsetSeconds": 0
+ },
+ {
+  "i": 1,
+  "source": "wall-raider",
+  "startFrame": 0,
+  "endExclusive": 306,
+  "frames": 306,
+  "offsetSeconds": 6
+ },
+ {
+  "i": 2,
+  "source": "wall-warden",
+  "startFrame": 0,
+  "endExclusive": 268,
+  "frames": 268,
+  "offsetSeconds": 16.2
+ },
+ {
+  "i": 3,
+  "source": "vault",
+  "startFrame": 68,
+  "endExclusive": 168,
+  "frames": 100,
+  "offsetSeconds": 25.133
+ },
+ {
+  "i": 4,
+  "source": "fuse-raider",
+  "startFrame": 0,
+  "endExclusive": 210,
+  "frames": 210,
+  "offsetSeconds": 28.467
+ },
+ {
+  "i": 5,
+  "source": "fuse-warden",
+  "startFrame": 0,
+  "endExclusive": 159,
+  "frames": 159,
+  "offsetSeconds": 35.467
+ },
+ {
+  "i": 6,
+  "source": "breach-warden",
+  "startFrame": 0,
+  "endExclusive": 623,
+  "frames": 623,
+  "offsetSeconds": 40.767
+ },
+ {
+  "i": 7,
+  "source": "sortie-serin",
+  "startFrame": 0,
+  "endExclusive": 435,
+  "frames": 435,
+  "offsetSeconds": 61.533
+ },
+ {
+  "i": 8,
+  "source": "dawn-warden",
+  "startFrame": 0,
+  "endExclusive": 330,
+  "frames": 330,
+  "offsetSeconds": 76.033
+ }
+]

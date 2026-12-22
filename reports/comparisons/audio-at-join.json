@@ -1,0 +1,2310 @@
+[
+ {
+  "variant": "ordinary",
+  "durations": [
+   [
+    "context-48000",
+    379.5,
+    5865.7
+   ],
+   [
+    "createDynamicsCompressor",
+    0.1,
+    6245.7
+   ],
+   [
+    "createConvolver",
+    0.1,
+    6246
+   ],
+   [
+    "createBuffer",
+    0.2,
+    6246.3
+   ],
+   [
+    "convolution",
+    53.2,
+    6247.7
+   ],
+   [
+    "createBuffer",
+    0.1,
+    6301.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6302.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6302.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6303.2
+   ],
+   [
+    "resume",
+    0,
+    6303.3
+   ],
+   [
+    "resume",
+    0,
+    6303.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6404.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6410.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6411.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    6411.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6412.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    6413
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6413.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6413.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6414.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6414.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6415.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6415.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6415.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6416.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    6416.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    6416.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6417.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    6417.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6417.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6446.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    6446.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6603.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6603.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6678.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6941
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7274.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7347.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7432.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7544.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    7545.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    7546.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7666.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    7739.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    7740.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7811.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7812.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    7932.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    7932.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8005.6
+   ],
+   [
+    "createBufferSource",
+    0.3,
+    8044.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8045.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    8110.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8110.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8112.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8206
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8238.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8238.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    8239.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    8339.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8340.3
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    8373.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8457.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    8458.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8458.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    8458.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8534
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8534.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    8535.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8639.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    8640.1
+   ]
+  ],
+  "frames": [
+   [
+    18.1,
+    0,
+    5849.1
+   ],
+   [
+    454.7,
+    0,
+    6303.8
+   ],
+   [
+    117.7,
+    5,
+    6421.5
+   ],
+   [
+    59.4,
+    26,
+    7075.8
+   ]
+  ],
+  "preAt": 0,
+  "toggleAt": 5865.29999999702,
+  "toggle": 438.1000000089407,
+  "resume": 438.1000000089407,
+  "load": {
+   "initializedMs": 153,
+   "readyMs": 5844,
+   "firstFrameMs": 5864.3
+  },
+  "slow": [
+   {
+    "phase": "breach",
+    "active": 82,
+    "visible": 1629,
+    "background": 1524,
+    "squads": 79,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 1987830,
+    "simMs": 0.20000000298023224,
+    "renderMs": 14.400000005960464,
+    "paused": false,
+    "frameMs": 454.6,
+    "elapsedMs": 0,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 87,
+    "visible": 1617,
+    "background": 1516,
+    "squads": 74,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2004258,
+    "simMs": 85.8999999910593,
+    "renderMs": 28.200000002980232,
+    "paused": false,
+    "frameMs": 117.6,
+    "elapsedMs": 454.6,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 102,
+    "visible": 1583,
+    "background": 1494,
+    "squads": 59,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2004034,
+    "simMs": 0,
+    "renderMs": 9.299999997019768,
+    "paused": false,
+    "frameMs": 59.6,
+    "elapsedMs": 1167.1,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "variant": "fixed",
+  "durations": [
+   [
+    "context-48000",
+    220.2,
+    6331.8
+   ],
+   [
+    "createDynamicsCompressor",
+    0.3,
+    6552.3
+   ],
+   [
+    "createConvolver",
+    0,
+    6552.9
+   ],
+   [
+    "createBuffer",
+    0.2,
+    6553
+   ],
+   [
+    "convolution",
+    55.5,
+    6554
+   ],
+   [
+    "createBuffer",
+    0.1,
+    6609.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6610.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6610.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6611.1
+   ],
+   [
+    "resume",
+    0.1,
+    6611.3
+   ],
+   [
+    "resume",
+    0,
+    6611.4
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    6715.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6720.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6721.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    6721.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6722
+   ],
+   [
+    "createBufferSource",
+    0,
+    6722.4
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    6722.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6723.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6723.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6723.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6724.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6724.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6724.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6725.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6725.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    6725.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6726.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6726.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6726.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6753.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6754.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6912.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6913.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6986.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7248.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7588.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7640.1
+   ],
+   [
+    "createBufferSource",
+    0.3,
+    7750
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7858.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    7859.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    7860.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    7976.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8050.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    8051.9
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    8119
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8119.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    8240.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8240.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8313.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8348.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8349
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8418.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    8419
+   ],
+   [
+    "createBufferSource",
+    0,
+    8420.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8515
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8546.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    8547.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    8548.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    8648.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    8649.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8681
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8763.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    8764.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8764.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    8765.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8843.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8844.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    8844.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8945.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    8946.2
+   ]
+  ],
+  "frames": [
+   [
+    17.3,
+    0,
+    6316.7
+   ],
+   [
+    295.1,
+    0,
+    6611.8
+   ],
+   [
+    118.1,
+    5,
+    6729.9
+   ],
+   [
+    52.4,
+    18,
+    7097.1
+   ]
+  ],
+  "preAt": 0,
+  "toggleAt": 6331.4000000059605,
+  "toggle": 280,
+  "resume": 280,
+  "load": {
+   "initializedMs": 175.7,
+   "readyMs": 6311.4,
+   "firstFrameMs": 6330.6
+  },
+  "slow": [
+   {
+    "phase": "breach",
+    "active": 82,
+    "visible": 1629,
+    "background": 1524,
+    "squads": 79,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 1987830,
+    "simMs": 0.20000000298023224,
+    "renderMs": 13.200000002980232,
+    "paused": false,
+    "frameMs": 295.1,
+    "elapsedMs": 0,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 87,
+    "visible": 1617,
+    "background": 1516,
+    "squads": 74,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2004258,
+    "simMs": 89.6000000089407,
+    "renderMs": 25.200000002980232,
+    "paused": false,
+    "frameMs": 118,
+    "elapsedMs": 295.1,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 98,
+    "visible": 1575,
+    "background": 1485,
+    "squads": 63,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2028870,
+    "simMs": 0,
+    "renderMs": 11.099999994039536,
+    "paused": false,
+    "frameMs": 52.5,
+    "elapsedMs": 727.9,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "variant": "off",
+  "durations": [],
+  "frames": [
+   [
+    17.8,
+    0,
+    5715.5
+   ],
+   [
+    17.3,
+    0,
+    5732.8
+   ],
+   [
+    18.3,
+    0,
+    5751.1
+   ],
+   [
+    111.3,
+    1,
+    5862.4
+   ],
+   [
+    33.1,
+    4,
+    5895.5
+   ]
+  ],
+  "preAt": 0,
+  "load": {
+   "initializedMs": 152.2,
+   "readyMs": 5710.3,
+   "firstFrameMs": 5730
+  },
+  "slow": [
+   {
+    "phase": "breach",
+    "active": 82,
+    "visible": 1627,
+    "background": 1523,
+    "squads": 79,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 1960826,
+    "simMs": 93.29999999701977,
+    "renderMs": 16,
+    "paused": false,
+    "frameMs": 111.4,
+    "elapsedMs": 35.4,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 85,
+    "visible": 1619,
+    "background": 1516,
+    "squads": 76,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2035558,
+    "simMs": 16.100000008940697,
+    "renderMs": 15.099999994039536,
+    "paused": false,
+    "frameMs": 33.1,
+    "elapsedMs": 146.8,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 109,
+    "visible": 1515,
+    "background": 1421,
+    "squads": 52,
+    "renderScale": 1,
+    "drawCalls": 61,
+    "triangles": 2030128,
+    "simMs": 4,
+    "renderMs": 15.700000002980232,
+    "paused": false,
+    "frameMs": 26.8,
+    "elapsedMs": 2100.4,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "variant": "pre",
+  "durations": [
+   [
+    "context-48000",
+    0.1,
+    5696.1
+   ],
+   [
+    "createDynamicsCompressor",
+    0.1,
+    5696.6
+   ],
+   [
+    "createConvolver",
+    0.2,
+    5696.8
+   ],
+   [
+    "createBuffer",
+    0.1,
+    5697.1
+   ],
+   [
+    "convolution",
+    40.9,
+    5697.8
+   ],
+   [
+    "createBuffer",
+    0,
+    5739
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    5739.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    5740.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    5740.7
+   ],
+   [
+    "resume",
+    0.2,
+    5740.8
+   ],
+   [
+    "resume",
+    0,
+    5741
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5836.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5841.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    5841.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    5842.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    5842.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    5843
+   ],
+   [
+    "createBufferSource",
+    0,
+    5843.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    5843.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    5844.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    5844.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5844.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    5845.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    5845.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5845.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5846.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5846.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    5846.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5872.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    5872.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6011.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6012.3
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    6118.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6119
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6171.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6172.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6513.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6514.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6813.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6851.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7011.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7012.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    7012.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    7117.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    7118.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7172.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    7173.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7243.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    7314.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7315.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7453.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    7453.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    7505.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7506.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7577.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7682.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    7682.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    7682.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    7683.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    7684.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7812.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7812.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    7813.6
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    7848.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7849.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    7917.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7918.1
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    7951.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8013.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    8014.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    8014.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8015
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8045.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    8109.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8110.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    8213.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8214.2
+   ]
+  ],
+  "frames": [
+   [
+    59.1,
+    0,
+    5741.4
+   ],
+   [
+    107.9,
+    1,
+    5849.3
+   ],
+   [
+    26.8,
+    4,
+    5876.1
+   ]
+  ],
+  "preAt": 24.5,
+  "preDur": 213.3999999910593,
+  "toggleAt": 5695.899999991059,
+  "toggle": 45.1000000089407,
+  "resume": 45.1000000089407,
+  "load": {
+   "initializedMs": 270.1,
+   "readyMs": 5692.1,
+   "firstFrameMs": 5847.4
+  },
+  "slow": [
+   {
+    "phase": "breach",
+    "active": 82,
+    "visible": 1628,
+    "background": 1523,
+    "squads": 79,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 1994540,
+    "simMs": 79.8999999910593,
+    "renderMs": 25.799999997019768,
+    "paused": false,
+    "frameMs": 107.9,
+    "elapsedMs": 0,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 85,
+    "visible": 1619,
+    "background": 1516,
+    "squads": 76,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2035558,
+    "simMs": 9.900000005960464,
+    "renderMs": 13.799999997019768,
+    "paused": false,
+    "frameMs": 26.8,
+    "elapsedMs": 107.9,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 113,
+    "visible": 1143,
+    "background": 1053,
+    "squads": 48,
+    "renderScale": 1,
+    "drawCalls": 63,
+    "triangles": 1954544,
+    "simMs": 6.5999999940395355,
+    "renderMs": 14.400000005960464,
+    "paused": false,
+    "frameMs": 23.7,
+    "elapsedMs": 2252.8,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "variant": "ordinary",
+  "durations": [
+   [
+    "context-48000",
+    202.4,
+    6057.2
+   ],
+   [
+    "createDynamicsCompressor",
+    0.2,
+    6260.1
+   ],
+   [
+    "createConvolver",
+    0,
+    6260.6
+   ],
+   [
+    "createBuffer",
+    0.2,
+    6260.8
+   ],
+   [
+    "convolution",
+    49.4,
+    6261.9
+   ],
+   [
+    "createBuffer",
+    0.1,
+    6311.6
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    6312.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6313
+   ],
+   [
+    "createBufferSource",
+    0,
+    6313.2
+   ],
+   [
+    "resume",
+    0.1,
+    6313.4
+   ],
+   [
+    "resume",
+    0,
+    6313.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6419.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6424.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6425.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6425.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6426.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    6426.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6426.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6427.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    6427.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6428
+   ],
+   [
+    "createBufferSource",
+    0,
+    6428.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6428.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6429.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6429.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    6429.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6430.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6430.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6430.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6430.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6459.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6460.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6618.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6618.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6692.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6959.5
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    7283.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7353
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    7458.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7549.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    7550
+   ],
+   [
+    "createBufferSource",
+    0,
+    7551
+   ],
+   [
+    "createBufferSource",
+    3.1,
+    7691.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7759.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    7760.9
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    7813.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7813.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7952.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    7953.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8026.8
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    8061.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    8061.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8112.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    8113.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8114.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8227.5
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    8261.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8262.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    8263.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8364
+   ],
+   [
+    "createBufferSource",
+    0,
+    8365.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8379.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    8462.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8463.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8463.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    8464.1
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    8553.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    8554.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    8555.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8643.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    8643.8
+   ]
+  ],
+  "frames": [
+   [
+    271.2,
+    0,
+    6313.8
+   ],
+   [
+    120.1,
+    5,
+    6433.9
+   ],
+   [
+    51.8,
+    26,
+    7072.8
+   ]
+  ],
+  "preAt": 0,
+  "toggleAt": 6056.9000000059605,
+  "toggle": 256.59999999403954,
+  "resume": 256.59999999403954,
+  "load": {
+   "initializedMs": 174.3,
+   "readyMs": 6052.8,
+   "firstFrameMs": 6431.4
+  },
+  "slow": [
+   {
+    "phase": "breach",
+    "active": 87,
+    "visible": 1617,
+    "background": 1516,
+    "squads": 74,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2004258,
+    "simMs": 91.29999999701977,
+    "renderMs": 25.900000005960464,
+    "paused": false,
+    "frameMs": 120.1,
+    "elapsedMs": 0,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 102,
+    "visible": 1583,
+    "background": 1494,
+    "squads": 59,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2004042,
+    "simMs": 0,
+    "renderMs": 9.299999997019768,
+    "paused": false,
+    "frameMs": 52.1,
+    "elapsedMs": 707.1,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 91,
+    "visible": 1607,
+    "background": 1508,
+    "squads": 70,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2006860,
+    "simMs": 13.400000005960464,
+    "renderMs": 13,
+    "paused": false,
+    "frameMs": 29.1,
+    "elapsedMs": 120.1,
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "variant": "fixed",
+  "durations": [
+   [
+    "context-48000",
+    236,
+    6072.5
+   ],
+   [
+    "createDynamicsCompressor",
+    0.2,
+    6309
+   ],
+   [
+    "createConvolver",
+    0,
+    6309.5
+   ],
+   [
+    "createBuffer",
+    0.1,
+    6309.8
+   ],
+   [
+    "convolution",
+    51.7,
+    6310.7
+   ],
+   [
+    "createBuffer",
+    0.1,
+    6362.7
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    6363.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6364.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6364.6
+   ],
+   [
+    "resume",
+    0.1,
+    6364.8
+   ],
+   [
+    "resume",
+    0,
+    6365
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6476.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6481.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    6481.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6482.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6482.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6483.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6483.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6483.8
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6484.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6484.5
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6484.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6485.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    6485.7
+   ],
+   [
+    "createBufferSource",
+    0,
+    6485.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    6486.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    6486.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    6486.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6487.1
+   ],
+   [
+    "createBufferSource",
+    0,
+    6487.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    6515.5
+   ],
+   [
+    "createBufferSource",
+    0,
+    6515.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    6665.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    6666.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    6739.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7007.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7347.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7400.1
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7503.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    7614.3
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7614.8
+   ],
+   [
+    "createBufferSource",
+    0,
+    7615.6
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    7737.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    7810.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7811.4
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    7862.9
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    7863.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8003.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    8004
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8076.7
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    8111.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8112.2
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8163.9
+   ],
+   [
+    "createBufferSource",
+    0,
+    8164.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8165.3
+   ],
+   [
+    "createBufferSource",
+    0.2,
+    8280.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8300.6
+   ],
+   [
+    "createBufferSource",
+    0,
+    8301.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    8302.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    8401
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8401.7
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8435.3
+   ],
+   [
+    "createBufferSource",
+    0,
+    8514.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    8515.2
+   ],
+   [
+    "createBufferSource",
+    0,
+    8515.6
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8515.8
+   ],
+   [
+    "createBufferSource",
+    0.3,
+    8612.4
+   ],
+   [
+    "createBufferSource",
+    0,
+    8614
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8615
+   ],
+   [
+    "createBufferSource",
+    0,
+    8699.4
+   ],
+   [
+    "createBufferSource",
+    0.1,
+    8699.7
+   ]
+  ],
+  "frames": [
+   [
+    310.6,
+    0,
+    6365.4
+   ],
+   [
+    124.9,
+    5,
+    6490.3
+   ],
+   [
+    51.4,
+    25,
+    7082.4
+   ]
+  ],
+  "preAt": 0,
+  "toggleAt": 6072.0999999940395,
+  "toggle": 292.79999999701977,
+  "resume": 292.90000000596046,
+  "load": {
+   "initializedMs": 154.2,
+   "readyMs": 6067.1,
+   "firstFrameMs": 6487.9
+  },
+  "slow": [
+   {
+    "phase": "breach",
+    "active": 87,
+    "visible": 1617,
+    "background": 1516,
+    "squads": 74,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2004258,
+    "simMs": 96.59999999403954,
+    "renderMs": 25.400000005960464,
+    "paused": false,
+    "frameMs": 124.8,
+    "elapsedMs": 0,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 101,
+    "visible": 1582,
+    "background": 1493,
+    "squads": 60,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2001586,
+    "simMs": 3.199999988079071,
+    "renderMs": 10.5,
+    "paused": false,
+    "frameMs": 51.7,
+    "elapsedMs": 665.4,
+    "hidden": false
+   },
+   {
+    "phase": "breach",
+    "active": 91,
+    "visible": 1606,
+    "background": 1507,
+    "squads": 70,
+    "renderScale": 1,
+    "drawCalls": 58,
+    "triangles": 2006648,
+    "simMs": 12.900000005960464,
+    "renderMs": 12.899999991059303,
+    "paused": false,
+    "frameMs": 28.5,
+    "elapsedMs": 124.8,
+    "hidden": false
+   }
+  ]
+ }
+]

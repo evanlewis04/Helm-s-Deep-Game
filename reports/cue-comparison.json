@@ -1,0 +1,4364 @@
+{
+ "version": "159.0.8154.110",
+ "options": {
+  "debug": 1,
+  "auto": 1,
+  "manual": 1,
+  "side": "ash",
+  "phase": "breach",
+  "seed": 137,
+  "density": 1,
+  "length": "short",
+  "replay": "stress",
+  "aa": "fxaa",
+  "renderer": "webgl",
+  "preset": "balanced"
+ },
+ "firstTick": 387,
+ "pictures": 180,
+ "runs": [
+  {
+   "key": "before",
+   "portableSha256": "e9eafba34a171448fe774bc2e4a11e94a2d90f9b665b9a16c98534fb6d7ec5d9",
+   "frames": [
+    {
+     "tick": 387,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.179252675314433,
+     "symbols": [],
+     "label": "",
+     "state": "39a0617d7a5816b2d3639b96d93b46155d2b8cfc95e0ad64d0cb7a6e2a1436ac"
+    },
+    {
+     "tick": 388,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.198788563988818,
+     "symbols": [],
+     "label": "",
+     "state": "206feeb6af86bffcc0996004a22515d58fd688e4620ce459990d80227d39bdd1"
+    },
+    {
+     "tick": 389,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.2090881011670453,
+     "symbols": [],
+     "label": "",
+     "state": "eb6e8ad6f1d6b2096040349d854a9b3d69461277ad3b6119885b95e05d4c26bc"
+    },
+    {
+     "tick": 390,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.212875390196222,
+     "symbols": [],
+     "label": "",
+     "state": "ccc32660cf06551494d857efbd8320988bba24ab5faa748c2d10c51d3efe407d"
+    },
+    {
+     "tick": 391,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.2120321012696067,
+     "symbols": [],
+     "label": "",
+     "state": "406eaca9fd9a8a39aade80318f171892686f8d54018921294cdbd0a7b613a3d1"
+    },
+    {
+     "tick": 392,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.2078141109545846,
+     "symbols": [],
+     "label": "",
+     "state": "16868dafc88aacb63d9829fedfa9d702f7cb97592503a3f9d049fcf141d0927b"
+    },
+    {
+     "tick": 393,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.201084668819467,
+     "symbols": [],
+     "label": "",
+     "state": "c116c999dc66fe83dde155e0f86f2bcbdea975aecbfbecc8fd565238bfea7328"
+    },
+    {
+     "tick": 394,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.192428597169714,
+     "symbols": [],
+     "label": "",
+     "state": "9acf69dfd737880c88a9a13baa1f23385a1def048c6061c9b3947f2c96df2b42"
+    },
+    {
+     "tick": 395,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.1822414094631704,
+     "symbols": [],
+     "label": "",
+     "state": "82316a13af934f8edfa2c2dd1581a8417d74a4702b536ed1f7a5c6e1e2bf92f3"
+    },
+    {
+     "tick": 396,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.1707870730214647,
+     "symbols": [],
+     "label": "",
+     "state": "ff2a96d2f990d49686f046124a790146cf8ceb932cafab30dc6b3d8d6a428c4f"
+    },
+    {
+     "tick": 397,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.158247340626009,
+     "symbols": [],
+     "label": "",
+     "state": "ea7edee987e3cad1009a6bbd3328f857a4f3560e74810bda8888814c23ebf2f7"
+    },
+    {
+     "tick": 398,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.144655591918063,
+     "symbols": [],
+     "label": "",
+     "state": "82d52b17be398bb79eef8e398b7acf58bfd0821e6473fb3b156d4c64cfa7dd81"
+    },
+    {
+     "tick": 399,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.129997340446197,
+     "symbols": [],
+     "label": "",
+     "state": "c3c5f6ffb9b623173c2bcb37f72a2599cc61ab37c48f0448b53c56f9037ef4a8"
+    },
+    {
+     "tick": 400,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.1142871104316314,
+     "symbols": [],
+     "label": "",
+     "state": "786c6067589506654563067c0b9bd22f6569d72fd0480e4a324574c46ab2c12c"
+    },
+    {
+     "tick": 401,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.0975902823122183,
+     "symbols": [],
+     "label": "",
+     "state": "f99ab49419c5f0bb16f9e45be350e39adfd51d81a8611dcada442f12ab9c935c"
+    },
+    {
+     "tick": 402,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.080039758610239,
+     "symbols": [],
+     "label": "",
+     "state": "e172428d2fbc5b3f5ce5a4d27a453755136832a65e12c127a221f16a32ae4e7c"
+    },
+    {
+     "tick": 403,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.061841541919507,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "4888b14b5712fe24837e648ab553e8a655b9d9384f535dc299631052a42c3be3"
+    },
+    {
+     "tick": 404,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.044993256594759,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "84b05d410a6915e2d95f79ae91fba38877fc35e5d86bdba7abfea9ce24670ed2"
+    },
+    {
+     "tick": 405,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.0301493482575843,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "fe9e7f165303d5b6d5f7d8fec9d45bb4a74968f6f6685c7a145b119fd215a6a5"
+    },
+    {
+     "tick": 406,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.017415000400781,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "8aaa7a693720022b025e5100646fbea5c1f5e0cd56dfabdf1e2ad0f765c95bfa"
+    },
+    {
+     "tick": 407,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.0066561680367174,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "b50401abce0d638666b039b54802744f03ed07b167d1fbed9c35a6fd0cdc484d"
+    },
+    {
+     "tick": 408,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.997599350680858,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "8334856a78dd6b09fe88a8184c1ea04dc3b98bdaac3d82a4bf8b11c735c44df2"
+    },
+    {
+     "tick": 409,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.989976201037156,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "3cd46bab8c2d5788f2ffa06fe12ef2323e233ae8242eaeb1ed4e90ca12a4bad4"
+    },
+    {
+     "tick": 410,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.983560496402725,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "2a9824e477cad61c0aac37fc5d87645b8f48ffe9417e0a90ad86076c7c034f10"
+    },
+    {
+     "tick": 411,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.978161566082518,
+     "symbols": [
+      ""
+     ],
+     "label": "",
+     "state": "95e0cd4be245221da18faace04c0357918c32d894c96b415e4e4fc0f43066f95"
+    },
+    {
+     "tick": 412,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9736187349107093,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "95154da5b684b310f2bc1adbfe7ca530be00008c696a7e38d5bcd18501027bd7"
+    },
+    {
+     "tick": 413,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9697966281731887,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "558c566ff060a8996cb4dcb19820c48e3be849c5f84b61b12b112d55e9dd0e56"
+    },
+    {
+     "tick": 414,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9665812061315564,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "4a5ea246f092dc5682857053f4e98b6817e58f0fe28af6a4a66155196bc4a66c"
+    },
+    {
+     "tick": 415,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9638764160515514,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "ef6c4a9a677d474c26fad922aad7db5f0cce1f5fe98d47f36129f16e9c8c90b2"
+    },
+    {
+     "tick": 416,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.961601366527868,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "85e4037cab364657d6dd4fcdc800abcf917ed1565a9ddf270439c441275ae1ac"
+    },
+    {
+     "tick": 417,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.959687943334785,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "1bc59b800bfdabbcb62942dee583c977049803b106603d638795a38454edf411"
+    },
+    {
+     "tick": 418,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9580787983462318,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "0c2d308977635a01537803f604a4d2ff386ba7efd90ab65daea9305c98b02da8"
+    },
+    {
+     "tick": 419,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.956725653552919,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "978f610a3f444a2c323f15c2ae8ad8260c33b5ddcc8a0ba00b86e149626279d9"
+    },
+    {
+     "tick": 420,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9555878711165295,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "068821a0169ba3942cbf5e900390a53efb7c7de7eeaf5d2a5afb8a8a5c5b86e6"
+    },
+    {
+     "tick": 421,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9546312479677823,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "69e71e699a951e1621107863458f76afa148391821821db8e7f43051503938d4"
+    },
+    {
+     "tick": 422,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9538269998728683,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "5348179f0ff076f92c3c78d8ef9bb81d6ff00730a6da08eacec10f0b2cfd7959"
+    },
+    {
+     "tick": 423,
+     "role": "vark",
+     "hp": 288,
+     "kills": 24,
+     "heading": 2.953150905331009,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "a56ad8e8cc5fc70609d117f2f2f6526c55503e8c748b883a2fa28c201212ddd2"
+    },
+    {
+     "tick": 424,
+     "role": "vark",
+     "hp": 288,
+     "kills": 24,
+     "heading": 2.952300774554221,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "8fd316aa1998be3e20f377db0ebd193b62ccba2c77afe9f9561ac97cc209d04b"
+    },
+    {
+     "tick": 425,
+     "role": "vark",
+     "hp": 288,
+     "kills": 24,
+     "heading": 2.9515999010225062,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "8e8385bfc315bb86a9169528dd1973acd85ef0011fa06bd2c40362f4ac39a676"
+    },
+    {
+     "tick": 426,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9510218838733566,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "c6e978921c82022a860fc266c1955b9ef00c71f2d67020943fd8f74d88e47aae"
+    },
+    {
+     "tick": 427,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.950545069240616,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "b053b436a03e6a19e3da8b15ab295eb70ca34504f02002cbb9dd65e92f692b43"
+    },
+    {
+     "tick": 428,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9477912019945753,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "2aae51a97372948cdb613ea3d025134057bcdee06864b39aa051401bf4fea4fc"
+    },
+    {
+     "tick": 429,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.944392872694473,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "5e8da0a54194445750cb0c7a8d12757e96d8aa8a26d95afd1a8e3cfe07ba18ec"
+    },
+    {
+     "tick": 430,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9422922838418226,
+     "symbols": [],
+     "label": "",
+     "state": "f0d5a6c692b7eee49dd039360734d69f19430ebdfc7ec60f999a9ddb2e2f695d"
+    },
+    {
+     "tick": 431,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.941955726716862,
+     "symbols": [],
+     "label": "",
+     "state": "5c569fa58fc5b4e056a757deea860920cb03af5f0b5bf4c27a510cd02d0de91d"
+    },
+    {
+     "tick": 432,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.94330415490778,
+     "symbols": [],
+     "label": "",
+     "state": "53ffcd0d29fd23bb44ec9a9d6c664e4970973bec16bd52947183ada060994943"
+    },
+    {
+     "tick": 433,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9460344544101185,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "3f3604b60760087cb517c13a82f6a77e34b149aab7d67fab95ccbfcba6727395"
+    },
+    {
+     "tick": 434,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.948767789510043,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "83fb6db258fbe5758e98a521b3175edb8b719089315be20da1461affd807fe3e"
+    },
+    {
+     "tick": 435,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9509966053540393,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "24cfa54d5453e41afd0cb72fcf136377042912946d299b598e1627dae2a951a3"
+    },
+    {
+     "tick": 436,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9526001672179456,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "f2d132654724d0fd5711d3eb46dfc4eed61346b2672b50c95efe8a5e0e832275"
+    },
+    {
+     "tick": 437,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9536253437239246,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "ba1b0ffae2221fd5c784445504aa44767421397fb2fdc1ad3607ccba21de1cd9"
+    },
+    {
+     "tick": 438,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.954154519796134,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "7d92b33a6a4cd65072285f66c017c64835297ccae01987e258d2fa6e97557eea"
+    },
+    {
+     "tick": 439,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9542717570797867,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "39d6e0bc51f00d3823725df6fd4e998ea6b2b8707860bd27d886f44003455d14"
+    },
+    {
+     "tick": 440,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.954092585288581,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "0390c61b681d81ba3b06da98123e00a27ffcf76bf8a6e6346b131e1e918db532"
+    },
+    {
+     "tick": 441,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9537074393589413,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "8b8357e0c5737c2e5c7c3d80ca20660a7f7c89ae070d300262459c8912cf1748"
+    },
+    {
+     "tick": 442,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.9531862903816624,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "96a82b6ed6e15968428f76aef2e069a478a0af85339c6ec58b68d2650d23acf7"
+    },
+    {
+     "tick": 443,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.833120216438235,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "2f345a35ef2c1d74fb4763d9b7eaccbd95303ef557ac955db5458e51ef797494"
+    },
+    {
+     "tick": 444,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.7298587403110175,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "ccff45e9bf393a5bb5eca05d37548dad599319ac9c21f4852eb288b109d188fa"
+    },
+    {
+     "tick": 445,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.640429270265436,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "bcdc825c1c510cfd5baf7fe98398b232b2ece885cb434f7da3afa33ed6563375"
+    },
+    {
+     "tick": 446,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.5624332963962217,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "3ac73763a409dad6443737b9d25c1c0432f6ee14f03a989162bbe8c493979bdd"
+    },
+    {
+     "tick": 447,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.4939788874506035,
+     "symbols": [
+      "urgent",
+      ""
+     ],
+     "label": "Block",
+     "state": "85c9c2c79db971e7bd37f8b0ce926de3fa1adeed2a9908b481829c8b5f51e248"
+    },
+    {
+     "tick": 448,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.433685187607136,
+     "symbols": [
+      "urgent",
+      ""
+     ],
+     "label": "Block",
+     "state": "f447cc96091ffc74484ad4f24145541bfdcd9247684cb20d6533dd46c46ccba3"
+    },
+    {
+     "tick": 449,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.380406133227162,
+     "symbols": [
+      "urgent",
+      ""
+     ],
+     "label": "Blocking",
+     "state": "3782a15576fe43d55f6a8024ff6a86c3f8a42a2c9a6ef02d6033b821229fede7"
+    },
+    {
+     "tick": 450,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.3338332461357587,
+     "symbols": [
+      "urgent",
+      "back"
+     ],
+     "label": "Block",
+     "state": "d9234c6de00e5fb6fab431b793bada69429a52f3157ce8b1793ab476d556af04"
+    },
+    {
+     "tick": 451,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.2927984937978336,
+     "symbols": [
+      "urgent",
+      "back"
+     ],
+     "label": "Block",
+     "state": "ba14434d3fbc3f6f8bdd027ccde78aeb4373869531a7f65100107091dc9d7056"
+    },
+    {
+     "tick": 452,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.256729146764217,
+     "symbols": [
+      "urgent",
+      "back"
+     ],
+     "label": "Block",
+     "state": "66a6b9c76cf16d1b7126aba4920ac0fb8d989a1c3e8114d59ebe5a900af8ee1e"
+    },
+    {
+     "tick": 453,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.224804146375459,
+     "symbols": [
+      "urgent",
+      "back"
+     ],
+     "label": "Block",
+     "state": "1317b720521e82c96cd494170189da96ca53bc5086af7d5a8a00882d74c274e9"
+    },
+    {
+     "tick": 454,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.196508566068307,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "1f8abd326d484a2d7b6f0052af9abaa05ede06ac3cc63525b2fbed44fb1e00d8"
+    },
+    {
+     "tick": 455,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.17148487862146,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "470d44c880e04643df1640e720632c982a99e4f52435bff897757e9177c12ffe"
+    },
+    {
+     "tick": 456,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.1494438926676698,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "7633727a20ceb0e7513d4eeaa3441fdd39628500c93525dcc3ddb1a6530879cd"
+    },
+    {
+     "tick": 457,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.1301273396529643,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "9936da038767233ccf0c8ef68b0cb1ecdf0752323bd8f9a337611f3bbaa0b1df"
+    },
+    {
+     "tick": 458,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.11383611505349,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "8c24c39bc74fae0523ef875c1b804783e8302ab9014f91f1781203f7c77c5344"
+    },
+    {
+     "tick": 459,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.1005733852611352,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "b921e392f45c8b4471857ee3659bd951c2aa1902a2fa7a31fb28465cccee8f1c"
+    },
+    {
+     "tick": 460,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.089912814653839,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "070ffd9a8c8bf752a3e68b4504adfabb62f836a95f1b378e64becaf2db4aa5f6"
+    },
+    {
+     "tick": 461,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0814586631969467,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "f6a38e2a9b9dfb68456de6bef63ea76bee3d27647afcd368dee3447bad1df9fa"
+    },
+    {
+     "tick": 462,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0748343229257205,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "5ec158293368b968b9421633a1c5768a8c7c06958579637f78a02529e8c1728d"
+    },
+    {
+     "tick": 463,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0692914831383376,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "607ef145688776d87b8877e78642be48265bbf2a54932338413602f7ede04af6"
+    },
+    {
+     "tick": 464,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0646573699092023,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "0b644ce30ddf93c8ce2f7a8f053dbf14e64a65f92d407fa25093321f20c5b446"
+    },
+    {
+     "tick": 465,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0607852790492753,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "f677ae36dcdc8b840b6bb205394ffa02f860c3d14dd3a6fb7ecc1ee530927708"
+    },
+    {
+     "tick": 466,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0575513120670865,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "4cdeaa0f5d8403ab1355a28525d9b2efd39ae5d2613d99e3968c881da528cae0"
+    },
+    {
+     "tick": 467,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.054851192623882,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "00cbd28f9f787fdcad93030f77e1fecb338789beaa21c6fd7f4e68df33f0fa5e"
+    },
+    {
+     "tick": 468,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0525973640147748,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "912e6aeecc071b60465dface0c6f56a56aad0ca6570456bdfee34a66e7f68b45"
+    },
+    {
+     "tick": 469,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0507157590509757,
+     "symbols": [
+      "back"
+     ],
+     "label": "Dodge",
+     "state": "ae9125d3532d4082dae98e0f1f5083d9d67b34a4a58f2ea68cdd063a069bb9ee"
+    },
+    {
+     "tick": 470,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0528137535951196,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "8d722b9bd6ccdfd30f85f263a11b8d4d2daf4ceb7470ddd67da2af66b2f7509a"
+    },
+    {
+     "tick": 471,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.057957837033365,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "78fd1041116aef1714ea775dab41b6d8c84945a75cff17daf8380287bd2afea7"
+    },
+    {
+     "tick": 472,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0653484124018258,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "2e2da72b911952722e91be1522a47b533beadc30d1f6deb3fd0da977a10809a3"
+    },
+    {
+     "tick": 473,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.074309904219326,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "511cae7f3eb213e680a7ba22df0f0f7f2b673eba6657bcc9a7d5b0aa9aeac53f"
+    },
+    {
+     "tick": 474,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.08428090836395,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "d7f32ea1c266731351718ec51a0e642f9804565a74675c440b1da526a86171e5"
+    },
+    {
+     "tick": 475,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0948038697865696,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "11ba32a7e85fcfd413ad28e7a12cea9c0f2801ae9230a6ca1bc7d705e41c5251"
+    },
+    {
+     "tick": 476,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.1055138310691963,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "df504ff82af43d7e4f289a27a112e70259b8165204b5acb9c119ada23d105f38"
+    },
+    {
+     "tick": 477,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.1161013075586035,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "e605fdde9b11138945b46f7968ead89c78360f941b357125edd50bf91fd2d7db"
+    },
+    {
+     "tick": 478,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.1263329341237984,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "7c7b169bda4a3136561eaee6fc2203809bb0bfefa28cb7baa3c74187aef43640"
+    },
+    {
+     "tick": 479,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.1360482093889797,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "3abbc8d086f2702d1330078b983e998ad955e9fcff13ea9cd14300d661e132dd"
+    },
+    {
+     "tick": 480,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.2710482093889794,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "68d264c0e0250d9f7fb9a236fc3bd688d634f0505fccffce72663d203793a1d7"
+    },
+    {
+     "tick": 481,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.4060482093889792,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "2f0bb6123368393c612f8a07c56a0554df46e025dd9236175460dcf23f73c4ac"
+    },
+    {
+     "tick": 482,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.541048209388979,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "050f85845b7685838741b7e60e3ca488d29a410b539bc9f94ff0e861af53f0a2"
+    },
+    {
+     "tick": 483,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.676048209388979,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "09a52641c02e17fd12c4e48853045d38e83d35b94e635693c52616b34bcd1a88"
+    },
+    {
+     "tick": 484,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.8110482093889786,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "8fef328f8103ec3268176b77db4cdca2fca4db78fdd2f073daa2e14a517347f2"
+    },
+    {
+     "tick": 485,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.9460482093889784,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "ea68bf3df8864deee7149dd4d7ff9011109643804d458c4d423e05b8fb9120d4"
+    },
+    {
+     "tick": 486,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 3.081048209388978,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Blocking",
+     "state": "75e77bdaef60f2c7e0c3e91ca3e4a8f193df668176fe47a555bcd01c3b38eef9"
+    },
+    {
+     "tick": 487,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.216048209388978,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "bc8b05e00df885ced954bcf3dc79856f585527b8cfe84a36975a9b8db9cd58cf"
+    },
+    {
+     "tick": 488,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.3510482093889777,
+     "symbols": [],
+     "label": "",
+     "state": "48f902980932d0b65a4ac78815042c307dc051ce97b5935e79194e6562efc19d"
+    },
+    {
+     "tick": 489,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.4860482093889775,
+     "symbols": [],
+     "label": "",
+     "state": "2e7f6c4d762d75ccb3f600a08a5219c9d5ac4dcd6a6c0cf792a8566dee944c51"
+    },
+    {
+     "tick": 490,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.6210482093889773,
+     "symbols": [],
+     "label": "",
+     "state": "618d5ef1ad0e23417424bd4aea3378006a11c0506ddc5a1f9ffdf2c8f107fec3"
+    },
+    {
+     "tick": 491,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.7555843146193117,
+     "symbols": [],
+     "label": "",
+     "state": "e8c54209d173a26c764cf211b5d6589d970b908edadf8d8fad000147d1052a4b"
+    },
+    {
+     "tick": 492,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.7576092645809545,
+     "symbols": [],
+     "label": "",
+     "state": "434583760248ad0c7aae81f0ce9e06b2323f266e10166e9fa38b23ff13e9c163"
+    },
+    {
+     "tick": 493,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.753774566759428,
+     "symbols": [],
+     "label": "",
+     "state": "c83cf4778b5f090e6f4b24bc73013ae420f4ceae39871acb93caae623a20ea48"
+    },
+    {
+     "tick": 494,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.745928810883287,
+     "symbols": [],
+     "label": "",
+     "state": "aba44f5fb15ec3d5be503bae12212d0b016cd25bf096b722cc4b59c2f5144d69"
+    },
+    {
+     "tick": 495,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.735492897534432,
+     "symbols": [],
+     "label": "",
+     "state": "eaf3f8cb361f0f0f8cb2f649dcf19b31c4d3782b4d5c84ebea5774c63c54ac74"
+    },
+    {
+     "tick": 496,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.723517695257807,
+     "symbols": [],
+     "label": "",
+     "state": "951a5c721c889505ec33f3e6ca654c98fc25a5a9f89d93ed355658fbc3d15f62"
+    },
+    {
+     "tick": 497,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.710779049187138,
+     "symbols": [],
+     "label": "",
+     "state": "0104ce11e34510f121b10928db65ca9d522dfcd37d0829c15225b7b212eee257"
+    },
+    {
+     "tick": 498,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.6978462759867945,
+     "symbols": [],
+     "label": "",
+     "state": "0214c40c9cc59168761ca88b9f2c5011c44cbb85127a6b87745fb048046e334d"
+    },
+    {
+     "tick": 499,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.6852004652169272,
+     "symbols": [],
+     "label": "",
+     "state": "1bcbd98ad1820ee40c6bb99962496b9540a85bc9e4f356ed92528b7c27d58118"
+    },
+    {
+     "tick": 500,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.7845323459066122,
+     "symbols": [],
+     "label": "",
+     "state": "16905f205fcd88da018108c8806ff5e0fc2171c6b2027283f696ea51d21170d3"
+    },
+    {
+     "tick": 501,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.8660332165357953,
+     "symbols": [],
+     "label": "",
+     "state": "a23dbce4e0ed5e0d50972efd7461266827dea7bd782ec42583083cbf5135141a"
+    },
+    {
+     "tick": 502,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.932920915791232,
+     "symbols": [],
+     "label": "",
+     "state": "7cb17d605d3db881f0a7af1aaccf18dd77c3262c2a2cba96a2498cccdba412cb"
+    },
+    {
+     "tick": 503,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.987824938071369,
+     "symbols": [],
+     "label": "",
+     "state": "e08f7bab601e63d1e1c54cbe74228e4a86d35e0b29a2ec4163479da26d821190"
+    },
+    {
+     "tick": 504,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.032896989507205,
+     "symbols": [],
+     "label": "",
+     "state": "03b2b7b465915779d866e65ab4ece693035bf79d7db8266152363d7c55ce9c5c"
+    },
+    {
+     "tick": 505,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.069899641465764,
+     "symbols": [],
+     "label": "",
+     "state": "9355983195d023c1c52cf4c8576367582f5e7e3059287a91adf23009192d57dc"
+    },
+    {
+     "tick": 506,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.100251740580968,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "d05c8a7aff1830e0052b6b6d2ee83b950bb8e6004f671f6cd7e340551e85279b"
+    },
+    {
+     "tick": 507,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.1251024950836035,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "7b3ac7298b8ca57151a2211f6e763b437a40cc6f382d7289345c6f578a44ca8a"
+    },
+    {
+     "tick": 508,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.145409127024148,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "a2a2d5a9606bb82733dea52818583d8e855b4c2eec4a46dfdf6c748f89edaaf6"
+    },
+    {
+     "tick": 509,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.161978948907016,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "aa55fba855011061bc17827d11f45ee53fa7a6077b9b9079d309d1dd8d3b9e1d"
+    },
+    {
+     "tick": 510,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.177205299484776,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "8d8f86c01ad4bcb8a66a3fc86e38997235ef2b5729ed8fe62bf54ca3f9a9f67b"
+    },
+    {
+     "tick": 511,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.193005432426888,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "2cce023d4dc9d900289836533ef8dcae5dd5bf7e30f3f7075f9c0ba8d12d6f23"
+    },
+    {
+     "tick": 512,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.210423083849311,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "3545beaf173bec25369ba687ec7581849505b629bf8287adcd79459cc113f33d"
+    },
+    {
+     "tick": 513,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.229827168028038,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "21c01da4b5106fcc5dea85b1431f1230d8f131ec4f59aa07290145490fea0442"
+    },
+    {
+     "tick": 514,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.251104210039848,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "fc83b6b2c380b51259ac72ebbe017f27d8f4bfe1ace215b5293ebc0abfc4ebc1"
+    },
+    {
+     "tick": 515,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.271912378762977,
+     "symbols": [
+      "",
+      "back"
+     ],
+     "label": "Block",
+     "state": "38fe772468ca693959bae157cf0920cf2e99e34f9668bb5194d8135f2ad58e42"
+    },
+    {
+     "tick": 516,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 30,
+     "heading": 4.291168434911414,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "e118dbe5ee4d3817feca333ac0631f71b6f8bf6fb00591f09d78c51601db60af"
+    },
+    {
+     "tick": 517,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 30,
+     "heading": 4.219216824510187,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "888e30da3bff18e3aa581e12473b534d54f51cd72981ba49ad6ee605489a9057"
+    },
+    {
+     "tick": 518,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 30,
+     "heading": 4.159054644309353,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "d69f673cb6e5ac4e7540477306a4ce3659cbd63c1db04a3f9d8bb1394c7a8520"
+    },
+    {
+     "tick": 519,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 4.109318891773688,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "08460447aa1cd7a95f81c16809d99b4d4094127f3262dc826a91ffa7edcee9a1"
+    },
+    {
+     "tick": 520,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 4.068197654729504,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "e7fadd08b346c1d83e9c3f2957802a1dcc13b8d7193563d6fa2551c353fa6f2e"
+    },
+    {
+     "tick": 521,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 4.02931189343068,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "e05415b3ab888cff5a401f99c3ff37ef1c773a41b0fcc8cfd35cc3fcb043c65a"
+    },
+    {
+     "tick": 522,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.993463971536154,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "d8fe8a9d4cd539295b29b0b796d10d1070add4b8ce4385bef177cf5d240eca84"
+    },
+    {
+     "tick": 523,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.9605816150214155,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "b583ae6a3e37c3e72af5a32e31b6b55c802ff509c58e6aecbc5b5db24171add8"
+    },
+    {
+     "tick": 524,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.9308180584178336,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "47a6b1d40397f71b5290eedbc62ba836dc45deda697ba69464944659fa355969"
+    },
+    {
+     "tick": 525,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.9036029911823644,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "ebf98f8e53dd499a669ed476ac1bb7babd4cb860f0f01dfd2aa9aa00fcbc1510"
+    },
+    {
+     "tick": 526,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.8787795365192648,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "9103df8e8a413dd20245fb2d7516c4fcf877fc2751dec5628a5b327256b6b374"
+    },
+    {
+     "tick": 527,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.8562049517167365,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "a75a74c7de859178611cf0749859cd8ab81692f2239a7bdddc41a7ef9b550f56"
+    },
+    {
+     "tick": 528,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.835743288002708,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "cda27e3e59b489d54452a856118c4ef1369abc1762d80b7acaff368c3b3f45b4"
+    },
+    {
+     "tick": 529,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.8170750208737196,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "90d41aee5e2d009023a669a34e8f3ea4809142f380f4a0eee7d51a2d2a38f66e"
+    },
+    {
+     "tick": 530,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.7993425145141115,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "b19e554794242020d6aa7fdaa259bf8d3215f44aaf7e0d818659e43a04e848c4"
+    },
+    {
+     "tick": 531,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.7770988371604415,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "7ea99ffd4799910ba31f56eb6b5de5aaa7a77e49b5ec40920d86e02b6b08ea40"
+    },
+    {
+     "tick": 532,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.751381192364144,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "4eb9a2692df08876fe97a731eae4588c99bd1ab7ebab237d05a157effc43dbc2"
+    },
+    {
+     "tick": 533,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.7230693929418095,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "7dcb8ee8fe6643264d05955ccc29ee1d21ac3f04a5f6a916b4e2e79ffe56955c"
+    },
+    {
+     "tick": 534,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.6928886574367903,
+     "symbols": [],
+     "label": "",
+     "state": "cc0e30f37f783e2b9322e27436d1cfaf583287925b5e314a58ac48c238d2c8b3"
+    },
+    {
+     "tick": 535,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7138634014174334,
+     "symbols": [],
+     "label": "",
+     "state": "13197ea0ab0ce323c8491908fbee7c366b23be900b7352598db5ce627328e461"
+    },
+    {
+     "tick": 536,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.729217408952162,
+     "symbols": [],
+     "label": "",
+     "state": "e73374de49c74a33d0bd738ef4473fd5758d88e79074d83fcafb8b070aa0f272"
+    },
+    {
+     "tick": 537,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.740232703977447,
+     "symbols": [],
+     "label": "",
+     "state": "282ad7821927a5617ec8f48840b8ffbd78e1e3f0907c863e015dde7bf7bcd8f7"
+    },
+    {
+     "tick": 538,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7477470772051165,
+     "symbols": [],
+     "label": "",
+     "state": "3642ab3da9f04e045a9e2da2c8c9025b9281da3af354e6621e56f561fe4f0c2e"
+    },
+    {
+     "tick": 539,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7524288694321695,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "fc2e558e1ebc45537dcf1165d30a628cde05317db1ecd280c8079e382cea1d7b"
+    },
+    {
+     "tick": 540,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.755163154068643,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "dfc4a3b61b2bc3a28e4d6a97e029adf10f9916fef75c73ad35337e3917e4ce13"
+    },
+    {
+     "tick": 541,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7564606250794563,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "b8e349d39169e553bc827569a785b6664ae7b8ef4cef2b6e94e2f94588fea192"
+    },
+    {
+     "tick": 542,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7566534859937177,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "520e977e0660020e67df23014a87fc42eb98e64d9fa15d875ed505c1b8bd77de"
+    },
+    {
+     "tick": 543,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.755953148919139,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "acb05c4343669279f3e3a8bf75e342aaba9c2004002c2fd2ffc8e244346a101f"
+    },
+    {
+     "tick": 544,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7545582920453855,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "8218a1593b5b104e165eed1399d1f26dd4a5b84e1abcd84e6497b04cc14a9c4f"
+    },
+    {
+     "tick": 545,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7526766658349224,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "168274ab89978049c842b88934a258184ea847957d1f9ad1b922f3f170fc9f17"
+    },
+    {
+     "tick": 546,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.7504823890211836,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "8e8669263e085900b040c649fe89bdd2dd961c78d6c67e373cdf5b40ee6cb5bf"
+    },
+    {
+     "tick": 547,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.748113316515704,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "1eba47fa98035fc74700d6ce4cbe38f99308e68adba29bc2f10516cca9d9d37b"
+    },
+    {
+     "tick": 548,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.738380006119055,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "1c5b49c9c78e945052d300bb7000056a6b363f86bed3f4ed63e862e74db896e5"
+    },
+    {
+     "tick": 549,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.7236746388450914,
+     "symbols": [
+      "",
+      ""
+     ],
+     "label": "Block",
+     "state": "95d0953041d13d92779a00e1d4e2e7ccab5949f50fa565d9ab81823494307041"
+    },
+    {
+     "tick": 550,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.705841145212535,
+     "symbols": [
+      "urgent",
+      ""
+     ],
+     "label": "Block",
+     "state": "3291fe44d3b5c0a8c887981b6cb760bc650f3f868f273080643a9c785d9a718c"
+    },
+    {
+     "tick": 551,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6862756687978964,
+     "symbols": [
+      "urgent",
+      ""
+     ],
+     "label": "Block",
+     "state": "756889e49fdc273c2388d18f6c19d452a788248bf3e501c27cdd1630d638c6ab"
+    },
+    {
+     "tick": 552,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.666014668532524,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "7f00fef8c63e045dc5042ce9544ce14bda1b3f6a67528e2ae642f59d19e12325"
+    },
+    {
+     "tick": 553,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6459607760769868,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "28ae3c68a567d0f1bbf32fbf62d8eb445329085881a5067226fa225c0cf0f681"
+    },
+    {
+     "tick": 554,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6267881241475997,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "6aa70aa7009f8893ba7f140d7997defb4c62bdcadc19896d5e8d00651853e70b"
+    },
+    {
+     "tick": 555,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6088747481927395,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "512417affd66760b3e59498f6c7776a4ccbdd33c7161044363bde95b9b72b183"
+    },
+    {
+     "tick": 556,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.5924084113191106,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "6e3d9db311aa335c280a55161b2a737afd235886a0d2f2391309b49528864654"
+    },
+    {
+     "tick": 557,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.5774539412038764,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "8dcc660ce7520e870f55ec83538ba9486f8378921a4195eac296f1a4d937efa3"
+    },
+    {
+     "tick": 558,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5659571869573248,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "8184c412bbe82733a1b6b4fa27ad5d801d2c212f1ce658a683a3201dbefdb582"
+    },
+    {
+     "tick": 559,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5585216821135757,
+     "symbols": [
+      "urgent",
+      "urgent"
+     ],
+     "label": "Blocking",
+     "state": "34d8138e4c44b9c890623cdd5032254653801833ab8137a5ecf980eed996f1d2"
+    },
+    {
+     "tick": 560,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5520528093528614,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "a8dab5c81d51889ceca55bb1cb92daeb973b84968e0b193c7a5eae5683445680"
+    },
+    {
+     "tick": 561,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.547160551751219,
+     "symbols": [
+      "urgent"
+     ],
+     "label": "Block",
+     "state": "45148244c6b43b742a7596030c1f1e0ab939ebc6933ca54435b915570a32bdeb"
+    },
+    {
+     "tick": 562,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.544302518324262,
+     "symbols": [],
+     "label": "",
+     "state": "c7be459d4c5ba90da4206d105c6764c8e5bab607a18868152ca9bd90a5f662cc"
+    },
+    {
+     "tick": 563,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5436185321298304,
+     "symbols": [],
+     "label": "",
+     "state": "75a83ec165b19b645a31f2d4473c8f07fd63d7a5e2033fe4974dfcbb2f54a80f"
+    },
+    {
+     "tick": 564,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.544930766276175,
+     "symbols": [],
+     "label": "",
+     "state": "150cdcaa6cacd9b08565d1c096eb810f98763483bd0d68c57861bb4147369c57"
+    },
+    {
+     "tick": 565,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.547943658469283,
+     "symbols": [],
+     "label": "",
+     "state": "88379931a392cc779f3fcc29ad54728175ca742b4a955b378e0270a02c27d0d7"
+    },
+    {
+     "tick": 566,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5520321226125424,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "6da411c1e39c6b0e8835f3feb6a05447fe15661a06eb18e24bdf0b349def4a04"
+    }
+   ]
+  },
+  {
+   "key": "after",
+   "portableSha256": "ef48b8ff438c204034662a22ea1f1dbf0bbd4243a3d8fb10feb5818f73e3ad0f",
+   "frames": [
+    {
+     "tick": 387,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.179252675314433,
+     "symbols": [],
+     "label": "",
+     "state": "39a0617d7a5816b2d3639b96d93b46155d2b8cfc95e0ad64d0cb7a6e2a1436ac"
+    },
+    {
+     "tick": 388,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.198788563988818,
+     "symbols": [],
+     "label": "",
+     "state": "206feeb6af86bffcc0996004a22515d58fd688e4620ce459990d80227d39bdd1"
+    },
+    {
+     "tick": 389,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.2090881011670453,
+     "symbols": [],
+     "label": "",
+     "state": "eb6e8ad6f1d6b2096040349d854a9b3d69461277ad3b6119885b95e05d4c26bc"
+    },
+    {
+     "tick": 390,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.212875390196222,
+     "symbols": [],
+     "label": "",
+     "state": "ccc32660cf06551494d857efbd8320988bba24ab5faa748c2d10c51d3efe407d"
+    },
+    {
+     "tick": 391,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.2120321012696067,
+     "symbols": [],
+     "label": "",
+     "state": "406eaca9fd9a8a39aade80318f171892686f8d54018921294cdbd0a7b613a3d1"
+    },
+    {
+     "tick": 392,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.2078141109545846,
+     "symbols": [],
+     "label": "",
+     "state": "16868dafc88aacb63d9829fedfa9d702f7cb97592503a3f9d049fcf141d0927b"
+    },
+    {
+     "tick": 393,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.201084668819467,
+     "symbols": [],
+     "label": "",
+     "state": "c116c999dc66fe83dde155e0f86f2bcbdea975aecbfbecc8fd565238bfea7328"
+    },
+    {
+     "tick": 394,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.192428597169714,
+     "symbols": [],
+     "label": "",
+     "state": "9acf69dfd737880c88a9a13baa1f23385a1def048c6061c9b3947f2c96df2b42"
+    },
+    {
+     "tick": 395,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.1822414094631704,
+     "symbols": [],
+     "label": "",
+     "state": "82316a13af934f8edfa2c2dd1581a8417d74a4702b536ed1f7a5c6e1e2bf92f3"
+    },
+    {
+     "tick": 396,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.1707870730214647,
+     "symbols": [],
+     "label": "",
+     "state": "ff2a96d2f990d49686f046124a790146cf8ceb932cafab30dc6b3d8d6a428c4f"
+    },
+    {
+     "tick": 397,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.158247340626009,
+     "symbols": [],
+     "label": "",
+     "state": "ea7edee987e3cad1009a6bbd3328f857a4f3560e74810bda8888814c23ebf2f7"
+    },
+    {
+     "tick": 398,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.144655591918063,
+     "symbols": [],
+     "label": "",
+     "state": "82d52b17be398bb79eef8e398b7acf58bfd0821e6473fb3b156d4c64cfa7dd81"
+    },
+    {
+     "tick": 399,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.129997340446197,
+     "symbols": [],
+     "label": "",
+     "state": "c3c5f6ffb9b623173c2bcb37f72a2599cc61ab37c48f0448b53c56f9037ef4a8"
+    },
+    {
+     "tick": 400,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.1142871104316314,
+     "symbols": [],
+     "label": "",
+     "state": "786c6067589506654563067c0b9bd22f6569d72fd0480e4a324574c46ab2c12c"
+    },
+    {
+     "tick": 401,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.0975902823122183,
+     "symbols": [],
+     "label": "",
+     "state": "f99ab49419c5f0bb16f9e45be350e39adfd51d81a8611dcada442f12ab9c935c"
+    },
+    {
+     "tick": 402,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.080039758610239,
+     "symbols": [],
+     "label": "",
+     "state": "e172428d2fbc5b3f5ce5a4d27a453755136832a65e12c127a221f16a32ae4e7c"
+    },
+    {
+     "tick": 403,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.061841541919507,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "4888b14b5712fe24837e648ab553e8a655b9d9384f535dc299631052a42c3be3"
+    },
+    {
+     "tick": 404,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.044993256594759,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "84b05d410a6915e2d95f79ae91fba38877fc35e5d86bdba7abfea9ce24670ed2"
+    },
+    {
+     "tick": 405,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.0301493482575843,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "fe9e7f165303d5b6d5f7d8fec9d45bb4a74968f6f6685c7a145b119fd215a6a5"
+    },
+    {
+     "tick": 406,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.017415000400781,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "8aaa7a693720022b025e5100646fbea5c1f5e0cd56dfabdf1e2ad0f765c95bfa"
+    },
+    {
+     "tick": 407,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 3.0066561680367174,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "b50401abce0d638666b039b54802744f03ed07b167d1fbed9c35a6fd0cdc484d"
+    },
+    {
+     "tick": 408,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.997599350680858,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "8334856a78dd6b09fe88a8184c1ea04dc3b98bdaac3d82a4bf8b11c735c44df2"
+    },
+    {
+     "tick": 409,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.989976201037156,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "3cd46bab8c2d5788f2ffa06fe12ef2323e233ae8242eaeb1ed4e90ca12a4bad4"
+    },
+    {
+     "tick": 410,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.983560496402725,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "2a9824e477cad61c0aac37fc5d87645b8f48ffe9417e0a90ad86076c7c034f10"
+    },
+    {
+     "tick": 411,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.978161566082518,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "",
+     "state": "95e0cd4be245221da18faace04c0357918c32d894c96b415e4e4fc0f43066f95"
+    },
+    {
+     "tick": 412,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9736187349107093,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "Block",
+     "state": "95154da5b684b310f2bc1adbfe7ca530be00008c696a7e38d5bcd18501027bd7"
+    },
+    {
+     "tick": 413,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9697966281731887,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "Block",
+     "state": "558c566ff060a8996cb4dcb19820c48e3be849c5f84b61b12b112d55e9dd0e56"
+    },
+    {
+     "tick": 414,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9665812061315564,
+     "symbols": [
+      "urgent",
+      "arrow"
+     ],
+     "label": "Block",
+     "state": "4a5ea246f092dc5682857053f4e98b6817e58f0fe28af6a4a66155196bc4a66c"
+    },
+    {
+     "tick": 415,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9638764160515514,
+     "symbols": [
+      "urgent",
+      "arrow"
+     ],
+     "label": "Block",
+     "state": "ef6c4a9a677d474c26fad922aad7db5f0cce1f5fe98d47f36129f16e9c8c90b2"
+    },
+    {
+     "tick": 416,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.961601366527868,
+     "symbols": [
+      "urgent",
+      "arrow"
+     ],
+     "label": "Block",
+     "state": "85e4037cab364657d6dd4fcdc800abcf917ed1565a9ddf270439c441275ae1ac"
+    },
+    {
+     "tick": 417,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.959687943334785,
+     "symbols": [
+      "urgent",
+      "urgent arrow"
+     ],
+     "label": "Block",
+     "state": "1bc59b800bfdabbcb62942dee583c977049803b106603d638795a38454edf411"
+    },
+    {
+     "tick": 418,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9580787983462318,
+     "symbols": [
+      "urgent",
+      "urgent arrow"
+     ],
+     "label": "Block",
+     "state": "0c2d308977635a01537803f604a4d2ff386ba7efd90ab65daea9305c98b02da8"
+    },
+    {
+     "tick": 419,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.956725653552919,
+     "symbols": [
+      "urgent",
+      "urgent arrow"
+     ],
+     "label": "Block",
+     "state": "978f610a3f444a2c323f15c2ae8ad8260c33b5ddcc8a0ba00b86e149626279d9"
+    },
+    {
+     "tick": 420,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9555878711165295,
+     "symbols": [
+      "urgent",
+      "urgent arrow"
+     ],
+     "label": "Block",
+     "state": "068821a0169ba3942cbf5e900390a53efb7c7de7eeaf5d2a5afb8a8a5c5b86e6"
+    },
+    {
+     "tick": 421,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9546312479677823,
+     "symbols": [
+      "urgent",
+      "urgent arrow"
+     ],
+     "label": "Block",
+     "state": "69e71e699a951e1621107863458f76afa148391821821db8e7f43051503938d4"
+    },
+    {
+     "tick": 422,
+     "role": "vark",
+     "hp": 288,
+     "kills": 23,
+     "heading": 2.9538269998728683,
+     "symbols": [
+      "urgent",
+      "urgent arrow"
+     ],
+     "label": "Block",
+     "state": "5348179f0ff076f92c3c78d8ef9bb81d6ff00730a6da08eacec10f0b2cfd7959"
+    },
+    {
+     "tick": 423,
+     "role": "vark",
+     "hp": 288,
+     "kills": 24,
+     "heading": 2.953150905331009,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "a56ad8e8cc5fc70609d117f2f2f6526c55503e8c748b883a2fa28c201212ddd2"
+    },
+    {
+     "tick": 424,
+     "role": "vark",
+     "hp": 288,
+     "kills": 24,
+     "heading": 2.952300774554221,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "8fd316aa1998be3e20f377db0ebd193b62ccba2c77afe9f9561ac97cc209d04b"
+    },
+    {
+     "tick": 425,
+     "role": "vark",
+     "hp": 288,
+     "kills": 24,
+     "heading": 2.9515999010225062,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "8e8385bfc315bb86a9169528dd1973acd85ef0011fa06bd2c40362f4ac39a676"
+    },
+    {
+     "tick": 426,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9510218838733566,
+     "symbols": [],
+     "label": "",
+     "state": "c6e978921c82022a860fc266c1955b9ef00c71f2d67020943fd8f74d88e47aae"
+    },
+    {
+     "tick": 427,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.950545069240616,
+     "symbols": [],
+     "label": "",
+     "state": "b053b436a03e6a19e3da8b15ab295eb70ca34504f02002cbb9dd65e92f692b43"
+    },
+    {
+     "tick": 428,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9477912019945753,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "2aae51a97372948cdb613ea3d025134057bcdee06864b39aa051401bf4fea4fc"
+    },
+    {
+     "tick": 429,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.944392872694473,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "5e8da0a54194445750cb0c7a8d12757e96d8aa8a26d95afd1a8e3cfe07ba18ec"
+    },
+    {
+     "tick": 430,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9422922838418226,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Blocking",
+     "state": "f0d5a6c692b7eee49dd039360734d69f19430ebdfc7ec60f999a9ddb2e2f695d"
+    },
+    {
+     "tick": 431,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.941955726716862,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "5c569fa58fc5b4e056a757deea860920cb03af5f0b5bf4c27a510cd02d0de91d"
+    },
+    {
+     "tick": 432,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.94330415490778,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "53ffcd0d29fd23bb44ec9a9d6c664e4970973bec16bd52947183ada060994943"
+    },
+    {
+     "tick": 433,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9460344544101185,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "3f3604b60760087cb517c13a82f6a77e34b149aab7d67fab95ccbfcba6727395"
+    },
+    {
+     "tick": 434,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.948767789510043,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "83fb6db258fbe5758e98a521b3175edb8b719089315be20da1461affd807fe3e"
+    },
+    {
+     "tick": 435,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9509966053540393,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "24cfa54d5453e41afd0cb72fcf136377042912946d299b598e1627dae2a951a3"
+    },
+    {
+     "tick": 436,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9526001672179456,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "f2d132654724d0fd5711d3eb46dfc4eed61346b2672b50c95efe8a5e0e832275"
+    },
+    {
+     "tick": 437,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9536253437239246,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "ba1b0ffae2221fd5c784445504aa44767421397fb2fdc1ad3607ccba21de1cd9"
+    },
+    {
+     "tick": 438,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.954154519796134,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "7d92b33a6a4cd65072285f66c017c64835297ccae01987e258d2fa6e97557eea"
+    },
+    {
+     "tick": 439,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9542717570797867,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "39d6e0bc51f00d3823725df6fd4e998ea6b2b8707860bd27d886f44003455d14"
+    },
+    {
+     "tick": 440,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.954092585288581,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "0390c61b681d81ba3b06da98123e00a27ffcf76bf8a6e6346b131e1e918db532"
+    },
+    {
+     "tick": 441,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 24,
+     "heading": 2.9537074393589413,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "8b8357e0c5737c2e5c7c3d80ca20660a7f7c89ae070d300262459c8912cf1748"
+    },
+    {
+     "tick": 442,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.9531862903816624,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "96a82b6ed6e15968428f76aef2e069a478a0af85339c6ec58b68d2650d23acf7"
+    },
+    {
+     "tick": 443,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.833120216438235,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "2f345a35ef2c1d74fb4763d9b7eaccbd95303ef557ac955db5458e51ef797494"
+    },
+    {
+     "tick": 444,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.7298587403110175,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "ccff45e9bf393a5bb5eca05d37548dad599319ac9c21f4852eb288b109d188fa"
+    },
+    {
+     "tick": 445,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.640429270265436,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "bcdc825c1c510cfd5baf7fe98398b232b2ece885cb434f7da3afa33ed6563375"
+    },
+    {
+     "tick": 446,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.5624332963962217,
+     "symbols": [
+      "urgent arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "3ac73763a409dad6443737b9d25c1c0432f6ee14f03a989162bbe8c493979bdd"
+    },
+    {
+     "tick": 447,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.4939788874506035,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "85c9c2c79db971e7bd37f8b0ce926de3fa1adeed2a9908b481829c8b5f51e248"
+    },
+    {
+     "tick": 448,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.433685187607136,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "f447cc96091ffc74484ad4f24145541bfdcd9247684cb20d6533dd46c46ccba3"
+    },
+    {
+     "tick": 449,
+     "role": "vark",
+     "hp": 288,
+     "kills": 25,
+     "heading": 2.380406133227162,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Blocking",
+     "state": "3782a15576fe43d55f6a8024ff6a86c3f8a42a2c9a6ef02d6033b821229fede7"
+    },
+    {
+     "tick": 450,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.3338332461357587,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "d9234c6de00e5fb6fab431b793bada69429a52f3157ce8b1793ab476d556af04"
+    },
+    {
+     "tick": 451,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.2927984937978336,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "ba14434d3fbc3f6f8bdd027ccde78aeb4373869531a7f65100107091dc9d7056"
+    },
+    {
+     "tick": 452,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.256729146764217,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "66a6b9c76cf16d1b7126aba4920ac0fb8d989a1c3e8114d59ebe5a900af8ee1e"
+    },
+    {
+     "tick": 453,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.224804146375459,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "1317b720521e82c96cd494170189da96ca53bc5086af7d5a8a00882d74c274e9"
+    },
+    {
+     "tick": 454,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.196508566068307,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "1f8abd326d484a2d7b6f0052af9abaa05ede06ac3cc63525b2fbed44fb1e00d8"
+    },
+    {
+     "tick": 455,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.17148487862146,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "470d44c880e04643df1640e720632c982a99e4f52435bff897757e9177c12ffe"
+    },
+    {
+     "tick": 456,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.1494438926676698,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "7633727a20ceb0e7513d4eeaa3441fdd39628500c93525dcc3ddb1a6530879cd"
+    },
+    {
+     "tick": 457,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.1301273396529643,
+     "symbols": [
+      "back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "9936da038767233ccf0c8ef68b0cb1ecdf0752323bd8f9a337611f3bbaa0b1df"
+    },
+    {
+     "tick": 458,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.11383611505349,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "8c24c39bc74fae0523ef875c1b804783e8302ab9014f91f1781203f7c77c5344"
+    },
+    {
+     "tick": 459,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.1005733852611352,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "b921e392f45c8b4471857ee3659bd951c2aa1902a2fa7a31fb28465cccee8f1c"
+    },
+    {
+     "tick": 460,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 25,
+     "heading": 2.089912814653839,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "070ffd9a8c8bf752a3e68b4504adfabb62f836a95f1b378e64becaf2db4aa5f6"
+    },
+    {
+     "tick": 461,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0814586631969467,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "f6a38e2a9b9dfb68456de6bef63ea76bee3d27647afcd368dee3447bad1df9fa"
+    },
+    {
+     "tick": 462,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0748343229257205,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "5ec158293368b968b9421633a1c5768a8c7c06958579637f78a02529e8c1728d"
+    },
+    {
+     "tick": 463,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0692914831383376,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "607ef145688776d87b8877e78642be48265bbf2a54932338413602f7ede04af6"
+    },
+    {
+     "tick": 464,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0646573699092023,
+     "symbols": [
+      "urgent back"
+     ],
+     "label": "Dodge",
+     "state": "0b644ce30ddf93c8ce2f7a8f053dbf14e64a65f92d407fa25093321f20c5b446"
+    },
+    {
+     "tick": 465,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0607852790492753,
+     "symbols": [
+      "urgent back",
+      "arrow"
+     ],
+     "label": "Dodge",
+     "state": "f677ae36dcdc8b840b6bb205394ffa02f860c3d14dd3a6fb7ecc1ee530927708"
+    },
+    {
+     "tick": 466,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.0575513120670865,
+     "symbols": [
+      "urgent back",
+      "arrow"
+     ],
+     "label": "Dodge",
+     "state": "4cdeaa0f5d8403ab1355a28525d9b2efd39ae5d2613d99e3968c881da528cae0"
+    },
+    {
+     "tick": 467,
+     "role": "vark",
+     "hp": 281.63,
+     "kills": 26,
+     "heading": 2.054851192623882,
+     "symbols": [
+      "urgent back",
+      "arrow"
+     ],
+     "label": "Dodge",
+     "state": "00cbd28f9f787fdcad93030f77e1fecb338789beaa21c6fd7f4e68df33f0fa5e"
+    },
+    {
+     "tick": 468,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0525973640147748,
+     "symbols": [
+      "",
+      "arrow"
+     ],
+     "label": "Block",
+     "state": "912e6aeecc071b60465dface0c6f56a56aad0ca6570456bdfee34a66e7f68b45"
+    },
+    {
+     "tick": 469,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0507157590509757,
+     "symbols": [
+      "back",
+      "arrow"
+     ],
+     "label": "Dodge",
+     "state": "ae9125d3532d4082dae98e0f1f5083d9d67b34a4a58f2ea68cdd063a069bb9ee"
+    },
+    {
+     "tick": 470,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0528137535951196,
+     "symbols": [
+      "back",
+      "arrow"
+     ],
+     "label": "Dodge",
+     "state": "8d722b9bd6ccdfd30f85f263a11b8d4d2daf4ceb7470ddd67da2af66b2f7509a"
+    },
+    {
+     "tick": 471,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.057957837033365,
+     "symbols": [
+      "arrow",
+      "back"
+     ],
+     "label": "Arrow · Block",
+     "state": "78fd1041116aef1714ea775dab41b6d8c84945a75cff17daf8380287bd2afea7"
+    },
+    {
+     "tick": 472,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0653484124018258,
+     "symbols": [
+      "arrow",
+      "back"
+     ],
+     "label": "Arrow · Block",
+     "state": "2e2da72b911952722e91be1522a47b533beadc30d1f6deb3fd0da977a10809a3"
+    },
+    {
+     "tick": 473,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.074309904219326,
+     "symbols": [
+      "arrow",
+      "back"
+     ],
+     "label": "Arrow · Block",
+     "state": "511cae7f3eb213e680a7ba22df0f0f7f2b673eba6657bcc9a7d5b0aa9aeac53f"
+    },
+    {
+     "tick": 474,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.08428090836395,
+     "symbols": [
+      "arrow",
+      "back"
+     ],
+     "label": "Arrow · Block",
+     "state": "d7f32ea1c266731351718ec51a0e642f9804565a74675c440b1da526a86171e5"
+    },
+    {
+     "tick": 475,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.0948038697865696,
+     "symbols": [
+      "arrow",
+      "back"
+     ],
+     "label": "Arrow · Block",
+     "state": "11ba32a7e85fcfd413ad28e7a12cea9c0f2801ae9230a6ca1bc7d705e41c5251"
+    },
+    {
+     "tick": 476,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.1055138310691963,
+     "symbols": [
+      "arrow",
+      "back"
+     ],
+     "label": "Arrow · Block",
+     "state": "df504ff82af43d7e4f289a27a112e70259b8165204b5acb9c119ada23d105f38"
+    },
+    {
+     "tick": 477,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.1161013075586035,
+     "symbols": [
+      "arrow",
+      "back"
+     ],
+     "label": "Arrow · Block",
+     "state": "e605fdde9b11138945b46f7968ead89c78360f941b357125edd50bf91fd2d7db"
+    },
+    {
+     "tick": 478,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 26,
+     "heading": 2.1263329341237984,
+     "symbols": [
+      "urgent arrow",
+      "urgent back"
+     ],
+     "label": "Arrow · Block",
+     "state": "7c7b169bda4a3136561eaee6fc2203809bb0bfefa28cb7baa3c74187aef43640"
+    },
+    {
+     "tick": 479,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.1360482093889797,
+     "symbols": [
+      "urgent arrow",
+      "urgent back"
+     ],
+     "label": "Arrow · Block",
+     "state": "3abbc8d086f2702d1330078b983e998ad955e9fcff13ea9cd14300d661e132dd"
+    },
+    {
+     "tick": 480,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.2710482093889794,
+     "symbols": [
+      "urgent arrow",
+      "urgent back"
+     ],
+     "label": "Arrow · Block",
+     "state": "68d264c0e0250d9f7fb9a236fc3bd688d634f0505fccffce72663d203793a1d7"
+    },
+    {
+     "tick": 481,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.4060482093889792,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "2f0bb6123368393c612f8a07c56a0554df46e025dd9236175460dcf23f73c4ac"
+    },
+    {
+     "tick": 482,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.541048209388979,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "050f85845b7685838741b7e60e3ca488d29a410b539bc9f94ff0e861af53f0a2"
+    },
+    {
+     "tick": 483,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.676048209388979,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "09a52641c02e17fd12c4e48853045d38e83d35b94e635693c52616b34bcd1a88"
+    },
+    {
+     "tick": 484,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.8110482093889786,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "8fef328f8103ec3268176b77db4cdca2fca4db78fdd2f073daa2e14a517347f2"
+    },
+    {
+     "tick": 485,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 2.9460482093889784,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "ea68bf3df8864deee7149dd4d7ff9011109643804d458c4d423e05b8fb9120d4"
+    },
+    {
+     "tick": 486,
+     "role": "vark",
+     "hp": 269.938,
+     "kills": 28,
+     "heading": 3.081048209388978,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Blocking",
+     "state": "75e77bdaef60f2c7e0c3e91ca3e4a8f193df668176fe47a555bcd01c3b38eef9"
+    },
+    {
+     "tick": 487,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.216048209388978,
+     "symbols": [],
+     "label": "",
+     "state": "bc8b05e00df885ced954bcf3dc79856f585527b8cfe84a36975a9b8db9cd58cf"
+    },
+    {
+     "tick": 488,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.3510482093889777,
+     "symbols": [],
+     "label": "",
+     "state": "48f902980932d0b65a4ac78815042c307dc051ce97b5935e79194e6562efc19d"
+    },
+    {
+     "tick": 489,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.4860482093889775,
+     "symbols": [],
+     "label": "",
+     "state": "2e7f6c4d762d75ccb3f600a08a5219c9d5ac4dcd6a6c0cf792a8566dee944c51"
+    },
+    {
+     "tick": 490,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.6210482093889773,
+     "symbols": [],
+     "label": "",
+     "state": "618d5ef1ad0e23417424bd4aea3378006a11c0506ddc5a1f9ffdf2c8f107fec3"
+    },
+    {
+     "tick": 491,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.7555843146193117,
+     "symbols": [],
+     "label": "",
+     "state": "e8c54209d173a26c764cf211b5d6589d970b908edadf8d8fad000147d1052a4b"
+    },
+    {
+     "tick": 492,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.7576092645809545,
+     "symbols": [],
+     "label": "",
+     "state": "434583760248ad0c7aae81f0ce9e06b2323f266e10166e9fa38b23ff13e9c163"
+    },
+    {
+     "tick": 493,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.753774566759428,
+     "symbols": [],
+     "label": "",
+     "state": "c83cf4778b5f090e6f4b24bc73013ae420f4ceae39871acb93caae623a20ea48"
+    },
+    {
+     "tick": 494,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.745928810883287,
+     "symbols": [],
+     "label": "",
+     "state": "aba44f5fb15ec3d5be503bae12212d0b016cd25bf096b722cc4b59c2f5144d69"
+    },
+    {
+     "tick": 495,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.735492897534432,
+     "symbols": [],
+     "label": "",
+     "state": "eaf3f8cb361f0f0f8cb2f649dcf19b31c4d3782b4d5c84ebea5774c63c54ac74"
+    },
+    {
+     "tick": 496,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.723517695257807,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "951a5c721c889505ec33f3e6ca654c98fc25a5a9f89d93ed355658fbc3d15f62"
+    },
+    {
+     "tick": 497,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.710779049187138,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "0104ce11e34510f121b10928db65ca9d522dfcd37d0829c15225b7b212eee257"
+    },
+    {
+     "tick": 498,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.6978462759867945,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "0214c40c9cc59168761ca88b9f2c5011c44cbb85127a6b87745fb048046e334d"
+    },
+    {
+     "tick": 499,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.6852004652169272,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "1bcbd98ad1820ee40c6bb99962496b9540a85bc9e4f356ed92528b7c27d58118"
+    },
+    {
+     "tick": 500,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.7845323459066122,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "16905f205fcd88da018108c8806ff5e0fc2171c6b2027283f696ea51d21170d3"
+    },
+    {
+     "tick": 501,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.8660332165357953,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "a23dbce4e0ed5e0d50972efd7461266827dea7bd782ec42583083cbf5135141a"
+    },
+    {
+     "tick": 502,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.932920915791232,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "7cb17d605d3db881f0a7af1aaccf18dd77c3262c2a2cba96a2498cccdba412cb"
+    },
+    {
+     "tick": 503,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 3.987824938071369,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "e08f7bab601e63d1e1c54cbe74228e4a86d35e0b29a2ec4163479da26d821190"
+    },
+    {
+     "tick": 504,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.032896989507205,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "03b2b7b465915779d866e65ab4ece693035bf79d7db8266152363d7c55ce9c5c"
+    },
+    {
+     "tick": 505,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.069899641465764,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "9355983195d023c1c52cf4c8576367582f5e7e3059287a91adf23009192d57dc"
+    },
+    {
+     "tick": 506,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.100251740580968,
+     "symbols": [
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "d05c8a7aff1830e0052b6b6d2ee83b950bb8e6004f671f6cd7e340551e85279b"
+    },
+    {
+     "tick": 507,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.1251024950836035,
+     "symbols": [
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "7b3ac7298b8ca57151a2211f6e763b437a40cc6f382d7289345c6f578a44ca8a"
+    },
+    {
+     "tick": 508,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.145409127024148,
+     "symbols": [
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "a2a2d5a9606bb82733dea52818583d8e855b4c2eec4a46dfdf6c748f89edaaf6"
+    },
+    {
+     "tick": 509,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.161978948907016,
+     "symbols": [
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "aa55fba855011061bc17827d11f45ee53fa7a6077b9b9079d309d1dd8d3b9e1d"
+    },
+    {
+     "tick": 510,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.177205299484776,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "8d8f86c01ad4bcb8a66a3fc86e38997235ef2b5729ed8fe62bf54ca3f9a9f67b"
+    },
+    {
+     "tick": 511,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.193005432426888,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "2cce023d4dc9d900289836533ef8dcae5dd5bf7e30f3f7075f9c0ba8d12d6f23"
+    },
+    {
+     "tick": 512,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.210423083849311,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "3545beaf173bec25369ba687ec7581849505b629bf8287adcd79459cc113f33d"
+    },
+    {
+     "tick": 513,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.229827168028038,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "21c01da4b5106fcc5dea85b1431f1230d8f131ec4f59aa07290145490fea0442"
+    },
+    {
+     "tick": 514,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.251104210039848,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "fc83b6b2c380b51259ac72ebbe017f27d8f4bfe1ace215b5293ebc0abfc4ebc1"
+    },
+    {
+     "tick": 515,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 28,
+     "heading": 4.271912378762977,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "38fe772468ca693959bae157cf0920cf2e99e34f9668bb5194d8135f2ad58e42"
+    },
+    {
+     "tick": 516,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 30,
+     "heading": 4.291168434911414,
+     "symbols": [
+      "urgent arrow back",
+      ""
+     ],
+     "label": "Arrow · Dodge",
+     "state": "e118dbe5ee4d3817feca333ac0631f71b6f8bf6fb00591f09d78c51601db60af"
+    },
+    {
+     "tick": 517,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 30,
+     "heading": 4.219216824510187,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "888e30da3bff18e3aa581e12473b534d54f51cd72981ba49ad6ee605489a9057"
+    },
+    {
+     "tick": 518,
+     "role": "vark",
+     "hp": 260.318,
+     "kills": 30,
+     "heading": 4.159054644309353,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "d69f673cb6e5ac4e7540477306a4ce3659cbd63c1db04a3f9d8bb1394c7a8520"
+    },
+    {
+     "tick": 519,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 4.109318891773688,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "08460447aa1cd7a95f81c16809d99b4d4094127f3262dc826a91ffa7edcee9a1"
+    },
+    {
+     "tick": 520,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 4.068197654729504,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "e7fadd08b346c1d83e9c3f2957802a1dcc13b8d7193563d6fa2551c353fa6f2e"
+    },
+    {
+     "tick": 521,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 4.02931189343068,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "e05415b3ab888cff5a401f99c3ff37ef1c773a41b0fcc8cfd35cc3fcb043c65a"
+    },
+    {
+     "tick": 522,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.993463971536154,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "d8fe8a9d4cd539295b29b0b796d10d1070add4b8ce4385bef177cf5d240eca84"
+    },
+    {
+     "tick": 523,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.9605816150214155,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "b583ae6a3e37c3e72af5a32e31b6b55c802ff509c58e6aecbc5b5db24171add8"
+    },
+    {
+     "tick": 524,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.9308180584178336,
+     "symbols": [
+      "urgent back",
+      ""
+     ],
+     "label": "Dodge",
+     "state": "47a6b1d40397f71b5290eedbc62ba836dc45deda697ba69464944659fa355969"
+    },
+    {
+     "tick": 525,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.9036029911823644,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "ebf98f8e53dd499a669ed476ac1bb7babd4cb860f0f01dfd2aa9aa00fcbc1510"
+    },
+    {
+     "tick": 526,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.8787795365192648,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "9103df8e8a413dd20245fb2d7516c4fcf877fc2751dec5628a5b327256b6b374"
+    },
+    {
+     "tick": 527,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.8562049517167365,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "a75a74c7de859178611cf0749859cd8ab81692f2239a7bdddc41a7ef9b550f56"
+    },
+    {
+     "tick": 528,
+     "role": "vark",
+     "hp": 250.69799999999998,
+     "kills": 30,
+     "heading": 3.835743288002708,
+     "symbols": [
+      "urgent back",
+      "urgent"
+     ],
+     "label": "Dodge",
+     "state": "cda27e3e59b489d54452a856118c4ef1369abc1762d80b7acaff368c3b3f45b4"
+    },
+    {
+     "tick": 529,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.8170750208737196,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "90d41aee5e2d009023a669a34e8f3ea4809142f380f4a0eee7d51a2d2a38f66e"
+    },
+    {
+     "tick": 530,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.7993425145141115,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "b19e554794242020d6aa7fdaa259bf8d3215f44aaf7e0d818659e43a04e848c4"
+    },
+    {
+     "tick": 531,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.7770988371604415,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "7ea99ffd4799910ba31f56eb6b5de5aaa7a77e49b5ec40920d86e02b6b08ea40"
+    },
+    {
+     "tick": 532,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.751381192364144,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "4eb9a2692df08876fe97a731eae4588c99bd1ab7ebab237d05a157effc43dbc2"
+    },
+    {
+     "tick": 533,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 30,
+     "heading": 3.7230693929418095,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "7dcb8ee8fe6643264d05955ccc29ee1d21ac3f04a5f6a916b4e2e79ffe56955c"
+    },
+    {
+     "tick": 534,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.6928886574367903,
+     "symbols": [
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "cc0e30f37f783e2b9322e27436d1cfaf583287925b5e314a58ac48c238d2c8b3"
+    },
+    {
+     "tick": 535,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7138634014174334,
+     "symbols": [
+      "arrow",
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "13197ea0ab0ce323c8491908fbee7c366b23be900b7352598db5ce627328e461"
+    },
+    {
+     "tick": 536,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.729217408952162,
+     "symbols": [
+      "arrow",
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "e73374de49c74a33d0bd738ef4473fd5758d88e79074d83fcafb8b070aa0f272"
+    },
+    {
+     "tick": 537,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.740232703977447,
+     "symbols": [
+      "urgent arrow",
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "282ad7821927a5617ec8f48840b8ffbd78e1e3f0907c863e015dde7bf7bcd8f7"
+    },
+    {
+     "tick": 538,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7477470772051165,
+     "symbols": [
+      "urgent arrow",
+      "arrow"
+     ],
+     "label": "Arrow · Block",
+     "state": "3642ab3da9f04e045a9e2da2c8c9025b9281da3af354e6621e56f561fe4f0c2e"
+    },
+    {
+     "tick": 539,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7524288694321695,
+     "symbols": [
+      "urgent arrow",
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "fc2e558e1ebc45537dcf1165d30a628cde05317db1ecd280c8079e382cea1d7b"
+    },
+    {
+     "tick": 540,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.755163154068643,
+     "symbols": [
+      "urgent arrow",
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "dfc4a3b61b2bc3a28e4d6a97e029adf10f9916fef75c73ad35337e3917e4ce13"
+    },
+    {
+     "tick": 541,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7564606250794563,
+     "symbols": [
+      "urgent arrow",
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "b8e349d39169e553bc827569a785b6664ae7b8ef4cef2b6e94e2f94588fea192"
+    },
+    {
+     "tick": 542,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7566534859937177,
+     "symbols": [
+      "urgent arrow",
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "520e977e0660020e67df23014a87fc42eb98e64d9fa15d875ed505c1b8bd77de"
+    },
+    {
+     "tick": 543,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.755953148919139,
+     "symbols": [
+      "urgent arrow",
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "acb05c4343669279f3e3a8bf75e342aaba9c2004002c2fd2ffc8e244346a101f"
+    },
+    {
+     "tick": 544,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7545582920453855,
+     "symbols": [
+      "urgent arrow",
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "8218a1593b5b104e165eed1399d1f26dd4a5b84e1abcd84e6497b04cc14a9c4f"
+    },
+    {
+     "tick": 545,
+     "role": "vark",
+     "hp": 239.00599999999997,
+     "kills": 31,
+     "heading": 3.7526766658349224,
+     "symbols": [
+      "urgent arrow",
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "168274ab89978049c842b88934a258184ea847957d1f9ad1b922f3f170fc9f17"
+    },
+    {
+     "tick": 546,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.7504823890211836,
+     "symbols": [
+      "arrow",
+      "",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "8e8669263e085900b040c649fe89bdd2dd961c78d6c67e373cdf5b40ee6cb5bf"
+    },
+    {
+     "tick": 547,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.748113316515704,
+     "symbols": [
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "1eba47fa98035fc74700d6ce4cbe38f99308e68adba29bc2f10516cca9d9d37b"
+    },
+    {
+     "tick": 548,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.738380006119055,
+     "symbols": [
+      "arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "1c5b49c9c78e945052d300bb7000056a6b363f86bed3f4ed63e862e74db896e5"
+    },
+    {
+     "tick": 549,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.7236746388450914,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "95d0953041d13d92779a00e1d4e2e7ccab5949f50fa565d9ab81823494307041"
+    },
+    {
+     "tick": 550,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.705841145212535,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "3291fe44d3b5c0a8c887981b6cb760bc650f3f868f273080643a9c785d9a718c"
+    },
+    {
+     "tick": 551,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6862756687978964,
+     "symbols": [
+      "urgent arrow",
+      ""
+     ],
+     "label": "Arrow · Block",
+     "state": "756889e49fdc273c2388d18f6c19d452a788248bf3e501c27cdd1630d638c6ab"
+    },
+    {
+     "tick": 552,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.666014668532524,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "7f00fef8c63e045dc5042ce9544ce14bda1b3f6a67528e2ae642f59d19e12325"
+    },
+    {
+     "tick": 553,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6459607760769868,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "28ae3c68a567d0f1bbf32fbf62d8eb445329085881a5067226fa225c0cf0f681"
+    },
+    {
+     "tick": 554,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6267881241475997,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "6aa70aa7009f8893ba7f140d7997defb4c62bdcadc19896d5e8d00651853e70b"
+    },
+    {
+     "tick": 555,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.6088747481927395,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "512417affd66760b3e59498f6c7776a4ccbdd33c7161044363bde95b9b72b183"
+    },
+    {
+     "tick": 556,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.5924084113191106,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "6e3d9db311aa335c280a55161b2a737afd235886a0d2f2391309b49528864654"
+    },
+    {
+     "tick": 557,
+     "role": "vark",
+     "hp": 229.38599999999997,
+     "kills": 31,
+     "heading": 3.5774539412038764,
+     "symbols": [
+      "urgent arrow",
+      "urgent"
+     ],
+     "label": "Arrow · Block",
+     "state": "8dcc660ce7520e870f55ec83538ba9486f8378921a4195eac296f1a4d937efa3"
+    },
+    {
+     "tick": 558,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5659571869573248,
+     "symbols": [],
+     "label": "",
+     "state": "8184c412bbe82733a1b6b4fa27ad5d801d2c212f1ce658a683a3201dbefdb582"
+    },
+    {
+     "tick": 559,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5585216821135757,
+     "symbols": [],
+     "label": "",
+     "state": "34d8138e4c44b9c890623cdd5032254653801833ab8137a5ecf980eed996f1d2"
+    },
+    {
+     "tick": 560,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5520528093528614,
+     "symbols": [],
+     "label": "",
+     "state": "a8dab5c81d51889ceca55bb1cb92daeb973b84968e0b193c7a5eae5683445680"
+    },
+    {
+     "tick": 561,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.547160551751219,
+     "symbols": [],
+     "label": "",
+     "state": "45148244c6b43b742a7596030c1f1e0ab939ebc6933ca54435b915570a32bdeb"
+    },
+    {
+     "tick": 562,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.544302518324262,
+     "symbols": [],
+     "label": "",
+     "state": "c7be459d4c5ba90da4206d105c6764c8e5bab607a18868152ca9bd90a5f662cc"
+    },
+    {
+     "tick": 563,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5436185321298304,
+     "symbols": [],
+     "label": "",
+     "state": "75a83ec165b19b645a31f2d4473c8f07fd63d7a5e2033fe4974dfcbb2f54a80f"
+    },
+    {
+     "tick": 564,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.544930766276175,
+     "symbols": [],
+     "label": "",
+     "state": "150cdcaa6cacd9b08565d1c096eb810f98763483bd0d68c57861bb4147369c57"
+    },
+    {
+     "tick": 565,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.547943658469283,
+     "symbols": [],
+     "label": "",
+     "state": "88379931a392cc779f3fcc29ad54728175ca742b4a955b378e0270a02c27d0d7"
+    },
+    {
+     "tick": 566,
+     "role": "vark",
+     "hp": 219.76599999999996,
+     "kills": 31,
+     "heading": 3.5520321226125424,
+     "symbols": [
+      ""
+     ],
+     "label": "Block",
+     "state": "6da411c1e39c6b0e8835f3feb6a05447fe15661a06eb18e24bdf0b349def4a04"
+    }
+   ]
+  }
+ ]
+}

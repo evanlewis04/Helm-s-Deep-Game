@@ -1,0 +1,86 @@
+{
+  "version": "159.0.8154.110",
+  "desktop": [
+    {
+      "page": "#fighters/serin/face",
+      "title": "Caelan · Rainward 3.0",
+      "body": 1560,
+      "width": 1560,
+      "font": true,
+      "loaded": 1
+    },
+    {
+      "page": "#fighters/vark/play",
+      "title": "Grâsh Blacktusk · Rainward 3.0",
+      "body": 1560,
+      "width": 1560,
+      "font": true,
+      "loaded": 2
+    },
+    {
+      "page": "#fighters/vark/motion",
+      "title": "Grâsh Blacktusk · Rainward 3.0",
+      "body": 1560,
+      "width": 1560,
+      "font": true,
+      "loaded": 2
+    },
+    {
+      "page": "#map/descent",
+      "title": "The inward bend · Rainward 3.0",
+      "body": 1560,
+      "width": 1560,
+      "font": true,
+      "loaded": 2
+    },
+    {
+      "page": "#breach/approach/impact",
+      "title": "From both sides · Rainward 3.0",
+      "body": 1560,
+      "width": 1560,
+      "font": true,
+      "loaded": 2
+    },
+    {
+      "page": "#light/riders",
+      "title": "The Rohirrim · Rainward 3.0",
+      "body": 1560,
+      "width": 1560,
+      "font": true,
+      "loaded": 2
+    },
+    {
+      "page": "#fighters/rusk/quickdraw",
+      "title": "Rusk Reedeye · Rainward 3.0",
+      "body": 1560,
+      "width": 1560,
+      "font": true,
+      "loaded": 1
+    }
+  ],
+  "clips": [
+    [
+      "The-breach",
+      1920,
+      1080,
+      18.333333,
+      12.32831
+    ],
+    [
+      "Across-the-line",
+      1920,
+      1080,
+      15.166667,
+      10.197142
+    ],
+    [
+      "First-light",
+      1920,
+      1080,
+      17.6,
+      11.824634
+    ]
+  ],
+  "errors": [],
+  "media": 350
+}

@@ -1,0 +1,70 @@
+{
+  "channel": "msedge",
+  "version": "159.0.4402.72",
+  "side": "ash",
+  "role": "rusk",
+  "phase": "breach",
+  "seed": 137,
+  "mode": "chronicle",
+  "unit": "raider",
+  "offline": true,
+  "history": [
+    {
+      "line": "start",
+      "panel": "play",
+      "chapter": "04   /   The broken wall",
+      "clock": "0:00",
+      "fighter": "Rusk Reedeye",
+      "order": "Overrun the standard",
+      "fraction": "1 / 4",
+      "score": "0 / 0 orders",
+      "offer": false,
+      "dead": false,
+      "hud": "0:00  Rusk Reedeye  152 / 152  Overrun the standard  Hold E at the marker to plant the tusk banner.  0 / 0 orders  0 defeated   The breach  ·  24 m x518",
+      "file": "reports/verified/edge/000.jpg"
+    },
+    {
+      "line": "w+Shift:850 k:320 q:100 j+k:650 .:120",
+      "panel": "play",
+      "chapter": "04   /   The broken wall",
+      "clock": "0:02",
+      "fighter": "Rusk Reedeye",
+      "order": "Overrun the standard",
+      "fraction": "1 / 4",
+      "score": "0 / 0 orders",
+      "offer": false,
+      "dead": false,
+      "hud": "0:02  Rusk Reedeye  152 / 152  Overrun the standard  Hold E at the marker to plant the tusk banner.  0 / 0 orders  0 defeated  Quickdraw   ·   3.1 s  Quickdraw · 4 seconds   The breach  ·  18 m x877 12",
+      "file": "reports/verified/edge/001.jpg"
+    },
+    {
+      "line": "a+k:360 j+k:540 .:270",
+      "panel": "play",
+      "chapter": "04   /   The broken wall",
+      "clock": "0:03",
+      "fighter": "Rusk Reedeye",
+      "order": "Overrun the standard",
+      "fraction": "1 / 4",
+      "score": "0 / 0 orders",
+      "offer": false,
+      "dead": false,
+      "hud": "0:03  Rusk Reedeye  134 / 152  Overrun the standard  Hold E at the marker to plant the tusk banner.  0 / 0 orders  0 defeated  Quickdraw   ·   1.9 s   The breach  ·  19 m x875 10",
+      "file": "reports/verified/edge/002.jpg"
+    },
+    {
+      "line": "r:100 w+j:400 t:90",
+      "panel": "play",
+      "chapter": "04   /   The broken wall",
+      "clock": "0:04",
+      "fighter": "Rusk Reedeye",
+      "order": "Overrun the standard",
+      "fraction": "1 / 4",
+      "score": "0 / 0 orders",
+      "offer": false,
+      "dead": false,
+      "hud": "0:04  Rusk Reedeye  134 / 152  Overrun the standard  Hold E at the marker to plant the tusk banner.  0 / 0 orders  0 defeated  Quickdraw   ·   1.1 s   18 m x887 10",
+      "file": "reports/verified/edge/003.jpg"
+    }
+  ],
+  "errors": []
+}

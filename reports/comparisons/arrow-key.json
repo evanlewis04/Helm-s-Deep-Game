@@ -1,0 +1,48 @@
+{
+  "channel": "msedge",
+  "version": "159.0.4402.72",
+  "first": {
+    "tick": 484,
+    "id": 12,
+    "eta": 0.08562209821639233,
+    "hp": 269.938,
+    "shown": [
+      "urgent arrow ",
+      "urgent "
+    ],
+    "label": "Arrow · Block"
+  },
+  "plain": {
+    "tick": 487,
+    "hp": 260.318,
+    "protected": false,
+    "now": true,
+    "attacker": 12,
+    "guard": 0,
+    "tint": 0.7546,
+    "impact": "",
+    "label": ""
+  },
+  "raised": {
+    "tick": 485,
+    "hp": 269.938,
+    "protected": false,
+    "now": false,
+    "attacker": 45,
+    "guard": 0.03333333333333333,
+    "tint": 0,
+    "impact": "",
+    "label": "Arrow · Blocking"
+  },
+  "guarded": {
+    "tick": 487,
+    "hp": 268.7836,
+    "protected": true,
+    "now": true,
+    "attacker": 12,
+    "guard": 0.1,
+    "tint": -0.3388,
+    "impact": "guarded",
+    "label": ""
+  }
+}

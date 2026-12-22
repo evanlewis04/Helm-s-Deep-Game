@@ -1,0 +1,6 @@
+chrome 159.0.8154.110
+Normal starts, progression, settings, help, pause, restart, isolated debug URL passed
+All debug roles, spawn types, phases, density choices, overlays, seed and takeover passed
+All earned hero buttons, portrait files and hotkeys passed
+Rusk Q, J and physical release passed
+Clean progression after leaving developer deployment. No page errors or non-local HTTP requests.

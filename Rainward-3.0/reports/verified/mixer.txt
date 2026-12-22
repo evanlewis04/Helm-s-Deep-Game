@@ -1,0 +1,18 @@
+159.0.8154.110 ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11) WebGL 2 1600 900 balanced
+gesture OK [false,0,0,"suspended",[96,96,96,96],35.42]
+loopLength OK [96,96,96,96]
+sliderPersistence OK ["72","53","88"]
+watch RMS [ 0.025044, 0.010593, 0.017751 ] 1.6 rain
+separatePaths OK {"time":1.6,"score":[0.43,0,0,0],"starts":1,"sources":4,"peak":1,"voices":1,"phase":"rain","rms":[0.025044,0.010593,0.017751]}
+muted RMS [ 0, 0.009141, 0.017834 ] 2.051 rain
+mute OK [0,0.009141,0.017834]
+pause OK [[2.0613333333333332,3.433333333333333],[2.0613333333333332,3.433333333333333]]
+muteSetting OK true
+effectsOnly RMS [ 0.021796, 0, 0.017819 ] 3 rain
+effectsOnly OK [0.021796,0,0.017819]
+musicOnly RMS [ 0.012598, 0.010266, 0 ] 3.901 rain
+musicOnly OK [0.012598,0.010266,0]
+background OK {"method":"second tab","focus":["pause","suspended","visible"]}
+resumed RMS [ 0.036452, 0.012112, 0.027295 ] 4.672 rain
+resume OK {"time":4.672,"score":[0.43,0,0,0],"starts":1,"sources":4,"peak":4,"voices":4,"phase":"rain","rms":[0.036452,0.012112,0.027295]}
+mutePersistence OK true

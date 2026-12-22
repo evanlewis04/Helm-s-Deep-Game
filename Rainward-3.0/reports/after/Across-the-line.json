@@ -1,0 +1,838 @@
+{
+  "scene": {
+    "id": "Across-the-line",
+    "start": 287,
+    "length": 455,
+    "phase": "fuse"
+  },
+  "role": "kesh",
+  "build": "2b5b59626a338f1daa84b22f874f641afaad72768a892fb28ad34a99133c850a",
+  "side": "ward",
+  "seed": 137,
+  "fps": 30,
+  "browser": "159.0.8154.110",
+  "config": {
+    "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "backend": "WebGL 2",
+    "preset": "balanced",
+    "aa": "fxaa",
+    "width": 1920,
+    "height": 1080
+  },
+  "query": "?debug=1&auto=1&side=ward&length=short&role=kesh&phase=fuse&replay=film&density=1&mode=chronicle&seed=137&renderer=webgl&preset=balanced&aa=fxaa&manual=1",
+  "audio": {
+    "lead": 0.24,
+    "maxLate": 0.010666666666666713,
+    "trigger": 6.3999999999999995,
+    "events": [
+      {
+        "kind": "arrow",
+        "atTick": 295,
+        "frame": 7,
+        "t": 0.24000000000000005,
+        "id": 154,
+        "source": 20
+      },
+      {
+        "kind": "arrow",
+        "atTick": 311,
+        "frame": 23,
+        "t": 0.7706666666666666,
+        "id": 161,
+        "source": 28
+      },
+      {
+        "kind": "arrow",
+        "atTick": 321,
+        "frame": 33,
+        "t": 1.1013333333333333,
+        "id": 164,
+        "source": 12
+      },
+      {
+        "kind": "arrow",
+        "atTick": 329,
+        "frame": 41,
+        "t": 1.3706666666666667,
+        "id": 169,
+        "source": 4
+      },
+      {
+        "kind": "arrow",
+        "atTick": 346,
+        "frame": 58,
+        "t": 1.9413333333333334,
+        "id": 172,
+        "source": 44
+      },
+      {
+        "kind": "arrow",
+        "atTick": 350,
+        "frame": 62,
+        "t": 2.072,
+        "id": 175,
+        "source": 52
+      },
+      {
+        "kind": "arrow",
+        "atTick": 367,
+        "frame": 79,
+        "t": 2.6400000000000006,
+        "id": 182,
+        "source": 20
+      },
+      {
+        "kind": "arrow",
+        "atTick": 375,
+        "frame": 87,
+        "t": 2.9013333333333335,
+        "id": 184,
+        "source": 12
+      },
+      {
+        "kind": "arrow",
+        "atTick": 386,
+        "frame": 98,
+        "t": 3.2800000000000002,
+        "id": 188,
+        "source": 4
+      },
+      {
+        "kind": "arrow",
+        "atTick": 389,
+        "frame": 101,
+        "t": 3.3706666666666667,
+        "id": 191,
+        "source": 28
+      },
+      {
+        "kind": "arrow",
+        "atTick": 400,
+        "frame": 112,
+        "t": 3.7413333333333334,
+        "id": 197,
+        "source": 44
+      },
+      {
+        "kind": "arrow",
+        "atTick": 421,
+        "frame": 133,
+        "t": 4.4399999999999995,
+        "id": 205,
+        "source": 20
+      },
+      {
+        "kind": "arrow",
+        "atTick": 425,
+        "frame": 137,
+        "t": 4.570666666666666,
+        "id": 208,
+        "source": 52
+      },
+      {
+        "kind": "arrow",
+        "atTick": 432,
+        "frame": 144,
+        "t": 4.805333333333333,
+        "id": 211,
+        "source": 12
+      },
+      {
+        "kind": "arrow",
+        "atTick": 461,
+        "frame": 173,
+        "t": 5.770666666666666,
+        "id": 221,
+        "source": 4
+      },
+      {
+        "kind": "arrow",
+        "atTick": 475,
+        "frame": 187,
+        "t": 6.239999999999999,
+        "id": 229,
+        "source": 44
+      },
+      {
+        "kind": "blast",
+        "atTick": 479,
+        "frame": 191,
+        "t": 6.3999999999999995,
+        "id": 231
+      },
+      {
+        "kind": "arrow",
+        "atTick": 496,
+        "frame": 208,
+        "t": 6.941333333333333,
+        "id": 240,
+        "source": 20
+      },
+      {
+        "kind": "arrow",
+        "atTick": 500,
+        "frame": 212,
+        "t": 7.071999999999999,
+        "id": 246,
+        "source": 52
+      },
+      {
+        "kind": "arrow",
+        "atTick": 510,
+        "frame": 222,
+        "t": 7.410666666666666,
+        "id": 294,
+        "source": 12
+      },
+      {
+        "kind": "arrow",
+        "atTick": 557,
+        "frame": 269,
+        "t": 8.981333333333334,
+        "id": 314,
+        "source": 52
+      },
+      {
+        "kind": "arrow",
+        "atTick": 585,
+        "frame": 297,
+        "t": 9.901333333333334,
+        "id": 334,
+        "source": 12
+      },
+      {
+        "kind": "arrow",
+        "atTick": 611,
+        "frame": 323,
+        "t": 10.770666666666667,
+        "id": 351,
+        "source": 52
+      },
+      {
+        "kind": "arrow",
+        "atTick": 612,
+        "frame": 324,
+        "t": 10.821333333333333,
+        "id": 352,
+        "source": 0
+      },
+      {
+        "kind": "shaft",
+        "atTick": 614,
+        "frame": 326,
+        "t": 10.877333333333333,
+        "id": 356,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 632,
+        "frame": 344,
+        "t": 11.472,
+        "id": 376,
+        "source": 0
+      },
+      {
+        "kind": "shaft",
+        "atTick": 633,
+        "frame": 345,
+        "t": 11.501333333333333,
+        "id": 379,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 652,
+        "frame": 364,
+        "t": 12.141333333333332,
+        "id": 398,
+        "source": 0
+      },
+      {
+        "kind": "shaft",
+        "atTick": 652,
+        "frame": 364,
+        "t": 12.141333333333332,
+        "id": 399,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 657,
+        "frame": 369,
+        "t": 12.301333333333332,
+        "id": 403,
+        "source": 12
+      },
+      {
+        "kind": "arrow",
+        "atTick": 672,
+        "frame": 384,
+        "t": 12.821333333333333,
+        "id": 413,
+        "source": 0
+      },
+      {
+        "kind": "shaft",
+        "atTick": 672,
+        "frame": 384,
+        "t": 12.821333333333333,
+        "id": 415,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 683,
+        "frame": 395,
+        "t": 13.178666666666667,
+        "id": 424,
+        "source": 52
+      },
+      {
+        "kind": "arrow",
+        "atTick": 692,
+        "frame": 404,
+        "t": 13.477333333333332,
+        "id": 437,
+        "source": 0
+      },
+      {
+        "kind": "shaft",
+        "atTick": 693,
+        "frame": 405,
+        "t": 13.509333333333332,
+        "id": 439,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 712,
+        "frame": 424,
+        "t": 14.152,
+        "id": 458,
+        "source": 0
+      },
+      {
+        "kind": "shaft",
+        "atTick": 714,
+        "frame": 426,
+        "t": 14.2,
+        "id": 459,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 732,
+        "frame": 444,
+        "t": 14.810666666666666,
+        "id": 477,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 732,
+        "frame": 444,
+        "t": 14.810666666666666,
+        "id": 478,
+        "source": 12
+      },
+      {
+        "kind": "shaft",
+        "atTick": 734,
+        "frame": 446,
+        "t": 14.872,
+        "id": 481,
+        "source": 0
+      },
+      {
+        "kind": "arrow",
+        "atTick": 740,
+        "frame": 452,
+        "t": 15.072,
+        "id": 487,
+        "source": 52
+      }
+    ],
+    "levels": [
+      {
+        "frame": 0,
+        "state": "fuse music",
+        "gains": [
+          0.36,
+          0.91,
+          0.71,
+          0
+        ],
+        "voices": 4
+      },
+      {
+        "frame": 30,
+        "state": "fuse music",
+        "gains": [
+          0.36,
+          0.91,
+          0.71,
+          0
+        ],
+        "voices": 6
+      },
+      {
+        "frame": 60,
+        "state": "fuse music",
+        "gains": [
+          0.36,
+          0.91,
+          0.71,
+          0
+        ],
+        "voices": 5
+      },
+      {
+        "frame": 90,
+        "state": "fuse music",
+        "gains": [
+          0.36,
+          0.91,
+          0.71,
+          0
+        ],
+        "voices": 8
+      },
+      {
+        "frame": 120,
+        "state": "fuse music",
+        "gains": [
+          0.36,
+          0.91,
+          0.71,
+          0
+        ],
+        "voices": 3
+      },
+      {
+        "frame": 150,
+        "state": "fuse music",
+        "gains": [
+          0.36,
+          0.91,
+          0.71,
+          0
+        ],
+        "voices": 9
+      },
+      {
+        "frame": 168,
+        "state": "fuse drop",
+        "gains": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voices": 8
+      },
+      {
+        "frame": 180,
+        "state": "fuse drop",
+        "gains": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voices": 8
+      },
+      {
+        "frame": 191,
+        "state": "breach drop",
+        "gains": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voices": 10
+      },
+      {
+        "frame": 210,
+        "state": "breach drop",
+        "gains": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voices": 8
+      },
+      {
+        "frame": 240,
+        "state": "breach drop",
+        "gains": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voices": 11
+      },
+      {
+        "frame": 259,
+        "state": "breach music",
+        "gains": [
+          0.71,
+          0.07,
+          0.16,
+          0
+        ],
+        "voices": 13
+      },
+      {
+        "frame": 270,
+        "state": "breach music",
+        "gains": [
+          0.71,
+          0.07,
+          0.16,
+          0
+        ],
+        "voices": 14
+      },
+      {
+        "frame": 300,
+        "state": "breach music",
+        "gains": [
+          0.71,
+          0.07,
+          0.16,
+          0
+        ],
+        "voices": 15
+      },
+      {
+        "frame": 330,
+        "state": "breach music",
+        "gains": [
+          0.71,
+          0.07,
+          0.16,
+          0
+        ],
+        "voices": 20
+      },
+      {
+        "frame": 360,
+        "state": "breach music",
+        "gains": [
+          0.37,
+          0.5871620130214582,
+          0.5385572406437369,
+          0
+        ],
+        "voices": 19
+      },
+      {
+        "frame": 390,
+        "state": "breach music",
+        "gains": [
+          0.37,
+          0.5779818885285889,
+          0.5305981699487433,
+          0
+        ],
+        "voices": 20
+      },
+      {
+        "frame": 420,
+        "state": "breach music",
+        "gains": [
+          0.37,
+          0.5699536364705045,
+          0.522384713687916,
+          0
+        ],
+        "voices": 21
+      },
+      {
+        "frame": 450,
+        "state": "breach music",
+        "gains": [
+          0.37,
+          0.5637762741315051,
+          0.5147902394962404,
+          0
+        ],
+        "voices": 19
+      }
+    ],
+    "starts": 1,
+    "peak": 25,
+    "plays": {
+      "wash": 95,
+      "tone": 27,
+      "answer": 1,
+      "release": 13,
+      "string": 13,
+      "hiss": 1,
+      "boom": 1,
+      "rockfall": 1,
+      "shear": 27,
+      "mud": 9,
+      "stoneStep": 8,
+      "sleeve": 9,
+      "mail": 4,
+      "cut": 25,
+      "ring": 22,
+      "heavy": 2,
+      "buckle": 20,
+      "tension": 8,
+      "bind": 9,
+      "pierce": 5,
+      "parry": 4,
+      "catch": 2
+    },
+    "stolen": 1,
+    "skipped": 113
+  },
+  "audioTrace": "51ad37ca643e6c0edf347de5c4bb7cbe54bbf9ef37fd409fd55aa1613bf802b3",
+  "stamps": [
+    [
+      288,
+      "fuse",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.047999998228234086,
+      2,
+      148,
+      -100
+    ],
+    [
+      318,
+      "fuse",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.047999999829132944,
+      2,
+      163,
+      -100
+    ],
+    [
+      348,
+      "fuse",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.047999999983521786,
+      2,
+      174,
+      -100
+    ],
+    [
+      378,
+      "fuse",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.04799999999841086,
+      2,
+      185,
+      -100
+    ],
+    [
+      408,
+      "fuse",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.04799999999984675,
+      2,
+      199,
+      -100
+    ],
+    [
+      438,
+      "fuse",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.04799999999998522,
+      2,
+      217,
+      -100
+    ],
+    [
+      468,
+      "fuse",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.047999999999998585,
+      2,
+      223,
+      -100
+    ],
+    [
+      498,
+      "breach",
+      167,
+      "idle",
+      13,
+      -15.45,
+      -0.04799999999999987,
+      2,
+      244,
+      15.966666666666667
+    ],
+    [
+      528,
+      "breach",
+      167,
+      "idle",
+      13.043431000800453,
+      -8.931333796327275,
+      -0.04799999999999996,
+      2,
+      299,
+      15.966666666666667
+    ],
+    [
+      558,
+      "breach",
+      167,
+      "leap",
+      13.57329086031803,
+      -0.4892499243509616,
+      0.1769495672602399,
+      2,
+      314,
+      15.966666666666667
+    ],
+    [
+      588,
+      "breach",
+      167,
+      "leap",
+      12.894580070428399,
+      9.423553600022457,
+      0.002781051422092806,
+      2,
+      337,
+      15.966666666666667
+    ],
+    [
+      618,
+      "breach",
+      167,
+      "shoot",
+      12.8423869513825,
+      11.60185240142168,
+      -0.4299654320952382,
+      3,
+      360,
+      15.966666666666667
+    ],
+    [
+      648,
+      "breach",
+      143.61599999999999,
+      "shoot",
+      12.875718274728285,
+      11.475533896579803,
+      -1.2181903033339085,
+      4,
+      394,
+      15.966666666666667
+    ],
+    [
+      678,
+      "breach",
+      121.93399999999998,
+      "shoot",
+      12.973267570847266,
+      11.86555288435121,
+      -1.921280736952985,
+      5,
+      419,
+      15.966666666666667
+    ],
+    [
+      708,
+      "breach",
+      98.54999999999998,
+      "shoot",
+      12.75026179701541,
+      11.775515068590778,
+      -1.7879527526781098,
+      5,
+      452,
+      15.966666666666667
+    ],
+    [
+      738,
+      "breach",
+      65.17599999999997,
+      "shoot",
+      12.97489927501912,
+      11.75315110742145,
+      -2.4410485423544572,
+      7,
+      486,
+      15.966666666666667
+    ],
+    [
+      742,
+      "breach",
+      65.17599999999997,
+      "shoot",
+      12.98703513981998,
+      11.876359684139155,
+      -2.4728133524034233,
+      7,
+      489,
+      15.966666666666667
+    ]
+  ],
+  "frameFields": [
+    "tick",
+    "phase",
+    "health",
+    "action",
+    "x",
+    "z",
+    "yaw",
+    "kills",
+    "effectSerial",
+    "blastTime"
+  ],
+  "frames": 455,
+  "videoTrace": "51ad37ca643e6c0edf347de5c4bb7cbe54bbf9ef37fd409fd55aa1613bf802b3",
+  "matched": 455,
+  "delivery": {
+    "output": "evidence/Across-the-line.mp4",
+    "bytes": 39869691,
+    "sha256": "cb425a75dc3f1c7c74dc6cf76092cbcc839e36a0c55d1f30cab51ef28fcea60c",
+    "streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 20809 kb/s, 30 fps, 30 tbr, 30k tbn (default)",
+      "Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 209 kb/s (default)"
+    ],
+    "seconds": 15.166666666666666,
+    "frameCheck": 455,
+    "frameStep": "1000 / 30000",
+    "audioSeconds": 15.166166666666667,
+    "max": 0.8494455814361572,
+    "maxAt": 7.1261979166666665,
+    "lufs": -16.3,
+    "peakDBTP": -1.4,
+    "blastFrame": 191,
+    "impact": 6.41,
+    "skewMs": 43
+  }
+}

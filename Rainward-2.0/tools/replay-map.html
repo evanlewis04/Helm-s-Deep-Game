@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainward 2.0 · Breach replays at Helm’s Deep</title>
+<link rel="icon" href="public/sun.svg">
+<style>
+@font-face{font-family:Cinzel;src:url(dist/assets/__CINZEL__) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(dist/assets/__BARLOW__) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:dark;--paper:#f5efde;--gold:#f0cb87;--mute:#adbfca;--water:#8bebe0;--ember:#ffa475;--border:#a7c2d32b;--field:#0c1c26;--team:var(--water)}
+*{box-sizing:border-box}html{background:#071016;color:var(--paper);font:500 clamp(16px,1.3vw,18px)/1.36 Barlow,"Segoe UI",sans-serif}body{margin:0;min-height:100vh;background:radial-gradient(90% 100% at 66% 10%,#172c38,transparent),linear-gradient(175deg,#0d1c27 0%,#081319 78%)}
+body[data-side=ash]{--team:var(--ember)}
+main,footer,nav{width:min(1260px,92vw);margin:auto}
+button,a,select,input{font:inherit;cursor:pointer;accent-color:var(--gold);color:inherit}button,select,a{touch-action:manipulation}
+button,select{border:0;background:none;padding:0}a{text-decoration:none;color:var(--gold);text-underline-offset:4px}a:hover{text-decoration:underline}
+button:hover,a:hover{color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+p,h1,h2,h3{margin:0}h1,h2,h3,.name{font-family:Cinzel,Georgia,serif;letter-spacing:-.015em;line-height:1.13;font-weight:600}h1{font-size:clamp(2rem,3.35vw,2.84rem)}h2{font-size:1.48rem;text-wrap:balance}
+nav{height:3.9rem;display:flex;align-items:center;gap:1.35rem;border-bottom:1px solid var(--border);font-size:.91rem}
+.brand,.small,.mode button,.corner,.stat small,#chapters button,#heroTag,.legend,.kbd{font-size:.76rem;letter-spacing:.11em;line-height:1.25;text-transform:uppercase;color:var(--mute)}
+.brand{display:flex;align-items:center;gap:.65rem;margin-right:auto;color:var(--gold);font-size:.85rem;letter-spacing:.17em}.brand img{width:1.82rem;height:1.82rem}
+.intro,.row,.legend,#chapters,.play,.byline,.event,.call,.eventPanel{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.intro{margin:1.45rem 0 1.22rem}.intro .small{color:var(--gold);margin-bottom:.3rem;display:block;font-size:.75rem;letter-spacing:.18em}
+.mode{display:flex;gap:.18rem;padding:.21rem;background:#07121a;border:1px solid #6c84935c}
+.mode button{padding:.62rem 1.05rem;font-size:.8rem;border:1px solid transparent;letter-spacing:.08em;white-space:nowrap}
+.mode button[aria-pressed=true]{background:#173737;color:var(--team);border-color:#688c89}
+#ash[aria-pressed=true]{background:#402920;border-color:#9d6145}.mode button:hover{background:#203543;color:var(--paper)}
+.board{display:grid;grid-template-columns:1.356fr 1fr;gap:clamp(1rem,2.4vw,2.05rem);align-items:start}
+.chart{border:1px solid #b2a27e73;box-shadow:0 14px 48px #02090f77;min-width:0;background:var(--field)}
+.map{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.225;max-height:656px;background:#0e1e27}
+canvas{display:block;width:100%;height:100%}
+.corner{position:absolute;left:.75rem;top:.74rem;display:flex;align-items:center;gap:.45rem;color:#efdfa9;font-size:.72rem;letter-spacing:.1em}
+.corner,.zoom{background:#06121ada;border:1px solid #a7c2d345;padding:.32rem .54rem}
+.corner i{display:block;width:.4rem;height:.4rem;background:var(--gold);border-radius:50%}
+.zoom{position:absolute;right:.72rem;top:.68rem;color:#ffedc9;font-size:.84rem}.zoom:hover,.zoom[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#12232ce6}
+.legend{border-top:1px solid var(--border);padding:.72rem 1rem;gap:.73rem;justify-content:center;font-size:.67rem;flex-wrap:wrap;letter-spacing:.09em;background:#091820}
+.symbol{display:inline-block;vertical-align:.055em;width:.53em;height:.53em;margin-right:.48em}
+.circle{background:var(--water);border-radius:50%}.square{background:var(--ember);transform:rotate(45deg)}
+.dot{width:.72em;height:.72em;border:2px solid #fff9e6;border-radius:50%;vertical-align:-.02em}
+.target{border:1.8px solid var(--gold);width:.74em;height:.74em;transform:rotate(45deg);vertical-align:-.06em}
+.line{width:1.1em;height:2px;background:#ff7972;vertical-align:.25em}
+.clockwork{border-top:1px solid var(--border);padding:.92rem 1.05rem .97rem}
+.play{gap:.76rem}#toggle{color:var(--gold);min-width:4.75rem;padding:.4rem .6rem;border:1px solid #aa986b78;background:#f2c4790a;line-height:1.2}#toggle:hover{background:#ba984a23}
+#scrub{min-width:3rem;flex:1;margin:0;width:100%;height:1.3rem}
+#timer{font-variant-numeric:tabular-nums;font-size:.91rem;min-width:4.95rem;text-align:center}#rate{font-variant-numeric:tabular-nums;color:var(--gold);padding:2px 1px}#rate option{background:#0d1d27}
+#chapters{padding-top:.74rem;gap:0}#chapters button{flex:1;text-align:left;font-size:.71rem;text-transform:uppercase;border-top:2px solid #304550;padding-top:.45rem;letter-spacing:.07em}
+#chapters button[aria-current=true]{color:var(--gold);border-color:var(--gold)}#chapters button:hover{color:white;border-color:#a3c3cd}
+#chapters b{font-weight:500;color:inherit;margin-right:.4em;opacity:.7}
+aside{min-width:0}.stage{border-top:2px solid var(--team);padding-top:1.03rem}
+.byline{margin-bottom:.5rem;gap:.5rem}.byline .small:first-child{color:var(--team)}
+#order{font-size:clamp(1.32rem,2.25vw,1.72rem);line-height:1.14;margin-bottom:.46rem}
+#orders{font-size:.91rem;letter-spacing:.03em;color:#e9dcb7;font-variant-numeric:tabular-nums}
+#hint{font-size:1.02rem;color:#dbe4e2;min-height:2.75em;line-height:1.32;max-width:42ch}
+.avatar{display:grid;grid-template-columns:4.7rem 1fr;gap:1.05rem;align-items:center;margin:.86rem 0 .9rem;padding:.1rem 0}
+.portrait{border:1px solid #cfb3787d;width:4.7rem;height:4.8rem;background:radial-gradient(ellipse at 60% 60%,#345463,#12232a);overflow:hidden}.portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 19%}
+.name{font-size:1.25rem;line-height:1.2}#heroTag{color:var(--gold);letter-spacing:.06em;font-size:.68rem}
+.hp{height:4px;margin:.55rem 0 .3rem;background:#060e13}#hp{display:block;background:var(--team);height:100%}
+#health,#renown{color:#c1cfd4;font-size:.85rem;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.51rem;border-block:1px solid var(--border);padding:.75rem 0}
+.stat small{display:block;font-size:.7rem;letter-spacing:.065em}
+.stat output{font-size:1.37rem;font-variant-numeric:tabular-nums;line-height:1.28}
+.situation{padding:.8rem .97rem;margin-top:.92rem;border-left:2px solid var(--tone,#507181);background:#020d137d;min-height:5.21rem}
+.situation strong{font-weight:500;color:var(--tone,#e6e4d8)}.situation p{font-size:.9rem;line-height:1.28;color:var(--mute);margin-top:.28rem}
+.eventPanel{margin:1.12rem 0 .64rem}.eventPanel h3{font-size:1.08rem}.eventPanel .small{font-size:.68rem;color:var(--gold)}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:.32rem}
+.event{justify-content:start;font-size:.88rem;line-height:1.23;text-align:left;padding:.54rem .57rem;border:1px solid var(--border);color:#d7e0e0;gap:.63rem}
+.event span{color:var(--gold);font-variant-numeric:tabular-nums}
+.event:hover,.event[aria-current=true]{background:#cda4621a;border-color:#d4b5728a;color:var(--paper)}
+.launch{display:flex;gap:.63rem;margin-top:1.13rem}
+.launch a{flex:1;text-align:center;color:#f2d295;padding:.58rem .45rem;border:1px solid #c3a366b5;font-size:.93rem}
+.launch a:first-child{background:#ebcca0;color:#162026;border-color:#ebcca0}
+.launch a:hover{text-decoration:none;color:white;background:#24404d}.launch a:first-child:hover{background:#ffdfa1;color:#162026}
+#takeover{font-size:.88rem;color:#c0cbd0;margin-top:.64rem;line-height:1.33}
+kbd{font:inherit;background:#152a35;border:1px solid #34505c;color:var(--paper);padding:.02rem .28rem}
+.log{margin:1.65rem 0 0;padding:1.32rem 0 .65rem;border-top:1px solid var(--border)}
+.log h2{font-size:1.25rem}.log .small{color:var(--gold)}
+.ledger{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.45rem;margin-top:1rem}
+.ledger button{text-align:left;padding:.62rem .48rem .68rem;border-top:2px solid var(--winner);background:#c7dffe06;font-variant-numeric:tabular-nums}
+.ledger button:hover,.ledger button[aria-current=true]{background:#ccf3ff11}
+.ledger strong{display:block;font-size:.86rem;font-weight:500;line-height:1.2;min-height:2.4em}
+.ledger span,.ledger small{display:block;font-size:.79rem;color:var(--winner)}
+.ledger small{margin-top:.4rem;color:var(--mute)}
+footer{padding:1.1rem 0 2.2rem;color:#a3b6c0;font-size:.86rem;display:flex;justify-content:space-between;gap:2rem}
+footer p{max-width:85ch}footer a{white-space:nowrap}
+@media(max-width:1050px){
+ .board{grid-template-columns:1.22fr 1fr;gap:1.42rem}.map{aspect-ratio:.91}
+ .ledger{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .stat small{font-size:.66rem;letter-spacing:.02em}.legend{gap:.62rem;font-size:.63rem}.clockwork{padding:.77rem}
+ .name{font-size:1.13rem}.event{font-size:.82rem;padding:.5rem .32rem;gap:.4rem}
+}
+@media(max-width:810px){
+ main,nav,footer{width:min(94vw,670px)}.board{display:block}.map{aspect-ratio:1.13}
+ aside{margin-top:1.4rem}.stage{padding-top:.85rem}footer{display:block}footer p{margin-bottom:.7rem}
+ .intro{margin-top:1.1rem}.mode button{font-size:.7rem;padding:.58rem .68rem}
+ #hint{min-height:0;max-width:none}.situation{min-height:0}
+ .ledger{grid-template-columns:repeat(3,minmax(0,1fr))}.ledger strong{min-height:1.25em}.ledger small{margin:0}
+}
+@media(max-width:560px){
+ nav{height:3.22rem;gap:.96rem;font-size:.84rem}.brand{font-size:.75rem}.brand img{width:1.42rem}
+ nav .study{display:none}.map{aspect-ratio:.92}.intro{display:block;margin-bottom:.8rem}
+ .mode{margin-top:.87rem}.mode button{flex:1;font-size:.75rem}.corner,.zoom{font-size:.69rem;padding:.29rem .45rem}
+ .legend{gap:.67rem;font-size:.61rem;letter-spacing:.05em;padding:.6rem .3rem}.clockwork{padding:.67rem}
+ #toggle{min-width:3.92rem;font-size:.88rem;padding:.4rem .3rem}.play{gap:.43rem}
+ #timer{font-size:.82rem;min-width:4.23rem}#chapters b{display:none}#chapters button{font-size:.66rem;letter-spacing:.055em}
+ .avatar{gap:.82rem}.launch a{font-size:.9rem}.event{font-size:.85rem}.ledger strong{min-height:2.4em}
+ .stat small{font-size:.65rem}.log h2{font-size:1.1rem}.log .small{font-size:.61rem}
+}
+</style>
+</head>
+<body data-side="ward">
+<nav><div class="brand"><img src="public/sun.svg" alt="">Rainward</div><a class="study" href="Field-studies.html#signals">Combat cues</a><a href="reports/Performance.html">Performance</a><a href="Rainward-2.0.html">Play offline ↗</a></nav>
+<main>
+<div class="intro">
+  <div><span class="small">Helm’s Deep &nbsp; / &nbsp; Chronicle &nbsp; / &nbsp; Seed 137</span><h1>The breach</h1></div>
+  <div class="mode" role="group" aria-label="Company"><button id="ward" aria-pressed="true">Rohan</button><button id="ash" aria-pressed="false">Isengard</button></div>
+</div>
+<div class="board">
+<section class="chart" aria-label="Replay controls">
+  <div class="map" id="surface">
+    <canvas id="field" role="img" aria-label="Top-down view of the actors, wall, objective and recent player movement."></canvas>
+    <div class="corner"><i></i><span id="status">Field view</span></div>
+    <button type="button" class="zoom" id="zoom" aria-pressed="false">Follow fighter ＋</button>
+  </div>
+  <div class="legend" aria-label="Map key">
+    <span><i class="symbol circle"></i>Rohan</span>
+    <span><i class="symbol square"></i>Isengard</span>
+    <span><i class="symbol dot"></i>Player</span>
+    <span><i class="symbol target"></i>Order</span>
+    <span><i class="symbol line"></i>Warning</span>
+  </div>
+  <div class="clockwork">
+    <div class="play">
+      <button id="toggle">▶ &nbsp;Play</button>
+      <input type="range" aria-label="Replay time" id="scrub" min="0" max="100" step="1" value="0">
+      <output id="timer" for="scrub"></output>
+      <select id="rate" aria-label="Playback speed"><option value=".5">½×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+    </div>
+    <div id="chapters" role="group" aria-label="Jump to a chapter"></div>
+  </div>
+</section>
+<aside>
+  <div class="stage">
+    <div class="byline"><span class="small" id="place"></span><span id="orders"></span></div>
+    <h2 id="order"></h2>
+    <p id="hint"></p>
+  </div>
+  <div class="avatar">
+    <div class="portrait"><img id="avatar" alt="" src="public/portraits/warden.webp"></div>
+    <div>
+      <div class="row"><div class="name" id="name"></div><span id="heroTag"></span></div>
+      <div class="hp"><i id="hp"></i></div>
+      <div class="row"><span id="health"></span><span id="renown"></span></div>
+    </div>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat"><small>Full AI</small><output id="active"></output></div>
+    <div class="stat"><small>Reduced</small><output id="reduced"></output></div>
+    <div class="stat"><small id="actionLabel">Repelled</small><output id="climbs"></output></div>
+    <div class="stat"><small>Hero swaps</small><output id="swaps"></output></div>
+  </div>
+  <div class="situation" id="situation"><strong id="threat"></strong><p id="advice"></p></div>
+  <div class="eventPanel"><h3>Key moments</h3><span class="small">Jump to a sample</span></div>
+  <div class="events" id="events"></div>
+  <div class="launch"><a id="play" href="Rainward-2.0.html">Play this phase ↗</a><a id="watch" href="Rainward-2.0.html">Watch in 3D ↗</a></div>
+  <p id="takeover">Play starts this phase as infantry. Watch runs the whole breach from first watch. In the game, click for sound and press <kbd>F6</kbd> to take control.</p>
+</aside>
+</div>
+<section class="log">
+  <div class="row"><h2>Orders resolved</h2><span class="small">Select to revisit</span></div>
+  <div class="ledger" id="ledger"></div>
+</section>
+</main>
+<footer><p>These are two separate automated battles. The map shows five samples per second from the 30 Hz game simulation, with movement smoothed between samples. Dots represent individual fighters. The map omits distant formations and simplifies the terrain. The white line traces the last six seconds. A red or gold line shows the source of an incoming warning. A live browser run can diverge from these Node recordings.</p>
+<p><a href="Field-studies.html#signals">Compare the warnings ↗</a><br><a id="raw" href="reports/campaign/ward-slice-chronicle-match-137.json">Open the run data ↗</a></p></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

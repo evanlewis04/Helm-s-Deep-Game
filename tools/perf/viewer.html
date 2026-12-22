@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance at Greywake · Rainward</title>
+<link rel="icon" href="../public/sun.svg">
+<style>
+@font-face{font-family:Cinzel;src:url(../dist/assets/__CINZEL__)}
+@font-face{font-family:Barlow;src:url(../dist/assets/__BARLOW__)}
+:root{color-scheme:dark;--fg:#f1ecdd;--muted:#adc1c5;--gold:#ffd694;--sea:#91eadc;--rust:#ff9c73;--line:#8bafbf38;--paper:#0e1b24}
+*{box-sizing:border-box}
+html{background:#08131b;color:var(--fg);font:18px/1.36 Barlow,'Segoe UI',sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 90% 2%,#152d3a,transparent 60vh)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:normal;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4vw,3rem);margin:.32em 0 .2em;letter-spacing:-.015em}
+h2{font-size:clamp(1.28rem,3vw,1.66rem)}h3{font-size:1.1rem}
+small,.eyebrow,th,.seg button,dt,.legend{font:500 .78rem/1.2 Barlow,'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.095em;color:var(--muted)}
+a{color:var(--gold);text-underline-offset:4px}a:hover{color:white}
+header{position:relative;isolation:isolate;border-bottom:1px solid #bf9b624d;padding:1.9rem 0 2.1rem;overflow:hidden;background:#08131b}
+header:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#061119fb 9%,#061119df 36%,#0611197a 70%,#06111938),linear-gradient(0deg,#08131b8a,transparent),url(../evidence/lookout.jpg) 60% 46%/cover;opacity:.83}
+.wrap{margin:auto;width:min(1140px,91vw)}
+.eyebrow{display:flex;align-items:center;gap:.65em;letter-spacing:.19em;color:var(--gold);font-size:.84rem}.eyebrow img{width:1.85rem}
+p{color:var(--muted);max-width:83ch}header p{color:#e1e5df;text-shadow:0 1px 3px #07131b}
+section,footer{padding:1.7rem 0;border-bottom:1px solid var(--line)}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.12rem}
+.heading small{color:var(--gold)}
+.scroll{overflow-x:auto;margin:.1rem 0 .74rem}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:1rem}
+td,th{padding:.45rem .64rem .5rem;border-bottom:1px solid var(--line);font-weight:normal}
+td:first-child,th:first-child{padding-left:.05rem;text-align:left}
+tr:last-child td{border-bottom:none}
+td:last-child,th:last-child{padding-right:.09rem}
+tbody tr:hover{background:#ffffff06}
+td.key,.sea{color:var(--sea)}.gold{color:var(--gold)}.rust{color:var(--rust)}.sub{display:block;font-size:.84rem;color:var(--muted)}
+.seg{display:inline-flex;padding:3px;background:#031018;border:1px solid var(--line);gap:.16rem}
+button{appearance:none;font:inherit;color:inherit;border:1px solid transparent;cursor:pointer;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.seg button{letter-spacing:.075em;padding:.55rem .92rem;color:#d0d9dc}
+.seg button[aria-pressed=true]{background:#243b40;color:var(--gold);border-color:#b998586b}
+.seg button:hover{color:white;background:#19303b}
+dl{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;margin:0}
+dd{margin:.1rem 0 0;font-size:1.64rem;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+dd span{font-size:.9rem;color:var(--muted);letter-spacing:normal}
+dt{font-size:.75rem;letter-spacing:.072em}
+#overall{border-bottom:1px solid var(--line);padding:.12rem 0 1.22rem}
+.figure{margin:1.18rem 0 1.4rem;padding:1.08rem 1.35rem 1.25rem;background:linear-gradient(160deg,#10232e,#0b1822);border:1px solid var(--line);border-top:2px solid #b7975b9e}
+.figtitle,.legend,#now,.footerlinks{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.62rem}
+.legend{justify-content:flex-start;gap:1.35rem;font-size:.74rem}
+.legend b{display:inline-block;width:.85rem;height:3px;background:currentColor;margin-right:.28rem;vertical-align:middle}
+.legend .gold b{height:0;border-top:2px dashed var(--gold);background:none}
+#plot{width:100%;height:218px;display:block;overflow:visible;cursor:crosshair;touch-action:pan-y;user-select:none;margin:.6rem 0 0}
+#slider{display:block;width:calc(100% - 59px);margin:0 9px .95rem 50px;accent-color:var(--gold);cursor:pointer}
+#now{border-top:1px solid var(--line);padding-top:.8rem}
+#now h3{font-size:1.18rem}#now button{color:var(--gold);font-size:.92rem;padding:0 .45rem}
+#now button:hover{text-decoration:underline;text-underline-offset:4px}
+#detail{margin-top:.8rem}#detail dd{font-size:1.22rem}
+#detail dt{font-size:.72rem;letter-spacing:.055em}
+#observation{margin-top:.7rem;color:#d9e3e7}
+.tiny{font-size:.91rem}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:2.3rem;margin-top:1.15rem}
+.note h3{font-size:1rem;color:var(--gold);margin-bottom:.4rem}
+.note p{font-size:.95rem}
+footer{padding-bottom:2.88rem}.footerlinks{margin:.2rem 0 1rem;justify-content:flex-start;gap:1.4rem}
+footer small{display:block;line-height:1.65;letter-spacing:.075em}
+@media(max-width:920px){dl{grid-template-columns:repeat(3,1fr);row-gap:.85rem}.figure{padding:1rem}.note{gap:1.3rem}.legend{gap:.85rem}.heading{margin-bottom:.9rem}.seg button{font-size:.76rem}#plot{height:190px}}
+@media(max-width:635px){html{font-size:16px}.note{grid-template-columns:1fr}header{padding:1.6rem 0}td,th{padding:.4rem .52rem}.figure{margin-inline:-2vw;padding:.86rem}.legend{font-size:.7rem}#now button{padding:0 .65rem 0 0}#overall dd{font-size:1.32rem}#detail dd{font-size:1.13rem}dt,#detail dt{font-size:.68rem;letter-spacing:.03em}.figtitle{gap:.65em}}
+</style>
+<header><div class="wrap">
+  <div class="eyebrow"><img src="../public/sun.svg" alt="">Rainward &nbsp; / &nbsp; Field report</div>
+  <h1>Performance at Greywake</h1>
+  <p>GeForce RTX 3050 Laptop · 4 GB &nbsp; / &nbsp; 1920 × 1080 · Balanced · FXAA · WebGL 2</p>
+</div></header>
+<main class="wrap">
+<section>
+  <div class="heading"><h2>The crowded breach</h2>
+    <div class="seg" role="group" aria-label="Breach density">
+      <button type="button" aria-pressed="true" id="standard">Normal · 1×</button>
+      <button type="button" aria-pressed="false" id="dense">Maximum · 1.8×</button>
+    </div>
+  </div>
+  <div class="scroll"><table aria-label="Crowded breach runs"><thead><tr>
+   <th>Company</th><th>FPS</th><th>Median</th><th>95th pct.</th><th>Worst</th><th>&gt; 34 ms</th><th>Full AI</th><th>Distant</th><th>Warmup peak</th>
+  </tr></thead><tbody id="stress"></tbody></table></div>
+  <p class="tiny">Each Chrome run covers 45 seconds of combat after a three-second warmup. Intervals are in milliseconds. Full AI and distant figures show mean / peak. The cameras face different parts of the field. Select a company name for its raw data.</p>
+</section>
+<section>
+  <div class="heading"><h2>Through first light</h2>
+    <div class="seg" role="group" aria-label="Full campaign">
+      <button type="button" aria-pressed="true" id="ward">Dawn Guard</button>
+      <button type="button" aria-pressed="false" id="ash">Ash Host</button>
+    </div>
+  </div>
+  <dl id="overall"></dl>
+  <div class="figure">
+    <div class="figtitle"><h3>Frame times in ms</h3>
+    <div class="legend"><span class="sea"><b></b>95th pct.</span><span class="rust"><b></b>Worst</span><span class="gold"><b></b>30 FPS budget</span></div>
+    </div>
+    <svg id="plot" role="img" aria-label="Frame times by thirty-second window. Use the slider below to inspect each window."></svg>
+    <input type="range" aria-label="Thirty-second window" min="0" max="59" step="1" value="0" id="slider">
+    <div id="now"><h3 id="period"></h3><div><button id="slowest">Worst frame ↗</button><button id="busy">Most fighters ↗</button></div></div>
+    <dl id="detail" aria-live="polite"></dl>
+    <p id="observation" class="tiny"></p>
+  </div>
+  <div class="heading"><h3>Phase breakdown</h3><a class="tiny" id="raw" href="browser/full-ward.json">Full run data ↗</a></div>
+  <div class="scroll"><table aria-label="Full match phases"><thead><tr>
+    <th>Chapter</th><th>Elapsed</th><th>FPS</th><th>95th pct.</th><th>Worst</th><th>&gt; 34 ms</th><th>Full AI</th><th>Reduced</th><th>Distant</th>
+  </tr></thead><tbody id="phases"></tbody></table></div>
+  <p class="tiny">The full Chrome match includes the opening frames. Equal vertical steps on the chart double the frame time. Each window spans up to 30 seconds. A shorter last interval ends at the result screen. Counts show mean / peak. Different peaks can occur on different frames.</p>
+  <div class="note">
+    <div><h3>Browser and graphics</h3><p id="loads"></p></div>
+    <div><h3>Reading the counts</h3><p>Full AI includes nearby and priority fighters. Reduced actors update less often. Distant figures share motion in formations. The camera count includes distant troops and can include figures behind other geometry.</p></div>
+  </div>
+</section>
+<section id="edge" hidden>
+  <div class="heading"><h2>The playable breach</h2><a href="../Breach-replays.html">Review the two routes ↗</a></div>
+  <div class="scroll"><table aria-label="Complete sector in Edge"><thead><tr>
+    <th>Company</th><th>Game time</th><th>Orders won</th><th>First unlock</th><th>Swaps</th><th>Deaths</th><th>FPS</th><th>95th pct.</th><th>Worst</th>
+  </tr></thead><tbody id="sector"></tbody></table></div>
+  <p class="tiny" id="edgeDetails"></p>
+</section>
+<footer>
+ <div class="footerlinks"><a href="../Rainward.html">Play offline</a><a href="../Field-studies.html">Field studies</a><a href="browser/full-ward.json">Guard match data</a><a href="browser/full-ash.json">Host match data</a></div>
+ <small>Automated browser replays &nbsp; / &nbsp; Chronicle &nbsp; / &nbsp; seed 137 &nbsp; / &nbsp; density 1× or 1.8× &nbsp; / &nbsp; audio active</small>
+ <p class="tiny">Frame times measure the interval between starts of browser render loops. They include stalls. GPU scan-out was not measured. Device samples cover all processes. Reproduction steps are in the README. See Results.md for test limitations.</p>
+</footer>
+</main>
+<script id="results" type="application/json">__RUNS__</script>
+
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const runs=JSON.parse($('results').textContent)
+const teams={ward:'Dawn Guard',ash:'Ash Host'}
+const titles={rain:'First watch',wall:'High wall',fuse:'Lantern run',breach:'Floodgate',retreat:'Withdrawal',sortie:'Sortie',dawn:'First light'}
+const time=t=>Math.floor(Math.round(t/1000)/60)+':'+String(Math.round(t/1000)%60).padStart(2,'0')
+const number=t=>Math.round(t).toLocaleString('en-US')
+const band=x=>number(x.mean)+' / '+number(x.max)
+const fixed=x=>x.toFixed(1)
+const row=cells=>'<tr>'+cells.map((n,i)=>'<td'+(i===1?' class="key"':'')+'>'+n+'</td>').join('')+'</tr>'
+const facts=(id,items)=>{$(id).innerHTML=items.map(([label,value,unit='',tone=''])=>'<div><dt>'+label+'</dt><dd class="'+tone+'">'+value+(unit?' <span>'+unit+'</span>':'')+'</dd></div>').join('')}
+function stress(prefix){
+  $('standard').setAttribute('aria-pressed',String(prefix==='breach'))
+  $('dense').setAttribute('aria-pressed',String(prefix==='dense'))
+  $('stress').innerHTML=Object.keys(teams).map(team=>{
+    const r=runs[prefix+'-'+team],t=r.total,f=t.frameMs,c=t.counts
+    const title='<a href="browser/'+r.name+'.json">'+teams[team]+'</a>'
+    return row([title,t.fps.toFixed(2),fixed(f.p50),fixed(f.p95),fixed(f.worst),t.slow.over34,band(c.active),band(c.background),fixed(r.warm.frameMs.worst)])
+  }).join('')
+}
+$('standard').onclick=()=>stress('breach')
+$('dense').onclick=()=>stress('dense')
+stress('breach')
+let run,windows,phaseEnds,index=0,layout
+const slider=$('slider'),plot=$('plot')
+const duration=()=>run.total.durationMs
+const phaseAt=ms=>phaseEnds.find(p=>p.end>ms)?.title||phaseEnds.at(-1).title
+function render(team){
+  run=runs['full-'+team];windows=run.windows
+  const t=run.total,f=t.frameMs
+  for (const id of Object.keys(teams))$(id).setAttribute('aria-pressed',String(id===team))
+  $('raw').href='browser/'+run.name+'.json'
+  facts('overall',[['Running time',time(duration())],['Average',t.fps.toFixed(2),'FPS','sea'],['95th pct.',fixed(f.p95),'ms','sea'],['Worst frame',fixed(f.worst),'ms','rust'],['Over 34 ms',number(t.slow.over34),'of '+number(t.frames)],['Full AI peak',t.counts.active.max,'fighters']])
+  let end=0
+  phaseEnds=[]
+  $('phases').innerHTML=Object.entries(run.phases).map(([id,s])=>{
+    const c=s.counts
+    end+=s.durationMs
+    phaseEnds.push({title:titles[id]||id,end})
+    return row([titles[id]||id,time(s.durationMs),s.fps.toFixed(2),fixed(s.frameMs.p95),fixed(s.frameMs.worst),s.slow.over34,band(c.active),band(c.squads),band(c.background)])
+  }).join('')
+  $('loads').textContent='Chrome '+run.version+' reached ready in '+(run.load.readyMs/1000).toFixed(2)+' s. The first recorded frame arrived at '+(run.load.firstFrameMs/1000).toFixed(2)+' s. Device memory peaked at '+number(run.peak)+' of 4,096 MiB. Sampled GPU utilization averaged '+run.meanGPU.toFixed(1)+'%.'
+  slider.max=windows.length-1
+  index=windows.findIndex(w=>phaseAt(w.startMs+w.durationMs/2)===titles.breach)
+  if(index<0)index=0
+  draw()
+}
+function go(k){
+  index=Math.min(windows.length-1,Math.max(0,Math.round(k)))
+  slider.value=index
+  const win=windows[index],c=win.counts
+  const s=win.startMs,e=Math.min(duration(),s+win.durationMs)
+  const a=phaseAt(s),z=phaseAt(e-2)
+  const label=time(s)+' – '+time(e)+' · '+a+(a===z?'':' → '+z)
+  $('period').textContent=label
+  slider.setAttribute('aria-valuetext',label)
+  facts('detail',[['Average',win.fps.toFixed(2),'FPS'],['95th pct.',fixed(win.frameMs.p95),'ms','sea'],['Worst',fixed(win.frameMs.worst),'ms','rust'],['Full AI',band(c.active)],['Reduced',band(c.squads)],['Distant',band(c.background)]])
+  const bad=win.slow.over34
+  const slow=bad?number(bad)+' of '+number(win.frames)+' frame intervals exceeded 34 ms.':'All '+number(win.frames)+' frame intervals stayed at or below 34 ms.'
+  $('observation').textContent=slow+' The camera frustum included up to '+number(c.visible.max)+' figures.'
+  const bandEl=$('selection')
+  bandEl.setAttribute('x',layout.x(s))
+  bandEl.setAttribute('width',Math.max(2,layout.x(e)-layout.x(s)))
+  $('focusPoint').setAttribute('cx',layout.x((s+e)/2))
+  $('focusPoint').setAttribute('cy',layout.y(win.frameMs.p95))
+}
+function draw(){
+  const W=plot.clientWidth,H=plot.clientHeight,l=50,r=W-9,t=14,b=H-27
+  const peak=Math.max(run.total.frameMs.worst,50)
+  const x=ms=>l+ms/duration()*(r-l),bottom=Math.min(10,...windows.map(w=>w.frameMs.p95*.86))
+  const y=ms=>b-Math.log(Math.max(bottom,ms)/bottom)/Math.log(peak*1.08/bottom)*(b-t)
+  layout={x,y}
+  const middle=w=>x(w.startMs+w.durationMs/2)
+  const line=(x1,y1,x2,y2,c,width=1,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+width+'" '+extra+'/>'
+  const label=(x,y,a,anchor='end',col='#b5c5c9')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+anchor+'" style="font:14px Barlow, sans-serif">'+a+'</text>'
+  let out='<rect id="selection" y="'+t+'" height="'+(b-t)+'" fill="#d7e9f2" fill-opacity=".10"/>'
+  for(const v of [16.67,33.333,66.67,133.33,266.67,533.33,1066.67]){
+    if(v>peak*1.08)break
+    const target=v===33.333
+    out+=line(l,y(v),r,y(v),target?'#ffd694':'#28414d',1,target?'stroke-dasharray="6 5"':'')
+    out+=label(l-8,y(v)+4,fixed(v),'end',target?'#ffd694':'#b5c5c9')
+  }
+  out+=line(l,b,r,b,'#364c56')
+  for(const p of phaseEnds.slice(0,-1)){
+    if(x(p.end)<l+10) continue
+    out+=line(x(p.end),t,x(p.end),b,'#2a424d',1,'stroke-dasharray="3 5"')
+  }
+  const ticks=Math.max(3,Math.floor(W/114))
+  for(let i=0;i<=ticks;i++){
+    const tm=duration()*i/ticks
+    out+=label(x(tm),H-5,time(tm),i===0?'start':i===ticks?'end':'middle')
+  }
+  let path=''
+  for(const w of windows){
+    const mid=middle(w),p=y(w.frameMs.p95),max=y(w.frameMs.worst)
+    out+=line(mid,p,mid,max,'#df997a',W>=850?2:1.4)
+    out+='<circle cx="'+mid+'" cy="'+max+'" fill="#ff9c73" r="'+(W>=850?2.2:1.3)+'"/>'
+    path+=mid+','+p+' '
+  }
+  out+='<polyline points="'+path+'" stroke="#91eadc" stroke-width="2.3" fill="none"/><circle id="focusPoint" r="4.5" fill="#fff7dc" stroke="#142f34"/>'
+  plot.innerHTML=out
+  go(index)
+}
+function selectAt(e){
+  const rect=plot.getBoundingClientRect()
+  go(Math.floor((e.clientX-rect.left-50)/(rect.width-59)*duration()/30000))
+}
+plot.addEventListener('pointermove',selectAt)
+plot.addEventListener('pointerdown',selectAt)
+slider.addEventListener('input',()=>go(+slider.value))
+$('slowest').onclick=()=>go(windows.findIndex(w=>w.frameMs.worst===Math.max(...windows.map(w=>w.frameMs.worst))))
+$('busy').onclick=()=>go(windows.findIndex(w=>w.counts.active.max===Math.max(...windows.map(w=>w.counts.active.max))))
+for(const t of Object.keys(teams))$(t).onclick=()=>render(t)
+render('ward')
+if(runs['slice-ward']&&runs['slice-ash']){
+  $('edge').hidden=false
+  $('sector').innerHTML=Object.keys(teams).map(team=>{
+    const run=runs['slice-'+team],e=run.end,t=run.total
+    const title='<a href="browser/'+run.name+'.json">'+teams[team]+'</a>'
+    return row([title,time(e.time*1000),e.score+' / '+e.orders,time(run.firstUnlock*1000),e.swaps,e.deaths,t.fps.toFixed(2),fixed(t.frameMs.p95)+' ms',fixed(t.frameMs.worst)+' ms'])
+  }).join('')
+  $('edgeDetails').textContent='Edge '+runs['slice-ward'].version+' ran the normal-density sector from infantry deployment through all nine orders. Every phase advanced normally. Each trial includes the opening frames and ends at the result. The interactive map uses separate simulation recordings.'
+}
+window.addEventListener('resize',draw)
+</script></html>

@@ -1,0 +1,27 @@
+# Dependencies and caches
+node_modules/
+.vite/
+__pycache__/
+*.pyc
+
+# Build output (npm run build, npm run portable)
+dist/
+/Rainward.html
+/Rainward-2.0/Rainward-2.0.html
+/Rainward-3.0/Rainward-3.0.html
+
+# Scratch, captures and release archives
+work/
+evidence/
+/Rainward-2.0/reports/studies/
+*.zip
+*.zip.part
+*.mp4
+*.webm
+*.log
+
+# Local settings
+.env*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
