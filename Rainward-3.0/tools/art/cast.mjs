@@ -8,7 +8,7 @@ import {resolve} from 'node:path'
 const args=process.argv.slice(2),folder=args.find(a=>!a.startsWith('--'))
 if(!folder)throw Error('Name an output folder')
 const opt=(k,d)=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3)??d
-const cast=opt('only','serin,kesh,tor,vela,rider,warden,raider,pikeman,climber,goblin,hillman,mauler,bowman,troll,runner,rusk,vark').split(',')
+const cast=opt('only','serin,kesh,tor,vela,rider,warden,raider,pikeman,climber,goblin,hillman,mauler,bowman,troll,runner,rusk,gorv,vark').split(',')
 const views=opt('views','face,chest,kit').split(','),turn=Number(opt('turn',0))
 const guise=Number(opt('guise',0))
 const html=opt('html',''),base=html?pathToFileURL(resolve(html)).href:'http://127.0.0.1:'+(process.env.PORT||4185)+'/'
@@ -23,7 +23,7 @@ try{
  const failure=new Promise((_,no)=>{const t=setInterval(()=>{if(errors.length){clearInterval(t);no(Error(errors.join('\n')))}},400);t.unref()})
  await Promise.race([failure,page.waitForFunction(()=>window.rainward?.ready&&rainward.inspecting,null,{timeout:45000})])
  await page.keyboard.press('F4')
- const order=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','vark']
+ const order=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','gorv','vark']
  let at=order.indexOf(cast[0])
  for(const who of cast){
    while(order[at]!==who){await page.keyboard.press('ArrowRight');at=(at+1)%order.length}

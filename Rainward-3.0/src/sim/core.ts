@@ -1,7 +1,11 @@
+import type {Book,Traits} from './ascent'
+import type {Challenge,Omen} from './saga'
+
 export type Side = 'ward' | 'ash'
-export type Mode = 'chronicle' | 'free'
+/** Conquest is Isengard's own night. The Hornburg can fall to it. */
+export type Mode = 'chronicle' | 'free' | 'conquest'
 export type Duration = 'slice' | 'short' | 'full'
-export type Role = 'warden'|'raider'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'
+export type Role = 'warden'|'raider'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'|'gorv'
 export type Assault = 'raider'|'pikeman'|'climber'|'goblin'|'hillman'|'mauler'|'bowman'|'troll'
 export const phases = ['rain','wall','fuse','breach','retreat','sortie','dawn'] as const
 export type Phase = typeof phases[number]
@@ -24,13 +28,19 @@ export type AA='fxaa'|'msaa'|'off'
 export interface Match {
  side:Side; mode:Mode; length:Duration; seed:number; density:number
  assault?:Assault
+ /** Omens, deeds and raid sites. The title screen turns it on. */
+ saga?:boolean
+ challenge?:Challenge
+ omen?:Omen
+ /** What the champions have learned so far. The battle works on a copy. */
+ book?:Book
 }
 export const defaultMatch:Match = {side:'ward',mode:'chronicle',length:'short',seed:137,density:1}
 export interface Options {
  preset:Preset; aa:AA; shake:number; sensitivity:number; volume:number; music:number; sfx:number; mute:boolean; hints:boolean; map:boolean; renderer:'auto'|'webgl'|'webgpu'
  distance:'standard'|'close'|'wide'
 }
-export const defaults:Options = {preset:'balanced',aa:'fxaa',shake:0.55,sensitivity:1,volume:.74,music:.68,sfx:.9,mute:false,hints:true,map:true,renderer:'auto',distance:'standard'}
+export const defaults:Options = {preset:'balanced',aa:'fxaa',shake:0.55,sensitivity:1,volume:.8,music:.9,sfx:.5,mute:false,hints:true,map:true,renderer:'auto',distance:'standard'}
 export type Action = 'idle'|'climb'|'swing'|'shoot'|'block'|'hit'|'fall'|'ride'|'leap'|'cast'|'slide'
 export interface Kit { name:string; title:string; ability:string; abilityInfo:string; hp:number; dmg:number; range:number; speed:number; cycle:number; cool:number; side:Side; tag:string }
 export const kits:Record<Role,Kit>={
@@ -43,6 +53,7 @@ export const kits:Record<Role,Kit>={
  vela:{name:'Ysra',title:'Beacon keeper',ability:'First light',abilityInfo:'Cast enemies away and heal the company.',hp:228,dmg:59,range:47,speed:5.9,cycle:.69,cool:12,side:'ward',tag:'Sun lance · Healing wave'},
  vark:{name:'Grâsh Blacktusk',title:'Break captain',ability:'Blood rush',abilityInfo:'Charge the line. Hits restore up to '+RUSH_HEALTH+' health over '+RUSH_SECONDS+' seconds.',hp:288,dmg:68,range:2.56,speed:6,cycle:.56,cool:10,side:'ash',tag:'Twin axes · Charge'},
  rusk:{name:'Rusk Reedeye',title:'Orc bowmaster',ability:'Quickdraw',abilityInfo:'Press Q for four seconds of faster draws. Aim and loose each arrow yourself. Flank raised shields.',hp:152,dmg:67,range:58,speed:6.21,cycle:.71,cool:12,side:'ash',tag:'Horn bow · Quickdraw'},
+ gorv:{name:'Gorvath Ironhide',title:'Siege warlord',ability:'War horn',abilityInfo:'Stagger nearby guards, harden the host and call three Uruks to your side.',hp:350,dmg:86,range:2.3,speed:5.05,cycle:.92,cool:18,side:'ash',tag:'Gate-cleaver · Calls the host'},
  runner:{name:'Uruk firebrand',title:'Lantern bearer',ability:'Flare',abilityInfo:'Repel guards with a burning lantern.',hp:165,dmg:28,range:2.4,speed:5.65,cycle:.66,cool:9,side:'ash',tag:'Carry the flame'}
 }
 export const assaultKits:Record<Assault,Kit>={
@@ -59,7 +70,7 @@ export const infantry=(k:string):k is Assault=>Object.hasOwn(assaultKits,k)
 export const soldier = (side:Side):Role=>side==='ward'?'warden':'raider'
 export const hero = (role:Role)=>!['warden','raider','runner'].includes(role)
 export const ranged = (role:Role)=>role==='kesh'||role==='vela'||role==='rusk'
-export const quickdraw=(u:Fighter)=>u.role==='rusk'&&u.player?Math.max(0,u.cool-(kits.rusk.cool-4)):0
+export const quickdraw=(u:Fighter)=>u.role==='rusk'&&u.player?Math.max(0,u.cool-(u.coolMax-4*(1+(u.traits?.span??0)))):0
 export const army = (side:Side)=>side==='ward'?'Rohan':'Isengard'
 export class Random {
  constructor(public seed:number){}
@@ -96,6 +107,12 @@ export class Fighter implements Vec {
  crewSlot=-1;carry=0;carrySide=1;approach=0;hitSide=0;yawRate=0
  surge=0;surgeLane=-1
  gallop=0;charge=0;chargeTime=0;steer=0
+ /** Seconds left alight, damage a second, and who lit it. */
+ burning=0;scorch=0;torch=-1
+ /** Upgrades of the champion the player leads. Nobody else has any. */
+ traits:Traits|null=null
+ /** Where a sentry stands. */
+ post:Pt|null=null
  counter=0;riposte=false;steady=0;precise=false;highAim=false
  hoofAt=-5;lastHorse=-1
  x=0; y=0; z=0; px=0; py=0; pz=0; yaw=0; oldYaw=0; priorStride=0;stride=0; speed=0
@@ -108,6 +125,8 @@ export class Fighter implements Vec {
  get alive(){return this.hp>0}
  get player(){return this.id===0}
  get kit(){return this.role==='raider'?assaultKits[this.assault]:kits[this.role]}
+ /** Seconds between uses of the special, after upgrades. */
+ get coolMax(){return this.kit.cool*(1-(this.traits?.cool??0))}
  get progress(){return this.duration?cap(this.actionTime/this.duration):0}
  place(x:number,y:number,z:number,yaw:number){
    this.px=this.x=x;this.py=this.y=y;this.pz=this.z=z;this.oldYaw=this.yaw=yaw

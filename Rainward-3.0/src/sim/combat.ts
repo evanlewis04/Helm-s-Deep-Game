@@ -1,4 +1,4 @@
-import {at,cap,dist,face,hero,mix,ranged,sq,turn,type AimPivot,type Fighter,type Input,type Pt,type Vec,type Waypoint} from './core'
+import {at,cap,dist,face,hero,mix,quickdraw,ranged,sq,turn,type AimPivot,type Fighter,type Input,type Pt,type Vec,type Waypoint} from './core'
 import type {Battle} from './battle'
 import {RUSH_SECONDS} from './core'
 import {SIDE_ARCH} from './field'
@@ -92,7 +92,7 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
    b.attackAt=b.time;b.attackFrom=against;b.protected=!!canBlock
  }
  if(canBlock){
-   const perfect=v.guard<.34&&dist(v,u!)<4
+   const perfect=v.guard<.34+(v.traits?.parry??0)&&dist(v,u!)<4
    const clash=b.emit('parry',{x:v.x+Math.sin(against)*.55,y:v.y+(v.mounted?2:1.22),z:v.z+Math.cos(against)*.55},perfect?1:.6)
    clash.source=u!.id;clash.target=v.id
    if(perfect){
@@ -100,7 +100,7 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
      if(u!.player&&b.hitTick!==b.tick){b.feedback=1;b.hitText='Deflected'}
      if(v.player){
        v.shield=Math.max(v.shield,.21);v.cd=Math.min(v.cd,.065)
-       b.earn(4,'Counter');b.feedback=1;b.hitText='Parry'
+       b.earn(4,'Counter');b.glory.tally('parry');b.feedback=1;b.hitText='Parry'
        if(v.role==='serin'&&!v.mounted)v.counter=1
      }
      return false
@@ -109,6 +109,12 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
  }
  if(v.player&&u&&!u.player)damage*=v.buff>0?.49:.74
  if(u?.buff)damage*=1.26
+ if(u&&b.sign.blows!==1)damage*=b.sign.blows
+ if(v.player&&u)damage*=b.terms.taken*(1-(v.traits?.armour??0))
+ else if(u?.player){
+   damage*=b.terms.given
+   if(u.traits?.finish&&v.hp<v.max*.35)damage*=1+u.traits.finish
+ }
  const hp=v.hp
  damage=Math.max(0,damage)
  v.hp=Math.max(0,v.hp-damage)
@@ -132,10 +138,12 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
    b.reportStrike(hp-v.hp,v.hp<=0)
    if(v.company==='courier')b.earn(Math.min(9,damage*.11),'Intercept')
    if(u.role==='vark')b.recoverRush(hp-v.hp)
+   if(u.traits?.leech)b.heal(u,(hp-v.hp)*u.traits.leech)
  }
  if(v.player){v.shield=canBlock?.09:.31;b.impact=Math.max(b.impact,canBlock?.17:.43)}
  if(v.hp<=0){
-   v.dead=.001;v.respawn=v.player?4:b.rng.range(4,9)
+   v.dead=.001;v.respawn=v.player?4:b.rng.range(4,9)*b.muster[v.side]*(v.side==='ward'&&b.d.storming?2:1)
+   v.burning=0;b.glory.felled(v,u)
    if(v.look==='troll'){
      v.respawn=v.respawn*4+30;b.emit('roar',v,1.1);b.emit('knock',v,1.2);b.emit('fall',v,1);b.impact=Math.max(b.impact,.5)
      if(u?.player){b.earn(30,'Troll felled');b.message('Troll felled',2.4)}
@@ -163,6 +171,8 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
  return true
 }
 export function startAttack(b:Battle,u:Fighter,v:Fighter|null,shoot:boolean,yaw:number,pitch=0){
+ // Burned stores leave Rohan's bowmen nothing to shoot for a while.
+ if(shoot&&!u.player&&u.side==='ward'&&b.time<b.glory.silentUntil)return
  if(u.cd>0||u.stun>0||u.link||u.action==='swing'||u.action==='shoot'||u.action==='cast'||u.evade>0)return
  const ai=!u.player
  u.riposte=u.role==='serin'&&u.counter>0&&!u.mounted&&!shoot
@@ -220,14 +230,31 @@ export function shootAt(b:Battle,u:Fighter,v:Fighter|null){
  const precision=!!v&&u.player&&u.role==='kesh'&&u.precise&&!u.flight
  const from=u.player&&!magic?playerNock(u,b.time):{x:u.x,y:u.y+(u.mounted?2.48:u.look==='tor'?1.21:u.look==='rusk'?1.34:1.42),z:u.z}
  const high=!!v&&u.player&&!magic&&!u.flight&&(u.highAim||precision)
- const length=u.player?72:57
+ const length=u.player?72:57,t=u.traits
  const to=v?u.player&&!magic?lead(from,v,high):{x:v.x,y:v.y+breast(v),z:v.z}:
    {x:u.x+Math.sin(u.yaw)*length,y:from.y+Math.tan(u.aim)*length,z:u.z+Math.cos(u.yaw)*length}
  let damage=u.player?(ranged(u.role)?u.kit.dmg:37):u.elite?25:u.look==='bowman'?9.5:13
  if(v?.company==='courier'&&!u.player&&(b.ward||u.company!=='intercept'))damage*=.45
  if(precision)damage*=1.78
+ if(!magic)damage*=b.sign.arrows
+ if(t)damage*=1+t.dmg
+ if(u.side==='ward'&&b.time<b.glory.fletchedUntil)damage*=1.25
+ const pierce=magic?0:t?.pierce??0,burn=t?.burn||(t?.echo&&quickdraw(u)>0?12:0)
  const d=dist(from,to)
- b.shots.push({from,to,time:0,duration:cap(d/(magic?66:54),.085,1.4),source:u,target:v,damage,magic,precision,high})
+ let duration=cap(d/(magic?66:54),.085,1.4)
+ // A shaft that passes through keeps its arc for eight more metres.
+ if(pierce&&v){
+   const k=1+8/Math.max(1,d),D=duration;duration*=k
+   to.x=from.x+(to.x-from.x)*k;to.z=from.z+(to.z-from.z)*k
+   to.y=from.y+k*(to.y-from.y)+5.3*duration*(D-duration)
+ }
+ b.shots.push({from,to,time:0,duration,source:u,target:v,damage,magic,precision,high,pierce,burn})
+ // A split volley opens like a hand. Each shaft flies and lands by itself.
+ for(let i=0;i<(t?.bolts??0);i++){
+   const a=(i%2?-1:1)*(.055+.05*Math.floor(i/2)),s=Math.sin(a),c=Math.cos(a),x=to.x-from.x,z=to.z-from.z
+   b.shots.push({from:{...from},to:{x:from.x+x*c+z*s,y:to.y,z:from.z+z*c-x*s},time:0,duration,source:u,target:null,
+     damage:damage*.6,magic,high:false,pierce,burn})
+ }
  b.emit(magic?'light':'arrow',from,b.phase==='rain'?1.21:u.player?.88:.27,to).source=u.id
 }
 export function animateAttack(b:Battle,u:Fighter,dt:number,input?:Input){
@@ -261,10 +288,12 @@ export function updateShots(b:Battle,dt:number){
      if(h){
        const v=h.u
        // Armour variants and temporary elite status on a standard-bearer
-       // do not change the lethality of an unobstructed player arrow.
+       // do not change the lethality of an unobstructed player arrow. Only a
+       // drowned string does, and then the head is still the place to aim.
        if(v&&h.surface==='flesh'){
          const named=boss(v)
-         const damage=named?s.damage:Math.max(s.damage,v.hp)
+         const clean=b.sign.arrows<1&&!h.head?v.max*b.sign.arrows*(1+(s.source.traits?.dmg??0)):v.hp
+         const damage=named?s.damage:Math.max(s.damage,clean/b.terms.given+1)
          if(hurt(b,v,s.source,damage,s.precision?4.8:1.7,false,true)){
            const label=s.precision&&h.head?'Precision':h.head?'Headshot':named?'Captain':'Arrow'
            b.hitText=label+'  ·  '+b.hitText
@@ -276,6 +305,11 @@ export function updateShots(b:Battle,dt:number){
        }
        const f=b.emit('shaft',h,h.surface==='shield'?1.15:1,s.from)
        f.surface=h.surface;f.source=s.source.id;f.target=v?.id
+       if(v&&h.surface==='flesh'){
+         if(s.burn)b.glory.kindle(v,s.burn,s.source)
+         // Trace the same moment again without the man already struck.
+         if(s.pierce){s.pierce--;(s.passed??=new Set()).add(v.id);s.damage*=.8;s.time=before;i++;continue}
+       }
      }else if(s.time<s.duration)continue
      b.shots.splice(i,1)
      continue
@@ -284,6 +318,7 @@ export function updateShots(b:Battle,dt:number){
    const v=s.target
    if(v&&v.alive&&dist(v,s.to)<(s.source.player?3.35:2.15)&&Math.abs(s.to.y-v.y)<3&&b.field.sight(s.from,v)){
      if(hurt(b,v,s.source,s.damage,s.magic?5:s.precision?4.8:1.7)&&s.precision)b.hitText='Precision · '+b.hitText
+     if(s.burn)b.glory.ignite(v,s.burn,3,s.source)
      if(s.magic)for(const other of b.units){
        if(other.alive&&other.side!==s.source.side&&other!==v&&sq(other,v)+(other.y-v.y)**2<9&&b.field.sight(v,other))
          hurt(b,other,s.source,s.damage*.42,4)
@@ -327,8 +362,8 @@ export function power(b:Battle,yaw:number){
  if(k==='rusk'){
    // No auto-fire, speed changes apply to the next draw. Arrows in
    // flight retain their physical trajectory and shield tests.
-   p.cool=p.kit.cool
-   b.message('Quickdraw · 4 seconds',1.18)
+   p.cool=p.coolMax;b.glory.giftUntil=b.time+quickdraw(p)
+   b.message('Quickdraw · '+Math.round(quickdraw(p))+' seconds',1.18)
    return
  }
  if(p.mounted&&(k==='kesh'||k==='vark')){b.message('M to dismount for '+p.kit.ability,1.38);return}
@@ -342,43 +377,46 @@ export function power(b:Battle,yaw:number){
    p.flight={points,type:'leap',duration:.36*(points.length-1),time:0,passed:0}
    p.act('leap',p.flight.duration);p.mounted=false
  }else if(k==='vark'){
-   p.guard=0;p.buff=RUSH_SECONDS;b.rushUntil=b.time+RUSH_SECONDS;b.rushRestored=0
+   p.guard=0;p.buff=RUSH_SECONDS*(1+b.traits.span);b.rushUntil=b.time+p.buff;b.rushRestored=0
    let end:Pt=p
-   for(let j=1;j<=8;j++){
-     const q=at(p.x+Math.sin(yaw)*j,p.z+Math.cos(yaw)*j)
+   const far=8*(1+b.traits.span)
+   for(let j=1;j<=Math.ceil(far);j++){
+     const r=Math.min(j,far),q=at(p.x+Math.sin(yaw)*r,p.z+Math.cos(yaw)*r)
      if(!b.field.clear(p,q))break
      end=q
    }
    p.flight={points:[{x:p.x,y:p.y,z:p.z},{x:end.x,y:b.field.height(end.x,end.z),z:end.z}],type:'rush',time:0,duration:.55,passed:0}
    p.act('swing',.55)
  }else{
-   p.act('cast',k==='tor'?.84:k==='serin'||k==='vela'?.67:p.look==='pikeman'?.88:p.look==='climber'?.42:.53)
+   p.act('cast',k==='tor'?.84:k==='gorv'?1.18:k==='serin'||k==='vela'?.67:p.look==='pikeman'?.88:p.look==='climber'?.42:.53)
    if(!p.mounted)p.yaw=yaw
    p.guard=0
  }
- p.cool=p.kit.cool;b.message(p.kit.ability,1)
+ p.cool=p.coolMax;b.message(p.kit.ability,1)
+ b.glory.giftUntil=b.time+(k==='vark'?p.buff:k==='gorv'||k==='serin'?8:k==='kesh'?p.duration+.1:p.duration+.5)
 }
 function discharge(b:Battle,p:Fighter,yaw:number){
-   const k=p.role
+   const k=p.role,t=b.traits,might=1+t.power,wide=1+t.span
+   if(k==='gorv'){b.glory.horn();return}
    const rally=k==='serin'||k==='vela',aoe=k==='tor'||k==='vela'||k==='runner'
    const hook=p.look==='climber',pike=p.look==='pikeman'
-   const reach=aoe?k==='vela'?10:6.5:pike?4.22:k==='raider'?4.3:3.35
+   const reach=aoe?(k==='vela'?10:6.5)*wide:pike?4.22:k==='raider'?4.3:3.35
    const mark=hook?bestMelee(b,p,yaw,4.3,1):null
    const hooks:Vec[]|undefined=k==='raider'&&!pike?[]:undefined
    let helped=0,contacts=0
    const limit=k==='tor'?9:k==='runner'?6:hook?1:pike||k==='warden'?3:k==='raider'?2:Infinity
    // Sweep outward. A crowd beyond the first rank cannot absorb a strike
    // before the two opponents directly in front of the shield.
-   const candidates=limit===Infinity?b.units:b.units.filter(u=>u.alive&&u.side!==p.side&&sq(p,u)<45).sort((u,v)=>sq(p,u)-sq(p,v))
+   const candidates=limit===Infinity?b.units:b.units.filter(u=>u.alive&&u.side!==p.side&&sq(p,u)<Math.max(45,reach*reach)).sort((u,v)=>sq(p,u)-sq(p,v))
    for(const u of candidates){
      if(contacts>=limit)break
      if(!u.alive||Math.abs(u.y-p.y)>3.5)continue
      const d=dist(u,p)
      if(u.side===p.side){
-       if(rally&&d<13&&(u===p||b.field.sight(p,u))){
+       if(rally&&d<13*wide&&(u===p||b.field.sight(p,u))){
          if(u!==p)helped++
          if(u!==p&&u.hp<u.max-15)b.earn(4,'Aid')
-         b.heal(u,k==='vela'?88:62);u.buff=k==='serin'?8:5
+         b.heal(u,(k==='vela'?88:62)*might);u.buff=k==='serin'?8:5
          u.shield=Math.max(u.shield,k==='vela'?2.2:.65)
        }
      }else if(d<reach&&b.field.sight(p,u)){
@@ -390,10 +428,11 @@ function discharge(b:Battle,p:Fighter,yaw:number){
        if(!aoe&&Math.abs(turn(yaw,face(p,u)))>1.48)continue
        if(k==='serin')continue
        const falloff=cap((d-1.8)/4.7)
-       const dmg=k==='tor'?66-48*falloff:k==='vela'?37-19*falloff:pike?u.mounted?103:52:hook?46:k==='raider'?40:31
+       const dmg=k==='tor'?(66-48*falloff)*might:k==='vela'?(37-19*falloff)*might:pike?u.mounted?103:52:hook?46:k==='raider'?40:31
        const impulse=pike?9:hook?-9:k==='raider'?-11:aoe?13-7*falloff:8
        if(hurt(b,u,p,dmg,impulse,false)){
          contacts++
+         if(k==='vela'&&t.echo)b.glory.ignite(u,11,4,p)
          if(hooks)hooks.push({x:u.x,y:u.y+(u.mounted?1.9:1.17),z:u.z})
          if(!u.alive)continue
          if(pike&&u.mounted){u.gallop=0;u.charge=u.chargeTime=0}
@@ -404,7 +443,9 @@ function discharge(b:Battle,p:Fighter,yaw:number){
    }
    if(rally&&helped)b.message(p.kit.ability+'  ·  '+helped+(helped===1?' ally supported':' allies supported'),1.49)
    const wave=b.emit(rally?'heal':'knock',p,k==='tor'?1.35:k==='vela'?1.26:1.1)
-   wave.source=p.id;wave.skill=p.look;wave.facing=yaw;wave.radius=k==='serin'?13:reach
+   wave.source=p.id;wave.skill=p.look;wave.facing=yaw;wave.radius=k==='serin'?13*wide:reach
+   if(t.echo&&k==='serin')b.glory.follow(2)
+   if(t.echo&&k==='tor')b.glory.aftershock()
    if(hooks)wave.hooks=hooks
    b.impact=rally?.16:k==='tor'?.62:.36
 }
@@ -427,7 +468,7 @@ export function updateFlight(b:Battle,u:Fighter,dt:number,input?:Input){
  if(f.type==='leap'&&segment>f.passed){
    const contact=f.points[segment],v=b.units[contact.target??-1]
    if(v?.alive&&v.side!==u.side&&!v.link&&Math.abs(v.y+1.72-contact.y)<.92&&sq(v,contact)<3.5&&b.field.sight(u,v)){
-     hurt(b,v,u,54,5,false)
+     hurt(b,v,u,54*(1+(u.traits?.power??0)),5,false)
      b.emit('knock',{x:v.x,y:v.y+1.54,z:v.z},.3)
    }
    f.passed=segment
@@ -456,7 +497,7 @@ export function updateFlight(b:Battle,u:Fighter,dt:number,input?:Input){
    }
  }
  if(f.type==='rush')for(const v of b.units){
-   if(v.side!==u.side&&v.alive&&sq(v,u)<6&&Math.abs(v.y-u.y)<2&&b.time-v.injury>.42&&b.field.sight(u,v))hurt(b,v,u,48,8,false)
+   if(v.side!==u.side&&v.alive&&sq(v,u)<6&&Math.abs(v.y-u.y)<2&&b.time-v.injury>.42&&b.field.sight(u,v))hurt(b,v,u,48*(1+(u.traits?.power??0)),8,false)
  }
  if(progress===1){
    u.flight=null;u.act('idle')

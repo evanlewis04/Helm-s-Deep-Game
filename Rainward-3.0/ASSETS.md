@@ -11,12 +11,12 @@ The visual research covered broad costume construction, such as how padding, mai
 | Part | Source and method |
 | --- | --- |
 | Fighters and horse | [Mesh library](src/art/), [face modelling](src/art/visage.ts), [Orc heads](src/art/orc.ts), [helmets](src/art/orcHelm.ts), [marshal](src/art/marshal.ts) [bowmaster](src/art/reedeye.ts), [goblin, clansman, mauler, bowman and troll](src/art/brood.ts) and their [weapons](src/art/arsenal.ts). [Clothing groups](src/art/dress.ts) give each soldier one weapon, paint and helm from a set. Geometry, vertex colours and materials are built in code. The [motion system](src/art/motion.ts) poses a 24-joint palette from the current action and gait. Each body has three detail levels, and line soldiers have a lighter close mesh. [Builds](src/art/physique.ts) set each figure’s girth, [baked shading](src/art/bake.ts) adds contact shadow and wear, and [fibre heights](src/render/fibres.ts) supply weave, hide, skin and steel grain. [Before-and-after gallery](Cast-gallery.html). |
-| Portraits | [Seventeen 480 × 640 WebPs](public/portraits/) rendered from the playable meshes with an orthographic studio light and ambient occlusion. The [renderer](tools/art/portraits.mjs) writes RGBA and the [encoder](tools/art/encode.py) checks a lossless round trip. [Cast sheet](evidence/Cast.png). |
+| Portraits | [Eighteen 480 × 640 WebPs](public/portraits/) rendered from the playable meshes with an orthographic studio light and ambient occlusion. The [renderer](tools/art/portraits.mjs) writes RGBA and the [encoder](tools/art/encode.py) checks a lossless round trip. [Cast sheet](evidence/Cast.png). |
 | World | [Roads](src/sim/roads.ts), [field](src/sim/field.ts), [valley](src/render/valley.ts), [Hornburg](src/render/hornburg.ts), [Deeping Wall](src/render/deeping.ts), [gear](src/render/gear.ts), [siege engines](src/render/siege.ts), [turf](src/render/grass.ts) and [demolition](src/render/demolition.ts). The fort, ladders, masonry and moving props use procedural geometry. |
 | Surface maps | Texture pairs for rampart stone, flagstone, iron, oak, shale and earth, plus one shared close-up grit map. All but iron were rebaked for the scene upgrade. [The baker](tools/forge_materials.py) calculates periodic height fields. [Maps](public/maps/) pack sRGB colour, linear roughness, normal data and ambient occlusion. No scans. |
 | Rain and fire | [Materials](src/render/shaders.ts), [light rig](src/render/light.ts), [visibility and irradiance](src/render/irradiance.ts), [weather](src/render/weather.ts) and [breach effects](src/render/rupture.ts) use calculated lighting, fog, surface highlights, embers and debris. |
 | Interface | Rainward’s [sun emblem](public/sun.svg), [glyphs](src/ui/glyph.ts), roster, [Armoury](src/ui/armoury.ts) and [Field studies](Field-studies.html). |
-| Score | *Rain at the Ford*, written for this version. [Synthesis and arrangement](tools/audio/ford.py) generate four synchronized 96-second layers in 12/8, 32 bars at 80 dotted quarter notes per minute. [The mixer](src/audio/music.ts) follows [battle cues](src/audio/score.ts). No sample library, MIDI file or soundtrack was imported. |
+| Score | An original suite of 20 cues, written for this version. [Arrangement](tools/audio/score.py) and [synthesis](tools/audio/orchestra.py) generate it with separate themes for Rohan and Isengard. [The mixer](src/audio/music.ts) follows [the battle](src/audio/score.ts). No sample library, MIDI file or soundtrack was imported. |
 | Effects | [Foley synthesis](tools/audio/foley.py) produces a 35.42-second sheet of 21 cuts. [Cut points](src/audio/cuts.ts), [instrument bank](src/audio/bank.ts), [voice budget](src/audio/voices.ts) and [Web Audio mixer](src/sound.ts) combine it with live synthesized effects. Voices are wordless calls. Dialogue is original text on screen. |
 | Evidence | The gallery uses Rainward 2.0 and 3.0 renders. The recordings use [fixed-step game captures](tools/audio/studio.mjs) and a matching pass through the game’s audio graph. [Encoding and checks](tools/audio/mux.mjs) use FFmpeg. No external backing track. [Timing and test limits](reports/Results.md). |
 
@@ -38,7 +38,7 @@ These optional commands replace generated files. Work in a source copy after ins
 node --import tsx tools/art/portraits.mjs work/portraits
 python tools/art/encode.py work/portraits --write
 python tools/forge_materials.py
-python tools/audio/ford.py
+python tools/audio/score.py
 python tools/audio/foley.py
 npm run build
 npm run portable

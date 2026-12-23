@@ -5,6 +5,7 @@ import {hunterHead} from './reedeye'
 import {breachHelm} from './breachGuard'
 import { ironCap } from './orcHelm'
 import { broodHelm } from './brood'
+import { gateCrown, gorvathFar, jawPlate, oldFace } from './gorvath'
 
 const {min,max,sin,cos,abs,pow,sqrt,exp,PI}=Math
 const clamp=(x:number)=>min(1,max(0,x))
@@ -38,6 +39,7 @@ export function orcHead(g:Forge,t:Theme){
     const helm=t.climber||t.who==='runner'?t.hair:t.goblin||t.bowman?t.dark:t.troll?t.skin:t.plate
     g.loft([[-.063,.091,.10],[.049,.104,.144,.039],[.166,.113,.128,.014],[.268,.072,.084,-.025]],
       (a,j)=>j===1&&cos(a)>.15?t.skin:j===2?t.dark:helm,5)
+    if(t.warlord)gorvathFar(g,'crown')
     return
   }
   if(t.mauler){broodHelm(g,t);return}
@@ -47,6 +49,7 @@ export function orcHead(g:Forge,t:Theme){
   })
   if(!t.line&&t.assault)broodHelm(g,t)
   else if(t.hunter)hunterHead(g,t)
+  else if(t.warlord)gateCrown(g,t)
   else if(t.who==='raider')breachHelm(g,t)
   else ironCap(g,t)
 }
@@ -54,6 +57,7 @@ export function orcHead(g:Forge,t:Theme){
 const kindred={
   goblin:{jaw:.79,upper:.93,offset:3,muzzle:.85,seed:5,tip:213,rise:128,tusk:15,nose:27},
   bowman:{jaw:.85,upper:.955,offset:-4,muzzle:.9,seed:9,tip:158,rise:84,tusk:18,nose:5},
+  gorv:{jaw:1.2,upper:1.04,offset:-5,muzzle:1.03,seed:15,tip:141,rise:44,tusk:64,nose:-4},
   troll:{jaw:1.36,upper:.93,offset:5,muzzle:1.13,seed:11,tip:128,rise:38,tusk:74,nose:-5}
 }
 function sculpt(g:Forge,t:Theme){
@@ -128,6 +132,14 @@ function sculpt(g:Forge,t:Theme){
   })
   g.joint=2
 
+  // Follows the jaw from the chin right round to the hinge.
+  const along=(a:number,y:number,d:number):V=>{
+    let j=1
+    while(j<skull.length-1&&skull[j][0]<y)j++
+    const p=skull[j-1],q=skull[j],k=clamp((y-p[0])/(q[0]-p[0])),rx=lerp(p[1],q[1],k),x=lerp(p[4],q[4],k)+rx*sin(a)
+    return [x+d*sin(a),y,(cos(a)>0?plane(x,y):lerp(p[3],q[3],k)*cos(a))+d*max(.25,cos(a))]
+  }
+  if(t.warlord){jawPlate(g,along);g.joint=2;oldFace(g,f)}
   if(!g.near)return reduced(g,t,f,jaw,jawOffset)
   const eyelid=tint(skin,.73),rim=tint(skin,1.115)
   const eyeIris=color(chief?0xb0521e:pike?0xa3813c:climber?0x8f7440:0xa8762f,WET)
@@ -345,8 +357,8 @@ function sculpt(g:Forge,t:Theme){
     const u=.5+.333*s
     const [x,y,z]=mouth(u,0)
     const short=(chief||pike?s===-1:s===1)
-    const length=(own?own.tusk:hunter?17:chief?49:runner?19:pike?22:climber?25:26)*(short?.6:1)
-    const w=t.troll?11:hunter?5:chief?9.2:breaker?6.2:5.9
+    const length=(own?own.tusk:hunter?17:chief?49:runner?19:pike?22:climber?25:26)*(short?t.warlord?.4:.6:1)
+    const w=t.troll?11:t.warlord?8.8:hunter?5:chief?9.2:breaker?6.2:5.9
     g.loft([[y-7,w*.76,7,z-3.8,x],[y+1,w,9.27,z+1.76,x],
       [y+length*.34,w*.93,8,z+7.47,x+2*s],[y+length*.71,w*.583,5.72,z+11.55,x+5*s],
       [y+length,short?4.52:1.19,short?4:1.21,z+10.67,x+7.86*s]],

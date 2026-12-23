@@ -25,16 +25,51 @@ const art:Record<string,string>={
  heart:'<path d="M24 42 6 24C-3 11 14 1 24 13 34 1 51 11 42 24z"/>',
  horse:'<path d="M8 43q18-19 10-27l-7 3-6-4L16 4l9 4 9-3 8 9-5 9-8-1q-2 14 7 21M21 12l4 2"/>',
  hook:'<path d="M36 7 15 31c-7 10 4 15 10 7l5-10-10 5m16-26 5 8M27 5l9 2"/>',
+ horn:'<path d="M5 9 13 6c1 11 8 16 18 16l12-7v26l-12-6C16 35 6 26 5 9ZM22 20l-4 12M31 22v13"/>',
+ // Raid sites. The names match the loot kinds.
+ chest:'<path d="M5 20q0-10 10-10h18q10 0 10 10v21H5zM5 23h15m8 0h15M20 18h8v10h-8zM13 10v13M35 10v13M13 28v13M35 28v13"/>',
+ arrows:'<path d="M13 44V11m-6 6 6-9 6 9M35 44V11m-6 6 6-9 6 9M24 44V7m-6 6 6-9 6 9M8 31h32M8 36h32"/>',
+ stores:'<path d="M13 5h22q8 19 0 38H13Q5 24 13 5ZM8 15h32M8 33h32M20 5q-3 19 0 38M28 5q3 19 0 38"/>',
+ banner:'<path d="M7 7h34M24 2v5M12 7v33l5-6 7 10 7-10 5 6V7M24 14v13m-6-7h12"/>',
+ cage:'<path d="M7 43V19Q7 5 24 5t17 14v24zM16 7v36M24 5v38M32 7v36M7 27h34"/>',
+ // Upgrade paths and what their steps change.
+ arms:'<path d="M7 5 36 36M41 5 12 36M29 41l12-12M19 41 7 29M36 36l7 7M12 36l-7 7M7 5l1 8M7 5l8 1M41 5l-1 8M41 5l-8 1"/>',
+ might:'<path d="M14 5q10 9 20 0l9 9-6 8v17q-13 8-26 0V22l-6-8zM24 11v31M12 30q12 6 24 0"/>',
+ raid:'<path d="M19 24h10l-3 21h-4zM15 24h18M24 20c-13-1-8-10 0-18 8 8 13 17 0 18z"/>',
+ sweep:'<path d="M5 36Q10 8 43 9M5 36l1-12M5 36l11-6M17 41q5-17 26-19"/>',
+ skull:'<path d="M9 23Q8 5 24 5t15 18l-5 8v10H14V31zM16 21h5v4h-5zM27 21h5v4h-5zM21 41v-6M27 41v-6"/>',
+ swift:'<path d="M27 4 9 27h13l-4 17 21-26H26z"/>',
+ long:'<path d="M6 24h36M34 15l9 9-9 9M6 14v20M15 20v8M24 20v8"/>',
+ pierce:'<path d="M3 24h42M37 16l8 8-8 8M18 8q-8 16 0 32M28 8q8 16 0 32"/>',
+ volley:'<path d="M6 24h36m-8-7 8 7-8 7M8 14 37 5m-9-2 9 2-5 7M8 34l29 9m-5-7 5 7-9 2"/>',
+ plate:'<path d="M24 4 41 10v13q0 14-17 21Q7 37 7 23V10zM24 4v40M7 21h34"/>',
+ boot:'<path d="M17 5h13v20l11 7q3 3 2 10H15zM15 34h13M5 13h6M2 22h9M5 31h6"/>',
+ leaf:'<path d="M7 43Q14 24 31 15M12 35C3 14 22 7 42 5c1 23-8 34-24 32"/>',
+ drop:'<path d="M24 4q15 18 15 26a15 14 0 0 1-30 0Q9 22 24 4ZM16 31q1 7 8 7"/>',
+ glass:'<path d="M11 5h26M11 43h26M15 5q0 12 9 19 9-7 9-19M15 43q0-12 9-19 9 7 9 19M19 38h10"/>',
+ star:'<path d="m24 4 6 13 14 2-10 10 3 15-13-8-13 8 3-15L4 19l14-2z"/>',
+ ring:'<circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="20"/>',
+ hand:'<path d="M14 27V12q0-4 3-4t3 4v10V7q0-4 3-4t3 4v15V9q0-4 3-4t3 4v15-8q0-3 3-3t3 3v14q0 15-13 15-8 0-12-7L6 31q-1-5 3-5z"/>',
+ host:'<circle cx="24" cy="13" r="6"/><circle cx="9" cy="19" r="4"/><circle cx="39" cy="19" r="4"/><path d="M13 43V33q0-9 11-9t11 9v10M4 40v-7q0-5 5-5M44 40v-7q0-5-5-5"/>',
+ // Interface marks.
+ lock:'<path d="M9 22h30v20H9zM15 22v-6q0-10 9-10t9 10v6M24 29v6"/>',
+ check:'<path stroke-width="4" d="M8 26 20 38 41 11"/>',
+ moon:'<path d="M37 31A19 19 0 1 1 21 6a15 15 0 0 0 16 25ZM36 6v9m-4-5h9"/>',
+ again:'<path d="M40 24a16 16 0 1 1-5-12M36 3v10H26"/>',
+ rise:'<path d="M9 25 24 9l15 16M9 40l15-16 15 16"/>',
+ keep:'<path d="M9 43V18H5V6h7v5h7V6h10v5h7V6h7v12h-4v25zM19 43V32q0-6 5-6t5 6v11M9 18h30"/>',
 }
+/** Whether a name has a drawing. Unknown names fall back to the sun. */
+export const drawn=(name:string)=>Object.hasOwn(art,name)
 export const glyph=(name:string,cls='')=>`<svg aria-hidden="true" class="glyph ${cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">${art[name]||art.sun}</svg>`
-export const abilityArt:Record<string,string>={serin:'rally',kesh:'leap',tor:'quake',vark:'charge',rusk:'bow',vela:'sun',rider:'horse',warden:'bash',raider:'hook',runner:'fire'}
+export const abilityArt:Record<string,string>={serin:'rally',kesh:'leap',tor:'quake',vark:'charge',gorv:'horn',rusk:'bow',vela:'sun',rider:'horse',warden:'bash',raider:'hook',runner:'fire'}
 export const kbd=(name:string)=>`<kbd>${name}</kbd>`
 // One source for the equipped icon, its label and the name on the R key.
 const melee:Record<Person,[string,string]>={
  warden:['sword','Sword'],serin:['sword','Sword'],tor:['quake','War hammer'],
  raider:['sword','Cleaver'],climber:['hook','Hook blade'],pikeman:['pole','Pike'],
  vark:['axes','Twin axes'],rider:['pole','War lance'],runner:['fire','Lantern'],
- vela:['staff','Beacon staff'],kesh:['bow','Longbow'],rusk:['bow','Horn bow'],
+ vela:['staff','Beacon staff'],gorv:['quake','Gate-cleaver'],kesh:['bow','Longbow'],rusk:['bow','Horn bow'],
  goblin:['sword','Scavenged blade'],hillman:['axes','Long axe'],mauler:['quake','Siege maul'],bowman:['bow','Short bow'],troll:['quake','Tree trunk']
 }
 export function weaponLabel(look:Person,aim:boolean){

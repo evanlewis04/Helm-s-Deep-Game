@@ -7,11 +7,13 @@ import {TROLL} from './muster'
 export interface Arrow {
  from:Vec;to:Vec;time:number;duration:number;source:Fighter;target:Fighter|null
  damage:number;magic:boolean;high:boolean;precision?:boolean
+ /** Bodies it can still pass through, those it already has, and fire. */
+ pierce?:number;passed?:Set<number>;burn?:number
 }
 export type StrikeSurface='shield'|'flesh'|'stone'|'timber'|'earth'
 export interface Contact extends Vec {u?:Fighter;surface:StrikeSurface;head:boolean}
 export const boss=(u:Fighter)=>hero(u.role)||u.look==='troll'||u.company==='ione'
-export const eyeLevel=(u:Fighter)=>u.mounted?2.62:u.look==='tor'?1.42:u.look==='rusk'?1.401:u.look==='goblin'?1.3:u.look==='bowman'?1.52:u.look==='mauler'?1.9:u.look==='troll'?1.62:u.side==='ash'?1.74:1.66
+export const eyeLevel=(u:Fighter)=>u.mounted?2.62:u.look==='tor'?1.42:u.look==='rusk'?1.401:u.look==='goblin'?1.3:u.look==='bowman'?1.52:u.look==='mauler'?1.9:u.look==='gorv'?1.82:u.look==='troll'?1.62:u.side==='ash'?1.74:1.66
 /** Where a level thrust or an unaimed arrow lands. */
 export const breast=(u:Fighter)=>u.mounted?2:u.look==='troll'?2.15:u.look==='goblin'?.9:1.1
 export const stature=(u:Fighter)=>u.look==='troll'?TROLL:u.player||u.mounted||u.crewSlot>=0||u.link?1:.949+(u.id*31%50)*.002
@@ -88,7 +90,7 @@ export function shieldContact(u:Fighter,a:Vec,b:Vec,time:number){
 }
 function body(u:Fighter,a:Vec,b:Vec){
  // A vertical cylinder clipped to the fighter's actual floor and head.
- const k=stature(u),r=k*(u.look==='troll'?.44:u.look==='mauler'?.41:u.look==='goblin'?.27:u.look==='raider'?.36:u.look==='climber'?.286:.317)
+ const k=stature(u),r=k*(u.look==='troll'?.44:u.look==='mauler'||u.look==='gorv'?.41:u.look==='goblin'?.27:u.look==='raider'?.36:u.look==='climber'?.286:.317)
  const dx=b.x-a.x,dz=b.z-a.z,dy=b.y-a.y
  const x=a.x-u.x,z=a.z-u.z,y=a.y-u.y
  const h=(u.mounted?2.83:Math.max(eyeLevel(u)+.19,1.82*sizes[u.look]))*k
@@ -126,7 +128,7 @@ export function traceBow(s:Arrow,units:Fighter[],field:Field,time:number,from:nu
    const minX=Math.min(a.x,b.x)-1.22,maxX=Math.max(a.x,b.x)+1.22
    const minZ=Math.min(a.z,b.z)-1.22,maxZ=Math.max(a.z,b.z)+1.22
    for(const u of units){
-     if(!u.alive||u.side===s.source.side||u.x<minX||u.x>maxX||u.z<minZ||u.z>maxZ||
+     if(!u.alive||u.side===s.source.side||s.passed?.has(u.id)||u.x<minX||u.x>maxX||u.z<minZ||u.z>maxZ||
        u.y>Math.max(a.y,b.y)||u.y+3.3<Math.min(a.y,b.y))continue
      const t=body(u,a,b)
      if(t<first){first=t;who=u;kind='flesh'}

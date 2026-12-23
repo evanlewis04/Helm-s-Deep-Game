@@ -2,11 +2,13 @@
 
 Open **Rainward-3.0.html** in desktop Chrome or Edge. The single file contains the game, textures, typefaces, music and effects. It runs offline with WebGL 2. If you downloaded the ZIP, extract it first. Keep hardware acceleration enabled.
 
-For a first look, choose **Breach → Chronicle → Enter battle**. Pick **Isengard** to escort the firebrand or **Rohan** to hold the wall. Stay clear of the warning ring and the stonework directly above it. You keep control as the wall falls. Use **Quick siege** for all seven phases in about 6–9 minutes. **Full siege** is the default on a fresh profile and takes about half an hour.
+For a first look, choose **Quick siege** and **Enter battle**. Pick **Isengard** to storm the fortress in Conquest or **Rohan** to hold the wall. Stay clear of the warning ring and the stonework directly above it. You keep control as the wall falls. A Quick siege runs through all seven phases in about 6–9 minutes. A Full siege takes about half an hour.
 
 ## Playing
 
-Start as a guard or choose a shield, pike or climber for the assault. Follow the gold marker and fight near the current order. Earn 100 renown as infantry, press **H**, then choose a champion. Another life as infantry can earn another choice. The champion roster is faction-specific. Ysra and Hildred join Rohan at dawn.
+Start as a guard or choose a shield, pike or climber for the assault. Follow the gold marker and fight near the current order. Earn renown as infantry, press **H**, then choose a champion. The first costs 480 renown in a Quick siege, 340 in Breach and 640 in a Full siege. If your champion falls, the next one costs 40% less. Isengard has Grâsh, Rusk and Gorvath. Rohan has Caelan, Liswen and Durn. Ysra and Hildred join Rohan at dawn.
+
+**Conquest** is Isengard's own night, and the Hornburg can fall. A bar shows how much resolve Rohan has left. Orders you win, stores you raid and captains you fell bring it down. Orders you lose give a little back. Break it completely at the great hall or on the field at dawn and the fortress is yours. If the last order at dawn ends with any resolve left, Rohan holds.
 
 Chronicle follows the fall of the wall and the ride-out. In a longer Chronicle siege, Rohan always holds at dawn. Your own victory is not guaranteed: on either side you must help secure 45% of the pre-dawn orders. The HUD counts them as Stands for Rohan and Raids for Isengard. The three-to-five-minute Breach game is decided by orders. In What If the wall can survive and either side can take the battle.
 
@@ -19,12 +21,20 @@ Chronicle follows the fall of the wall and the ride-out. In a longer Chronicle s
 | Special ability, regroup | Q, F |
 | Use a ladder, raise or repel it, work an objective | E or hold E at the prompt |
 | Drop from an open parapet | Shift + E |
-| Map, earned roster, mount or dismount when available | T, H, M |
+| Map, earned roster, upgrades, mount or dismount when available | T, H, B, M |
 | Mute, pause and settings | U, Esc or P |
 
 With **Liswen**, face down the wall stairs and press **F** to slide. Aim and fire yourself. Face a line of enemies and press **Q** to vault. With **Rusk**, press **Q** for four seconds of faster draws. A physical shield can intercept an arrow. Flank the shield or aim above it. A direct player bow hit kills ordinary troops through armour. Champions, bosses, magic and AI shots use separate rules.
 
 Audio starts on input. Set master, music and effects separately in Settings. Sound and preferences persist when browser storage is available. Pausing or leaving the tab suspends play. Resume from the pause menu. Set graphics before entering battle, since changing renderer, preset or antialiasing reloads the page and can restart the match. There is no mid-battle save.
+
+## Champions, raids and omens
+
+Every champion has twelve upgrades on four paths: weapon, body, special and raiding (duty for Rohan). Fighting as a champion earns experience, and each new rank buys one upgrade. Press **B** in battle or open Champions on the title screen. Upgrades are kept between battles in this browser and can be refunded at no cost.
+
+Stores, banners, war chests and a lock-up stand around the fortress. Hold **E** beside one. Isengard raids them: burning the arrows silences Rohan's bowmen, firing the stores hurts the guards nearby, and freed captives fight beside you. Rohan can save them before the host arrives.
+
+Each battle started from the title has its own seed, an omen that changes the rules a little, and three deeds that pay extra experience. Choose Story, Soldier or Warlord for the difficulty.
 
 ## The assault
 

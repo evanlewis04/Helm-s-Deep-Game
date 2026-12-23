@@ -4,14 +4,15 @@ export class Controls {
  held=new Set<string>();edge=new Set<string>()
  left=false;right=false;cursor=false; dx=0;dy=0;drag=false;lastX=0;lastY=0
  active=false;locked=false;skipUnlock=false
- constructor(public canvas:HTMLCanvasElement,public opts:Options,public onKey:(code:string)=>void){
+ constructor(public canvas:HTMLCanvasElement,public opts:Options,public onKey:(code:string)=>unknown){
    document.addEventListener('contextmenu',e=>{if(this.active)e.preventDefault()})
    document.addEventListener('keydown',e=>{
      if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
      if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement){if(e.code!=='Escape')return}
      if(this.active&&['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()
      if(this.active){this.held.add(e.code);this.edge.add(e.code)}
-     this.onKey(e.code)
+     // A menu that used the key keeps it from the page.
+     if(this.onKey(e.code)===true)e.preventDefault()
    })
    document.addEventListener('keyup',e=>this.held.delete(e.code))
    document.addEventListener('mousedown',e=>{

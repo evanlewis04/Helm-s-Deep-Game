@@ -194,3 +194,63 @@ export class Siege {
    }
  }
 }
+
+/** Where the Hornburg takes fire as its will to hold fails. World positions,
+ * the size of each blaze, and how early it catches. The first are the galleries
+ * and hall over the high court, the last are the towers above the valley. */
+const HEARTHS:[x:number,y:number,z:number,size:number,at:number][]=[
+ [-24.3,20.6,-35.5,1.7,.02],[-31.7,20.4,-35.5,1.6,.1],[-19.6,26.3,-35.2,1.9,.2],[-28,26.4,-34.9,2.3,.3],
+ [-9.6,10.4,-34.4,1.25,.06],[3.6,10.2,-34.4,1.2,.24],[13.4,10.4,-34.4,1.3,.42],[27.8,10.3,-34.4,1.25,.6],
+ [-36.4,26.6,-35.2,1.9,.4],[-24,30.6,-34.8,2,.5],[-28,33.9,-35.4,2.4,.62],
+ [-13,29.6,-52,2.4,.28],[-34,39,-49.5,3,.36],[-22,39.2,-47.6,2.8,.55],[-29,46.6,-51.5,3.3,.7],
+ [-31.6,68.5,-60,4.2,.8],[-11.6,45.2,-54.4,3,.48],[-48,45.4,-45,3.4,.66],
+ [-18.4,21.8,1.6,1.7,.74],[-36,24.8,1.9,1.9,.9],[-43,26,-12,2.2,.58]]
+/** The fortress failing, drawn from the resolve that the player is wearing
+ * down. Fire takes hold and spreads, it never jumps. */
+export class Downfall {
+ private battle?:Battle;private level=0;private clock=0
+ update(w:Weather,b:Battle,time:number){
+   const d=b.d,late=d.phase==='retreat'||d.phase==='sortie'||d.phase==='dawn'
+   const won=d.conquest&&d.result?.winner==='ash'
+   const aim=!d.conquest?0:won?1.3:late?smooth((35-d.resolve)/35):0
+   if(this.battle!==b){this.battle=b;this.level=aim;this.clock=time}
+   const dt=cap(time-this.clock,0,.2);this.clock=time
+   this.level=won?Math.max(this.level,aim):this.level+cap(aim-this.level,-dt*.09,dt*.13)
+   const f=this.level
+   if(f<.01)return
+   const c=w.army,eye=c.eye,low=w.sun.options.preset==='low',day=d.dawn
+   HEARTHS.forEach(([x,y,z,size,at],i)=>{
+     const k=smooth((f-at)*3.4)*(.72+.4*f)
+     if(k<.02||!c.inView(x,y+4,z,12))return
+     const s=size*(.45+.62*k)*(won?1.18:1),gust=.94+.09*Math.sin(time*3.1+i*2)
+     // A bed of three uneven tongues, with a deep red wash on the stone.
+     for(let j=0;j<(low?3:5);j++){
+       const o=(j-2)*(.4+.2*hash(i+j*3))*s+.12*s*Math.sin(time*1.9+j*2+i),wide=.42+.34*hash(i*3+j),h=s*(.72+.75*hash(i*7+j)+.2*Math.sin(time*(4.1+j)+j*3+i))*gust
+       w.card(w.fire,x+o,y+h*.74-.12*s,z+.12*j,s*wide,h,1,i*.41+j*.67,[2.9,.88+.2*hash(j+i),.13,.8*Math.min(1,k)])
+     }
+     w.card(w.fire,x,y+s*.45,z+.4,s*.6,s*.62,1,i+.3,[4.9,2.3,.7,.7*k])
+     w.card(w.fire,x,y+s*.6,z+.6,s*3.3,s*3,0,0,[1.25,.33,.045,.42*k*(1-.45*day)])
+     w.card(w.fire,x,y+s*.3,z+1.1,s*6.4,s*6,0,0,[.8,.2,.035,.34*k*(1-.6*day)])
+     for(let j=0;j<(low?3:6);j++){
+       const u=fract(time*(.19+.12*hash(j+i))+hash(j*3+i)),a=j*2.4+u*2,r=.016+.0011*Math.hypot(x-eye.x,z-eye.z)
+       w.card(w.fire,x+Math.sin(a)*s*(.4+u*.8)-u*u*5,y+s*.6+u*(5+s*2.6),z+.5+Math.cos(a)*.4,r,r*1.7,0,0,[5.6,1.5,.15,(1-u)*k])
+     }
+     const n=low?3:6
+     for(let j=0;j<n;j++){
+       const u=fract(time*.052+(j+hash(i))/n),q=.9*s+u*s*3.1,lit=(1-u)**3
+       w.card(w.smoke,x-u*u*13-.5,y+s*1.35+u*(8+s*3.4),z+.2-u*1.6,q,q*1.08,j%3===0?9:2,j*.7+i,
+         [.095+.62*lit+.14*day,.088+.17*lit+.13*day,.095+.03*lit+.13*day,.78*(1-u)*smooth(u*7)*cap(k)])
+     }
+   })
+   // The low cloud above the citadel takes the colour of the fire.
+   if(c.inView(-25,50,-70,45))w.fire.add(-25,46,-78,w.rx*52,0,w.rz*52,0,34,0,0,0,[.62,.15,.03,.5*cap(f)*(1-.6*day)*(.95+.05*Math.sin(time*2.3))])
+   // Light and drifting cinders down in the high court.
+   for(const [x,y,z,p,at] of [[-24,13.4,-32.6,95,.1],[-31.6,14,-32.4,90,.3],[-9.6,9.6,-32.6,55,.1],[13.4,9.6,-32.6,55,.45]] as const)
+     w.lamp(x,y,z,p*smooth((f-at)*3)*(.92+.1*Math.sin(time*8+x)))
+   if(eye.z<8)for(let j=0;j<(low?14:34);j++){
+     const u=fract(time*(.09+.07*hash(j))+hash(j+5)),x=-28+(hash(j+11)-.5)*34-u*5,z=-33+hash(j+17)*28,y=8.3+(1-u)*15
+     if(Math.hypot(x-eye.x,z-eye.z)<1.4)continue
+     w.card(w.fire,x+.5*Math.sin(time+j),y,z,.017,.021,0,0,[5,1.2,.13,smooth(u*5)*smooth((1-u)*6)*cap(f*1.4)*(.6+.4*Math.sin(time*7+j))])
+   }
+ }
+}

@@ -37,6 +37,7 @@ export function bladeTip(look:Look,variant:number,matrix:Float32Array,offset:num
   else if(look==='goblin'){x=.05;y=.66}
   else if(look==='hillman'){x=.21;y=.72}
   else if(look==='mauler'){x=.2;y=.78}
+  else if(look==='gorv'){x=.32;y=.86}
   else if(look==='troll'){x=.05;y=.98}
   else if(look==='vark'){
     if(Math.abs(variant)%3===1)i+=12

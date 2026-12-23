@@ -6,12 +6,12 @@ import {Constants} from '@babylonjs/core/Engines/constants'
 import {Texture} from '@babylonjs/core/Materials/Textures/texture'
 import {Vector3} from '@babylonjs/core/Maths/math.vector'
 import {buildModel,pose,bladeTip,JOINTS,type Lod,type Look,type Pose} from '../art'
-import {cap,dist,mix,Random,smooth,turn,type Fighter,type Vec} from '../sim/core'
+import {cap,mix,Random,smooth,type Fighter,type Vec} from '../sim/core'
 import {stature} from '../sim/ballistics'
 import {onRoad} from '../sim/roads'
 import {ridge} from '../sim/field'
 import {variationOf} from '../art/dress'
-import {Poses} from './poses'
+import {Bearings,Poses} from './poses'
 import {Lever} from './lever'
 import {forkPoint,heel,railAngle,station} from '../sim/assault'
 import {warningArc} from '../ui/threats'
@@ -60,6 +60,7 @@ interface Man {x:number;z:number;splay:number;phase:number;torch:boolean;scale:n
 export class Company {
  batches=new Map<string,Batch>()
  readonly poses=new Poses()
+ private bearings=new Bearings()
  private proxies=new Map<Look,Batch>()
  private proxyShadows=false
  readonly data=new Float32Array(ROWS*PITCH)
@@ -88,7 +89,7 @@ export class Company {
    this.palette=RawTexture.CreateRGBATexture(this.data,PITCH/4,ROWS,light.scene,false,false,Texture.NEAREST_SAMPLINGMODE,Constants.TEXTURETYPE_FLOAT)
    this.palette.wrapU=this.palette.wrapV=Texture.CLAMP_ADDRESSMODE
    light.bones(this.palette,PITCH/4,ROWS)
-   for(const look of ['raider','climber','pikeman','warden','horse','serin','tor','kesh','vela','rider','vark','runner','rusk','goblin','hillman','mauler','bowman','troll'] as Look[]){
+   for(const look of ['raider','climber','pikeman','warden','horse','serin','tor','kesh','vela','rider','vark','runner','rusk','gorv','goblin','hillman','mauler','bowman','troll'] as Look[]){
      for(let k=0;k<3;k++)this.group(look,k as Lod)
      if(ranks.has(look))this.group(look,0,true)
    }
@@ -147,11 +148,11 @@ export class Company {
  }
  private character(u:Fighter,b:Battle,time:number,alpha:number){
    if(!u.alive&&u.dead>4.5)return
-   const x=mix(u.px,u.x,alpha),z=mix(u.pz,u.z,alpha)
+   const scale=stature(u),man=this.bearings.of(u,time,alpha,scale),{x,z}=man
    // The simulation has a smooth grade. A rigid board spans the high
    // corners of successive half-metre treads until it leaves the stairs.
    const lift=u.flight?.type==='slide'?.226*smooth((z+21.46)*2.4):0
-   const y=mix(u.py,u.y,alpha)+lift-Math.max(0,u.dead-3)*1.1
+   const y=man.y+lift-Math.max(0,u.dead-3)*1.1
    const d=Math.hypot(x-this.eye.x,y+1-this.eye.y,z-this.eye.z)
    const inside=this.inView(x,y+(u.mounted?1.5:u.look==='troll'?2:1),z,u.mounted?2.9:u.look==='pikeman'?3.1:u.look==='troll'?3.6:1.65)
    if(!inside&&d>18||!u.player&&d<.93)return
@@ -181,24 +182,13 @@ export class Company {
    if(this.rows>=ROWS-92)return
    const look=u.look,model=this.group(look,lod,lod===0&&!u.player&&d>(hi?5.2:3.9)&&ranks.has(look))
    const shade=this.proxyShadows&&lod!==2?this.proxies.get(look):undefined
-   const t=time
-   const progress=u.duration&&u.active?cap((u.actionTime-(1-alpha)/30)/u.duration):u.progress
-   const stride=(u.priorStride+alpha*((u.stride-u.priorStride+1.5)%1-.5)+1)%1
-   const yaw=u.oldYaw+turn(u.oldYaw,u.yaw)*alpha
-   const scale=stature(u)
-   let slopeX=0,slopeZ=0
+   const yaw=man.yaw,p=man.pose,progress=p.progress
    if(lod===0&&!u.link&&(!u.flight||u.flight.type==='slide')&&!u.mounted){
      const sn=Math.sin(yaw)*.2,cs=Math.cos(yaw)*.2,f=b.field
      const side=f.height(x+cs,z-sn)-f.height(x-cs,z+sn)
      const ahead=f.height(x+sn,z+cs)-f.height(x-sn,z-cs)
-     if(Math.abs(side)<.27)slopeX=side*2.5
-     if(Math.abs(ahead)<.27)slopeZ=ahead*2.5
-   }
-   const p:Pose={
-     time:t+u.id*.231,style:u.id,travel:Math.atan2(u.dx,u.dz),evade:u.evade/.32,stride,speed:u.speed,action:u.action,progress,
-     variant:u.variant,aim:u.aim,mounted:u.mounted,bow:u.bow||u.company==='bow',slideDraw:u.flight?.draw,hops:(u.flight?.points.length??2)-1,
-     heading:yaw,turn:u.yawRate,riposte:u.riposte,rush:u.flight?.type==='rush',hitSide:u.hitSide,carry:u.carry,carrySide:u.carrySide,charge:u.charge,
-     scale,slopeX,slopeZ,ladderY:u.link&&u.approach===0?y:undefined,over:u.link?smooth((u.link.value-.815)/.185):0
+     if(Math.abs(side)<.27)p.slopeX=side*2.5
+     if(Math.abs(ahead)<.27)p.slopeZ=ahead*2.5
    }
    if(u.alive&&u.crewSlot>=0&&u.carry<1&&u.action==='idle'){
      const l=b.field.ladders[u.lane],a=railAngle(l),sine=Math.sin(a),cosine=Math.cos(a)
@@ -334,7 +324,7 @@ export class Company {
  update(b:Battle,eye:Vector3,dir:Vector3,time:number,alpha:number,fov:number,aspect:number){
    this.fork.enable(false)
    this.poses.reset(this.lastBattle!==b)
-   if(this.lastBattle!==b){this.lastBattle=b;this.samples.clear()}
+   if(this.lastBattle!==b){this.lastBattle=b;this.samples.clear();this.bearings.reset()}
    this.traces.length=0;this.beacons.length=this.contactCount=this.pennants.length=0
    this.dir=dir;this.eye=eye;this.cullHeight=Math.tan(fov/2);this.cullWidth=this.cullHeight*aspect
    this.visible=this.near=this.mid=this.low=this.rows=this.background=0;this.stars.length=0

@@ -98,6 +98,9 @@ export class BattleMap {
      g.beginPath();g.arc(point.x,point.y,SAFE_RADIUS*S,0,Math.PI*2)
      g.lineWidth=1.46;g.strokeStyle='#ff7b59';g.stroke()
    }
+   for(const s of b.spoils)if(s.state==='ready'){
+     mark(g,s,3.1,'#1c1230');mark(g,s,2.2,'#cfb0ff')
+   }
    if(via){
      trace(g,[p,via],1.18,'#fff2acbe')
      mark(g,via,3,'#56371b');mark(g,via,1.92,gold)

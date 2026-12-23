@@ -7,9 +7,9 @@ import {army,assaultKits,cap,defaultMatch,infantry,kits,ranged,type Role,type As
 import {weaponLabel,glyph} from './glyph'
 import './armoury.css'
 type Look=Role|Assault
-export const roster:Look[]=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','vark']
+export const roster:Look[]=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','gorv','vark']
 const eyeHeight:Record<Look,number>={serin:1.578,kesh:1.57,tor:1.317,vela:1.567,rider:1.726,warden:1.617,
-  raider:1.579,pikeman:1.662,climber:1.5,runner:1.526,rusk:1.368,vark:1.74,
+  raider:1.579,pikeman:1.662,climber:1.5,runner:1.526,rusk:1.368,gorv:1.72,vark:1.74,
   goblin:1.21,hillman:1.7,mauler:1.78,bowman:1.43,troll:2.86}
 /** Looks that march by the file. Each file mixes arms, paint, hide and helms. */
 const filed=new Set<Look>(['warden',...Object.keys(assaultKits) as Assault[]])
@@ -159,7 +159,7 @@ export class Armoury{
    const face=this.zoom===0,chest=this.zoom===1
    const h=eyeHeight[this.look],foe=p.side==='ash'
    const tall=this.look==='rider'||this.look==='pikeman'||this.look==='vela'
-   const lens=this.lens,big=this.look==='troll'?1.92:this.look==='mauler'?1.12:this.look==='goblin'?.88:1
+   const lens=this.lens,big=this.look==='troll'?1.92:this.look==='mauler'||this.look==='gorv'?1.12:this.look==='goblin'?.88:1
    lens.x=p.x;lens.z=p.z
    lens.targetZ=p.z+(face?(foe&&this.look!=='hillman'?.218:.087):chest?.12:.043)*big
    lens.targetY=p.y+(face?h:chest?h-.177*big:(tall?1.199:this.look==='tor'?.914:1.061*big))
@@ -168,7 +168,7 @@ export class Armoury{
    lens.yaw=this.azimuth
    const crest=this.look==='pikeman'||this.look==='rider'||this.look==='vark'||this.look==='warden'
    const portrait=crest?.588:foe?.522:this.look==='tor'?.512:.454
-   const kit=tall?.863:this.look==='vark'?.813:this.look==='kesh'?.809:.772
+   const kit=tall?.863:this.look==='vark'?.813:this.look==='gorv'?.93:this.look==='kesh'?.809:.772
    lens.fov=cap((face?portrait:chest?.529:kit)*this.size*maxAspect(view.aspect),.216,1.46)
    view.render(b,dt,1,false,false,lens)
  }

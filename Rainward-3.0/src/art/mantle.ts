@@ -1,5 +1,6 @@
 import { Forge, color, tint, type C, type V } from './mesh'
 import { type Theme, bone, grain, oldGold, strap } from './livery'
+import { gateMark } from './gorvath'
 import { patch, mark, ray, path, type Map2 } from './trim'
 import { saffron, madder } from './finery'
 
@@ -12,8 +13,8 @@ const wedge=(u:number,x:number,w:number)=>max(0,1-abs(u-x)/w)
 export function mantle(g:Forge,t:Theme){
   const {who,foe,cloth,trim,dark,ranger,veil,king,rider}=t
   if(t.climber||t.goblin||t.troll)return
-  const courier=who==='runner',raider=t.assault&&!t.bowman,tor=who==='tor',captain=who==='vark'
-  const length=king?.697:veil?.826:rider?.524:tor?.332:ranger?.365:courier?.227:t.pike?.383:t.hillman?.33:t.mauler?.26:who==='raider'?.239:raider?.298:captain?.439:.405
+  const courier=who==='runner',raider=t.assault&&!t.bowman,warlord=t.warlord,tor=who==='tor',captain=who==='vark'
+  const length=king?.697:veil?.826:rider?.524:tor?.332:ranger?.365:courier?.227:t.pike?.383:t.hillman?.33:t.mauler?.26:who==='raider'?.239:raider?.298:captain?.439:warlord?.56:.405
   const breadth=courier?.52:ranger?.867:veil?1.14:king?1.055:rider?1.13:t.width
   const edge=foe?tint(bone,.8):rider||veil?dark:trim
   const ground=foe?color(0x361d17):color(0x2d2921)
@@ -22,7 +23,7 @@ export function mantle(g:Forge,t:Theme){
   const damage=(u:number)=>{
     const tooth=.012*abs(sin(41*u+.77))+.007*sin(83*u+2)
     if(courier)return tooth+.069*wedge(u,.35,.095)+.031*sin(29*u)+.037*u
-    if(raider||captain)return tooth+(raider?.084*(1-u):.082*u)+.043*abs(sin(19*u+.5))+
+    if(raider||captain||warlord)return tooth+(raider?.084*(1-u):.082*u)+.043*abs(sin(19*u+.5))+
       .113*wedge(u,.25,.041)+.083*wedge(u,.6875,.057)+.064*wedge(u,.78,.033)
     if(king)return tooth+.153*wedge(u,.415,.064)+.061*wedge(u,.844,.047)+.093*u+.047*abs(2*u-1)**2
     if(veil)return .081*wedge(u,.1875,.051)+.081*wedge(u,.8125,.051)+.107*abs(2*u-1)**2
@@ -46,7 +47,7 @@ export function mantle(g:Forge,t:Theme){
   const inside=(u:number,v:number):V=>place(u,v*2,-.0055)
   const dye=(u:number,v:number):C=>{
     const fold=sin(22*u+1.63+.58*v)
-    const wear=(king?.493:veil?.165:rider?.307:captain||raider?.63:.477)*pow(v,3.43)*(.814+.31*cos(39*u-v*11)+.144*sin(66*u))
+    const wear=(king?.493:veil?.165:rider?.307:captain||raider?.63:warlord?.4:.477)*pow(v,3.43)*(.814+.31*cos(39*u-v*11)+.144*sin(66*u))
     // Long runnels collect beneath the collar and in the pleats. A narrow
     // band of dry dye survives above the discoloured, waterlogged hem.
     const runnel=pow(.5+.5*sin(45*u+v*.84-.34*sin(9*v)),3.4)
@@ -77,7 +78,8 @@ export function mantle(g:Forge,t:Theme){
       if(king||tor||veil)for(const i of [3,6,9])g.ball(chain[i],[.009,.009,.009],edge,5,3)
     }
   }
-  if(!g.far&&!courier){
+  if(warlord&&!g.far){gateMark(g,place);if(g.near)for(const s of [.08,.9])patch(g,1,m,(u,v)=>place(s+.02*u,.12+v*1.7,.006),tint(color(0xb58a45),.8))}
+  else if(!g.far&&!courier){
     const symbol:Map2=(x,y)=>place(.5-.312*x,.543-.296*y,g.near?.011:.016)
     if(g.near){
       mark(g,symbol,edge,foe,true,true)
@@ -92,7 +94,7 @@ export function mantle(g:Forge,t:Theme){
       for(const k of [-1,1])ray(g,symbol,edge,0,.09,.58,.072,k*.83)
     }
   }
-  if(g.near){
+  if(g.near&&!warlord){
     if(rider){
       const silk=(side:number,i:number,u:number,v:number):V=>
         place(.5+side*(.106+.25*u+.038*i),1.536-.521*u+.127*i+.082*v,.011)

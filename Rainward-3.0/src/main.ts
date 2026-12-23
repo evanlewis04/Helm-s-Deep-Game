@@ -1,9 +1,11 @@
 import './ui/style.css'
 import './ui/briefing.css'
+import './ui/ascent.css'
+import './ui/saga.css'
 import {portable} from './asset'
 import {Battle,type Spawn} from './sim/battle'
 import {Replay} from './sim/replay'
-import {defaultMatch,defaults,STEP,cap,phases,kits,assaultKits,infantry,soldier,type Assault,type Role,type Match,type Phase,type Options,type Input} from './sim/core'
+import {STEP,cap,phases,kits,assaultKits,infantry,soldier,type Assault,type Role,type Match,type Mode,type Side,type Phase,type Options,type Input} from './sim/core'
 import {createView,type View} from './render/view'
 import {Sound} from './sound'
 import {Controls} from './input'
@@ -11,6 +13,10 @@ import {Armoury,roster} from './ui/armoury'
 import {warnings} from './ui/threats'
 import {Hud} from './ui/hud'
 import {Panels,type Panel} from './ui/panels'
+import {companyOf,focusTree,unspent,walkTree} from './ui/ascent'
+import {matchChoices,modeFor,nightfall,read,readBook,readMatch,readOptions,write} from './ui/saves'
+import {entry,learn,type Book,type Champion} from './sim/ascent'
+import {omenOf} from './sim/saga'
 import {FrameMeter} from './perf'
 const canvas=document.querySelector<HTMLCanvasElement>('#field')!
 const load=document.getElementById('load')!,stage=document.getElementById('load-stage')!
@@ -19,16 +25,15 @@ const local=portable||['127.0.0.1','localhost','[::1]'].includes(location.hostna
 const debug=local&&params.get('debug')==='1'
 const auto=debug&&params.get('auto')==='1'
 const meter=new FrameMeter()
-let opts:Options={...defaults}
-let setup:Match={...defaultMatch,length:'full'}
-try{
- Object.assign(opts,JSON.parse(localStorage.getItem('rainward3Options')||'{}'))
- const saved=JSON.parse(localStorage.getItem('rainward3Match')||'{}')
- if(['ward','ash'].includes(saved.side))setup.side=saved.side
- if(['slice','short','full'].includes(saved.length))setup.length=saved.length
- if(['chronicle','free'].includes(saved.mode))setup.mode=saved.mode
- if(['raider','pikeman','climber'].includes(saved.assault))setup.assault=saved.assault
-}catch{}
+const chosen=readOptions(read('Options'))
+const opts:Options=chosen.opts
+if(chosen.moved)write('Options',opts)
+let setup:Match={...readMatch(read('Match')),seed:nightfall()}
+/** Champions' progress. The page owns it. A battle works on a copy, and
+ * bank() brings the copy home. A blocked store still leaves this one. */
+let book:Book=readBook()
+/** Omens, deeds, raid sites and progress. Debug pages stay bare unless asked. */
+const saga=!debug||params.get('saga')==='1'
 function option<T extends string>(key:string,list:readonly T[],fallback:T){
  const v=params.get(key)
  return debug&&v&&list.includes(v as T)?v as T:fallback
@@ -37,7 +42,9 @@ if(debug){
  opts.preset=option('preset',['balanced','high','low'],opts.preset)
  opts.aa=option('aa',['off','fxaa','msaa'],opts.aa)
  opts.renderer=option('renderer',['auto','webgpu','webgl'],opts.renderer)
- setup={side:option('side',['ward','ash'],'ward'),mode:option('mode',['chronicle','free'],'chronicle'),length:option('length',['slice','short','full'],'short'),seed:parseInt(params.get('seed')||'137')||137,density:cap(Number(params.get('density'))||1,.5,1.8)}
+ setup={side:option('side',['ward','ash'],'ward'),mode:option('mode',['chronicle','free','conquest'],'chronicle'),length:option('length',['slice','short','full'],'short'),seed:parseInt(params.get('seed')||'137')||137,density:cap(Number(params.get('density'))||1,.5,1.8)}
+ if(setup.side==='ward'&&setup.mode==='conquest')setup.mode='chronicle'
+ setup.challenge=option('challenge',['story','soldier','warlord'] as const,'soldier')
  if(setup.side==='ash'||auto)setup.assault=option('assault',['raider','pikeman','climber'] as const,'raider')
 }
 if(portable)opts.renderer='webgl'
@@ -53,12 +60,52 @@ const panels=new Panels(document.getElementById('menu')!,debug)
 const sound=new Sound()
 let panel:Panel='title',back:Panel='title'
 let replay=auto&&replayMode!=='none'?new Replay(replayMode):null
-let b=new Battle({...setup},initial,avatar)
+// A graphics reload in the middle of a battle comes back to the same night.
+let resumed=false
+try{
+ const night=sessionStorage.getItem('rainward3Resume')
+ sessionStorage.removeItem('rainward3Resume')
+ if(night&&!debug){
+   resumed=true;setup.seed=parseInt(night)||setup.seed
+   if(setup.side==='ward')delete setup.assault
+ }
+}catch{}
+const dress=(m:Match):Match=>saga?{...m,saga:true,omen:omenOf(m.seed),book}:{...m}
+let b=new Battle(auto||resumed?dress(setup):{...setup},initial,avatar)
+/** A battle is being fought and its book is the newest one. */
+let live=auto||resumed,ranked=-10
+let treeFrom:Panel='title',treeWho:Champion='vark'
 let view:View,ready=false,acc=0,frames=0,last=0,hold=false,rendered=0,hudTick=0
+/** The rules last chosen for each side. */
+const rulesFor:Partial<Record<Side,Mode>>={[setup.side]:setup.mode}
 let seedPhase:Phase=initial,seedRole:Role=avatar,seedSpawn:Spawn='order',lastPhase='',devRun=auto
 let armoury:Armoury|undefined
 let busy=false,uiOff=false,bootTime=0,primed=0,painted=0
 b.stress=!!replay&&replay.kind==='stress'
+function bank(){
+ if(!live||!b.m.saga||replay)return
+ book=structuredClone(b.book);write('Book',book)
+}
+/** Leaving a battle early. What was learned on foot goes to a champion. */
+function leave(){if(live&&!replay)b.glory.settle();bank()}
+const ledger=()=>live?b.book:book
+const keepMatch=()=>{if(!debug)write('Match',matchChoices(setup))}
+const host=()=>live||treeFrom==='result'?b.m.side:setup.side
+/** Draw the tree from whichever book is current. */
+function drawTree(note?:string,just?:string){
+ const alone=live&&treeFrom!=='heroes'&&b.champion
+ panels.tree={who:treeWho,list:alone?[treeWho]:companyOf(host()),book:ledger(),refund:!live,note,just}
+ panels.draw('tree',b,setup,opts,treeFrom)
+ focusTree(panels.root,just)
+}
+function openTree(from:Panel){
+ treeFrom=from
+ const company=companyOf(host())
+ treeWho=live&&from!=='heroes'&&b.champion?b.champion:company.includes(treeWho)?treeWho:company[0]
+ const led=b.champion??b.heir
+ if(!live&&from==='result'&&led)treeWho=led
+ show('tree')
+}
 function show(to:Panel,lock=true){
  if(to==='options'||to==='help'||to==='debug'){
    if(panel==='result'||panel==='title')back=panel
@@ -67,12 +114,21 @@ function show(to:Panel,lock=true){
  panel=to
  controls.setActive(to==='play'&&!replay,lock)
  hud.base.hidden=to!=='play'||uiOff
- panels.draw(to,b,setup,opts,back)
+ if(to==='pause')bank()
+ if(to==='result'){bank();live=false}
+ panels.eve={saga,book:ledger(),unspent:unspent(ledger(),to==='result'?b.m.side:setup.side)}
+ if(to==='tree')drawTree()
+ else panels.draw(to,b,setup,opts,back)
  sound.settings(opts,to==='play')
+ // Menus keep the music of the screen they were opened from.
+ const root=to==='tree'?treeFrom:to==='options'||to==='help'||to==='debug'?back:to
+ if(to!=='play'&&root==='title')sound.scene('title')
+ else sound.scene(to==='play'?'play':root==='result'?'result':'pause',b)
  if(to==='play'){last=performance.now();hudTick=0}
 }
 function start(match:Match,phase:Phase='rain',role:Role=soldier(match.side),spawn:Spawn='order',test=false,lock=true){
- b=new Battle({...match},phase,role,spawn)
+ leave()
+ b=new Battle(dress(match),phase,role,spawn);live=true;ranked=b.rankAt
  b.crowd.primeRoutes()
  seedPhase=phase;seedRole=role;seedSpawn=spawn;devRun=test
  b.stress=replay?.kind==='stress'
@@ -83,12 +139,15 @@ function start(match:Match,phase:Phase='rain',role:Role=soldier(match.side),spaw
  sound.init();sound.newMatch()
  meter.reset();show('play',lock)
 }
+/** The same night again. A new one is drawn for Fight again. */
 function restart(){
  if(replay)replay=new Replay(replay.kind)
  start(b.m,seedPhase,seedRole,seedSpawn,devRun,!replay)
 }
 function menu(){
- replay=null;devRun=false;b=new Battle({...setup,density:1})
+ leave();live=false;replay=null;devRun=false
+ if(!debug)setup.seed=nightfall()
+ b=new Battle({...setup,density:1})
  view.respawned=-1;view.fort.doorY=0;view.fort.gear.grateY=8;view.light.lastThunder=-100;acc=0
  show('title')
 }
@@ -97,27 +156,59 @@ function choose(role:Role){
 }
 function action(act:string,val:string){
  if(!ready)return
- const selection=['side','mode','length','assault'].includes(act)
+ const selection=['side','mode','length','assault','challenge'].includes(act)
  if(selection){
    Object.assign(setup,{[act]:val})
+   if(act==='side'){setup.mode=modeFor(setup.side,rulesFor[setup.side]);panels.eve.unspent=unspent(book,setup.side)}
+   rulesFor[setup.side]=setup.mode;keepMatch()
    panels.draw('title',b,setup,opts,'title')
    panels.root.querySelector<HTMLButtonElement>(`button[data-act="${act}"].on`)?.focus({preventScroll:true})
  }else if(act==='start'){
    replay=null;setup.density=1
    if(setup.side==='ward')delete setup.assault
-   try{localStorage.setItem('rainward3Match',JSON.stringify({...setup,seed:137,density:1}))}catch{}
+   keepMatch()
    start({...setup},'rain',soldier(setup.side),'order',false)
+ }else if(act==='night'){
+   setup.seed=nightfall();panels.draw('title',b,setup,opts,'title')
+   panels.root.querySelector<HTMLButtonElement>('[data-act="night"]')?.focus({preventScroll:true})
  }else if(act==='title')menu()
+ else if(act==='swap'){
+   setup.side=setup.side==='ward'?'ash':'ward';setup.mode=modeFor(setup.side,rulesFor[setup.side])
+   keepMatch();menu()
+ }else if(act==='again'){
+   if(!debug)setup.seed=nightfall()
+   if(replay)replay=new Replay(replay.kind)
+   start({...b.m,seed:debug?b.m.seed:setup.seed},seedPhase,seedRole,seedSpawn,devRun,!replay)
+ }else if(act==='tree'&&panel!=='tree')openTree(panel)
+ else if(act==='close-tree')show(treeFrom)
+ else if(act==='champion'){
+   treeWho=val as Champion;drawTree()
+   panels.root.querySelector<HTMLButtonElement>('.tab.on')?.focus({preventScroll:true})
+ }else if(act==='learn'){
+   const own=ledger(),done=live&&b.champion===treeWho?b.learn(val):learn(treeWho,entry(own,treeWho),val)
+   if(done){if(live)bank();else write('Book',book)}
+   const el=panels.root.querySelector('[data-val="'+val+'"]')
+   const name=el?.querySelector('.perk-name')?.lastChild?.textContent
+   if(done)drawTree('Learned '+name+'.',val)
+   else{
+     const say=panels.root.querySelector('.tree-foot p')
+     const why=el?.parentElement?.className
+     if(say)say.textContent=why==='learned'?name+' is already learned.':why==='locked'?'Learn the step before '+name+' first.':'Gain a rank to learn '+name+'.'
+   }
+ }else if(act==='refund'&&!live){
+   entry(book,treeWho).perks=[];write('Book',book)
+   drawTree('Upgrades refunded. Experience and rank are kept.')
+ }
  else if(act==='resume')show('play')
  else if(act==='apply'){
    const choices=panels.config()
    const reload=choices.preset!==opts.preset||choices.aa!==opts.aa||choices.renderer!==opts.renderer
    Object.assign(opts,choices)
-   try{localStorage.setItem('rainward3Options',JSON.stringify(opts))}catch{}
+   write('Options',opts)
    if(reload){
      const url=new URL(location.href)
      for(const k of ['preset','aa','renderer'])url.searchParams.delete(k)
-     try{if(back==='pause'&&!debug)sessionStorage.setItem('rainward3Resume','1')}catch{}
+     try{if(back==='pause'&&!debug)sessionStorage.setItem('rainward3Resume',String(b.m.seed))}catch{}
      location.assign(url.href);return
    }
    show(back)
@@ -149,21 +240,31 @@ const controls=new Controls(canvas,opts,(key)=>{
    b.message('You have control',1.4);return
  }
  if(debug&&key==='F4'){uiOff=!uiOff;hud.base.hidden=uiOff||panel!=='play';return}
+ if(panel==='tree'){
+   if(key==='KeyB'||key==='Escape'||key==='KeyP'){show(treeFrom);return true}
+   if(key.startsWith('Digit')){
+     const who=panels.tree?.list[+key.slice(-1)-1]
+     if(who&&panels.tree!.list.length>1)action('champion',who)
+     return
+   }
+   return walkTree(panels.root,key)
+ }
+ if(key==='KeyB'&&(panel==='heroes'||panel==='pause'||panel==='title'||panel==='result'||panel==='play'&&!replay)){openTree(panel);return}
  if(panel==='play'&&key==='KeyU'){
    opts.mute=!opts.mute
    sound.init();sound.settings(opts,true)
-   try{localStorage.setItem('rainward3Options',JSON.stringify(opts))}catch{}
+   write('Options',opts)
    b.message(opts.mute?'Muted  ·  U to restore sound':'Sound on',1.6);return
  }
  if(panel==='play'&&key==='KeyT'){
    opts.map=!opts.map
-   try{localStorage.setItem('rainward3Options',JSON.stringify(opts))}catch{}
+   write('Options',opts)
    return
  }
  if(panel==='play'&&key==='KeyV'){
    opts.distance=opts.distance==='standard'?'close':opts.distance==='close'?'wide':'standard'
    b.message(opts.distance==='standard'?'Shoulder view':opts.distance==='close'?'Close view':'Wide view',1.15)
-   try{localStorage.setItem('rainward3Options',JSON.stringify(opts))}catch{}
+   write('Options',opts)
    return
  }
  if(key==='Escape'||key==='KeyP'||key==='Blur'||key==='Unlock'){
@@ -177,7 +278,7 @@ const controls=new Controls(canvas,opts,(key)=>{
  if(panel==='title'&&key==='Enter'&&document.activeElement?.tagName!=='BUTTON')action('start','')
  if(panel==='play'&&key==='KeyH'){
    if(b.unlocked&&!b.player.link&&!b.player.flight)show('heroes')
-   else b.message(b.player.elite?'Already deployed as a hero':b.unlocked?'Finish this move to choose a hero':'Earn 100 renown on objectives',1.6)
+   else b.message(b.player.elite?'Already deployed as a hero':b.unlocked?'Finish this move to choose a hero':'Earn '+b.heroCost+' renown on objectives',1.6)
  }else if(panel==='heroes'&&key.startsWith('Digit')){
    const role=b.heroes[+key.slice(-1)-1]
    if(role)choose(role)
@@ -192,6 +293,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&panel==='play'&&!replay)show('pause',false)
  sound.focus()
 })
+window.addEventListener('pagehide',leave)
 // A graphics reload or automatic developer deployment may have skipped
 // the regular Start click. Wait for trusted input to wake the audio clock.
 function wake(e:Event){
@@ -203,12 +305,7 @@ document.addEventListener('pointerdown',wake,true)
 document.addEventListener('keydown',wake,true)
 function markReady(){
  ready=true;load.style.display='none';hold=auto&&params.has('manual')
- let first=auto
- try{
-   first=auto||sessionStorage.getItem('rainward3Resume')==='1'
-   sessionStorage.removeItem('rainward3Resume')
- }catch{}
- if(first){show('play',false);sound.newMatch()}
+ if(auto||resumed){show('play',false);sound.newMatch()}
  else{
    show('title')
    const who=params.get('inspect') as Role|Assault
@@ -226,7 +323,7 @@ function markReady(){
  if(debug&&params.has('perf'))meter.toggle(true)
 }
 function render(now:number,dt:number,alpha:number){
- const menu=(ready||!auto)&&(panel==='title'||(panel==='options'||panel==='help'||panel==='debug')&&back==='title')
+ const menu=(ready||!auto)&&(panel==='title'||(panel==='options'||panel==='help'||panel==='debug')&&back==='title'||panel==='tree'&&treeFrom==='title')
  view.render(b,dt,alpha,controls.right||controls.held.has('KeyK'),menu)
  if(!ready&&(frames<2||frames===10||frames===16)){
    // Rasterize the HUD and real font faces under the loading veil before
@@ -261,6 +358,7 @@ function loop(){
      b.step(replay?replay.command(b):controls.poll(b,view.aimPivot(b)));acc-=STEP
      if(b.d.result)break
    }
+   if(b.rankAt!==ranked){ranked=b.rankAt;bank()}
  }
  const cpu=performance.now()
  const paused=!go

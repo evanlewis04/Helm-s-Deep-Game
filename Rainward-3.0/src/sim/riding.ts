@@ -18,7 +18,7 @@ export function lance(b:Battle){
  if(Math.abs(turn(p.steer,b.faceYaw))>1.15){b.message('Look along the lance',1);return}
  const x=p.x+Math.sin(p.steer)*3.32,z=p.z+Math.cos(p.steer)*3.32
  if(!b.field.clear(p,{x,z})){b.message('Make room ahead of the lance',1.34);return}
- p.bow=false;p.guard=0;p.chargeTime=duration;p.cool=p.kit.cool;p.nextHoof=0;p.act('ride')
+ p.bow=false;p.guard=0;p.chargeTime=duration;p.cool=p.coolMax;b.glory.giftUntil=b.time+duration;p.nextHoof=0;p.act('ride')
  b.emit('start',p,.54);b.message('Lance down   ·   S to brake',1.3)
 }
 
@@ -41,7 +41,8 @@ export function ride(b:Battle,i:Input,dt:number,busy:boolean){
  if(i.block||p.guard||b.aiming)goal*=.5
  if(busy&&!elite)goal*=.86
  if(!back)goal*=1-.67*smooth((Math.abs(delta)-.36)/1.58)
- if(driving)goal=15.36
+ if(elite&&goal>0)goal*=1+b.traits.speed
+ if(driving)goal=15.36*(elite?1+b.traits.speed:1)
  const rate=goal<p.gallop?(back?26:i.block?22:16):driving?20:elite?12.1:10.63
  p.gallop+=cap(goal-p.gallop,-rate*dt,rate*dt)
  p.charge=driving?smooth((duration-p.chargeTime)/.17)*smooth(p.chargeTime/.21):Math.max(0,p.charge-dt*6)
@@ -76,7 +77,8 @@ export function mountedContact(b:Battle,p:Fighter,metres:number,dt:number){
    if(p.player)b.message('Pike braced   ·   Flank the point',1.24)
    return
  }
- b.hit(v,p,driving?(p.player?105:59):p.player?43:28,driving?13:6.7)
+ b.hit(v,p,driving?(p.player?105*(1+b.traits.power):59):p.player?43:28,driving?13:6.7)
+ if(driving&&p.player&&b.traits.echo)b.heal(p,14)
  if(p.stun>0){p.gallop=2.3;p.chargeTime=0}
  else if(driving){
    p.gallop*=.94

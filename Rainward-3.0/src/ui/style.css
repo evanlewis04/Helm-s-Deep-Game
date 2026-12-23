@@ -76,7 +76,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.6e
 #front>*{white-space:nowrap}.time{font-size:1.25em;color:#fff9ea;border-inline:1px solid #f3d99a7a;padding:0 1em;letter-spacing:.105em}
 #pause-key{top:4.44vh;right:3vw;display:flex;align-items:center;gap:.59em;font-size:.95em;letter-spacing:.06em}
 #vitals{left:3.15vw;bottom:5.5vh;display:flex;gap:1em;align-items:center}#crest{width:clamp(41px,3.58vw,72px);color:var(--team);filter:drop-shadow(0 2px 6px #040708)}
-#crest svg{width:100%;height:auto}.v-list{width:clamp(182px,16vw,330px)}.row{display:flex;align-items:baseline;justify-content:space-between}
+#crest svg{width:100%;height:auto}.v-list{width:clamp(182px,17.6vw,330px)}.row{display:flex;align-items:baseline;justify-content:space-between}
 .row strong{font:600 1.11em var(--serif)}#hpnum{font-weight:600;font-size:.94rem}.bar{width:100%;position:relative;background:#0a141bef;height:7px;margin-top:4px;box-shadow:0 1px 5px #0009}
 .bar.hp i{background:var(--team)}.bar.renown{height:3px}.bar.renown i{background:linear-gradient(90deg,#bb874d,#ffe4ac)}
 .ren{font-size:.76em;letter-spacing:.1em;margin-top:.54em}.ren #points{letter-spacing:.02em}
@@ -144,7 +144,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.6e
 #prompt{bottom:21.5vh;padding:.48em 1.05em .61em;white-space:pre;background:linear-gradient(#edcf94,#edcf94) no-repeat 0 100% / var(--amount) 3px,#061017d9;border:1px solid #f5dfad54;font-size:1.13em;font-weight:600;color:#fff0c6}
 #toast{top:18.25vh;text-shadow:0 3px 6px #081013,0 0 13px #02111c;color:#ffdf9c;font-size:1.26em;letter-spacing:.06em}
 #toast.chapter{font:500 1.42em var(--serif);letter-spacing:.17em}
-#caption{bottom:10.2vh;width:max-content;max-width:49%;padding:.4em .86em;font-size:1.16rem;line-height:1.34;background:linear-gradient(90deg,transparent,#050b11bb 7%,#050b11bb 93%,transparent);color:#fffaf0}
+#caption{bottom:10.2vh;width:max-content;max-width:46%;padding:.4em .86em;font-size:1.16rem;line-height:1.34;background:linear-gradient(90deg,transparent,#050b11bb 7%,#050b11bb 93%,transparent);color:#fffaf0}
 #caption b{font-weight:600;color:var(--gold);margin-right:.46em}
 #death{inset:0;left:0;transform:none;display:grid;place-content:center;background:linear-gradient(#11050466,#1a070387);pointer-events:none}
 #death strong{font:500 2.3em var(--serif)}#death span{font-size:1.22em;margin-top:.59em}
@@ -164,14 +164,15 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.6e
 }
 /* Leave a gap between the speaker and the name and health at either side. */
 @media(max-width:1160px){
- #hpnum{white-space:nowrap}
- #name{margin-right:.42em;font-size:1.05em}
- #caption{bottom:10.2vh;max-width:min(49vw,calc(93.7vw - 496px));text-wrap:balance}
+ #hpnum{white-space:nowrap;font-size:.88rem}
+ #name{margin-right:.42em;font-size:1.02em}
+ .v-list{width:216px}
+ #caption{bottom:10.2vh;max-width:min(46vw,calc(93.7vw - 570px));text-wrap:balance}
  #prompt{bottom:max(21.5vh,134px)}
 }
 @media(max-width:1000px){
- #vitals{gap:.6em}#crest{width:34px}.v-list{width:165px}
- #caption{font-size:1.08rem;max-width:max(42vw,calc(93.7vw - 438px))}
+ #vitals{gap:.6em}#crest{width:34px}.v-list{width:186px}
+ #caption{font-size:1.08rem;max-width:max(40vw,calc(93.7vw - 480px))}
  #prompt{bottom:max(21.5vh,127px)}
 }
 /* A short window can bring the objective message into the same line as

@@ -1,16 +1,23 @@
 import {cap,Random,type Options} from './sim/core'
 import type {Battle} from './sim/battle'
 import type {View} from './render/view'
-import {Ensemble,decode} from './audio/music'
+import {Ensemble,decode,DIP,RATE,type Sting} from './audio/music'
+import {quiet,read,type Scene} from './audio/score'
 import {Voices} from './audio/voices'
 import {floorVoice} from './audio/surface'
 import type {Warning} from './ui/threats'
 
+/** The score leads. These trims set how far every other sound stands behind it. */
+const MUSIC=1.12,CROWD=.48,FRONT=.88
+const LOW=.34
+/** The mixer. Score: orchestra, veil, master. Ordinary blows, steps and weather:
+ * dry, squeeze, stage, master. Warnings, horns and the blast: front, stage, master. */
 export class Sound {
  ctx?:AudioContext;master!:GainNode;dry!:GainNode;verb!:ConvolverNode;noise!:AudioBuffer
+ front!:GainNode;stage!:GainNode;veil!:BiquadFilterNode
  rain!:GainNode;wind!:GainNode;drone!:GainNode;orchestra!:GainNode
  r=new Random(89124)
- active=false;last=0;back=0;hooves=0;clang=0
+ active=false;now:Scene='title';last=0;back=0;hooves=0;clang=0
  private ambience=-1;private chant=0;private nextArrow=0;private fuse=-1;private scuff=0
  private notice=0;private contact=0;private heard=new Map<number,number>()
  voices!:Voices
@@ -21,6 +28,10 @@ export class Sound {
  private stream?:MediaStreamAudioDestinationNode
  private bus?:DynamicsCompressorNode
  private samples?:Float32Array[]
+ private battle?:Battle
+ private orders=0;private swaps=0;private ranked=-10;private beat=-1
+ private timer=0
+ private levels={music:1,sfx:1}
  get ready(){return !!this.voices?.sheet&&this.score.ready}
  get record(){
    if(!this.ctx||!this.bus)return
@@ -62,7 +73,7 @@ export class Sound {
  prime(){
    if(!this.loading){
      try{
-       const offline=new OfflineAudioContext(2,1,24000)
+       const offline=new OfflineAudioContext(2,1,RATE)
        this.loading=Promise.all([this.score.prepare(offline),decode(offline,'foley').then(sheet=>{
          this.sheet=sheet
          if(this.voices)this.voices.sheet=sheet
@@ -76,25 +87,42 @@ export class Sound {
      a=new AudioContext({latencyHint:'interactive'})
      if(a.state==='running')void a.suspend().catch(()=>{})
      this.master=a.createGain();this.master.gain.value=0
+     // A safety catch on the whole mix. The score passes it untouched.
      const comp=this.bus=a.createDynamicsCompressor()
-     comp.threshold.value=-15;comp.knee.value=14;comp.ratio.value=5;comp.attack.value=.004;comp.release.value=.194
+     comp.threshold.value=-5;comp.knee.value=5;comp.ratio.value=14;comp.attack.value=.002;comp.release.value=.16
      this.master.connect(comp);comp.connect(a.destination)
-     this.dry=a.createGain();this.dry.connect(this.master)
-     this.orchestra=a.createGain();this.orchestra.connect(this.master)
+     this.orchestra=a.createGain();this.veil=a.createBiquadFilter()
+     this.veil.type='lowpass';this.veil.Q.value=.4;this.veil.frequency.value=20000
+     this.orchestra.connect(this.veil);this.veil.connect(this.master)
+     this.stage=a.createGain();this.stage.gain.value=0;this.stage.connect(this.master)
+     // Fifty blows at once are squeezed to the weight of a few.
+     this.dry=a.createGain()
+     const squeeze=a.createDynamicsCompressor(),trim=a.createGain()
+     squeeze.threshold.value=-26;squeeze.knee.value=8;squeeze.ratio.value=7;squeeze.attack.value=.003;squeeze.release.value=.17
+     trim.gain.value=CROWD
+     this.dry.connect(squeeze);squeeze.connect(trim);trim.connect(this.stage)
+     this.front=a.createGain();this.front.connect(this.stage)
      this.verb=a.createConvolver()
      this.verb.buffer=this.buffer(a,0)
-     const room=a.createGain();room.gain.value=.224
-     this.dry.connect(room);room.connect(this.verb);this.verb.connect(this.master)
+     const room=a.createGain();room.gain.value=.15
+     this.dry.connect(room);room.connect(this.verb);this.verb.connect(squeeze)
      this.noise=this.buffer(a,2)
-     this.voices=new Voices(a,this.dry,this.noise);this.voices.sheet=this.sheet
+     this.voices=new Voices(a,this.dry,this.noise,this.front);this.voices.sheet=this.sheet
      this.samples=undefined
      this.pending=a
+     // Browsers allow sound only after a gesture. Any click or key will do.
+     for(const kind of ['pointerup','keydown'])document.addEventListener(kind,this.unlock,true)
    }catch{
      if(a)void a.close().catch(()=>{})
    }
  }
+ private unlock=(e:Event)=>{
+   if(!e.isTrusted)return
+   for(const kind of ['pointerup','keydown'])document.removeEventListener(kind,this.unlock,true)
+   this.init();this.focus()
+ }
  init(){
-   if(this.ctx){if(this.active)this.focus();return}
+   if(this.ctx){this.focus();return}
    this.prime()
    const a=this.pending
    if(!a)return
@@ -108,28 +136,65 @@ export class Sound {
        return g
      }
      this.rain=bed(3300,.44,'bandpass');this.wind=bed(340,.61,'lowpass');this.drone=bed(174,1.96,'bandpass')
-     if(this.active)this.focus()
+     this.focus()
+     if(!this.timer)this.timer=window.setInterval(()=>{if(this.now!=='play')this.conduct()},180)
    }catch{this.ctx=undefined;void a.close().catch(()=>{})}
  }
  focus(){
    const a=this.ctx
    if(!a||a.state==='closed')return
-   // Pausing freezes the score clock and all pending hoof/impact envelopes.
-   if(this.active&&!document.hidden)void a.resume().catch(()=>{})
+   if(!document.hidden)void a.resume().catch(()=>{})
    else void a.suspend().catch(()=>{})
  }
  settings(o:Options,active:boolean){
+   if(active)this.now='play'
+   else if(this.now==='play')this.now='pause'
    this.active=active
+   this.levels={music:cap(o.music)*MUSIC,sfx:cap(o.sfx)}
    const a=this.ctx??this.pending
    if(!a)return
-   const t=a.currentTime
-   for(const [param,level] of [[this.master.gain,o.mute?0:cap(o.volume)*1.07],[this.orchestra.gain,cap(o.music)],[this.dry.gain,cap(o.sfx)]] as const){
-     if(a.state==='running')param.setTargetAtTime(level,t,.014)
-     else param.setValueAtTime(level,t)
-   }
-   this.focus()
+   this.fade(a,this.master.gain,o.mute?0:cap(o.volume)*1.07)
+   this.balance(a);this.focus()
+ }
+ private fade(a:AudioContext,param:AudioParam,level:number,ease=.014){
+   if(a.state==='running')param.setTargetAtTime(level,a.currentTime,ease)
+   else param.setValueAtTime(level,a.currentTime)
+ }
+ private balance(a:AudioContext){
+   const play=this.now==='play',away=this.now==='pause'
+   // Behind a pause the orchestra moves to the far side of the wall.
+   this.fade(a,this.orchestra.gain,this.levels.music*(away?LOW:1),away||!play?.16:.05)
+   this.fade(a,this.veil.frequency,away?1500:20000,.12)
+   this.fade(a,this.dry.gain,this.levels.sfx);this.fade(a,this.front.gain,this.levels.sfx*FRONT)
+   this.fade(a,this.stage.gain,play?1:0,.03)
+ }
+ /** Tell the mixer which screen is up. title: the menu theme. play: the battle.
+  * pause: score at a low level, no effects. result: victory or defeat. */
+ scene(name:Scene,b?:Battle){
+   if(b)this.battle=b
+   this.now=name;this.active=name==='play'
+   const a=this.ctx??this.pending
+   if(!a)return
+   this.balance(a);this.focus();this.conduct()
+ }
+ /** One short call over the score. The battle's own are found in conduct(). */
+ sting(name:Sting){if(this.ctx&&this.now==='play')this.score.sting(this.ctx,name)}
+ private conduct(){
+   const a=this.ctx,b=this.battle
+   if(!a||a.state!=='running')return
+   this.beat=a.currentTime
+   this.score.update(a,this.orchestra,this.now==='title'||!b?{...quiet,scene:'title'}:read(b,this.now))
+   if(this.now!=='play'||!b)return
+   let call:Sting|undefined
+   const list=b.d.ledger
+   if(list.length>this.orders&&!b.d.result)call=list[list.length-1].winner===b.m.side?'won':'lost'
+   this.orders=list.length
+   if(b.rankAt!==this.ranked){this.ranked=b.rankAt;if(b.rankAt>0)call='rank'}
+   if(b.swaps!==this.swaps){this.swaps=b.swaps;if(b.swaps)call='champion'}
+   if(call)this.score.sting(a,call)
  }
  newMatch(){
+   this.orders=this.swaps=0;this.ranked=-10;this.beat=-1
    this.last=this.hooves=this.back=this.clang=this.notice=this.contact=this.nextArrow=this.scuff=0
    this.ambience=this.fuse=-1;this.chant=1.56;this.heard.clear()
    this.r=new Random(89124)
@@ -147,15 +212,15 @@ export class Sound {
    this.heard.set(w.from.id,stamp)
    this.notice=t+.197
    this.voices.level=3
-   this.score.duck(this.ctx!,.46,.34)
+   this.score.duck(this.ctx!,DIP,.3)
    const pan=Math.sin(w.angle)*.9
    if(w.arrow){
-     this.voices.wash(4700,2300,.214,.231,.0,pan,3)
-     this.voices.wash(3200,1500,.245,.138,.025,pan,2.02)
+     this.voices.wash(4700,2300,.214,.7,.0,pan,3)
+     this.voices.wash(3200,1500,.245,.42,.025,pan,2.02)
    }else{
-     this.voices.play('buckle',.149,pan,.86)
-     this.voices.wash(690,2280,Math.min(.31,w.left),.106,.013,pan,1.08)
-     if(Math.abs(w.angle)>1.48)this.voices.play('buckle',.067,pan,.72,.064)
+     this.voices.play('buckle',.45,pan,.86)
+     this.voices.wash(690,2280,Math.min(.31,w.left),.32,.013,pan,1.08)
+     if(Math.abs(w.angle)>1.48)this.voices.play('buckle',.2,pan,.72,.064)
    }
  }
  update(b:Battle,v:View,warning?:Warning){
@@ -164,14 +229,16 @@ export class Sound {
    const d=b.d,t=b.time,voice=this.voices
    const day=d.dawn
    if(warning)this.cue(t,warning)
-   this.score.update(a,this.orchestra,b)
+   if(b!==this.battle)this.battle=b
+   if(a.currentTime-this.beat>.07||a.currentTime<this.beat)this.conduct()
    const concussion=t-d.blownAt
    if(this.ambience<0||t>=this.ambience){
+     // Weather is a thin bed under the strings, nothing more.
      const storm=.87+.13*Math.sin(.52*t)+.07*Math.cos(1.1*t)
-     const quiet=concussion<1.7?.24:1
-     this.rain.gain.setTargetAtTime(.074*storm*quiet*(1-day*.94),a.currentTime,.34)
-     this.wind.gain.setTargetAtTime((.217-day*.063)*storm*quiet,a.currentTime,.58)
-     this.drone.gain.setTargetAtTime((b.phase==='rain'?.03:.116+day*.04)*quiet,a.currentTime,.66)
+     const still=concussion<1.7?.24:1,lull=b.phase==='rain'?1.5:1
+     this.rain.gain.setTargetAtTime(.013*storm*still*lull*(1-day*.94),a.currentTime,.34)
+     this.wind.gain.setTargetAtTime((.033-day*.013)*storm*still*lull,a.currentTime,.58)
+     this.drone.gain.setTargetAtTime((b.phase==='rain'?0:.009)*still,a.currentTime,.66)
      this.ambience=t+.126
    }
    if(b.phase==='fuse'&&!d.held&&d.timeToBlast>0&&d.timeToBlast<1.38&&this.fuse<0){
@@ -180,16 +247,14 @@ export class Sound {
      voice.tone(56,32,d.timeToBlast,.101,0,0,'sine',.32)
    }
    voice.level=0
+   // Now and then something far off. The drums belong to the score.
    if(a.currentTime>0&&t>this.back&&concussion>1.8){
-     this.back=t+this.r.range(.169,.44)
-     if(b.phase!=='rain'){
-       voice.wash(this.r.range(490,1440),211,.87,.031,0,this.r.range(-1,1))
-       if(this.r.next()<.46)this.thump(.072,.035,this.r.range(-1,1),85)
-     }else voice.wash(3900,1440,.056,.059,.008,this.r.range(-1,1))
+     this.back=t+this.r.range(1.9,4.4)
+     if(b.phase!=='rain')voice.wash(this.r.range(490,1240),211,.9,.03,0,this.r.range(-1,1))
    }
    if(t>this.chant&&concussion>3.08&&b.phase!=='rain'){
-     this.chant=t+this.r.range(4.5,10.5)
-     voice.play(this.r.next()<.43?'ranks':'answer',this.r.range(.047,.088),this.r.range(-.86,.86),this.r.range(.66,1.08))
+     this.chant=t+this.r.range(14,27)
+     voice.play(this.r.next()<.43?'ranks':'answer',this.r.range(.035,.06),this.r.range(-.86,.86),this.r.range(.66,1.08))
    }
    if(d.charge&&t>this.hooves){
      this.hooves=t+this.r.range(.195,.31)
@@ -201,8 +266,8 @@ export class Sound {
      }
      const force=cap((drift+Math.min(n,7)*.46)*.064)
      if(force>.01){
-       voice.wash(145,67,.46,.29*force)
-       for(let i=0;i<4;i++)voice.play('hoof',.036*force,this.r.range(-.97,.97),this.r.range(.61,1.05),i*.058+this.r.next()*.032)
+       voice.wash(145,67,.46,.13*force)
+       for(let i=0;i<4;i++)voice.play('hoof',.026*force,this.r.range(-.97,.97),this.r.range(.61,1.05),i*.058+this.r.next()*.032)
      }
    }
    for(const f of b.effects)if(f.id>this.last){
@@ -217,13 +282,13 @@ export class Sound {
          // The player always gets the contact sound. Coalesce other cuts
          // landing on the same tick and leave room for a warning from behind.
          const ours=f.source===0||f.target===0,block=f.kind==='parry'
-         if(!ours&&(t<this.clang||dist>31))break
+         if(!ours&&(t<this.clang||dist>17))break
          if(!block&&ours&&f.target!==0&&t<this.contact)break
          if(ours){
            voice.level=2;this.contact=t+.049
-           this.score.duck(a,block?.52:.63,.24)
+           if(f.source===0||block)this.score.duck(a)
          }
-         this.clang=t+(ours?.126:.047)
+         this.clang=t+(ours?.24:.16)
          const pitch=this.r.range(.88,1.064)
          if(block&&f.power>=1){
            voice.play('parry',w*(ours?.37:.146),pan,pitch)
@@ -252,20 +317,20 @@ export class Sound {
          const freq=this.r.range(.886,1.114)
          const drift=pan+(b.player.stride<.5?.13:-.13)
          voice.level=2
-         if(horse)voice.play('hoof',w*(mud?.27:.38),pan,freq*(mud?.82:1))
-         voice.play(surface,w*(horse?.17:.294),drift,freq*(horse?.82:1))
+         if(horse)voice.play('hoof',w*(mud?.17:.23),pan,freq*(mud?.82:1))
+         voice.play(surface,w*(horse?.12:.15),drift,freq*(horse?.82:1))
          if(!voice.sheet)voice.play('step',.19*w,drift,freq)
          if(t>this.scuff){
-           this.scuff=t+.134;voice.level=1
-           voice.play('sleeve',w*(horse?.059:.092),-drift,this.r.range(.77,1.15),.016)
-           if(this.r.next()<.67)voice.play('mail',w*.069,drift,this.r.range(.74,1.23),.041)
+           this.scuff=t+.8;voice.level=0
+           voice.play('sleeve',w*.045,-drift,this.r.range(.77,1.15),.016)
+           if(this.r.next()<.4)voice.play('mail',w*.035,drift,this.r.range(.74,1.23),.041)
          }
          break
        }
        case 'rung':
          voice.play('rung',w*.22,pan,this.r.range(.836,1.17))
          voice.play('woodStep',w*.31,pan,this.r.range(1,1.28))
-         voice.play('mail',w*.074,pan,.78,.029)
+         voice.play('mail',w*.04,pan,.78,.029)
          break
        case 'splash':voice.wash(2666,230,.292,w*.315,0,pan);voice.play('mud',.188,pan,.84);break
        case 'mount':voice.play('bind',w*.31,pan,.69);voice.play('mail',w*.183,pan,.84,.077);break
@@ -274,7 +339,7 @@ export class Sound {
          const heavy=b.player.role==='tor'
          voice.level=2
          voice.wash(heavy?571:1022,187,heavy?.42:.225,w*.248,0,pan)
-         voice.play('mail',.072,pan,heavy?.53:.82)
+         voice.play('mail',.03,pan,heavy?.53:.82)
          break
        }
        case 'draw':{
@@ -287,10 +352,10 @@ export class Sound {
        }
        case 'arrow':{
          const ours=f.source===0
-         if(!ours&&(t<this.nextArrow||dist>31))break
-         if(!ours)this.nextArrow=t+.112
-         voice.level=ours?3:1
-         if(ours)this.score.duck(a,.62,.19)
+         if(!ours&&(t<this.nextArrow||dist>20))break
+         if(!ours)this.nextArrow=t+.3
+         voice.level=ours?2:1
+         if(ours)this.score.duck(a,.88,.12)
          voice.play('release',w*.47,pan,this.r.range(.93,1.1))
          voice.play('string',w*.177,pan,this.r.range(.92,1.132))
          voice.wash(3850,980,.29,w*.157,.019,pan,2.47)
@@ -299,14 +364,14 @@ export class Sound {
        case 'shaft':{
          // Keep a quiet, centred tactile component downrange. The sound
          // at the contact itself remains panned and distance attenuated.
-         voice.level=3
+         voice.level=2
          const tone=this.r.range(.893,1.092),level=.23+.7*w
          const target=f.surface==='flesh'?'pierce':f.surface==='shield'?'catch':
            f.surface==='timber'?'woodStep':f.surface==='earth'?'mud':'skip'
          voice.play(target,level*(target==='mud'?.37:.63),pan,tone)
          if(target==='catch')voice.play('parry',level*.208,pan,.93*tone,.018)
          if(target==='pierce')voice.play('bind',.128+.063*w,0,1.46*tone,.01)
-         this.score.duck(a,.53,.208)
+         this.score.duck(a,.84,.14)
          break
        }
        case 'light':voice.wash(1842,773,.47,.21*w,0,pan,2);voice.tone(622,323,.73,.097*w,.013,pan);break
@@ -319,14 +384,17 @@ export class Sound {
            voice.wash(396,978,.63,.17,0,pan)
          }else if(f.kind==='fire'){
            voice.play('hiss',w*.111,pan,1.19)
+         }else if(f.kind==='chime'&&(f.power===.32||f.t===b.rankAt)){
+           // The score itself marks a lost order and a new rank.
          }else if(w>.08){
-           for(let i=0;i<3;i++)voice.tone([293.66,440,587.33][i], [294,441,589][i],1.5,.091*w,.086*i,pan,'sine',.035)
+           // Plain notice, or the brighter four notes of a hero or a deed.
+           const notes=f.power>1?[587.33,880,1174.66,1760]:[293.66,440,587.33]
+           notes.forEach((n,i)=>voice.tone(n,n*1.002,f.power>1?1.1:1.3,.08*w/(1+.4*(i>2?1:0)),.075*i,pan,'sine',.02))
          }
          break
        }
        case 'blast':{
          voice.level=4
-         this.score.duck(a,0,1.98)
          const level=.69+.31*w
          voice.play('boom',level*1.35,pan*.29)
          voice.play('rockfall',level*.66,pan*.49,1,.13)
@@ -342,13 +410,19 @@ export class Sound {
          if(ladder)voice.play('cry',w*.097,pan,.82,.247)
          break
        }
-       case 'thunder':voice.wash(176,47,4.2,.92,.78,pan,1);voice.tone(68,26,3.28,.26,.85,.0,'sine',.27);break
-       case 'horn':voice.level=4;voice.play('warhorn',.397*f.power,pan*.32)
-         voice.play('ranks',.159,-.38,.83,1.42);break
-       case 'start':voice.play('ranks',.173,0,.9)
-         for(let j=0;j<3;j++)voice.play('drum',.43-j*.077,.23,.76,j*.49)
-         break
+       case 'thunder':voice.wash(176,47,3.4,.4,.78,pan,1);voice.tone(68,26,2.8,.13,.85,.0,'sine',.27);break
+       case 'horn':voice.level=4
+         if(f.skill==='gorv'){
+           // Gorvath's own horn: cracked, low and short, and the host answers.
+           voice.play('warhorn',.36,pan*.4,.79,0,1.15);voice.play('warhorn',.17,pan*.4,1.19,.05,.8)
+           voice.play('cry',.12,-.4,.5,.85);voice.play('answer',.13,.45,.7,1.05)
+           this.thump(.4,.02,pan*.4,92);this.score.duck(a,DIP,.7);break
+         }
+         voice.play('warhorn',.34*f.power,pan*.32,1,0,3.1)
+         voice.play('ranks',.1,-.38,.83,1.42);break
+       case 'start':voice.play('ranks',.1,0,.9);break
        case 'roar':
+         if(dist<26)voice.level=3
          // One man's shout, dropped below any man's throat, over loose air.
          voice.play('cry',.5*f.power,pan,.36);voice.play('cry',.34*f.power,pan,.27,.06)
          voice.tone(82,41,1.1,.2*f.power,.03,pan,'sawtooth',.12)

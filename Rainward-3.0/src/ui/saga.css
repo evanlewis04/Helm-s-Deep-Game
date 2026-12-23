@@ -1,0 +1,100 @@
+/* Challenge, omen, deeds, raid sites and Rohan's resolve. */
+:root{--raid:#cfb0ff}
+.count,.link .count{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;font:700 .84em/1 var(--text);letter-spacing:0;background:var(--gold);color:#1b1710;border-radius:50%}
+/* Title */
+.label.split{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
+.label.split em{font:500 .98rem/1.2 var(--text);letter-spacing:.01em;text-transform:none;color:#c4cfce;text-align:right}
+.trials .pick{padding:.5em .3em;font-size:1rem}
+.trials .on[data-val=warlord]{border-color:#d38669ad;background:#602f2159;color:#ffd9c0}
+.modes{align-items:stretch}
+.modes button{flex-direction:column}
+.modes button small{letter-spacing:.02em;text-transform:none;font-size:.93em}
+.omen{display:grid;grid-template-columns:auto 1fr auto;gap:.85em;align-items:center;padding:.8em .9em .85em 1.1em;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#2a2342a8,transparent 75%)}
+.omen>.glyph{width:2.1em;height:2.1em;color:var(--raid)}
+.omen small{display:block;font:600 .74rem/1.3 var(--text);letter-spacing:.13em;text-transform:uppercase;color:#b9a9d8}
+.omen strong{font:600 1.1rem/1.25 var(--serif)}
+.omen p{color:#c8d1d2;font-size:.97em;line-height:1.28;text-wrap:pretty;min-height:2.56em}
+.omen .action{margin:0;width:auto;padding:.55em .7em;font-size:.93em;gap:.45em;white-space:nowrap}
+.omen .action .glyph{width:1.1em;height:1.1em}
+.title-left .under{gap:1.1em}
+/* Hero choice */
+.rank-tag{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:.5em;padding:1.5em .8em .4em;font-weight:600;font-size:.95em;color:#e8dfca;background:linear-gradient(transparent,#070d12e8)}
+.rank-tag b{color:#ffe08f;font-weight:600}
+.roster.sheet .portrait .behind{z-index:0}.roster .portrait img,.roster .portrait kbd{z-index:1}.roster .rank-tag{z-index:2}
+/* Pause */
+.sheet.pause-sheet{width:min(92vw,clamp(820px,51vw,1040px));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);gap:clamp(22px,3vw,46px);padding:clamp(22px,3.4vh,44px) clamp(24px,3vw,46px);align-items:center}
+.pause-sheet h2{margin-bottom:.6em}
+.pause-side .pause-order{margin:0;padding:.75em 0;border-bottom:0}
+.pause-side .pause-order p{margin:.16em 0 0;font-size:1rem;line-height:1.32}
+.pause-side .pause-order b{font-size:1.14em}
+.pause-order.resolve .glyph{color:#e6dcc4}
+.pause-side h3,.spoils-of-war h3{font:600 .8rem/1.3 var(--text);letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin:0 0 .4em;padding-top:.85em;border-top:1px solid var(--line)}
+.deeds{list-style:none;margin:0;padding:0;text-align:left}
+.deeds li{display:flex;align-items:center;gap:.6em;padding:.24em 0;color:#cfd7d5}
+.deeds li span{flex:1}.deeds li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.deeds .glyph{width:1.1em;height:1.1em;color:#87969a}
+.deeds .done{color:#ffe3a6}.deeds .done .glyph{color:var(--gold)}
+.sheet .night{display:block;margin:.8em 0 0;padding-top:.7em;border-top:1px solid var(--line);font-size:.98rem;line-height:1.35}
+.night .glyph{width:1.15em;height:1.15em;color:var(--raid);margin-right:.35em}.night b{color:#e5d8ff;font-weight:600;margin-right:.2em}
+.night span{color:var(--gold);white-space:nowrap;margin-left:.35em}
+/* Result */
+.sheet.report{width:min(92vw,760px);padding-block:clamp(18px,3vh,40px)}
+.report h2{margin-bottom:.4em}.report>p{margin:.7em 0}.report .tally{margin:1em 0;padding:.9em 0}
+.report .sun{height:clamp(46px,8vh,73px);margin-bottom:.4em}
+.report.lost .sun{filter:grayscale(.75) brightness(.72)}
+.spoils-of-war{display:grid;grid-template-columns:1.15fr 1fr;gap:0 2.4em;text-align:left}
+.spoils-of-war h3{border-top:0;padding-top:.2em}
+.spoils-of-war p{margin:.2em 0;font-size:1rem;line-height:1.35}
+.spoils-of-war .rank span{letter-spacing:.04em;text-transform:none;font-size:.98rem}
+.report .night{text-align:center}
+.report .primary{flex-direction:column;gap:.35em;margin-top:1em;padding:.8em}
+.report .primary small{font:600 .82rem/1 var(--text);letter-spacing:.04em;text-transform:none;opacity:.75}
+.after{display:flex;justify-content:center;gap:1.6em}.after .link{margin:.3em 0 0}
+/* Battle */
+#resolve{margin:.6em 0 .1em;--stone:#e8dcc0}
+#resolve .row b{font:600 .76rem var(--text);letter-spacing:.084em;text-transform:uppercase;color:var(--stone)}
+#resolve-n{font-weight:600;font-size:.9rem;white-space:pre;color:#fff3d6}
+.gauge{position:relative;height:6px;margin-top:3px;background:#0c131be6;box-shadow:0 0 0 1px #e8dcc04d,0 1px 5px #000a;overflow:hidden}
+.gauge i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(#fff3d4,#c7b288)}
+.gauge #resolve-lost{background:#f0643f}
+.gauge:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(25% - 1px),#0c131b 0 25%,transparent 0 calc(50% - 1px),#0c131b 0 50%,transparent 0 calc(75% - 1px),#0c131b 0 75%,transparent 0)}
+#resolve.low .gauge #resolve-bar{background:linear-gradient(#ffc19a,#d9643d)}
+#resolve.shaken #resolve-n{color:#ffa27f}
+#resolve.shaken .gauge,#resolve.lesson .gauge{animation:shaken .42s ease-in-out infinite alternate}
+#resolve.lesson .gauge{animation-duration:.9s}
+@keyframes shaken{to{box-shadow:0 0 0 2px #ffd9a0,0 1px 5px #000a}}
+#order-tip.lesson{color:#ffe3a6}
+#deeds{top:calc(9.2vh + clamp(121px,18.85vh,206px) + 14px);right:3vw;width:max-content;max-width:clamp(190px,20vw,320px);text-align:right;font-size:.94rem;line-height:1.3;color:#e3e6df}
+#deeds b{display:block;font:600 .76rem/1.4 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--raid)}
+#deeds>div{display:flex;justify-content:flex-end;align-items:baseline;gap:.6em;margin-top:.16em}
+#deeds em{font-style:normal;font-weight:600;color:var(--gold);white-space:nowrap}
+#deeds .done{color:#ffe3a6}#deeds .done .glyph{width:1em;height:1em;align-self:center;color:var(--gold)}
+@media(max-width:1000px),(max-height:680px){#deeds{top:calc(33.6vh + 12px)}}
+.site{left:0;top:0;width:0;height:0}
+.site div{position:absolute;transform:translate(-50%,-50%);width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#1d1433ea;border:1px solid var(--raid);color:#eadfff;outline:1px solid #0b0716af}
+.site svg{width:17px;height:17px}
+.site span{position:absolute;top:18px;transform:translateX(-50%);white-space:pre;padding:.12em .42em;font-size:.87em;font-weight:600;line-height:1.25;color:#e6d8ff;background:#110c1dc9;border-radius:2px;text-shadow:0 1px 2px #000}
+#learn{left:3.1vw;bottom:calc(5.5vh + 7.7rem);display:flex;align-items:center;gap:.6em;font-weight:600;color:#ffe1a0;padding:.34em 1.2em .34em .6em;border-left:2px solid #e6bd72;background:linear-gradient(90deg,#261e13c4,#2719021c)}
+#learn.risen{flex-direction:column;align-items:flex-start;gap:.3em;padding:.6em 2.6em .7em .9em;animation:rise .55s cubic-bezier(.2,.9,.3,1.2)}
+#learn.risen strong{font:600 1.7rem/1 var(--serif);color:#fff2cf;letter-spacing:.05em}
+#learn.risen span{display:flex;gap:.55em;align-items:center}
+@keyframes rise{from{transform:translateX(-34px);opacity:0}}
+#vitals.risen #crest{animation:crested .65s ease-in-out 4 alternate}
+#vitals.risen .bar.renown{outline:1px solid #ffe6ad}
+@keyframes crested{to{color:#ffe6ad;transform:scale(1.13)}}
+.bar.renown{height:4px}
+@media(max-height:800px){
+ .title-left .choice+.label{margin-top:1.7vh}.title-left .modes{margin-top:1.5vh}
+ .camps .pick{padding:.5em .3em}.lengths .pick{padding:.42em .1em}.trials .pick{padding:.36em .3em}
+ .title-left .mission{margin:.6em 0 .8em;min-height:2.76em}
+}
+@media(max-width:1120px){.title-left .under{gap:.35em}.title-left .under .link{font-size:.86rem;letter-spacing:.05em}.omen{grid-template-columns:1fr auto}.omen>.glyph{display:none}.omen .action{align-self:start}}
+@media(max-width:800px){.sheet.pause-sheet,.spoils-of-war{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#resolve .gauge,#learn.risen,#vitals.risen #crest{animation:none!important}}
+#name{white-space:nowrap}
+.pause-keys .action .glyph{width:1.15em;height:1.15em}
+.sheet.wide{width:min(92vw,900px)}
+/* Panels that come and go keep a layer of their own. Sharing one made the
+   browser redraw the whole HUD, and stop the game, each time one appeared. */
+#caption,#toast,#prompt,#learn,#death,#credit,#invoke,#deeds{will-change:transform}
+#toast.rank,#toast.deed{color:#ffe9b8}#toast.raid{color:#e2d0ff}

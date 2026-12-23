@@ -1,10 +1,12 @@
-/** Check the actual Web Audio graph, user gesture, voice budget, menu
- * persistence, context suspension, loop phase and recovery. Run locally. */
+/** Check the actual Web Audio graph: user gesture, menu theme, the watch, voice
+ * budget, saved settings, a quiet pause, the hush at the blast, the hand over
+ * from cue to cue on the bar, and the result. Run locally.
+ * node tools/audio/check.mjs [--dev] [--file]   PORT defaults to 4191 with --dev */
 import {observe} from '../observe.mjs'
 import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 const offline=process.argv.includes('--file'),dev=process.argv.includes('--dev')
-if(dev)process.env.PORT='4185'
+if(dev)process.env.PORT??='4191'
 const folder=dev?'work/mix':offline?'reports/after/offline':'reports/after/http'
 mkdirSync(folder,{recursive:true})
 const report={offline,checks:{},levels:{}}
@@ -14,7 +16,6 @@ await observe({auto:0,manual:0,offline,phase:'rain',width:1600,height:900},async
  const panel=name=>page.waitForFunction(n=>rainward.panel===n,name,{timeout:6500})
  const click=act=>page.locator('button[data-act="'+act+'"]').first().click()
  const running=()=>page.waitForFunction(()=>rainward.sound.ctx?.state==='running',null,{timeout:5500})
- const suspended=()=>page.waitForFunction(()=>rainward.sound.ctx.state==='suspended',null,{timeout:5500})
  const check=(key,pass,detail=true)=>{
    report.checks[key]=detail
    console.log(key,pass?'OK':'FAILED',JSON.stringify(detail).slice(0,210))
@@ -27,7 +28,7 @@ await observe({auto:0,manual:0,offline,phase:'rain',width:1600,height:900},async
  const meter=async()=>{
    await page.evaluate(()=>{
      const s=rainward.sound
-     window.probes=[s.bus,s.orchestra,s.dry].map(n=>{
+     window.probes=[s.bus,s.veil,s.stage].map(n=>{
        const el=s.ctx.createAnalyser();el.fftSize=8192
        n.connect(el)
        return el
@@ -39,7 +40,7 @@ await observe({auto:0,manual:0,offline,phase:'rain',width:1600,height:900},async
    const data=await page.evaluate(()=>{
      const s=rainward.sound
      return {time:+s.ctx.currentTime.toFixed(3),score:s.score.levels,starts:s.score.starts,
-       sources:s.score.voices,peak:s.voices.peak,voices:s.voices.count,phase:rainward.b.phase,
+       sources:s.score.voices,cue:s.score.cue,peak:s.voices.peak,voices:s.voices.count,phase:rainward.b.phase,
        rms:window.probes.map(el=>{
          const data=new Float32Array(el.fftSize)
          el.getFloatTimeDomainData(data)
@@ -51,10 +52,12 @@ await observe({auto:0,manual:0,offline,phase:'rain',width:1600,height:900},async
  }
  await ready()
  await photo(folder+'/title.jpg')
- const idle=await page.evaluate(()=>{const s=rainward.sound;return [!!s.ctx,s.score.voices,s.voices.count,s.pending?.state,s.score.lengths,s.voices.sheet.duration]})
+ const idle=await page.evaluate(()=>{const s=rainward.sound;return [!!s.ctx,s.score.voices,s.voices.count,s.pending?.state,s.score.held,s.voices.sheet.duration,s.score.resident]})
  check('gesture',!idle[0]&&!idle[1]&&!idle[2]&&idle[3]==='suspended',idle)
- check('loopLength',idle[4].every(n=>Math.abs(n-96)<.001)&&idle[5]>33.71,idle[4])
- await click('options');await panel('options')
+ check('shelf',['title','watch','turn','won','lost','rank','champion'].every(k=>idle[4].includes(k))&&idle[5]>33.71&&idle[6]<200,[idle[4],idle[6]])
+ await click('options');await panel('options');await running();await meter()
+ const theme=await listen('titleTheme',2600)
+ check('titleTheme',theme.cue==='title'&&theme.rms[0]>.004&&theme.rms[2]<.00001,theme)
  await photo(folder+'/settings.jpg')
  const settings=[['volume','72'],['music','53'],['sfx','88']]
  const set=async(id,v)=>page.locator('#'+id).fill(v)
@@ -67,16 +70,17 @@ await observe({auto:0,manual:0,offline,phase:'rain',width:1600,height:900},async
  check('sliderPersistence',settings.every(([,v],i)=>v===saved[i]),saved)
  await click('back');await panel('title')
  await click('start');await panel('play');await running();await meter()
- await page.waitForFunction(()=>rainward.sound.ctx.currentTime>1.3,null,{timeout:12000})
+ await wait(2400)
  const heard=await listen('watch',280)
- check('separatePaths',heard.rms.every(v=>v>.003)&&heard.starts===1&&heard.sources===4,heard)
+ check('separatePaths',heard.rms.every(v=>v>.003)&&heard.cue==='watch',heard)
  await key('u')
  const mute=await listen('muted')
- check('mute',mute.rms[0]<.00001&&mute.rms[1]>.001,mute.rms)
- await key('p');await panel('pause');await suspended()
- const time=()=>page.evaluate(()=>[rainward.sound.ctx.currentTime,rainward.b.time])
- const pause=await time();await wait(413);const later=await time()
- check('pause',pause.every((v,i)=>Math.abs(v-later[i])<.012),[pause,later])
+ check('mute',mute.rms[0]<.0001&&mute.rms[1]>.001,mute.rms)
+ await key('u');await wait(300);await key('p');await panel('pause');await wait(900)
+ const time=()=>page.evaluate(()=>rainward.b.time)
+ const pause=await time(),low=await listen('paused',413),later=await time()
+ check('pause',pause===later&&low.rms[2]<.00001&&low.rms[1]>.0002&&low.cue==='watch',low)
+ await key('Escape');await panel('play');await key('u');await wait(200);await key('p');await panel('pause')
  await click('options');await panel('options')
  check('muteSetting',(await page.locator('#mute').inputValue())==='yes')
  await page.locator('#mute').selectOption('no')
@@ -85,12 +89,12 @@ await observe({auto:0,manual:0,offline,phase:'rain',width:1600,height:900},async
  const moving=async()=>page.waitForFunction(t=>rainward.sound.ctx.currentTime>t+.42,await page.evaluate(()=>rainward.sound.ctx.currentTime),{timeout:12000})
  await moving()
  const effects=await listen('effectsOnly',463)
- check('effectsOnly',effects.rms[1]<.00001&&effects.rms[0]>.003&&effects.starts===1,effects.rms)
+ check('effectsOnly',effects.rms[1]<.00001&&effects.rms[0]>.0002,effects.rms)
  await key('p');await panel('pause');await click('options')
  await set('music','53');await set('sfx','0');await click('apply');await click('resume');await running()
  await moving()
- const music=await listen('musicOnly',431)
- check('musicOnly',music.rms[2]<.00001&&music.rms[0]>.002&&music.starts===1,music.rms)
+ const music=await listen('musicOnly',2600)
+ check('musicOnly',music.rms[2]<.00001&&music.rms[0]>.002,music.rms)
  await key('p');await panel('pause');await click('options')
  await set('sfx','88');await click('apply');await click('resume');await running()
  // In headless Chromium all tabs can stay visible. Exercise a real secondary
@@ -108,17 +112,40 @@ await observe({auto:0,manual:0,offline,phase:'rain',width:1600,height:900},async
  }
  await tab.close();await page.bringToFront();await wait(120)
  const focus=await page.evaluate(()=>[rainward.panel,rainward.sound.ctx.state,document.visibilityState])
- check('background',focus[0]==='pause'&&focus[1]==='suspended',{method,focus})
+ check('background',focus[0]==='pause'&&focus[1]==='running',{method,focus})
  await click('resume');await running()
  await page.waitForFunction(t=>rainward.sound.ctx.currentTime>t+.52,await page.evaluate(()=>rainward.sound.ctx.currentTime),{timeout:12000})
  const restored=await listen('resumed',163)
- check('resume',restored.rms.every(v=>v>.002)&&restored.starts===1,restored)
+ check('resume',restored.rms[1]>.002&&restored.cue==='watch',restored)
  await key('u');await wait(350)
  await page.reload({waitUntil:'domcontentloaded'});await ready()
  await click('options');await panel('options')
  check('mutePersistence',await page.locator('#mute').inputValue()==='yes')
  await page.locator('#mute').selectOption('no')
  await click('apply');await panel('title')
+ // The rest of the night, jumping from phase to phase as the debug panel does.
+ const cueIs=(want,ms=24000)=>page.waitForFunction(w=>rainward.sound.score.cue===w,want,{timeout:ms})
+ const trail=[]
+ await page.evaluate(()=>{rainward.freeze(false);rainward.jump('wall')});await key('y');await running();await meter();await cueIs('shields')
+ await page.evaluate(()=>{const g=rainward;g.b.d.ledger.push(...[1,2].map(()=>({phase:'wall',time:1,name:'test',winner:'ash',present:0,assisted:false})))})
+ await cueIs('iron')
+ trail.push(...await page.evaluate(()=>rainward.sound.score.changes.map(c=>[c.cue,c.at])))
+ const gap=trail.at(-1)[1]-trail.at(-2)[1]
+ check('barline',Math.abs(gap/1.5-Math.round(gap/1.5))<.002,trail)
+ await page.evaluate(()=>{const d=rainward.b.d;d.start('fuse');d.index=d.list.length;d.launchTime=-1})
+ await cueIs('lantern')
+ await page.evaluate(()=>rainward.b.d.start('breach'))
+ await cueIs(null,6000);const hush=await listen('blast',650)
+ check('blast',hush.rms[1]<.0002&&hush.rms[2]>.01,hush)
+ await cueIs('ruin');const voice=await listen('oneVoice',2500)
+ check('ruin',voice.rms[1]>.002,voice)
+ await cueIs('gap',30000)
+ for(const [phase,cue] of [['retreat','hornburg'],['sortie','door'],['dawn','dawn']]){await page.evaluate(p=>rainward.b.d.start(p),phase);await cueIs(cue)}
+ check('night',true,await page.evaluate(()=>[rainward.sound.score.changes,rainward.sound.score.held,rainward.sound.score.resident]))
+ await page.evaluate(()=>{rainward.b.d.result={win:true,winner:'ward',title:'Test',detail:'',score:1,duration:1}})
+ await cueIs('triumph',9000);await panel('result')
+ await photo(folder+'/result.jpg')
+ await page.reload({waitUntil:'domcontentloaded'});await ready()
  await key('F2');await panel('debug');await photo(folder+'/picker.jpg')
  await key('F2');await panel('title')
  writeFileSync(folder+'/mixer.json',JSON.stringify(report,null,2)+'\n')

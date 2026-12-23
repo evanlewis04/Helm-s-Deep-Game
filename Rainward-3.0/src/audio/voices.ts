@@ -4,12 +4,13 @@ import {cap} from '../sim/core'
 
 export type Colour=Voice|Cut
 export const voiceCap=28
-const limits=[15,21,25,28,28]
+const limits=[8,15,21,26,28]
 type Slot={node:AudioScheduledSourceNode;level:number;output:StereoPannerNode}
 
 /** One budget includes delayed sounds, filters, foley, and synthesis.
  * 0 atmosphere, 1 combat, 2 local action, 3 threats, 4 structural events.
- * Three steady weather beds and four synchronous score layers live outside. */
+ * Weather and the score live outside. Threats and structural events go to the
+ * front, past the compressor that holds the crowd of ordinary blows down. */
 export class Voices{
  private slots=new Set<Slot>()
  private kit:Record<Voice,AudioBuffer>
@@ -19,7 +20,7 @@ export class Voices{
  skipped=0
  stolen=0
  level=1
- constructor(readonly a:AudioContext,readonly out:AudioNode,readonly noise:AudioBuffer){
+ constructor(readonly a:AudioContext,readonly out:AudioNode,readonly noise:AudioBuffer,readonly front:AudioNode=out){
    this.kit=strikeBank(a)
  }
  get count(){return this.slots.size}
@@ -45,21 +46,23 @@ export class Voices{
  }
  private attach(s:AudioScheduledSourceNode,g:GainNode,pan:number,name:string){
    const p=this.a.createStereoPanner()
-   p.pan.value=cap(pan,-1,1);g.connect(p);p.connect(this.out)
+   p.pan.value=cap(pan,-1,1);g.connect(p);p.connect(this.level>2?this.front:this.out)
    const slot={node:s,level:this.level,output:p}
    this.slots.add(slot)
    s.onended=()=>this.free(slot)
    this.peak=Math.max(this.peak,this.count)
    this.played[name]=(this.played[name]??0)+1
  }
- play(key:Colour,v:number,pan=0,rate=1,delay=0){
+ /** hold ends a long cut early with a short release. */
+ play(key:Colour,v:number,pan=0,rate=1,delay=0,hold=0){
    const a=this.a,cut=Object.hasOwn(cuts,key)?cuts[key as Cut]:undefined
    const buf=cut?this.sheet:this.kit[key as Voice]
    if(!buf||v<.003||!this.budget())return
    const s=a.createBufferSource(),g=a.createGain()
    s.buffer=buf;s.playbackRate.value=rate;g.gain.value=v;s.connect(g)
+   if(hold)g.gain.setTargetAtTime(0,a.currentTime+delay+hold,hold*.22)
    this.attach(s,g,pan,key)
-   if(cut)s.start(a.currentTime+delay,cut[0],cut[1])
+   if(cut)s.start(a.currentTime+delay,cut[0],hold?Math.min(cut[1],hold*2.1*rate):cut[1])
    else s.start(a.currentTime+delay)
  }
  tone(hz:number,to:number,length:number,v:number,delay=0,pan=0,type:OscillatorType='sine',onset=.006){

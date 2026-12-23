@@ -10,7 +10,7 @@ const ash=color(0x969081,.64)
 /** Lapped scale skirt and separate greaves. The unencumbered carriers wear
  * rawhide puttees. The chief's heel guards and sabatons have double soles. */
 export function siegeBoots(g:Forge,t:Theme,j:number){
-  const s=j?-1:1,chief=t.who==='vark',fast=t.fast
+  const s=j?-1:1,chief=t.who==='vark'||t.warlord,fast=t.fast
   const n=g.near?11:6,w=chief?1.17:t.pike?1.023:fast?1:1.12
   g.joint=9+j*3
   g.loft([[-.46,.078*w,.092],[-.246,.092*w,.113],[.061,.113*w,.134]],(a,k)=>grain(fast?t.dark:strap,a,k,.23),n)
@@ -18,7 +18,7 @@ export function siegeBoots(g:Forge,t:Theme,j:number){
   g.loft([[hem,.125*w,.154],[hem+.039,.13*w,.158],[-.021,.121*w,.146],[.071,.116*w,.133]],
     (a,k)=>grain(k===0?leather:t.cloth,a,k,.337),n,false,([x,y,z],a,k)=>
       [x-.011*s,y+(1-k/3)*(.037*sin(a*3+j)+.042*sin(a*s)+.027*cos(7*a)),z+.013*sin(a*6)])
-  if(g.near){
+  if(g.near&&!t.warlord){
     const count=fast?4:6
     for(let k=0;k<count;k++){
       const a=k*(fast?.516:.419)-.819
@@ -80,7 +80,7 @@ export function siegeBoots(g:Forge,t:Theme,j:number){
 /** Nearest-rank additions. Each silhouette belongs to one job in the
  * column. Pikes have tied strips for counting files in the rain. */
 export function jobGear(g:Forge,t:Theme){
- if(!g.near||!t.foe||!t.line&&t.assault||t.hunter||t.who==='raider')return
+ if(!g.near||!t.foe||!t.line&&t.assault||t.hunter||t.warlord||t.who==='raider')return
  const chief=t.who==='vark'
  g.joint=1
  if(chief){

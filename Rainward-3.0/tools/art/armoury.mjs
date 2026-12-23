@@ -4,7 +4,7 @@ import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const offline=process.argv.includes('--file'),trial=process.argv.includes('--trial')
 const root=offline?'evidence/armoury':'work/art/turn'
-const roster=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','vark']
+const roster=['serin','kesh','tor','vela','rider','warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','runner','rusk','gorv','vark']
 if(!offline)process.env.PORT??='4185'
 await observe({auto:0,manual:0,offline},async({page,photo,config})=>{
  page.setDefaultTimeout(5200)
@@ -31,7 +31,7 @@ await observe({auto:0,manual:0,offline},async({page,photo,config})=>{
    assert.ok(row.isolated)
    console.log(row.who,row.kit,row.side,row.mounted)
    await shot(who)
-   if(trial&&!['serin','kesh','tor','vela','raider','vark','rider','rusk'].includes(who))continue
+   if(trial&&!['serin','kesh','tor','vela','raider','vark','rider','rusk','gorv'].includes(who))continue
    await press(1);await wait();await shot(who+'-armour')
    await key('3');await wait();await shot(who+'-kit')
    if(!trial||['serin','kesh','raider','rusk'].includes(who)){

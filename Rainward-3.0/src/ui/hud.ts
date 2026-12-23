@@ -6,6 +6,9 @@ import {vaultPlan} from '../sim/combat'
 import {LANCE_SPEED} from '../sim/riding'
 import {warnings,type Warning} from './threats'
 import type {View} from '../render/view'
+import {loot} from '../sim/saga'
+import {isChampion} from '../sim/ascent'
+import {standing,xpText} from './ascent'
 import {glyph,kbd,abilityArt,clock,strokeWarning,bowWarning,shieldMark,weaponLabel} from './glyph'
 const $=(id:string)=>document.getElementById(id)!
 function txt(id:string,s:string){const el=$(id);if(el.textContent!==s)el.textContent=s}
@@ -19,6 +22,8 @@ export class Hud {
  warning:Warning|undefined
  private lastBattle?:Battle
  private pathKey='';private nextGuide=0
+ /** Deeds show at the start and again whenever one is finished. */
+ private deedsDone=0;private deedsUntil=-1;private night?:Battle
  private route:ReturnType<Battle['field']['guide']>=null
  private guide(b:Battle,o:Objective){
    const p=b.player,d=b.d
@@ -32,6 +37,54 @@ export class Hud {
    }
    return this.route
  }
+ private ambitions(b:Battle,warm:boolean){
+   const done=b.deeds.reduce((n,d)=>n+ +d.done,0)
+   if(this.night!==b){this.night=b;this.deedsDone=done;this.deedsUntil=12}
+   if(done>this.deedsDone){this.deedsDone=done;this.deedsUntil=b.time+5}
+   const on=warm||b.deeds.length>0&&b.time<this.deedsUntil
+   show('deeds',on)
+   if(on)html('deeds',`<b>${b.sign.name}</b>`+b.deeds.map(d=>`<div class="${d.done?'done':''}"><span>${d.text}</span>${d.done?glyph('check'):`<em>${Math.min(d.count,d.goal)} / ${d.goal}</em>`}</div>`).join(''))
+ }
+ /** Violet marks for the two nearest raid sites in view. They give way to
+  * the order marker, the warnings and every fixed panel. */
+ private sites(b:Battle,v:View,order:number[]|null,busy:boolean){
+   const p=b.player,w=v.width,h=v.height
+   const near=busy||!p.alive||p.link||p.flight?[]:b.spoils.filter(s=>s.state==='ready')
+     .map(s=>({s,m:Math.hypot(p.x-s.x,p.z-s.z,p.y-s.y)})).filter(e=>e.m>2&&e.m<40).sort((a,c)=>a.m-c.m).slice(0,2)
+   const taken=order?[order]:[]
+   const tell=$('tell')
+   if(!tell.hidden)taken.push([this.tellX,this.tellY])
+   for(let i=0;i<2;i++){
+     const id='site'+i,e=near[i]
+     let on=false
+     if(e){
+       const q=v.project(e.s.x,e.s.y+2.1,e.s.z),x=q.x
+       let y=q.y
+       if(q.depth>.5&&x>70&&x<w-70&&y>70&&y<h-150){
+         if(Math.abs(x-w/2)<94&&Math.abs(y-h/2)<109)y=h/2-126
+         else if(Math.abs(x-w/2)<175&&y>h*.68)y=h*.68
+         y=this.below(x,y,55,20,40)
+         for(let k=0;k<2;k++)for(const [ax,ay] of taken)if(Math.abs(ax-x)<118&&Math.abs(ay-y)<56)y=ay-57
+         if(y>84&&this.below(x,y,55,20,40)===y){
+           on=true;taken.push([x,y])
+           const el=$(id)
+           place(el,x,y)
+           if(el.dataset.kind!==e.s.kind){el.dataset.kind=e.s.kind;el.firstElementChild!.innerHTML=glyph(e.s.kind)}
+           const name=loot[e.s.kind].name+'  ·  '+Math.ceil(e.m)+' m',tag=el.lastElementChild!
+           if(tag.textContent!==name)tag.textContent=name
+         }
+       }
+     }
+     show(id,on)
+   }
+ }
+ private tellX=0;private tellY=0
+ private fixed:DOMRect[]=[]
+ /** Move a world mark down past the order block, map, deeds and messages. */
+ private below(x:number,y:number,half:number,up:number,down:number){
+   for(const r of this.fixed)if(x+half>r.left&&x-half<r.right&&y+down>r.top&&y-up<r.bottom)y=r.bottom+up+5
+   return y
+ }
  constructor(public base:HTMLElement){
    // Outline the actual paths. Layered CSS blur/clip passes on a rotating
    // zero-area container incurred a 250 ms first-use stall on mobile RTX.
@@ -43,10 +96,14 @@ export class Hud {
          <div><b id="our-label"></b><span><i id="our"></i></span></div>
          <div id="opposition"><b id="other-label"></b><span><i id="their"></i></span></div>
        </div>
+       <div id="resolve"><div class="row"><b id="resolve-name"></b><span id="resolve-n"></span></div>
+         <div class="gauge"><i id="resolve-lost"></i><i id="resolve-bar"></i></div></div>
        <div id="order-tip"></div>
      </div>
      <div id="front"><span id="score"></span><span class="time" id="game-time"></span><span id="door"></span></div>
      <canvas id="chart" aria-label="Battle map"></canvas><div id="pause-key">${kbd('T')} Map &nbsp; ${kbd('Esc')} Pause</div>
+     <div id="deeds"></div>
+     ${[0,1].map(i=>`<div id="site${i}" class="site"><div></div><span></span></div>`).join('')}
      <div id="target"><div id="mark"></div><span id="mark-name"></span></div>
      <div id="poi"></div><div id="leap"></div>${[1,2,3].map(i=>`<div id="hop${i}" class="hop">${i}</div>`).join('')}
      <div id="danger-zone">${glyph('fire')} <span id="danger-time"></span><i id="fuse-bar"></i></div>
@@ -66,14 +123,17 @@ export class Hud {
          <div class="row ren"><span id="role"></span><span id="points"></span></div>
        </div>
      </div>
-     <div id="kit"></div><div id="invoke"></div><div id="credit"></div>
+     <div id="kit"></div><div id="invoke"></div><div id="learn"></div><div id="credit"></div>
      <div id="caption"></div>
      <div id="death"></div>`
    this.map=new BattleMap($('chart') as HTMLCanvasElement)
  }
+ private warmed=0
  update(b:Battle,v:View,locked:boolean,warm=false){
    const p=b.player,d=b.d,o=d.objective(),q=d.order,t=b.time,aim=b.aiming
    const k=p.kit,ward=b.ward,w=v.width,h=v.height
+   // Read the fixed panels before anything is written, while layout is clean.
+   this.fixed=['order','toast','chart','deeds'].map(id=>$(id)).filter(e=>!e.hidden).map(e=>e.getBoundingClientRect())
    if(this.key!==p.look+'-'+p.mounted+'-'+aim+'-'+d.charge){
      this.key=p.look+'-'+p.mounted+'-'+aim+'-'+d.charge
      this.base.className=ward?'ward':'ash';html('crest',glyph(p.side))
@@ -88,41 +148,59 @@ export class Hud {
    txt('fraction',o.status)
    txt('order-name',o.label)
    const previous=d.ledger.at(-1)
-   const tip=o.tag!=='Side passage'&&d.window>0&&previous&&previous.phase===b.phase?previous.name+'  ·  '+(d.last===p.side?d.tally&&previous.assisted&&b.phase!=='dawn'?d.raid?'Raid credited':'Stand credited':'Order secured':'Enemy took the post'):o.hint
-   txt('order-tip',tip)
+   const tip=o.tag!=='Side passage'&&d.fallAt<0&&d.window>0&&previous&&previous.phase===b.phase?previous.name+'  ·  '+(d.last===p.side?d.tally&&previous.assisted&&b.phase!=='dawn'?d.raid?'Raid credited':'Stand credited':'Order secured':'Enemy took the post'):o.hint
+   const siege=d.conquest,lesson=siege&&t>3&&t<11.5
+   txt('order-tip',lesson?'Win orders and raid stores to break it. At zero '+(b.m.length==='slice'?'Rohan breaks.':'the Hornburg falls.'):tip)
+   $('order-tip').classList.toggle('lesson',lesson)
+   show('resolve',siege)
+   if(siege){
+     const since=t-d.shakenAt,fell=d.shaken>0&&since<2.4
+     txt('resolve-n',(fell?'−'+Math.max(1,Math.round(d.shaken))+'   ':'')+(d.resolve<=0?'Broken':Math.ceil(d.resolve)+'%'))
+     txt('resolve-name',d.stands?b.m.length==='slice'&&b.phase!=='breach'?'They stand until the wall opens':d.storming||b.phase==='sortie'?'They stand until the hall falls':'Rohan stands firm · Win this order':'Hornburg resolve')
+     width('resolve-bar',d.resolve/100)
+     width('resolve-lost',(d.resolve+(fell?d.shaken*cap((1.7-since)/.9):0))/100)
+     $('resolve').className=(fell?'shaken ':'')+(lesson?'lesson ':'')+(d.resolve<=25?'low':'')
+   }
    const contest=!!q
    show('opposition',contest)
    $('contest').classList.toggle('single',!contest)
    txt('our-label',contest?(ward?'Rohan':'Isengard')+' '+Math.floor(cap(d.current)*100)+'%':b.phase==='rain'?'First arrow':d.ignition<0?'Approach':'Signal')
    txt('other-label',(ward?'Isengard':'Rohan')+' '+Math.floor(cap(d.opposing)*100)+'%')
    width('our',o.progress);width('their',q?d.opposing:0)
-   txt('score',d.tally?(d.raid?'Raids  ':'Stands  ')+d.raids+' / '+d.raidTarget:d.score+' / '+d.ledger.length+' orders');txt('game-time',clock(t))
+   txt('score',siege?d.score+' / '+d.ledger.length+' orders':d.tally?(d.raid?'Raids  ':'Stands  ')+d.raids+' / '+d.raidTarget:d.score+' / '+d.ledger.length+' orders');txt('game-time',clock(t))
    txt('door',d.barred?'Grate shut':b.field.open?'Gate open':'Gate '+Math.round(d.gateHP)+'%')
    txt('hpnum',Math.ceil(p.hp)+' / '+p.max);width('hp',p.hp/p.max)
-   width('renown',hero(p.role)?1:b.renown/100)
-   txt('role',hero(p.role)?k.title:b.unlocked?'Hero ready':'Renown')
-   txt('points',hero(p.role)?b.kills+' defeated':Math.floor(b.renown)+' / 100')
+   const lead=isChampion(p.role)?standing(b.book,p.role):null
+   width('renown',lead?lead.into/lead.need:b.renown/b.heroCost)
+   txt('role',lead?'Rank '+lead.rank:b.unlocked?'Hero ready':'Renown')
+   txt('points',lead?xpText(lead):Math.floor(b.renown)+' / '+b.heroCost)
+   $('vitals').classList.toggle('risen',t-b.rankAt<2.6)
    txt('cd',p.cool>.03?String(Math.ceil(p.cool)):'')
    $('power').classList.toggle('cool',p.cool>.03)
-   const hot=warm||b.unlocked&&!p.flight&&!p.link
+   const hot=warm||d.fallAt<0&&b.unlocked&&!p.flight&&!p.link
    show('invoke',hot)
    if(hot)html('invoke',kbd('H')+' Choose a hero')
+   const risen=t-b.rankAt<3.4,choose=b.choices>0
+   show('learn',warm||p.alive&&!hot&&(risen||choose))
+   $('learn').className=risen?'risen':''
+   if(risen||choose||warm)html('learn',risen?`<strong>Rank ${b.rank.rank}</strong><span>${choose?kbd('B')+' Choose an upgrade':'Rank gained'}</span>`:kbd('B')+' Upgrade ready')
    const fast=quickdraw(p)
    const draining=p.role==='vark'&&t<b.rushUntil&&b.rushRestored>=1
    show('credit',!hot&&p.alive&&(fast>0||draining||b.recentGain>=1&&!hero(p.role)&&t-b.earnTime<1.57))
-   txt('credit',fast>0?'Quickdraw   ·   '+fast.toFixed(1)+' s':draining?'Blood rush   ·   +'+Math.floor(b.rushRestored)+' / '+RUSH_HEALTH+' HP':
+   txt('credit',fast>0?'Quickdraw   ·   '+fast.toFixed(1)+' s':draining?'Blood rush   ·   +'+Math.floor(b.rushRestored)+' / '+Math.round(RUSH_HEALTH*(1+b.traits.power))+' HP':
      b.lastEarn+'   ·   +'+Math.floor(b.recentGain)+' renown')
    const voice=b.voice,hasVoice=!!voice&&voice.until>t
    show('caption',hasVoice)
    if(hasVoice)html('caption',`<b>${voice.title}</b> ${voice.text}`)
-   show('toast',b.toast.until>t&&b.toast.kind!=='ready'&&p.alive)
+   // A new rank has its own banner beside the health bar.
+   show('toast',b.toast.until>t&&b.toast.kind!=='ready'&&(b.toast.kind!=='rank'||$('learn').hidden)&&p.alive)
    if(b.toast.until>t){txt('toast',b.toast.text);$('toast').className=b.toast.kind}
    const unsafe=d.runnerLive&&d.ignition>=0&&!d.held&&!clearOfBlast(p)
    const regroup=b.rallyAvailable&&(unsafe|| (d.runnerLive&&d.ignition<0&&b.ward?Math.abs(p.x-13)>6||p.y<6:dist(p,o)>19||Math.abs(p.y-b.field.height(o.x,o.z))>4))
    const prompt=warm?'Hold E  ·  Push ladder':p.link?p.link.dir===1?'Climbing…':'Climbing down…':p.flight?'':b.usePrompt||(
      p.mounted&&d.interactable()?'M  ·  Dismount to '+d.verb().toLowerCase():
      regroup&&!d.carried?'F  ·  '+(d.runnerLive?d.ignition>=0?d.held?'Reach the west watch':'Fall back to safety':b.ward?'Reach the lookout':'Join the escort':'Rejoin at '+o.tag):
-     b.mountReady&&!p.mounted?'M  ·  Mount':'')
+     d.fallAt<0&&b.mountReady&&!p.mounted?'M  ·  Mount':'')
    show('prompt',!!prompt&&p.alive)
    if(prompt){
      txt('prompt',prompt)
@@ -158,13 +236,13 @@ export class Hud {
    const theight=ground+(via?1.67:tracked?(q?.route?4.3:2.7):standard&&!d.carried?4.2:2.36)
    const s=v.project(destination.x,theight,destination.z)
    const distance=Math.ceil(Math.hypot(p.x-destination.x,p.z-destination.z,p.y-ground))
-   const offscreen=s.x<55||s.x>w-55||s.y<60||s.y>h-140||s.depth<.5
+   const offscreen=s.x<55||s.x>w-55||s.y>h-140||s.depth<.5
    const side=turn(b.faceYaw,face(p,destination))
    const px=offscreen?(side>0?w-73:73):cap(s.x,78,w-78)
    let py=offscreen?h*.467:cap(s.y-(tracked?51:0),95,h-155)
    // Keep the cue clear of weapon contact and the arrow reticle.
    if(!offscreen&&Math.abs(px-w*.5)<94&&Math.abs(py-h*.5)<109)py=h*.5-126
-   if(mapped&&px>w*.97-180&&py<h*.35)py=h*.36
+   if(!offscreen)py=this.below(px,py,58,22,45)
    const target=$('target')
    place(target,px,py)
    show('target',p.alive&&!p.link&&!p.flight&&distance>(via?1:2)&&d.phase!=='rain'&&(d.phase!=='dawn'||d.elapsed>3.3||d.freeLook))
@@ -238,8 +316,8 @@ export class Hud {
          if(inside||feedback)atY=Math.min(atY,Math.max(90,h*.5-(alert?128:67)))
        }
        if(!target.hidden&&Math.abs(px-atX)<(first?.arrow?112:80)&&Math.abs(py-atY)<61)atY=cap(py-65,90,h-120)
-       if(mapped&&atX>w*.97-212&&atY<h*.35)atY=h*.36
-       place(tell,atX,atY)
+       atY=this.below(atX,atY,first?.arrow?71:40,20,34)
+       place(tell,atX,atY);this.tellX=atX;this.tellY=atY
        const pike=alert?.look==='pikeman'
        const ring=shield?'incoming cover':first?.arrow||pike?'incoming ranged':alert?'incoming':''
        tell.className=ring
@@ -255,6 +333,8 @@ export class Hud {
        }else txt('tell',mark.elite||mark.company==='courier'?mark.kit.name:'')
      }
    }
+   this.sites(b,v,$('target').hidden?null:[px,py],d.runnerLive||d.fallAt>=0)
+   this.ambitions(b,warm)
    const aimpoint=$('reticle')
    aimpoint.className=(aim?'shoot ':'')+(aim&&p.precise?'precision ':'')+(b.focus?.alive?'locked ':'')+(b.feedback>.4?'hit':'')
    show('reticle',p.alive)
@@ -290,6 +370,7 @@ export class Hud {
    // Exercise the same paint paths as a real exchange under the load curtain.
    // No gameplay state, event or clock is advanced by these two frames.
    if(warm){
+     show('site0',true);place($('site0'),w*.3,h*.4)
      show('impact',true);show('threats',true);show('tell',true)
      const impact=$('impact')
      impact.style.transform='rotate(1.2rad)';impact.style.opacity='.86'
@@ -302,6 +383,17 @@ export class Hud {
      place(tell,w*.57,h*.38);tell.className='incoming'
      tell.style.setProperty('--wind','65%');txt('tell','Block')
      aimpoint.className='hit';txt('feedback','39 · 2 hits')
+     // Panels first seen mid-battle. The browser builds a drawing program for
+     // each kind of box and shadow, and used to stop the game to do it.
+     const kinds=['chapter','raid','rank','deed','ready',''],kind=kinds[this.warmed++%kinds.length]
+     show('caption',true);html('caption','<b>Rohan</b> Hold the wall. Áâéû’ 0123456789')
+     show('toast',true);$('toast').className=kind;txt('toast',kind?'The Deeping Wall':'Ladder repelled · 0123456789')
+     show('credit',true);txt('credit','Quickdraw   ·   +3.1 s')
+     show('death',true);html('death','<h2>Fallen</h2><p>Return in 3</p>')
+     $('learn').className=this.warmed%2?'risen':'';html('learn','<strong>Rank 2</strong><span>'+kbd('B')+' Choose an upgrade</span>')
+     $('resolve').className=this.warmed%2?'shaken low':''
+   }else if(this.warmed){
+     this.warmed=0;show('death',false)
    }
  }
 }

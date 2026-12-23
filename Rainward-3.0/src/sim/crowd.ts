@@ -1,6 +1,6 @@
 import {at,cap,dist,face,mix,ranged,sq,turn,type Fighter,type Pt} from './core'
 import {onRoad,road,upper,roadX,roadScale} from './roads'
-import {Field,FUSE,GATE,KEEP,LADDERS,RAMP} from './field'
+import {Field,FUSE,GATE,HALL,KEEP,LADDERS,RAMP} from './field'
 import {animateAttack,startAttack} from './combat'
 import {strideDelta} from './core'
 import {linePosition} from './assault'
@@ -138,6 +138,12 @@ export class Crowd {
    const b=this.b,d=b.d,o=d.order,ward=u.side==='ward',p=d.phase
    const lane=u.lane,div=u.id%10,off=(u.id%5)-2
    if(u.company==='refuge')return KEEP
+   if(u.company==='sentry'&&u.post)return u.post
+   // Followers keep a loose half ring behind their champion's shoulders.
+   if(u.company==='band'&&b.player.alive&&!b.player.link&&!b.player.flight&&sq(u,b.player)<45*45){
+     const a=b.player.yaw+Math.PI+(u.id%7-3)*.5
+     return b.field.nearest(b.player.x+Math.sin(a)*2.7,b.player.z+Math.cos(a)*2.7,b.player.y)
+   }
    if(u.look==='troll'&&!b.field.broken&&!b.field.open)return p==='rain'||p==='wall'||p==='fuse'||p==='breach'?at(19+(u.id%2)*4,32):road(17)
    // Skirmishers and iron stay on the grass until the wall is open.
    if(!ward&&grounded(u)&&u.company==='line'&&u.y<3&&!b.field.broken&&!b.field.open&&!d.charge)
@@ -164,6 +170,7 @@ export class Crowd {
    if(u.company==='rider'&&p==='dawn')return at(-16-off*2,46+(u.id%3)*2)
    if(d.charge){
      if(!ward&&d.phase==='sortie'&&o&&o.z<3&&!b.field.open)return GATE
+     if(d.conquest&&o?.place===HALL)return div<8||u.company==='reserve'||u.company==='flank'?o:ward?guardPost(u):rankPost(u,5.1,1,6)
      if(!o)return at(-20,47)
      if(d.phase==='sortie'){
        if(!ward&&u.id%4===0&&o.z<12)return rankPost(u,18,1,7)
@@ -418,7 +425,7 @@ export class Crowd {
    const x=u.intent.x,z=u.intent.z
    const walk=Math.min(1,Math.hypot(x,z))
    const inRain=b.d.phase==='rain'
-   const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='courier'?2.58:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
+   const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='band'?(sq(u,b.player)>36?5.6:3.4):u.company==='courier'?2.58:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
    const pace=busy||u.stun>0||u.guard>0?0:stride
    const focus=b.units[u.target]
    if(focus?.alive&&sq(focus,u)<900&&!inRain&&!busy){

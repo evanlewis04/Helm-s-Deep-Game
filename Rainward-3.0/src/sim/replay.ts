@@ -1,5 +1,6 @@
 /** Automated player. Produces the same fixed-step commands as a local controller. */
 import {at,cap,dist,face,hero,neutral,sq,turn,type Fighter,type Input,type Pt,type Role} from './core'
+import {trees} from './ascent'
 import {bestMelee,courierThreat} from './combat'
 import type {Battle} from './battle'
 export class Replay {
@@ -16,6 +17,7 @@ export class Replay {
    if(this.kind!=='film'&&b.unlocked&&!p.link&&!p.flight){
      out.choose=this.choose??(b.ward?phase==='fuse'?'kesh':phase==='dawn'?'vela':phase==='breach'?'tor':'serin':'vark')
    }
+   if(b.choices&&b.champion)for(const perk of trees[b.champion])if(b.learn(perk.id))break
    if(phase==='rain'){
      out.yaw=this.yaw=b.faceYaw+Math.sin(d.elapsed*.73)*.0048
      if(!b.ward&&d.elapsed>2)out.forward=.63
@@ -56,11 +58,16 @@ export class Replay {
      if(d.runnerLive&&d.ignition>=0&&b.rallyAvailable&&(p.y>4||dist(p,q)>23))out.secondary=true
      if(!isCourier&&!d.carried&&b.rallyAvailable&&(dist(p,q)>29||phase==='breach'&&p.y>5&&!d.held||phase==='sortie'&&d.elapsed<3)&&d.elapsed>1.6)out.secondary=true
      if(d.charge&&!p.mounted&&p.x<0&&phase==='sortie'&&b.ward)out.mount=true
+     // A store close at hand is worth a detour while the order is young.
+     const site=isCourier||d.carried||p.mounted?undefined:b.spoils.filter(s=>s.state==='ready'&&Math.abs(s.y-p.y)<2.4&&dist(s,p)<17)
+       .sort((s,v)=>sq(s,p)-sq(v,p))[0]
+     const raid=!!site&&(dist(site,p)<2.3||!!o&&d.elapsedOrder<o.seconds*.45)
+     if(raid)target=site!
      const best=bestMelee(b,p,this.yaw,5.6,Math.PI)
      const near=dist(p,target)
      const prio=b.usePrompt.startsWith('Hold')||!b.ward&&b.usePrompt.includes('climb')
      if(o?.task==='ladder'&&(!b.ward&&p.y<4||b.ward&&p.y>6)&&near<2.5)out.use=true
-     if(d.interactable())out.use=true
+     if(d.interactable()||raid&&near<2.2&&(!best||sq(p,best)>9))out.use=true
      if(!b.ward&&p.y<2&&p.z>=3&&b.field.ladders.some(l=>l.locked&&sq(p,l.foot)<5))out.use=true
      const combat=!d.carried&&best&&(near<8.4||sq(p,best)<7)&&(!out.use||p.hp<32)
      if(combat&&best){

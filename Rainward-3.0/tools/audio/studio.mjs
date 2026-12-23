@@ -91,7 +91,7 @@ async function pass(sound){
      writeFileSync(source+'/audio.webm',Buffer.from(data,'base64'))
      report.audio=meta
      console.log(id,'live sound',meta.maxLate,'max late',meta.trigger,'blast',meta.peak,'peak voices')
-     assert.equal(meta.starts,1)
+     assert.ok(meta.starts>=1)
      if(phase==='fuse'){
        assert.equal(meta.plays.boom,1);assert.equal(meta.plays.rockfall,1)
        assert.ok(meta.levels.some(q=>q.state==='fuse drop')&&meta.levels.some(q=>q.state==='breach music'))

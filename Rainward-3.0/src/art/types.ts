@@ -1,5 +1,6 @@
+import type {Poise} from './rig'
 /** Rainward character assets. Local coordinates are metres, +Y up, +Z forward. */
-export type Look='warden'|'raider'|'pikeman'|'climber'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'|
+export type Look='warden'|'raider'|'pikeman'|'climber'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'|'gorv'|
   'goblin'|'hillman'|'mauler'|'bowman'|'troll'|'horse'
 export type Person=Exclude<Look,'horse'>
 export type Lod=0|1|2
@@ -55,5 +56,10 @@ export interface Pose {
   scale?:number
   slopeX?:number
   slopeZ?:number
+  /** Lean into a start, out of a stop and through a turn, in the soldier's
+   * frame: ahead and to the right, roughly -1 to 1. */
+  push?:number
+  slip?:number
+  /** Memory of the last pose, kept by the renderer to blend between actions. */
+  poise?:Poise
 }
-

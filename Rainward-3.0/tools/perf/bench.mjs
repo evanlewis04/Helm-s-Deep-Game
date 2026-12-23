@@ -24,7 +24,7 @@ if (arg.help) {
 --phase        rain / wall / fuse / breach / retreat / sortie / dawn
 --length       slice / short / full, default short
 --side         ward / ash
---mode         chronicle / free
+--mode         chronicle / free / conquest
 --seed         Integer, default 137
 --preset       Quality preset, default high
 --density      Crowd multiplier, default 1
@@ -67,7 +67,7 @@ const length = choice('length', ['slice', 'short', 'full'], 'short')
 const phase = choice('phase', ['rain','wall','fuse','breach','retreat','sortie','dawn'], replay === 'stress' ? 'breach' : undefined)
 const trial = {
   debug: 1, auto: 1, manual: 1, replay, length, renderer: choice('renderer', ['auto','webgl','webgpu'],base.searchParams.get('renderer') ?? 'auto'),
-  side: choice('side', ['ward', 'ash'], 'ward'), mode: choice('mode', ['chronicle', 'free'], 'chronicle'),
+  side: choice('side', ['ward', 'ash'], 'ward'), mode: choice('mode', ['chronicle', 'free', 'conquest'], 'chronicle'),
   seed: number('seed', 137, 0, true), preset: arg.preset ?? 'high', density: number('density', 1, 0),
 }
 if (phase) trial.phase = phase

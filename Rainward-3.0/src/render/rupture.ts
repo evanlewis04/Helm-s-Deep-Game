@@ -137,8 +137,8 @@ export function rupture(w:Weather,t:number,dir:Vector3,eye:Vector3){
     const x=13+sign*(2.71+hash(j)*1.81),z=-1+cos(j*2.17)*5.51
     const heat=cap(1-age/4.26)*(.814+.184*sin(19*t+1.773*j))
     if(hypot(eye.x-x,eye.z-z)<1.62)continue
-    w.card(w.fire,x,.177,z,1.61,.47,0,j,[3.4,1.14,.15,heat*.867])
-    w.card(w.fire,x,.399,z,.712,.91,1,j,[2.46,.93,.224,heat*.879])
+    w.card(w.fire,x,.32,z,1.61,.36,0,j,[3.4,1.14,.15,heat*.867])
+    w.card(w.fire,x,.72,z,.712,.82,1,j,[2.46,.93,.224,heat*.879])
     if(j%2===1&&t>1){
       const p=(t*.68+j*.792)%1
       w.card(w.smoke,x-.71*p,.71+2.04*p,z,.76+.35*p,.92+p,2,j,[.19,.154,.112,heat*(1-p)*.52])

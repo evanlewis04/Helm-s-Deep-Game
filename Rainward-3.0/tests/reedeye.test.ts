@@ -11,7 +11,7 @@ test('the Orc earns a bow after his infantry life and Quickdraw never fires for 
   const b=new Battle({...defaultMatch,side:'ash'},'wall')
   const p=b.player
   assert.equal(b.select('rusk'),false)
-  b.earn(100,'Post')
+  b.earn(1000,'Post')
   assert.ok(b.select('rusk'))
   b.units.length=1;b.place(p,13,19)
   assert.equal(p.kit.name,'Rusk Reedeye')

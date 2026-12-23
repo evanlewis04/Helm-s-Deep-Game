@@ -12,7 +12,7 @@ test('each playable captain has one identity across selection and return to the 
     assert.ok(ai)
     if(role==='rider'||role==='vela')assert.ok(ai.mounted)
     const id=ai.id
-    b.earn(100,'Objective')
+    b.earn(1000,'Objective')
     assert.ok(b.select(role))
     assert.equal(b.units.filter(u=>u.role===role).length,1)
     assert.equal(b.units[id],ai,'keep the same actor for existing threats and projectiles')
@@ -31,7 +31,7 @@ test('each playable captain has one identity across selection and return to the 
 
 test('the mounted captain is reserved for dawn with direct test deployments available earlier',()=>{
   const b=new Battle({...defaultMatch},'wall')
-  b.earn(100,'Objective')
+  b.earn(1000,'Objective')
   assert.ok(!b.heroes.includes('rider')&&!b.select('rider'))
   const ridge=new Battle({...defaultMatch},'dawn','rider','ford')
   assert.ok(ridge.player.mounted)

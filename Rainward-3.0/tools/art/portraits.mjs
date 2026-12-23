@@ -24,6 +24,7 @@ const refs={
   vark:{yaw:-21,pitch:-4,h:.722,y:1.536,z:.236,time:1.12},
   runner:{yaw:19,pitch:2,h:.624,y:1.478,z:.207,time:1.27},
   rusk:{yaw:19,pitch:-3,h:.776,y:1.493,z:.195,time:.62},
+  gorv:{yaw:-17,pitch:-3,h:.785,y:1.54,x:.02,z:.16,time:.9,style:0},
   goblin:{yaw:21,pitch:-3,h:.80,y:1.40,z:.215,time:.6,style:0},
   hillman:{yaw:17,pitch:-1,h:.78,y:1.53,z:.09,time:.8,style:0},
   mauler:{yaw:-19,pitch:-3,h:.80,y:1.42,z:.13,time:.9,style:0},

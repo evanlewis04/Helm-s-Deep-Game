@@ -32,9 +32,12 @@ test('the developer firebrand can draw a visible bow and put the lantern away',(
 })
 test('near combatants, stairs in reach, heroes, and attacking the player keep full frequency',()=>{
  const f=man()
- assert.equal(poseRate(f,1,20,false),24)
+ // Nobody within thirty metres is slower than every second frame.
+ assert.equal(poseRate(f,1,19,false),0)
+ assert.equal(poseRate(f,1,29,false),30)
+ assert.equal(poseRate(f,2,29.5,false),30)
+ assert.equal(poseRate(f,2,40,false),16)
  assert.equal(poseRate(f,2,50,false),12)
- assert.equal(poseRate(f,1,12,false),0)
  for(const patch of [{elite:true},{target:0},{carry:.5},{link:{index:1,dir:1,value:.34}}]){
    const u=Object.assign(man(),patch)
    assert.equal(poseRate(u,2,50,false),0)

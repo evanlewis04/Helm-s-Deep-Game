@@ -10,7 +10,7 @@ parser.add_argument("--write", action="store_true", help="Replace the full-size 
 args = parser.parse_args()
 manifest = json.loads((args.scratch / "gallery.json").read_text(encoding="utf-8"))
 size = (manifest["width"], manifest["height"])
-roles = ["warden", "raider", "pikeman", "climber", "serin", "kesh", "tor", "vela", "rider", "vark", "runner", "rusk",
+roles = ["warden", "raider", "pikeman", "climber", "serin", "kesh", "tor", "vela", "rider", "vark", "runner", "rusk", "gorv",
          "goblin", "hillman", "mauler", "bowman", "troll"]
 if not manifest["roles"] or any(r not in roles for r in manifest["roles"]) or size not in [(240, 320), (480, 640)]:
     raise ValueError("Unexpected studio manifest")

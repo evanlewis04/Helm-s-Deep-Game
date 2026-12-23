@@ -1,5 +1,6 @@
 import {broodArms,climberArms,raiderArms} from './arsenal'
 import {crozier} from './abbess'
+import {gateCleaver,warHorn} from './gorvath'
 import {maul} from './smith'
 import { Forge, TAU, tint, type V } from './mesh'
 import { grain, type Theme, leather, hide, strap, bright, iron, oldGold, gold, bone, light, core, oak, ash, haft } from './livery'
@@ -364,6 +365,7 @@ export function equipment(g:Forge,t:Theme){
   if(t.assault&&!t.line){broodArms(g,t);archery(g,t);return}
   g.joint=15
   if(who==='tor')maul(g,t)
+  else if(t.warlord)gateCleaver(g)
   else if(who==='vark')axe(g,t)
   else if(t.rider||t.pike)polearm(g,t)
   else if(t.climber)climberArms(g,()=>hook(g,t))
@@ -375,6 +377,8 @@ export function equipment(g:Forge,t:Theme){
   else if(who==='raider')towerShield(g,t)
   else if(who==='warden'||who==='serin'||t.rider)shield(g,t)
   if(who==='kesh'){g.joint=20;shield(g,t,true)}
+  // He owns no bow. The second horn waits in the hand that will blow it.
+  if(t.warlord){if(!g.far){g.joint=23;warHorn(g)}return}
   if(who!=='vela')archery(g,t)
 }
 

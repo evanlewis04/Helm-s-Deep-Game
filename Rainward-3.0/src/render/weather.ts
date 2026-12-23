@@ -2,13 +2,14 @@ import {Mesh} from '@babylonjs/core/Meshes/mesh'
 import {ShaderMaterial} from '@babylonjs/core/Materials/shaderMaterial'
 import {Constants} from '@babylonjs/core/Engines/constants'
 import {Vector3,Vector4} from '@babylonjs/core/Maths/math.vector'
-import {cap,mix,Random,smooth,TAU,type Vec} from '../sim/core'
+import {cap,mix,Random,smooth,TAU,type Fighter,type Vec} from '../sim/core'
 import type {Battle} from '../sim/battle'
 import {ignition,rupture} from './rupture'
 import {Rain} from './rain'
 import {Standards} from './standards'
-import {track,wave} from './impact'
-import {Siege} from './siege'
+import {alight,ascend,track,warHorn,wave} from './impact'
+import {Downfall,Siege} from './siege'
+import {Spoils} from './spoils'
 import {shaftAt} from '../sim/ballistics'
 import {ridge} from '../sim/field'
 import type {Company} from './company'
@@ -128,14 +129,22 @@ export class Sprites {
 const fract=(x:number)=>x-Math.floor(x)
 const hash=(x:number)=>fract(Math.sin(x*762.33+3.6)*9124.253)
 export class Weather {
- smoke:Sprites;fire:Sprites;cloth:Standards;rain:Rain;siege:Siege
+ smoke:Sprites;fire:Sprites;cloth:Standards;rain:Rain;siege:Siege;spoils:Spoils;downfall:Downfall
  rx=1;rz=0
+ private fixed=0;private near:Fighter[]=[]
  constructor(public sun:Light,public fortress:Fortress,public army:Company){
    this.smoke=new Sprites(sun,1700,false,2)
    this.fire=new Sprites(sun,9400,true,3)
    this.cloth=new Standards(sun)
    this.rain=new Rain(sun)
    this.siege=new Siege(sun)
+   this.spoils=new Spoils(sun);this.downfall=new Downfall()
+   this.fixed=sun.torches.length
+ }
+ /** A flame that comes and goes. It lights stone and men through the same
+  * eight lamps as the braziers, and lasts until the next frame's list. */
+ lamp(x:number,y:number,z:number,power:number){
+   if(power>1.5)this.sun.torches.push({x,y,z,power,phase:x*23+z*.65,kind:'torch'})
  }
  card(batch:Sprites,x:number,y:number,z:number,w:number,h:number,kind:number,phase:number,c:C){
    batch.add(x,y,z,this.rx*w,0,this.rz*w,0,h,0,kind,phase,c)
@@ -202,6 +211,7 @@ export class Weather {
    }
  }
  update(b:Battle,time:number,dir:Vector3,eye:Vector3,menu=false){
+   this.sun.torches.length=this.fixed
    const c=this.army,dirLen=Math.max(.01,Math.hypot(dir.z,dir.x))
    this.rx=dir.z/dirLen;this.rz=-dir.x/dirLen
    if(!menu)this.objectives(b,time,dir,eye)
@@ -272,6 +282,19 @@ export class Weather {
      if(u.company==='courier'&&u.alive)this.heat(u.x,u.y+2.04,u.z,.97,time)
 
    }
+   // Men on fire, the nearest first. The rest of the crowd hides the others.
+   const lit=this.near;lit.length=0
+   for(const u of b.units)if(u.burning>0&&u.alive&&c.inView(u.x,u.y+1,u.z,2))lit.push(u)
+   if(lit.length){
+     const far=(u:Fighter)=>(u.x-eye.x)**2+(u.z-eye.z)**2,a=cap((time-b.time)*30)
+     lit.sort((p,q)=>far(p)-far(q))
+     lit.slice(0,this.sun.options.preset==='low'?6:10).forEach((u,i)=>{
+       const x=mix(u.px,u.x,a),y=mix(u.py,u.y,a),z=mix(u.pz,u.z,a)
+       alight(u,x,y,z,time,i<4&&far(u)<400,this.fire,this.smoke,this.rx,this.rz)
+       // One lamp for them all. Each more is paid for over half the screen.
+       if(i<1)this.lamp(x,y+1.5,z,17*smooth(u.burning*1.6)*(.9+.12*Math.sin(time*17+u.id)))
+     })
+   }
    for(const s of c.beacons){
      const far=smooth((Math.hypot(s.x-eye.x,s.z-eye.z)-6)/36),r=.204+far*1.16
      this.card(this.fire,s.x,s.y,s.z,r,r,0,0,[1.37,1.83,2.78,.59])
@@ -279,12 +302,14 @@ export class Weather {
      this.card(this.fire,s.x,s.y,s.z,r*1.04,r*.049,3,0,[2.82,2.12,1.4,.66])
    }
    for(const {points,player,danger} of c.traces){
+     let was=0
      for(let i=1;i<points.length;i++){
        const a=points[i-1],z=points[i]
        const speed=Math.hypot(a.x-z.x,a.y-z.y,a.z-z.z)/Math.max(z.time-a.time,.001)
        const alpha=cap((speed-3)*.08)*i/points.length
-       if(alpha<.05)continue
-       const color:C=danger?[2.62,.55,.12,.72*alpha]:player?[2.14,1.73,1.04,.78*alpha]:[.95,1.1,1.28,.31*alpha]
+       const old=was;was=alpha
+       if(alpha<.05&&old<.05)continue
+       const color:C=danger?[2.62,.55,.12,.72]:player?[2.14,1.73,1.04,.62]:[.95,1.1,1.28,.31]
        // A curve through the samples, thin and faint at the tail. Straight
        // bars between frames read as planks nailed to the air.
        const p=points[i-2]??a,q=points[i+1]??z,steps=5
@@ -294,14 +319,15 @@ export class Weather {
          const c0=(-s3+2*s2-s)/2,c1=(3*s3-5*s2+2)/2,c2=(-3*s3+4*s2+s)/2,c3=(s3-s2)/2
          const to={x:c0*p.x+c1*a.x+c2*z.x+c3*q.x,y:c0*p.y+c1*a.y+c2*z.y+c3*q.y,z:c0*p.z+c1*a.z+c2*z.z+c3*q.z}
          const along=(i-1+s)/(points.length-1)
-         // The ends of each quad fade, so neighbours overlap by that much.
-         const ex=(to.x-from.x)*.05,ey=(to.y-from.y)*.05,ez=(to.z-from.z)*.05
-         this.fire.line({x:from.x-ex,y:from.y-ey,z:from.z-ez},{x:to.x+ex,y:to.y+ey,z:to.z+ez},(player||danger?.05:.03)*(.12+along)*(.45+alpha),[color[0],color[1],color[2],color[3]*along*.72],dir,4)
+         // Swells from the tail and rounds off at the blade, at any frame rate.
+         const lead=Math.min(1,(1-along)*4),glow=mix(old,alpha,s)*(.2+.8*lead*(2-lead))
+         this.fire.line(from,to,(player||danger?.05:.03)*(.12+along)*(.2+glow*1.1),[color[0],color[1],color[2],color[3]*along*.72*glow],dir,8)
          from=to
        }
      }
    }
-   for(const l of this.sun.torches){
+   for(let j=0;j<this.fixed;j++){
+     const l=this.sun.torches[j]
      if(!c.inView(l.x,l.y,l.z,3)||b.field.broken&&l.fragile)continue
      if(Math.hypot(eye.x-l.x,eye.y-l.y,eye.z-l.z)<.37)continue
      if(l.kind==='window')this.card(this.fire,l.x,l.y,l.z,1.2,1.64,0,0,[1,.415,.104,.47])
@@ -354,6 +380,15 @@ export class Weather {
        }
        this.card(this.fire,f.x,f.y,f.z,.53,.59,0,0,[2.14,.95,.21,cap(1-t/.148)*(f.power>.68?.59:.28)])
      }
+     if(f.kind==='light'&&f.power===2&&f.skill){
+       const p=b.player,a=cap((time-b.time)*30)
+       if(t<2.3&&!menu)ascend({x:mix(p.px,p.x,a),y:mix(p.py,p.y,a),z:mix(p.pz,p.z,a)},t,b.ward,this.fire,this.rx,this.rz,this.sun.options.preset!=='low')
+       continue
+     }
+     if(f.skill==='gorv'){
+       if(f.radius&&t<1.25)warHorn(b.field,f,t,this.fire,this.smoke,dir)
+       continue
+     }
      if(f.skill&&t<.88)wave(b.field,f,t,this.fire,this.smoke,dir)
      else if(f.kind==='heal'&&!f.skill&&t<.47){
        const r=.32+3.9*t
@@ -383,6 +418,8 @@ export class Weather {
      this.card(this.smoke,x,1.36+t*9,Math.cos(j*13)*5,1.53+t*2.68,1.89+t*3,2,j,[.188,.178,.155,(1-t)*.241])
    }
    this.siege.update(this,b,time,dir,eye,menu)
+   this.spoils.update(this,b,time,dir,eye,menu)
+   if(!menu)this.downfall.update(this,b,time)
    this.rain.update(b,c,this.fire,time,eye,dir,this.rx,this.rz,this.fortress.drains)
    this.smoke.feed(this.sun);this.fire.feed(this.sun);this.cloth.feed()
  }

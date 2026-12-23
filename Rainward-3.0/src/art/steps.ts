@@ -1,4 +1,4 @@
-import {r} from './rig'
+import {r,carry as flow} from './rig'
 import {tack} from './gait'
 import type {Pose} from './types'
 
@@ -158,7 +158,9 @@ export function planFeet(p:Pose,k:number,hip:number,shift:number,s:number,runAmo
   return max(hip-.214,ceiling)
 }
 
-export function plantFeet(bodyY:number,slide:boolean,p:Pose){
+/** Feet leave one stance for the next over the ground, not through it, so
+ * they are blended by their height above the floor. */
+export function plantFeet(bodyY:number,rootY:number,k:number,slide:boolean,p:Pose){
   if(slide){
     const a=p.slopeX||0,b=p.slopeZ||0
     const c=sqrt(1+b*b),n=sqrt(1+a*a+b*b),ramp=.117/c,offset=.178/n
@@ -169,14 +171,18 @@ export function plantFeet(bodyY:number,slide:boolean,p:Pose){
   }
   for(let j=0;j<2;j++){
     const f=feet[j],i=9+j*3,side=j===0?1:-1
+    const c=32+8*j
+    if(slide)r.point(20,f.x,f.z,.178-f.y,0)
+    else{r.X=f.x;r.Y=f.y-bodyY;r.Z=f.z}
+    let x=r.X,y=r.Y,z=r.Z,pole=f.pole,knee=f.knee
+    if(flow.on){
+      x=flow.to(c,x);y=(flow.to(c+1,rootY+y*k)-rootY)/k;z=flow.to(c+2,z)
+      pole=flow.to(c+6,pole);knee=flow.to(c+7,knee)
+    }
+    r.limb(i,0,side*.099,0,0,x,y,z,side*pole,.06,knee,.431,.421)
     if(slide){
-      r.point(20,f.x,f.z,.178-f.y,0)
-      r.limb(i,0,side*.099,0,0,r.X,r.Y,r.Z,side*f.pole,.06,f.knee,.431,.421)
       r.point(i+1,0,-.421,0,20)
       r.bone(i+2,20,r.X,r.Y,r.Z,f.pitch-PI*.5)
-    }else{
-      r.limb(i,0,side*.099,0,0,f.x,f.y-bodyY,f.z,side*f.pole,.06,f.knee,.431,.421)
-      r.bone(i+2,0,r.X,r.Y,r.Z,f.pitch,f.yaw,f.roll)
-    }
+    }else r.bone(i+2,0,r.X,r.Y,r.Z,flow.to(c+3,f.pitch,true),flow.to(c+4,f.yaw,true),flow.to(c+5,f.roll,true))
   }
 }

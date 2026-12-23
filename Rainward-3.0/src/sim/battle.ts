@@ -1,6 +1,6 @@
 import {Fighter,Random,STEP,at,cap,dist,face,hero,kits,mix,smooth,neutral,phases,ranged,soldier,sq,turn,type Effect,type FX,type Input,type Match,type Phase,type Pt,type Role,type Side,type Vec,type Voice} from './core'
 import {road,roadX,upper} from './roads'
-import {Field,FORD,FUSE,blastPost,GATE,KEEP,LADDERS,STAIRS,stair,type Ladder} from './field'
+import {Field,FORD,FUSE,blastPost,GATE,HALL,KEEP,LADDERS,STAIRS,stair,type Ladder} from './field'
 import {assignCrews,bearLadder,locateLadder,updateQueue,forkPoint} from './assault'
 import {strideDelta,RUSH_HEALTH} from './core'
 import {hoofContacts} from '../hoof'
@@ -10,6 +10,9 @@ import {reservePoint,convoyPost,wavePost} from './reserves'
 import {mountedContact,ride,saddle} from './riding'
 import {attackCone,targetReach} from './weapon'
 import {enlist,vigour} from './muster'
+import {entry,isChampion,learn,rankAt,spare,traitsOf,plain,type Book,type Champion,type Traits} from './ascent'
+import {challenges,deedsFor,omenOf,omens,survey,type Challenge,type Deed,type Omen,type Sign,type Spoil} from './saga'
+import {Glory} from './glory'
 import {animateAttack,bestAim,bestMelee,hurt,power,startAttack,updateFlight,updateShots,type Arrow} from './combat'
 export type Spawn='order'|'wall'|'field'|'gate'|'keep'|'ford'|'courtyard'
 const late=(p:Phase)=>phases.indexOf(p)>=3
@@ -27,9 +30,34 @@ export class Battle {
  rallyAvailable=false;rallyTime=0;rallyProgress=0;usePrompt='';useAmount=0;pushTotal=0;climbs=0
  releaseClimb=false;rungUntil=-1;rung=-1;lastLadder=-1;nextBolt=6;everHero=false;firstUnlock=-1;reload=0
  working:Ladder|null=null
+ /** The night's own terms. Neutral unless the match is a saga. */
+ readonly challenge:Challenge;readonly omen:Omen;readonly sign:Sign
+ readonly spoils:Spoil[]=[];readonly deeds:Deed[]=[]
+ /** The site being worked at this moment, if any. */
+ raiding:Spoil|null=null
+ /** Champions' experience and upgrades. Copied from the match, saved by the page. */
+ readonly book:Book;traits:Traits=plain()
+ /** The champion in play, or the last one led. */
+ champion:Champion|null=null
+ /** Who keeps the experience of a night fought wholly on foot. */
+ heir:Champion|null=null
+ gained=0;rankAt=-10
+ readonly glory=new Glory(this)
+ /** How soon each army's fallen return, as a multiple of the usual wait. */
+ readonly muster:Record<Side,number>
+ get terms(){return challenges[this.challenge]}
  rushUntil=-1;rushRestored=0
  constructor(public m:Match,phase:Phase='rain',look?:Role,spawn:Spawn='order'){
    this.rng=new Random(m.seed)
+   this.challenge=m.challenge??'soldier'
+   this.omen=m.omen??(m.saga?omenOf(m.seed):'clear');this.sign=omens[this.omen]
+   const foes=this.terms.foes,friend=m.challenge==='story'?.8:1,storm=m.mode==='conquest'?.85:1
+   this.muster={ward:this.sign.ward*(m.side==='ward'?friend:foes),ash:this.sign.ash*(m.side==='ash'?friend*storm:foes)}
+   this.book=structuredClone(m.book??{})
+   if(m.saga){
+     this.spoils.push(...survey(m.seed,(x,z)=>this.field.height(x,z)))
+     this.deeds.push(...deedsFor(m.seed,m.side,m.mode,m.length))
+   }
    this.player=this.create(look??soldier(m.side),0,0,'player')
    this.d.phase=phase
    this.populate(phase)
@@ -42,8 +70,28 @@ export class Battle {
  // Holding a post rewards a short watch after acting, including time spent
  // checking the flanks. A completely unattended deployment earns no post.
  get contributing(){return this.player.alive&&this.time-this.lastEffort<12}
- get unlocked(){return this.renown>=100&&!hero(this.player.role)&&this.player.alive}
- get heroes():Role[]{return this.ward?(this.d.phase==='dawn'?['serin','kesh','tor','vela','rider']:['serin','kesh','tor']):['vark','rusk']}
+ /** Renown to lead a champion. A longer night asks for more, and calling one
+  * back after a fall costs less than the first. */
+ get heroCost(){return Math.round((this.m.length==='slice'?340:this.m.length==='short'?480:640)*(this.swaps?.6:1)/10)*10}
+ /** Upgrades the champion in play could take right now. */
+ get choices(){return this.champion?spare(this.book[this.champion]):0}
+ get rank(){return rankAt(this.champion?this.book[this.champion]?.xp??0:0)}
+ learn(id:string){
+   const who=this.champion
+   if(!who||!learn(who,entry(this.book,who),id))return false
+   this.refit();return true
+ }
+ /** Read the champion's upgrades again, and grow into any new health. */
+ refit(){
+   const p=this.player
+   this.traits=isChampion(p.role)?traitsOf(p.role,this.book):plain()
+   p.traits=isChampion(p.role)?this.traits:null
+   const max=p.kit.hp+this.traits.hp
+   if(p.alive&&max>p.max)p.hp+=max-p.max
+   p.max=max;p.hp=Math.min(p.hp,max)
+ }
+ get unlocked(){return this.renown>=this.heroCost&&!hero(this.player.role)&&this.player.alive}
+ get heroes():Role[]{return this.ward?(this.d.phase==='dawn'?['serin','kesh','tor','vela','rider']:['serin','kesh','tor']):['vark','rusk','gorv']}
  get aiming(){return this.player.bow||ranged(this.player.role)}
  get phase(){return this.d.phase}
  get mountReady(){
@@ -79,8 +127,8 @@ export class Battle {
  place(u:Fighter,x:number,z:number,y?:number){
    const q=this.field.nearest(x,z,y)
    u.place(q.x,this.field.height(q.x,q.z),q.z,u.side==='ward'?0:Math.PI)
-   u.max=u.player?u.kit.hp:u.company==='courier'?168:u.elite?194:u.side==='ward'?86:74*vigour(u)
-   u.hp=u.max;u.dead=0;u.link=null;u.flight=null;u.fixed=false;u.guard=0;u.stun=0;u.buff=0
+   u.max=u.player?u.kit.hp+(u.traits?.hp??0):u.company==='courier'?168:u.elite?194:u.side==='ward'?86:74*vigour(u)
+   u.hp=u.max;u.dead=0;u.burning=u.scorch=0;u.link=null;u.flight=null;u.fixed=false;u.guard=0;u.stun=0;u.buff=0
    u.crewSlot=-1;u.carry=u.charge=u.chargeTime=u.gallop=u.yawRate=u.hitSide=u.approach=0;u.steer=u.yaw
    u.lastHorse=-1;u.hoofAt=-5
    u.counter=u.steady=u.surge=0;u.riposte=u.highAim=u.precise=false;u.surgeLane=-1
@@ -134,7 +182,7 @@ export class Battle {
  private unchain(phase:Phase){
    const seed=this.rng.seed
    const post:Record<Phase,Pt>={rain:at(19,32),wall:at(19,32),fuse:at(19,32),breach:at(FUSE.x+1,15),retreat:at(9,-6),sortie:road(31),dawn:at(-11,61)}
-   for(let i=0;i<(this.m.density>1.25?2:1);i++){
+   for(let i=0;i<(this.m.density>1.25?2:1)+this.sign.trolls;i++){
      const u=this.create('raider',post[phase].x+i*4.5,post[phase].z+i*2,'troll',2)
      u.assault='troll';u.max=u.hp=74*vigour(u)
    }
@@ -172,6 +220,7 @@ export class Battle {
      if(d.held)return def?at(-26,-10):at(-27,6)
      return def?at(-20,-29):at(10,-15)
    }
+   if(d.conquest&&d.order?.place===HALL)return at(-27,-9)
    if(p==='sortie'&&!d.charge)return def?at(-27,-15):at(-23.64,7.64)
    if(p==='sortie')return road(def?Math.max(-8,(d.order?.z??8)-10):Math.max(7,(d.order?.z??5)+9))
    return def?at(-22,39):at(-8,56)
@@ -195,6 +244,8 @@ export class Battle {
    this.rushUntil=-1;this.rushRestored=0
    this.assignCaptains(role)
    p.role=role;p.side=kits[role].side;p.elite=hero(role)
+   if(isChampion(role))this.champion=role
+   this.refit()
    this.place(p,pt.x,pt.z)
    if(role==='rider'&&this.mountReady)p.mounted=true
    const q=this.d.objective()
@@ -218,48 +269,54 @@ export class Battle {
  select(role:Role){
    if(!this.unlocked||!this.heroes.includes(role)||this.player.link||this.player.flight)return false
    this.assignCaptains(role)
-   const p=this.player;p.role=role;p.elite=true;p.max=p.hp=p.kit.hp;p.shield=1.65;p.cool=0;p.cd=0;p.stun=0
+   const p=this.player;p.role=role;p.elite=true;this.champion=role as Champion;this.refit();p.hp=p.max;p.shield=1.65;p.cool=0;p.cd=0;p.stun=0
    if(role==='rider'&&this.mountReady&&!p.mounted)saddle(p,true)
    p.bow=false;p.guard=p.counter=p.steady=0;p.precise=p.riposte=false;p.act(p.mounted?'ride':'idle');this.renown=0;this.swaps++;this.everHero=true
-   this.emit('heal',p,.86);this.message(p.kit.name+'  ·  '+p.kit.ability,2.1)
+   this.emit('heal',p,.86);this.message(p.kit.name+'  ·  '+p.kit.ability+(this.choices?'   ·   B to spend '+this.choices+(this.choices>1?' upgrades':' upgrade'):''),this.choices?3.4:2.1)
+   this.glory.claim()
    return true
  }
  earn(amount:number,reason:string){
-   if(!this.player.alive||hero(this.player.role)||this.renown>=100||this.d.phase==='rain')return
-   const gain=Math.min(amount,100-this.renown)
+   if(!this.player.alive||hero(this.player.role)||this.renown>=this.heroCost||this.d.phase==='rain')return
+   const gain=Math.min(amount,this.heroCost-this.renown)
    this.renown+=gain;this.earned+=gain
    if(reason===this.lastEarn&&this.time-this.earnTime<1.3){
      this.recentGain+=gain;this.earnTime=this.time
    }else if(this.time-this.earnTime>.82||gain>1){
      this.lastEarn=reason;this.recentGain=gain;this.earnTime=this.time
    }
-   if(this.renown>=100){
+   if(this.renown>=this.heroCost){
      if(this.firstUnlock<0)this.firstUnlock=this.time
      this.message('Hero ready   ·   H to choose',4,'ready');this.emit('chime',this.player,1.22)
    }
  }
- say(title:string,text:string,dur=4){this.voice={title,text,time:this.time,until:this.time+dur}}
- message(text:string,dur=2,kind=''){this.toast={text,kind,until:this.time+dur}}
+ say(title:string,text:string,dur=4){this.voice={title,text,time:this.time,until:this.time+dur}
+ }
+ message(text:string,dur=2,kind=''){
+   // Once the fortress falls, that is the only news.
+   if(this.d?.fallAt>=0&&kind!=='chapter')return
+   this.toast={text,kind,until:this.time+dur}}
  emit(kind:FX,u:Vec,power=1,end?:Vec){
    const effect:Effect={kind,x:u.x,y:u.y,z:u.z,t:this.time,id:++this.fxId,power,end}
    this.effects.push(effect)
    if(kind==='blast')this.impact=1
    return effect
  }
- hit(v:Fighter,u:Fighter|null,d:number,k:number){return hurt(this,v,u,d,k)}
+ hit(v:Fighter,u:Fighter|null,d:number,k:number,blockable=true,direct=false){return hurt(this,v,u,d,k,blockable,direct)}
  heal(u:Fighter,n:number){if(u.alive)u.hp=Math.min(u.max,u.hp+n)}
  /** Only the captain's own charge starts a recovery window. A captured
   * cache or a rally can grant a damage buff without refreshing it. */
  recoverRush(dealt:number){
    const p=this.player
    if(p.role!=='vark'||!p.alive||this.time>=this.rushUntil)return
-   const gain=Math.min(11,.18*dealt,RUSH_HEALTH-this.rushRestored,p.max-p.hp)
+   const gain=Math.min(11*(1+this.traits.power),.18*(1+this.traits.power)*dealt,RUSH_HEALTH*(1+this.traits.power)-this.rushRestored,p.max-p.hp)
    if(gain>0){this.heal(p,gain);this.rushRestored+=gain}
  }
  offerRegroup(){this.rallyAvailable=true;this.rallyTime=this.time;this.rallyProgress=0}
  private reinforcement(u:Fighter){
    const d=this.d,def=u.side==='ward',q=this.rng
-   if(['refuge','courier','fallen','retired','rider','reserve','flank','bearer'].includes(u.company)){u.respawn=1e6;return}
+   if(['refuge','courier','fallen','retired','rider','reserve','flank','bearer','band'].includes(u.company)){u.respawn=1e6;return}
+   if(u.company==='sentry'){u.company='line';u.post=null}
    let x=0,z=0
    if(d.phase==='dawn'){
      x=-q.range(2,31);z=def?q.range(66,84):q.range(57,73)
@@ -344,6 +401,15 @@ export class Battle {
      const q=this.d.held?at(-8-i*.78,-2):at(10-i,-18-i*.95)
      this.create('warden',q.x,q.z,'refuge',2)
    }
+   // The warlord himself comes up the road behind the broken wall.
+   if(this.m.saga&&!this.units.some(u=>u.namedPost==='gorv')){
+     const q=wavePost(this,'ash',road(27).x,road(27).z)
+     if(q){
+       const u=this.create('gorv',q.x,q.z,'reserve',2)
+       u.max=u.hp=300;u.arriving=true
+       if(this.player.role==='gorv')this.assignCaptains('gorv')
+     }
+   }
    this.offerRegroup()
  }
  safe(u:Fighter){
@@ -383,6 +449,24 @@ export class Battle {
    else{u.company=company;this.place(u,x,z)}
    u.arriving=true
    return u
+ }
+ /** The last rush. The gate is open behind them and nobody hangs back. */
+ stormHall(){
+   for(let j=0,n=Math.round(20*this.m.density);j<n;j++){
+     const q=this.field.nearest(-27+(j%5-2)*1.5,-5.5-Math.floor(j/5)*1.4,8),u=this.reserve('ash',q.x,q.z,'reserve')
+     enlist(u,this.m.seed+j,'wave')
+     u.max=u.hp=108*vigour(u);u.buff=6;u.shield=1.7
+   }
+   this.offerRegroup()
+ }
+ /** The first orcs into the high court, so a champion is not there alone. */
+ pressCourt(order:Order){
+   const from=[at(-27,-5.5),at(-24,3.5),road(8)].find(q=>dist(q,this.player)>9&&dist(q,order)>7)
+   if(!from)return
+   for(let j=0,n=Math.round(10*this.m.density);j<n;j++){
+     const q=this.field.nearest(from.x+(j%4-1.5)*1.4,from.z-Math.floor(j/4)*1.4,8),u=this.reserve('ash',q.x,q.z,'reserve')
+     enlist(u,this.m.seed+j,'wave');u.max=u.hp=108*vigour(u);u.buff=5;u.shield=1.4
+   }
  }
  flankingWave(order:Order){
    const d=this.d
@@ -512,7 +596,7 @@ export class Battle {
      u.speed=.68;u.stride=(u.stride+dt*1.6)%1
      return
    }
-   let step=dt/(u.player?u.look==='climber'?2.02:2.55:u.assault==='climber'||u.assault==='goblin'?3.12:3.7)
+   let step=dt*(1+(u.traits?.climb??0))/(u.player?u.look==='climber'?2.02:2.55:u.assault==='climber'||u.assault==='goblin'?3.12:3.7)
    // Quick climbers match the pace in front instead of overtaking.
    for(const v of this.units){
      if(v===u||v.link?.index!==c.index)continue
@@ -572,8 +656,8 @@ export class Battle {
  }
  private use(i:Input,dt:number,busy:boolean){
    const p=this.player,d=this.d
-   this.usePrompt='';this.useAmount=0
-   if(p.flight||p.link||!p.alive||p.mounted||this.phase==='rain')return false
+   this.usePrompt='';this.useAmount=0;this.raiding=null
+   if(p.flight||p.link||!p.alive||p.mounted||this.phase==='rain'||d.fallAt>=0)return false
    let l:Ladder|undefined,best=Infinity
    for(const hook of this.field.ladders){
      const range=p.y>=6?sq(hook.top,p):sq(hook.foot,p)
@@ -586,9 +670,9 @@ export class Battle {
        this.usePrompt='Hold E  ·  Push ladder'
        const pressing=i.use&&!busy&&p.evade===0
        if(pressing)this.working=l
-       l.pushing=cap(l.pushing+dt*(pressing?.72:-.44));this.useAmount=l.pushing
+       l.pushing=cap(l.pushing+dt*(pressing?.72*(1+this.traits.hand):-.44));this.useAmount=l.pushing
        if(l.pushing>=1){
-       l.locked=false;l.cooldown=this.d.short?9:13;l.pushing=0;l.queue.length=0;this.field.invalidate(true);this.pushTotal++
+       l.locked=false;l.cooldown=this.d.short?9:13;l.pushing=0;l.queue.length=0;this.field.invalidate(true);this.pushTotal++;this.glory.tally('ladder')
          this.earn(34,'Ladder repelled');this.emit('ladder',{x:l.x,y:8,z:2},1)
          if(d.order?.lane===l.index)d.bonus('ward',.14)
          this.message('Ladder repelled',1.8)
@@ -613,7 +697,11 @@ export class Battle {
      }
    }
    if(!l||!l.locked)this.rungUntil=-1
-   if(d.interactable()){
+   const site=this.glory.at()
+   if(site&&(!d.interactable()||sq(p,site)<sq(p,d.order))){
+     const working=this.glory.work(site,i.use&&!busy&&p.evade===0,dt)
+     if(i.use)return working
+   }else if(d.interactable()){
      this.usePrompt='Hold E  ·  '+d.verb();this.useAmount=d.use
      if(i.use){d.interact(dt);return true}
    }
@@ -671,7 +759,7 @@ export class Battle {
    const x=(sy*i.forward+cy*i.right)/Math.max(1,size),z=(cy*i.forward-sy*i.right)/Math.max(1,size)
    if(i.evade&&p.dash<=0&&!p.mounted&&!using){
      const dir=size>0?Math.atan2(x,z):i.yaw+Math.PI
-     p.vx=Math.sin(dir)*17;p.vz=Math.cos(dir)*17;p.evade=.32;p.dash=1.85;p.guard=0
+     p.vx=Math.sin(dir)*17;p.vz=Math.cos(dir)*17;p.evade=.32;p.dash=1.85*(1-this.traits.wind);p.guard=0
      this.emit('roll',p,.8);p.act('idle');busy=false
    }
    const bow=this.aiming
@@ -686,7 +774,7 @@ export class Battle {
      if(!p.mounted)p.yaw+=turn(p.yaw,orient)*cap(dt*16)
      p.aim=bow?-i.pitch:0
    }
-   let speed=p.kit.speed*(i.sprint?1.43:1)
+   let speed=p.kit.speed*(1+this.traits.speed)*(i.sprint?1.43:1)
    if(this.d.carried)speed*=.83
    speed*=using?.12:p.guard?.43:bow&&i.block?.47:busy?.55:p.evade>0?.56:1
    const ox=p.x,oz=p.z
@@ -736,6 +824,8 @@ export class Battle {
      u.hurt=Math.max(0,u.hurt-dt);u.buff=Math.max(0,u.buff-dt);u.dash=Math.max(0,u.dash-dt)
      u.cd=Math.max(0,u.cd-dt);u.cool=Math.max(0,u.cool-dt);u.evade=Math.max(0,u.evade-dt)
      if(u.player&&this.time-u.injury>5)this.heal(u,dt*(hero(u.role)?7:9))
+     if(u.player&&this.traits.regen)this.heal(u,dt*this.traits.regen)
+     if(u.burning>0){this.glory.burn(u,dt);if(!u.alive)continue}
      if(u.crewSlot>=0)bearLadder(u,this.field.ladders[u.lane],dt)
      else if(u.flight)updateFlight(this,u,dt,u.player?i:undefined)
      else if(u.link)this.ascending(u,dt)
@@ -750,7 +840,7 @@ export class Battle {
      }
      u.vx*=.836;u.vz*=.836
    }
-   updateShots(this,dt)
+   updateShots(this,dt);this.glory.update()
  }
  state(){
    const p=this.player,d=this.d
@@ -759,6 +849,6 @@ export class Battle {
      link:p.link,action:p.action,aiming:this.aiming,mounted:p.mounted,unlocked:this.unlocked,renown:this.renown,
      cooldown:p.cool,gallop:p.gallop,charge:p.charge,swaps:this.swaps,kills:this.kills,deaths:this.deaths,climbs:this.climbs,pushes:this.pushTotal,firstUnlock:this.firstUnlock,
      gate:d.gateHP,open:this.field.open,breach:this.field.broken,runner:d.courier?.hp,stopped:d.intercept,visits:d.visited,
-     active:this.crowd.full,squads:this.crowd.medium,all:this.units.length,evacuated:d.saved,lost:d.lost,treated:d.treated,carrying:d.carried,barred:d.barred,orders:d.ledger.length,raids:d.raids,raidTarget:d.raidTarget,score:d.score,seed:this.m.seed}
+     active:this.crowd.full,squads:this.crowd.medium,all:this.units.length,evacuated:d.saved,lost:d.lost,treated:d.treated,carrying:d.carried,barred:d.barred,orders:d.ledger.length,raids:d.raids,raidTarget:d.raidTarget,resolve:d.resolve,rank:this.rank.rank,choices:this.choices,heroCost:this.heroCost,gained:this.gained,score:d.score,seed:this.m.seed}
  }
 }

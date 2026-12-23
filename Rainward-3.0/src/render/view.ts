@@ -44,6 +44,8 @@ export class View {
    this.adapter=engine.isWebGPU?((engine as any)._adapterInfo?.description||(engine as any)._adapterInfo?.vendor||'WebGPU adapter'):(engine as Engine).getGlInfo().renderer
    engine.enableOfflineSupport=false
    const scene=this.scene=new Scene(engine)
+   // Babylon would swallow the mouse button events the game listens for.
+   scene.detachControl()
    scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;scene.autoClear=true
    scene.clearColor=new Color4(.061,.115,.15,1)
    scene.collisionsEnabled=false;scene.lightsEnabled=false;scene.fogEnabled=false;scene.constantlyUpdateMeshUnderPointer=false

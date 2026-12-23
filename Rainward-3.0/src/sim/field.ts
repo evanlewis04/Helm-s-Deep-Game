@@ -17,6 +17,8 @@ export const GATE = at(-27,3.8)
 export const SIDE_ARCH = -23.64
 export const FORD = at(-16,47)
 export const KEEP = at(-28,-23)
+/** Where a conquest is decided. */
+export const HALL='The great hall'
 export const RAMP = upper(-4)
 export const TOP = 8
 export const X0=-43, X1=47, Z0=-36, Z1=97

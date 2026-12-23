@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 import { JOINTS, buildModel, pose, bladeTip, sizes } from '../../src/art/index.ts'
 import {groupOf,surfaceOf,variationOf,visible} from '../../src/art/dress.ts'
 
-const roles=['warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','serin','kesh','tor','vela','rider','vark','runner','rusk','horse']
+const roles=['warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll','serin','kesh','tor','vela','rider','vark','runner','rusk','gorv','horse']
 const file=['warden','raider','pikeman','climber','goblin','hillman','mauler','bowman','troll']
 const actions=['idle','swing','shoot','hit','fall','climb','ride','cast','slide','leap','block']
 const stride=12*JOINTS
@@ -28,7 +28,7 @@ for(const role of roles){
   for(const lod of [0,1,2]){
     const m=buildModel(role,lod)
     geometry.after.push(summary(m,role,lod))
-    if(prior&&role!=='rusk'){
+    if(prior&&role!=='rusk'&&role!=='gorv'){
       geometry.before.push(summary(prior.buildModel(role,lod),role,lod))
     }
     const count=m.joints.length

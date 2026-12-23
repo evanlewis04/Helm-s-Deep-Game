@@ -1,4 +1,4 @@
-import { r } from './rig'
+import { r, carry as flow } from './rig'
 import { horse, saddle, tack } from './gait'
 import { planFeet, plantFeet, rungDepth, rungHeight, rungPhase, rungSwing } from './steps'
 import type { Look, Pose } from './types'
@@ -7,13 +7,16 @@ const {sin,cos,PI,sqrt,min,max,abs}=Math,T=PI*2
 const clamp=(v:number)=>min(1,max(0,v))
 const ease=(v:number)=>{const u=clamp(v);return u*u*(3-2*u)}
 const blend=(a:number,b:number,t:number)=>a+(b-a)*t
-export const sizes={warden:1,raider:1.083,pikeman:1.112,climber:1.031,serin:.988,kesh:.995,tor:.859,vela:.98,rider:1.047,vark:1.148,runner:1,rusk:.927,
+export const sizes={warden:1,raider:1.083,pikeman:1.112,climber:1.031,serin:.988,kesh:.995,tor:.859,vela:.98,rider:1.047,vark:1.148,runner:1,rusk:.927,gorv:1.13,
   goblin:.8,hillman:1.05,mauler:1.2,bowman:.965,troll:1}
 /** The later levies borrow a bearing. Their size and shoulders are their own. */
-export const stances:Partial<Record<Look,Exclude<Look,'horse'>>>={goblin:'climber',hillman:'tor',mauler:'tor',bowman:'rusk',troll:'climber'}
-const hidden=(id:number)=>r.bone(id,0,0,.13,0,0,0,0,.00001)
+export const stances:Partial<Record<Look,Exclude<Look,'horse'>>>={goblin:'climber',hillman:'tor',mauler:'tor',gorv:'tor',bowman:'rusk',troll:'climber'}
+const acts={idle:0,ride:0,climb:1,swing:2,shoot:3,block:4,hit:5,fall:6,leap:7,cast:8,slide:9}
+/** Seconds to settle into each of those from whatever came before. */
+const settle=[.18,.24,.13,.13,.13,.085,.15,.1,.15,.18]
+const hidden=(id:number)=>r.hide(id)
 
-function bowPose(draw:number,release:number,aim:number) {
+function bowPose(draw:number,release:number,aim:number,unslung:number) {
   r.bone(21,8,0,0,0)
   r.point(21,0,0,-.14,0)
   const cx=r.X,cy=r.Y,cz=r.Z
@@ -28,6 +31,25 @@ function bowPose(draw:number,release:number,aim:number) {
     const dx=r.X-x,dy=r.Y-y,dz=r.Z-z
     r.bone(22,0,x,y,z,-Math.atan2(dy,sqrt(dx*dx+dz*dz)),Math.atan2(dx,dz))
   }else hidden(22)
+  if(unslung<1){
+    const k=max(.001,unslung)
+    r.fit(21,k,k,k);r.fit(19,k,k,k)
+  }
+}
+
+/** Keep the second fist on the wood. If the shoulder cannot reach the usual
+ * place on the haft, slide along to the nearest place it can. */
+function haft(grip:number,armBase:number,lo:number,hi:number){
+  r.point(5,0,0,0,0)
+  const x=r.X,y=r.Y,z=r.Z
+  r.point(5,0,1,0,0)
+  const a=r.X-x,b=r.Y-y,c=r.Z-z
+  r.point(1,-armBase,.493,0,0)
+  const u=x-r.X,v=y-r.Y,w=z-r.Z
+  const along=a*u+b*v+c*w,free=along*along-u*u-v*v-w*w+.6425*.6425
+  if(free<=0)return max(lo,min(hi,-along))
+  const root=sqrt(free)
+  return max(lo,min(hi,max(-along-root,min(-along+root,grip))))
 }
 
 /** No allocations in the per-actor loop. Positions are measured from the
@@ -35,12 +57,13 @@ function bowPose(draw:number,release:number,aim:number) {
 export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
   r.out=out;r.start=offset
   if(who==='horse'){horse(p);return}
-  const look=stances[who]??who,ogre=who==='mauler'||who==='troll'
+  const look=stances[who]??who,ogre=who==='mauler'||who==='troll'||who==='gorv'
   const a=p.action,t=p.time,v=clamp(p.progress),s=clamp(p.speed),u=p.stride*T
   const mounted=p.mounted||a==='ride',climb=a==='climb',slide=a==='slide',k=sizes[who]
   const courier=look==='runner',staff=look==='vela',maul=look==='tor',axes=look==='vark'
   const hunter=look==='rusk'
-  const bow=!staff&&(look==='kesh'||hunter||p.bow||a==='shoot')
+  const archer=look==='kesh'||hunter,warlord=who==='gorv'
+  const bow=!staff&&(archer||p.bow||a==='shoot')
   const pike=look==='pikeman',climber=look==='climber',rider=look==='rider'
   const assault=look==='raider'||pike||climber
   const orc=assault||axes||courier||hunter||ogre
@@ -68,7 +91,7 @@ export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
   const inner=(p.carrySide??1)<0?-1:1
   const couched=rider&&mounted&&!bow?clamp(p.charge??ease((s-.526)/.43)):0
   const travel=mounted||climb||slide?0:p.travel||0
-  const lateral=sin(travel),forward=cos(travel)
+  const lateral=sin(travel),forward=cos(travel),push=p.push??0,slip=p.slip??0
   const retreat=clamp(p.evade||0)
   const dodge=mounted||a==='fall'||climb||slide?0:ease((1-retreat)/.283)*ease(retreat/.588)
   const fast=ease((s-.42)/.53),move=climb||mounted||slide||a==='leap'?0:s
@@ -93,8 +116,11 @@ export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
   const set=brace?ease(v/.213)*(1-ease((v-.228)/.192)):0
   const drive=brace?ease((v-.228)/.192)*(1-ease((v-.691)/.309)):0
   const rebound=brace?sin(PI*clamp((v-.42)/.249)):0
-  const slam=maul&&cast?ease((v-.313)/.247)*(1-ease((v-.631)/.369)):0
-  const hoist=maul&&cast?ease(v/.292)*(1-ease((v-.313)/.247)):0
+  // The warlord does not strike the ground. He calls the host.
+  const horn=warlord&&a==='cast'?ease(v/.25)*(1-ease((v-.76)/.24)):0,quake=maul&&!warlord
+  const breath=horn*ease((v-.24)/.09)*(1-ease((v-.68)/.1))
+  const slam=quake&&cast?ease((v-.313)/.247)*(1-ease((v-.631)/.369)):0
+  const hoist=quake&&cast?ease(v/.292)*(1-ease((v-.313)/.247)):0
   const rally=look==='serin'&&cast?ease(v/.421)*(1-ease((v-.642)/.358)):0
   const signal=staff&&cast?ease((v-.214)/.206)*(1-ease((v-.652)/.348)):0
   const lift=staff&&cast?ease(v/.214)*(1-ease((v-.214)/.206)):0
@@ -117,8 +143,23 @@ export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
   const reverse=backhand&&!axes
   const cavalry=mounted&&!axes&&!courier
   const longGrip=bow||staff
-  const paired=(maul||pike)&&!bow&&!mounted&&!climb&&fall===0&&carry===0&&!fork&&!rail
+  const paired=(maul||pike)&&!bow&&!mounted&&!climb&&fall===0&&carry===0&&!fork&&!rail&&!(warlord&&a==='cast')
   const grip=maul?-.203:.477
+  // Slung weapons travel in the hand as far as the belt or the shoulder.
+  const slung=climb||bow&&!archer||!!fork||!!rail||carry>.5
+  const spine=pike||rider||staff||maul
+  const poise=p.poise
+  const key=acts[a]+(mounted?16:0)+(bow?32:0)+(slung?64:0)+(rail?128:0)+(fork?256:0)+(carry>0?512:0)+(p.ladderY!==undefined?1024:0)+
+    (a==='swing'?2048*(1+abs(p.variant)%3):0)+(p.rush?16384:0)+(p.riposte?32768:0)
+  let sling=slung?1:0
+  if(poise){
+    const old=poise.key,span=max(settle[acts[a]],((old^key)&16)?.34:0,((old^key)&32)?.2:0)
+    const dt=flow.begin(poise,who,key,t,v,span,paired)
+    if(poise.stow<0)poise.stow=sling
+    const rate=dt/.38*(a==='swing'||a==='shoot'||a==='block'?2.3:climb?1.5:1)
+    sling=poise.stow=slung?min(1,poise.stow+rate):max(0,poise.stow-rate)
+  }else flow.begin(undefined,who,key,t,v,0,paired)
+  const reach=ease(1-abs(2*sling-1)),inHand=sling<.5
   const side=bow||axes&&backhand?-1:1
   const phase=cos(u),idle=sin(t*2.67+p.variant)
   const ready=(dress?1:0)*(1-max(climb?1:0,aiming,swing,hit,block,cast,fall,dodge))*(1-.587*move)
@@ -137,7 +178,7 @@ export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
     (.274+.194*forward)*dodge+.049*ready*build+hunch+(look==='kesh'&&!mounted&&!climb?.085*move*(1-aiming):0)
   let yaw=climb?.15*phase:fall?.085*fall:
     .122+.154*phase*move+.121*block+(.621+.272*pull)*aiming+.246*bash-.315*hook-.463*lance+
-    .256*ready*bearing+.25*lateral*move+(.181*lateral-.176*forward)*dodge+
+    .256*ready*bearing+.13*lateral*move+(.181*lateral-.176*forward)*dodge+
     (cavalry?(reverse?-.431:.668):reverse?-.97:maul?.412:.874)*wind*side-(cavalry?.393:maul?.389:.754)*contact*side-
     (cavalry?-.117:thrust?.497:reverse?-.337:maul?.521:1.082)*follow*side
   let roll=.023*move*sin(u)+.059*hit+(reverse?-.123:.117)*wind*side-(cavalry?.28:.093)*contact*side+
@@ -230,23 +271,41 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
     roll=.039*phase+.119*dismount
   }
   if(staff&&!climb&&!mounted)lean-=(1-fall)*(.076+.063*move+.074*charge)
+  if(horn){lean+=.05*horn-.2*breath;yaw=yaw*(1-.6*horn)+.1*horn;weight+=.02*breath}
+  // Throw the weight ahead into a start, sit back on the heels to stop.
+  lean+=.17*push*(mounted?.5:1);roll-=.15*slip*(mounted?.3:1)
+  if(!mounted&&!climb&&!fall)weight-=.028*min(1,abs(push)+abs(slip))
   lean-=.084*hit*(1-abs(force))
   yaw+=.33*force-.143*bank
   roll+=.227*force-.138*bank
   const pivot=p.heading!==undefined&&!mounted&&move<.241&&!dodge&&!carry&&(a==='idle'||a==='block')?
     ease((abs(p.turn??0)-.173)/1.028)*(1-ease((move-.019)/.222)):0
   const transfer=pivot?.037*pivot*sin(4*p.heading!):0
-  const shift=mounted?-1.122*fall+.067*bank:(.032*sin(u)*move-.023*block+.094*lateral*dodge-.048*force-.019*bank+transfer)*(1-carry)
+  let shift=mounted?-1.122*fall+.067*bank:(.032*sin(u)*move-.023*block+.094*lateral*dodge-.048*force-.019*bank+transfer)*(1-carry)
   const spread=(orc?.05:maul?.043:0)*(1-.59*move)+.027*ready*build
-  const bodyY=planFeet(p,k,weight,shift,move,fast,fall,mounted,climb,slide,leap,lunge,
+  let bodyY=planFeet(p,k,weight,shift,move,fast,fall,mounted,climb,slide,leap,lunge,
     lateral,forward,dodge,spread,advance,pivot,vault,support)
-  r.bone(0,-1,shift,mounted?bodyY:bodyY*k,mounted?-.04-.178*fall:(lunge+.061*forward*dodge)*k,-1.527*fall,0,mounted?.325*sin(PI*fall):0,k)
+  let ahead=mounted?-.04-.178*fall:(lunge+.061*forward*dodge)*k,rootY=mounted?bodyY:bodyY*k
+  let topple=-1.527*fall,heel=mounted?.325*sin(PI*fall):0
+  if(poise){
+    lean=flow.to(0,lean);yaw=flow.to(1,yaw);roll=flow.to(2,roll)
+    rootY=flow.to(3,rootY);bodyY=mounted?rootY:rootY/k
+    shift=flow.to(4,shift);ahead=flow.to(5,ahead);topple=flow.to(6,topple);heel=flow.to(7,heel)
+  }
+  r.bone(0,-1,shift,rootY,ahead,topple,0,heel,k)
   r.bone(1,0,0,0,0,lean,yaw,roll)
-  r.bone(2,1,0,orc?.563:.571,orc?.091:.023,-.83*lean-.65*p.aim*max(aiming,charge)+.056*move-.095*Number(climb)-.18*hit+.091*ready*cloth-.164*rally+.091*signal,
-    -.84*yaw+.047*sin(t*1.3+p.variant)*(1-s)+(look==='kesh'?.17*glance*calm:0)+(orc?calm*(.09*glance+.13*ease((sin(t*.71+p.variant*1.9)-.86)/.09)):0)+.204*ready*weapon+.162*bank+.277*force,-.63*roll+.23*fall+.158*force)
-  plantFeet(bodyY,slide,p)
+  const nod=-.83*lean-.65*p.aim*max(aiming,charge)+.056*move-.095*Number(climb)-.18*hit+.091*ready*cloth-.164*rally+.091*signal+.1*horn-.2*breath-.08*push
+  const gaze=-.84*yaw+.047*sin(t*1.3+p.variant)*(1-s)+(look==='kesh'?.17*glance*calm:0)+(orc?calm*(.09*glance+.13*ease((sin(t*.71+p.variant*1.9)-.86)/.09)):0)+.204*ready*weapon+.162*bank+.277*force
+  const cock=-.63*roll+.23*fall+.158*force
+  r.bone(2,1,0,orc?.563:.571,orc?.091:.023,flow.to(8,nod),flow.to(9,gaze),flow.to(10,cock))
+  plantFeet(bodyY,rootY,k,slide,p)
 
   let mainPitch=0,mainTurn=0,mainTilt=0
+  const wary=move*(1-forward)*.5*(1-dodge)*(a==='idle'||a==='block'?1:0)*(mounted?0:1)
+  // Where the slung weapon sits, and how far up the haft the hand takes it.
+  const slingX=maul?.03:spine?.071:.246,slingY=maul?-.06:spine?.071:.062,slingZ=spine?maul?-.2:-.183:.014
+  const slingPitch=spine?-.282:4.161,slingTurn=spine?0:-.08,slingTilt=maul?-.62:spine?-.23:-.084
+  const high=spine?(maul?.42:.56):0,slide1=high*reach
   for(let j=0;j<2;j++){
     const right=j===0,sign=right?1:-1,i=3+j*3
     const armSwing=sign*phase*move*(.31+.69*forward)
@@ -273,7 +332,17 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
     }
     if(courier&&right){x=.378;y=.394-.112*armSwing;z=.262;pitch=.153;tilt=-.197}
     if(staff&&right){x=mounted?.519:.341;y=mounted?.289:.147;z=mounted?.377:.28;pitch=.136;tilt=mounted?.036:-.178}
-    if(maul&&right){x=mounted?.417:.067;y=.27+.024*sin(2*u)*move;z=.41;pitch=.84+.084*move;tilt=-.696}
+    if(maul&&right){
+      if(mounted){x=.417;y=.27;z=.41;pitch=.84+.084*move;tilt=-.696}
+      else if(warlord){
+        // The cleaver prowls ahead of him, low, its weight on the left hand.
+        x=.205+.022*phase*move;y=.075+.026*sin(2*u)*move;z=.43-.02*armSwing
+        pitch=1.52+.05*sin(t*1.7)*(1-move);turn=.36+.05*phase*move;tilt=-.79
+      }else{
+        x=.185+.02*phase*move;y=.145+.022*sin(2*u)*move;z=.415
+        pitch=1.02+.06*move;turn=.34+.04*phase*move;tilt=-.86
+      }
+    }
     if(maul&&!right&&mounted){x=-.217;y=.266;z=.339;pitch=.411;tilt=.24}
     if(bow&&right){x=.252;y=.101-.113*armSwing;z=.186-.154*armSwing;pitch=.803}
     if(climber&&!mounted&&!bow&&!climb){if(right){pitch+=.226;tilt-=.09;y-=.043}else{y-=.068;z+=.044;turn-=.26}}
@@ -294,6 +363,16 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
     }
     if(climber&&!bow&&right){
       y-=.041;z+=.129;pitch+=.521;turn+=.203;tilt-=.113
+      if(ogre){x+=.07;z+=.08}
+    }
+    if(wary&&!bow&&!rider&&!(maul||pike)){
+      // Moving off the line, the point stays between him and the enemy.
+      if(right){
+        x-=.055*wary;y+=(courier?-.05:.075)*wary;z+=.075*wary
+        if(!staff&&!courier){pitch+=.06*wary;turn-=.24*wary;tilt+=.13*wary}
+      }else if(shield){x+=.085*wary;y+=.035*wary;z+=.09*wary;turn+=.24*wary}
+      else if(axes){y+=.02*wary;z+=.05*wary;turn+=.17*wary}
+      else {x-=.03*wary;y+=.09*wary;z+=.06*wary}
     }
     if(climb){
       const h=p.ladderY
@@ -383,6 +462,9 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
       turn=turn*(1-swing)+(bow?.242*contact:0)+side*(windYaw*wind+(thrust?-.147:reverse?1.102:-.718)*follow)
       tilt=tilt*(1-swing)+side*((reverse?.61:maul?-.189:-.473)*wind+(bow?-.076:0)*contact+(reverse?-.435:thrust?.051:.328)*follow)
       elbow+=.436*wind;poleY+=.364*wind
+      // The butt of a long staff passes under the arm, not through the ribs.
+      if(staff){x+=.235*contact+.2*follow+.16*4*swing*(1-swing)*tail;turn-=.2*contact;z+=.09*4*swing*(1-swing)*tail}
+      else if(who==='troll'){x+=.12*contact+.13*follow;turn-=.13*contact;z+=4*swing*(1-swing)*(.06+.16*tail)}
       if(maul){
         // Carry the haft around the shoulder, leaving the elbow a continuous
         // bending plane even at a full sprint or during a sidestep.
@@ -391,13 +473,17 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
         // The striking corner is 23 cm below the centre of the head when
         // the haft is level. Carry it through the ribs before dropping it.
         y+=.103*contact;pitch-=.058*contact
+        // Out and around on the way up and on the way home, so the butt of
+        // the haft never passes through his own ribs.
+        const clear=4*swing*(1-swing)*(ogre?1.35:1)
+        z+=clear*(.13*(1-cut)+.2*tail);y+=.05*clear*tail
         if(variant===1){
           x+=.195*wind-.173*follow
           y-=.473*wind-.251*follow
           pitch+=1.731*wind-.517*follow;turn+=.836*wind-.349*follow
         }else if(variant===2){
-          x-=.292*wind-.356*follow
-          y+=.06*wind+.101*follow
+          x-=.12*wind-.356*follow
+          y+=.13*wind+.101*follow
           pitch+=.53*wind-.156*follow
           turn-=.536*wind-1.127*follow
         }
@@ -408,7 +494,8 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
       turn+=sign*(.327*swing+.237*follow);tilt+=sign*.181*wind
     }else if(block){
       if(!right&&shield){x=-.078;y=.351;z=.621;pitch=-.072;turn=-.14;tilt=.056}
-      else {x=sign*.217;y=.412;z=.432;pitch=.321;turn=-.056;tilt=sign*.962}
+      else if(maul){x=.115;y=.385;z=.485;pitch=.42;turn=.13;tilt=-1.13}
+      else {x=sign*.217;y=orc?.36:.412;z=orc?.52:.432;pitch=.321;turn=-.056;tilt=sign*.962}
     }else if(charge>0){
       if(right){
         x=blend(x,mounted?.518:.386,charge);y+=.433*charge-.15*lance;z+=.415*lance
@@ -419,16 +506,31 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
       if(!right){x=blend(x,-.055,bash);y+=.086*bash;z+=.472*bash;turn*=1-bash}
       else{x+=.157*bash;z-=.142*bash;tilt-=.175*bash}
     }else if(hook>0){
-      if(right){x-=.216*hook;z+=.465*hook*(1-ease((v-.42)/.271));pitch+=.721*hook;turn-=.644*hook}
+      if(right){x-=(ogre?-.12:.216)*hook;z+=.465*hook*(1-ease((v-.42)/.271));pitch+=.721*hook;turn-=.644*hook}
       else {x-=.133*hook;z-=.13*hook}
     }else if(cast>0){
-      if(maul){
+      if(warlord){
+        if(right){
+          // The cleaver hangs from one fist, its edge resting outside the boot.
+          x=blend(x,.415,horn);y=blend(y,.04,horn);z=blend(z,.21,horn)
+          pitch=blend(pitch,2.32,horn);turn=blend(turn,.22,horn);tilt=blend(tilt,-.42,horn)
+        }else{
+          // From the hip to the mouth. The bell swings up and out ahead.
+          const dip=ease(horn/.2)*(1-ease((horn-.2)/.6))
+          x=blend(x,-.36,dip);y=blend(y,.1,dip);z=blend(z,-.02,dip)
+          r.point(2,0,.072,.165,0)
+          x=blend(x,r.X,horn);y=blend(y,r.Y,horn);z=blend(z,r.Z,horn)
+          pitch=blend(pitch,-.42-.16*breath,horn);turn=blend(turn,-.12,horn);tilt=blend(tilt,.62,horn)
+          elbow=blend(elbow,1.1,horn);poleY=blend(poleY,-.25,horn)
+        }
+      }else if(maul){
         const k=1-hoist-slam
         x=x*k+.203*hoist+.117*slam
         y=y*k+.962*hoist+(mounted?.193:.819-bodyY)*slam
         z=z*k+.337*hoist+.661*slam
         pitch=pitch*k-.483*hoist+2.493*slam;tilt*=k
         turn=turn*k+.317*hoist+.021*slam
+        if(ogre){x+=.11*slam;z+=.95*hoist*slam+.8*k*slam}
       }else if(rally&&!bow){
         if(right){
           x=blend(x,.409,rally);y=blend(y,.996,rally);z=blend(z,.421,rally)
@@ -458,13 +560,17 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
     }
     if(hit){
       x+=sign*.231*hit-.117*force;y+=(right?.236:.173)*hit+.109*force*sign
-      z-=.226*hit;pitch-=.6*hit;tilt+=.387*force
+      // Heavy hafts are jarred up and out, clear of a broad chest.
+      z-=(ogre&&maul?.02:.226)*hit;pitch-=.6*hit;tilt+=.387*force
     }
     if(dodge){
       x=blend(x,sign*(right?.244:.195),dodge)
       y=blend(y,.337,dodge)
       z=blend(z,right?.366:.521,dodge)
-      if(right&&!bow){pitch=blend(pitch,.352,dodge);tilt=blend(tilt,.722,dodge)}
+      // Tuck the arm, not the weapon. It rides outside the ducking head.
+      if(right&&maul){x=blend(x,.185,dodge);y=blend(y,.215,dodge);z=blend(z,ogre?.53:.43,dodge)}
+      else if(right&&staff){x=blend(x,.48,dodge);y=blend(y,.38,dodge);pitch=blend(pitch,.12,dodge);turn*=1-dodge;tilt*=1-dodge}
+      else if(right&&!bow){x=blend(x,.318,dodge);y=blend(y,.215,dodge);pitch=blend(pitch,.74,dodge);turn=blend(turn,.16,dodge);tilt=blend(tilt,-.4,dodge)}
       if(!right&&bow)tilt=blend(tilt,1.121,dodge)
     }
     if(pike&&paired&&right){
@@ -478,21 +584,22 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
       pitch=old+.25*raise
       turn=-.594+.126*bearing-.448*raise
       tilt=0;elbow=.66;poleY=-.86
+      if(dodge){x+=.13*dodge;y+=.13*dodge;z+=.12*dodge;turn+=.2*dodge;pitch+=.45*dodge}
       if(swing){
-        x=x*(1-swing)+.449*wind+.081*contact+.161*follow
+        x=x*(1-swing)+.449*wind+.262*contact+.281*follow
         y=y*(1-swing)+.196*wind+.296*contact+.196*follow
         z=z*(1-swing)-.266*wind+.418*contact+.307*follow
         pitch=pitch*(1-swing)+1.333*wind+1.661*contact+1.744*follow
-        turn=turn*(1-swing)-.402*wind-.071*contact-.191*follow
+        turn=turn*(1-swing)-.402*wind-.149*contact-.231*follow
         }else if(brace){
           // Plant the rear boot, turn the point to meet a horse's breast,
           // then brace through the contact instead of instantly recoiling.
           const rest=1-set-drive
-          x=x*rest+.446*set+.096*drive
+          x=x*rest+.446*set+.262*drive
           y=y*rest+.091*set+.264*drive-.041*rebound
           z=z*rest-.222*set+.477*drive-.052*rebound
           pitch=pitch*rest+1.218*set+1.413*drive+.051*rebound
-          turn=turn*rest-.381*set-.051*drive
+          turn=turn*rest-.381*set-.139*drive
       }
     }
     if(rider&&!bow&&!climb&&fall===0){
@@ -570,7 +677,20 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
       tilt=0;elbow=.865;poleY=-.796
     }
     const armBase=shoulder*(1+.048*build)
-    if(right&&paired){
+    if(poise&&right){
+      x=flow.to(16,x);y=flow.to(17,y);z=flow.to(18,z);pitch=flow.to(19,pitch,true);turn=flow.to(20,turn,true);tilt=flow.to(21,tilt,true)
+      elbow=flow.to(22,elbow);poleY=flow.to(23,poleY)
+    }
+    if(right&&reach){
+      // Over the shoulder for a long haft, down to the belt for a short one.
+      const c1=cos(slingTilt)*high
+      const tx=slingX-sin(slingTilt)*high,ty=slingY+c1*cos(slingPitch),tz=slingZ+c1*sin(slingPitch)
+      x=blend(x,tx,reach);y=blend(y,ty,reach);z=blend(z,tz,reach)
+      // A sword goes home point down, past the boot. It never crosses his face.
+      pitch=blend(pitch,slingPitch,reach);turn=blend(turn,slingTurn,reach);tilt=blend(tilt,slingTilt,reach)
+      elbow+=reach*(spine?.5:.3);poleY+=reach*(spine?1.1:.1)
+    }
+    if(right&&paired&&inHand){
       mainPitch=pitch;mainTurn=turn;mainTilt=tilt
       // Both hands must reach the same rigid haft. Project the front grip
       // into the intersection of the two shoulder reach spheres before IK.
@@ -583,51 +703,88 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
         const d2=vx*vx+vy*vy+vz*vz
         if(d2>.606*.606){
           const d=sqrt(d2),w=d-.606
-          const t=w*w/((w+.035)*d)
+          const t=w*w/((w+.035)*d)*(1-reach)
           x-=vx*t;y-=vy*t;z-=vz*t
         }
       }
-    }else if(!right&&paired){
-      r.point(5,0,grip,0,0)
-      x=r.X;y=r.Y;z=r.Z;pitch=mainPitch;turn=mainTurn;tilt=mainTilt
+    }else if(!right&&paired&&inHand){
+      const g=haft(grip,armBase,maul?-.27:.2,maul?-.1:.8),join=ease(1-2*sling)
+      r.point(5,0,g-slide1,0,0)
+      x=blend(x,r.X,join);y=blend(y,r.Y,join);z=blend(z,r.Z,join)
+      pitch=blend(pitch,mainPitch,join);turn=blend(turn,mainTurn,join);tilt=blend(tilt,mainTilt,join)
       if(pike){elbow=.377;poleY=-.884}
+    }
+    if(!right&&reach&&!archer){
+      // The bow comes off the back, or the shield goes onto it.
+      if(axes){
+        x=blend(x,-slingX,reach);y=blend(y,slingY,reach);z=blend(z,slingZ,reach)
+        pitch=blend(pitch,slingPitch,reach);turn=blend(turn,-slingTurn,reach);tilt=blend(tilt,-slingTilt,reach)
+      }else{x=blend(x,-.36,reach);y=blend(y,.16,reach);z=blend(z,-.19,reach)}
+      elbow+=.35*reach
+    }
+    if(poise&&!right){
+      x=flow.to(24,x,false,true);y=flow.to(25,y,false,true);z=flow.to(26,z,false,true)
+      pitch=flow.to(27,pitch,true,true);turn=flow.to(28,turn,true,true);tilt=flow.to(29,tilt,true,true)
+      elbow=flow.to(30,elbow,false,true);poleY=flow.to(31,poleY,false,true)
     }
     r.point(1,sign*armBase,.493,0,0)
     r.limb(i,0,r.X,r.Y,r.Z,x,y,z,sign*elbow,poleY,-1,.312,.332,true,paired?0:.052)
     r.bone(i+2,0,r.X,r.Y,r.Z,pitch,turn,tilt)
   }
   const flap=sin(t*5.38+u)*(.021+.057*s)
-  const trail=mounted?(.684+.281*s)*(1-fall):.18+(orc?.359:.502)*move*max(.286,forward)+.407*leap+.505*Number(slide)+.231*dodge
+  const trail=mounted?(.684+.281*s)*(1-fall):.18+(orc?.359:.502)*move*max(.286,forward)+.407*leap+.505*Number(slide)-.16*dodge
+  // A shield or quiver strapped over the cloak keeps it from lifting.
+  const strap=archer?1:shield?ease((sling-.36)/.4):0,held=.8*strap*(orc?.359:.502)*move*max(.286,forward)
   const anchor=sash?coat===2?-.093:.083:0,upper=short?.749:sash?.963:1
-  r.bone(17,1,anchor,.531,orc&&!courier?-.184:-.121,trail+flap-.15*fall+.085*ready*cloth,
+  r.bone(17,1,anchor,.531,orc&&!courier?-.184:-.121,flow.to(11,trail-held)+flap-.15*fall+.085*ready*cloth,
     -.107*yaw+(sash?anchor*1.134:0),.031*move*cos(u)-.323*lateral*move+(sash?-anchor*2.011:0))
-  r.bone(18,17,0,-.471*upper,0,.033-.163*s+flap+(.069+.112*s)*sin(4.47*t-u),
+  r.bone(18,17,0,-.471*upper,0,(archer?held:.3*held)+.033-.163*s+flap+(.069+.112*s)*sin(4.47*t-u),
     .019*sin(t*2)+.071*cloth,.074*cloth+.037*sin(t*4.12-u))
-  if(carry>.5||rail){
-    hidden(15);hidden(16)
-  }else if(climb||bow||fork){
-    if(courier&&bow)hidden(15)
-    else if(pike||rider||fork&&(staff||maul||axes))r.bone(15,0,.071,.071,-.183,-.282,0,-.23)
-    else if(look!=='kesh'&&!hunter)r.bone(15,0,.246,.062,.014,-2.122,-.08,-.084)
-    else hidden(15)
-    if(shield)r.bone(16,17,-anchor-(fork?.16:0),-.313,-.054,0,PI+(fork?.279:0),fork?.19:0)
-    else hidden(16)
-  }else{
+  if(archer||courier&&bow)hidden(15)
+  else if(!inHand)r.bone(15,0,slingX,slingY,slingZ,slingPitch,slingTurn,slingTilt)
+  else{
     const edge=maul?-1.31*swing-1.571*slam-.411*hoist:pike||rider?0:climber?.944-.653*wind+.393*contact:shield?reverse?-.44*wind-.68*follow:
       thrust?-.68*wind-.338*contact-.26*follow:.182*wind-1.35*contact-.733*follow:0
-    r.bone(15,5,0,rider&&!mounted?-.29:0,0,0,edge)
-    r.bone(16,8,0,0,0)
+    r.bone(15,5,0,(rider&&!mounted?-.29:0)-slide1,0,0,flow.to(12,edge))
+  }
+  // The hips turn under the belt, so the horn has to know by how much.
+  const hips=flow.to(13,fall||carry?0:lateral*move*(.24+.36*forward)*(1-dodge))
+  // A call cut short lowers the horn with the hand.
+  const grasp=warlord?clamp(flow.to(47,horn,false,true)):0,taken=ease((grasp-.12)/.6)
+  if(warlord){if(grasp>.001)hidden(16);else r.bone(16,0,0,0,0)}
+  else if(archer||carry>.5||rail)hidden(16)
+  else if(sling>0&&!shield){
+    // The second axe hangs at the other hip. No other left hand is armed.
+    if(inHand)r.bone(16,8,0,0,0)
+    else if(axes)r.bone(16,0,-slingX,slingY,slingZ,slingPitch,-slingTurn,-slingTilt)
+    else hidden(16)
+  }else{
+    const board=ease((sling-.36)/.4)
+    if(board<1)r.bone(16,8,0,0,0)
+    if(board>0){
+      if(board<1)r.keep(16)
+      r.bone(16,17,-anchor-(fork?.16:0),-.313,-.054,0,PI+(fork?.279:0),fork?.19:0)
+      if(board<1)r.ease(16,board)
+    }
   }
   if(lead&&!orc&&!slide)r.bone(20,2,0,.258,-.033,.214*s+.087*sin(7.19*t+u),.061*sin(t*5.53)+.119*lateral*s,-.091+.06*sin(t*4.26))
   else if(rider)r.bone(20,2,0,.271,-.118,.115+.556*move+.432*couched+.096*sin(6.37*t+u),.19*bank,-.087+.13*sin(t*4.9+u)+.33*bank-.21*lateral*move)
   else if(look==='serin')r.bone(20,2,.027,.074,-.134,.048+.45*move+.16*sin(t*5.7+u)*s,.056+.34*bank-.18*wind,.12+.073*sin(t*3.9)+.38*lateral*move+.26*hit)
   else if(!slide&&!orc)hidden(20)
-  if(bow&&!climb&&!fork)bowPose(draw,release,p.aim)
+  if(bow&&!climb&&!fork)bowPose(draw,release,p.aim,archer||!poise?1:ease((sling-.4)/.24))
   else {hidden(19);hidden(21);hidden(22)}
   if(dress)r.fit(2,1+.047*cloth,1+.061*bearing,1+.045*build)
   if(look==='kesh')r.bone(23,2,-.02,.222,-.16,.12+.41*move+.46*leap+.25*Number(slide)+.053*sin(t*6.1+u),
     .052*sin(t*3.3)+.26*bank,-.071+.136*sin(t*4.3-u)*s-.39*lateral*move+.39*bank)
-  else if(staff)r.bone(23,15,0,1.018+.013*sin(5*t),0,.1*sin(3*t),t*1.31+8*(signal+charge),.13*sin(3.71*t))
+  else if(warlord){
+    // The horn itself. It hangs unseen until the hand lifts it from the hip.
+    // It starts exactly where the belt horn hung and settles into the fist.
+    if(grasp>.001){
+      r.swivel(0,hips);r.affine(23,0,-.298,.075,-.135,.9926,.05,-.1178,0,.9695,.2442,.1215,-.2399,.9623);r.swivel(0,-hips);r.keep(23)
+      r.bone(23,8,0,0,0,0,0,-.62);r.ease(23,taken)
+    }
+    else hidden(23)
+  }else if(staff)r.bone(23,15,0,1.018+.013*sin(5*t),0,.1*sin(3*t),t*1.31+8*(signal+charge),.13*sin(3.71*t))
   else if(helm===1||helm===2||orc&&lead){
     r.bone(23,2,0,orc?0:helm===1?.004:.018,0,.042*cloth,0,.041*build)
     const q=orc?1:helm===1?1.078:.913
@@ -649,10 +806,12 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
       r.fit(18,width,(short?.391:sash?.863:1)+.134*build,1)
     }
   }
+  // The hips square up to the stride while the chest stays on the enemy.
+  if(hips){r.swivel(0,hips);if(warlord&&grasp<=.001)r.swivel(16,hips)}
   if(orc){
     // Lower jaw rotates at the condyle, not the throat. Breathing closes
     // the bite slightly and an attack unseats the teeth during the windup.
-    const gape=-.034+.012*idle+.034*calm*max(0,glance-.5)+.092*wind+(hunter?.057*draw:0)+.074*hit+.056*cast+.041*move+.086*fall
+    const gape=-.034+.012*idle+.034*calm*max(0,glance-.5)+.092*wind+(hunter?.057*draw:0)+.074*hit+(warlord?-.02*horn:.056*cast)+.041*move+.086*fall
     const y=.108,z=.003,c=cos(gape),h=sin(gape)
     r.bone(20,2,0,y-y*c+z*h,z-y*h-z*c,gape)
   }

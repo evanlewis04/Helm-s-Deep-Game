@@ -1,5 +1,6 @@
 import {broodArm,broodChest,trollFist,trollLeg} from './brood'
 import {hunterCoat,hunterArm} from './reedeye'
+import {gateArm,gateChest,gateLeg,gorvathFar} from './gorvath'
 import {siegeBoots} from './assaultKit'
 import {householdArm,householdSuit} from './household'
 import {vestments,habit,sleeves} from './abbess'
@@ -23,12 +24,14 @@ export function cuirass(g:Forge,t:Theme){
     g.loft([[-.203,.227*w,.162],[.143,.18*w,.138]],dark,5,false)
     g.joint=1
     g.loft([[.03,.18*w,.145],[.41,.24*w,.157],[.534,.19*w,.121]],(_a,h)=>h===1?shell:dark,5)
+    if(t.warlord)gorvathFar(g,'pelt')
     return
   }
   if(t.rider||who==='warden')return householdSuit(g,t)
   if(t.goblin||t.hillman)return broodChest(g,t)
   if(veil)return vestments(g,t)
   if(who==='tor')return smithSuit(g,t)
+  if(t.warlord)return gateChest(g,t)
   if(who==='raider'||t.mauler)return breakerChest(g,t)
   if(t.hunter)return hunterCoat(g,t)
   if(ranger)return pathfinderCoat(g,t)
@@ -82,6 +85,7 @@ export function arms(g:Forge,t:Theme,j:number){
   if(t.rider||who==='warden')householdArm(g,t,j)
   else if(t.veil)sleeves(g,t,j)
   else if(who==='tor')smithArm(g,t,j)
+  else if(t.warlord)gateArm(g,t,j)
   else if(who==='raider'||t.mauler)breakerArm(g,t,j)
   else if(t.goblin||t.hillman)broodArm(g,t,j)
   else if(t.hunter)hunterArm(g,t,j)
@@ -134,7 +138,7 @@ function hand(g:Forge,t:Theme,j:number){
 export function legs(g:Forge,t:Theme,j:number){
   const {foe,cloth,dark,width:w,trim,plate,shadow,veil,ranger}=t,s=j===0?1:-1
   if(t.troll)return trollLeg(g,t,j)
-  if(foe&&!g.far)return siegeBoots(g,t,j)
+  if(foe&&!g.far){siegeBoots(g,t,j);if(t.warlord)gateLeg(g,t,j);return}
   if(veil&&!g.far)return habit(g,t,j)
   const metal=foe||ranger||t.king?leather:t.heavy?t.shadow:plate
   const n=g.near?12:g.far?4:6
