@@ -112,6 +112,7 @@ export class Panels {
        ${select('Mute'+(device==='keys'?' · '+kbdName('U'):''),[['no','Off'],['yes','On']],o.mute?'yes':'no','mute')}
        ${silence()?`<div class="entry"><span>Spoken lines</span><small>${silence()}</small><input type="hidden" id="speech" value="no"></div>`:select('Spoken lines',[['no','Off'],['yes','Computer voice']],o.speech?'yes':'no','speech')}
        <h3>Camera</h3>
+       ${select('View height · '+kbdName('X'),[['auto','Automatic'],['high','Raised'],['low','Level']],o.height,'height')}
        ${slider('Look speed','sensitivity',o.sensitivity*100,200)}
        ${slider('Shake','shake',o.shake*100)}
        ${select('Controller rumble',[['yes','On'],['no','Off']],o.rumble?'yes':'no','rumble')}
@@ -206,7 +207,7 @@ export class Panels {
      ${btn('Done','help','primary')}${changed()?btn('Restore all keys','unbind','link'):''}</div>`
  }
  read(id:string){return this.root.querySelector<HTMLInputElement>('#'+id)!.value}
- config():Options{const kind=this.read('preset');return {auto:kind==='auto',preset:(kind==='auto'?'balanced':kind) as Preset,rumble:this.read('rumble')==='yes',fullscreen:this.read('fullscreen')==='yes',aa:this.read('aa') as Options['aa'],renderer:this.read('renderer') as Options['renderer'],distance:this.read('distance') as Options['distance'],map:this.read('map')==='yes',steady:this.read('steady')==='yes',hints:this.read('hints')==='yes',sensitivity:Math.max(.05,+this.read('sensitivity')/100),volume:+this.read('volume')/100,music:+this.read('music')/100,sfx:+this.read('sfx')/100,mute:this.read('mute')==='yes',shake:+this.read('shake')/100,scenes:this.read('scenes')==='yes',speech:this.read('speech')==='yes'}}
+ config():Options{const kind=this.read('preset');return {auto:kind==='auto',preset:(kind==='auto'?'balanced':kind) as Preset,rumble:this.read('rumble')==='yes',fullscreen:this.read('fullscreen')==='yes',aa:this.read('aa') as Options['aa'],renderer:this.read('renderer') as Options['renderer'],distance:this.read('distance') as Options['distance'],height:this.read('height') as Options['height'],map:this.read('map')==='yes',steady:this.read('steady')==='yes',hints:this.read('hints')==='yes',sensitivity:Math.max(.05,+this.read('sensitivity')/100),volume:+this.read('volume')/100,music:+this.read('music')/100,sfx:+this.read('sfx')/100,mute:this.read('mute')==='yes',shake:+this.read('shake')/100,scenes:this.read('scenes')==='yes',speech:this.read('speech')==='yes'}}
  deployment(){
    const read=(id:string)=>this.read('dbg-'+id)
    const match:Match={side:read('side') as Side,mode:read('mode') as Mode,length:read('length') as Duration,seed:Math.abs(parseInt(read('seed'))|0)||137,density:+read('density')}

@@ -19,6 +19,7 @@ Chronicle follows the fall of the wall and the ride-out. In a longer Chronicle s
 | Action | Controls |
 | --- | --- |
 | Move, turn, change view | WASD, mouse or arrow keys, V |
+| Raise or flatten the view | X, or the mouse wheel |
 | Sprint or gallop, dodge | Shift, Space |
 | Strike or shoot, guard or aim | Left click or J, right click or K |
 | Heavy blow | C or L, or Shift + click when standing still |
@@ -37,6 +38,8 @@ Audio starts on input. Set master, music and effects separately in Settings. Sou
 
 **Resume battle.** A battle is saved when you pause, leave or close the page, and every minute or so while you play. The title screen then offers **Resume battle**. One battle is kept, and starting another ends it. Saves stay in this browser, or in the Windows app: a private window, or clearing site data, loses them. A new version of the game may not be able to read an old battle. Your champions and journal are kept apart and are not affected.
 
+**Camera height.** By itself the view rises in a crowd and lies level with a bow. **X** changes to the other view, then holds the first, then goes back to automatic. Wheel up holds the raised view and wheel down the level one, with either weapon. The choice is kept, and Options has it too. The view still comes down under arches, on ladders and in a leap.
+
 **Your own keys.** Open Controls › **Change keys**. Each action takes up to two keys or mouse buttons, and the prompts in the game follow.
 
 **Controller.** Connect a standard controller and press a button. Prompts change to match it.
@@ -48,6 +51,7 @@ Audio starts on input. Set master, music and effects separately in Settings. Sou
 | A, B, X, Y | Dodge, regroup, use, switch weapon |
 | Click left stick, right stick | Sprint, camera distance |
 | D-pad up, right, down, left | Champions, upgrades, mount, map |
+| View (Create on a PlayStation pad) | Camera height |
 | Menu | Pause |
 
 ## Fighting

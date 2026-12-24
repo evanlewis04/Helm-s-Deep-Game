@@ -47,6 +47,8 @@ export const defaultMatch:Match = {side:'ward',mode:'chronicle',length:'short',s
 export interface Options {
  preset:Preset; aa:AA; shake:number; sensitivity:number; volume:number; music:number; sfx:number; mute:boolean; hints:boolean; map:boolean; steady:boolean; renderer:'auto'|'webgl'|'webgpu'
  distance:'standard'|'close'|'wide'
+ /** Automatic: raised in a crowd, level with a bow. The others hold with any weapon. */
+ height:Height
  /** Short scenes at the great moments, and lines read aloud by the computer. */
  scenes:boolean; speech:boolean
  /** The preset is chosen by the game, and a controller may shake in the hand. */
@@ -55,7 +57,8 @@ export interface Options {
   * for half a second at a time with a window, and never in full screen. */
  fullscreen:boolean
 }
-export const defaults:Options = {preset:'balanced',aa:'fxaa',shake:0.55,sensitivity:1,volume:.8,music:.9,sfx:.5,mute:false,hints:true,map:true,steady:true,renderer:'auto',distance:'standard',scenes:true,speech:false,auto:true,rumble:true,fullscreen:true}
+export type Height='auto'|'high'|'low'
+export const defaults:Options = {preset:'balanced',aa:'fxaa',shake:0.55,sensitivity:1,volume:.8,music:.9,sfx:.5,mute:false,hints:true,map:true,steady:true,renderer:'auto',distance:'standard',height:'auto',scenes:true,speech:false,auto:true,rumble:true,fullscreen:true}
 export type Action = 'idle'|'climb'|'swing'|'shoot'|'block'|'hit'|'fall'|'ride'|'leap'|'cast'|'slide'
 export interface Kit { name:string; title:string; ability:string; abilityInfo:string; hp:number; dmg:number; range:number; speed:number; cycle:number; cool:number; side:Side; tag:string }
 export const kits:Record<Role,Kit>={

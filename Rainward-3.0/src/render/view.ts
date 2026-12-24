@@ -10,7 +10,7 @@ import {Company} from './company'
 import {Fortress} from './fortress'
 import {Weather} from './weather'
 import type {Battle} from '../sim/battle'
-import {cap,mix,turn,smooth as smoothCam,type AimPivot,type Fighter,type Options,type Scene as Staged,type Vec} from '../sim/core'
+import {cap,mix,turn,smooth as smoothCam,type AimPivot,type Fighter,type Height,type Options,type Scene as Staged,type Vec} from '../sim/core'
 import {Boom} from './boom'
 import {LEVELS,Pace,Stopwatch} from './pace'
 import {Judge,type Verdict} from './quality'
@@ -68,6 +68,15 @@ export function easeCrowd(now:number,goal:number,dt:number,free=false){
  const rest=Math.min(now,goal+.16*smoothCam(goal/.2))
  return rest<.002&&now<.004?0:mix(now,rest,1-Math.exp(-dt*.95))
 }
+/** Where the lens wants to be, by the player's own choice. It answers a key at once. */
+export function easeHeight(now:number,goal:number,dt:number){
+ const next=mix(now,goal,1-Math.exp(-dt*5.5))
+ return Math.abs(next-goal)<.002?goal:next
+}
+/** What the key does next: first the other view from the one the game gives by
+ * itself, then that one held, then back to automatic. */
+export const nextHeight=(now:Height,natural:'high'|'low'):Height=>
+ now==='auto'?natural==='high'?'low':'high':now===natural?'auto':natural
 type Inspection={x:number,y:number,z:number,targetY:number,targetZ:number,yaw:number,radius:number,fov:number}
 export class View {
  scene:Scene;camera:FreeCamera;light:Light;fort:Fortress;army:Company;weather:Weather;instrument:SceneInstrumentation
@@ -81,6 +90,9 @@ export class View {
  judge?:Judge;onVerdict?:(v:Verdict)=>void
  /** The lens leans in on a great kill, 0 to 1. */
  lean=0
+ /** The view the game would give by itself just now, whatever the player chose. */
+ natural:'high'|'low'='low'
+ private bowed=0
  /** The last picture was a scene. The next one snaps back behind the player. */
  staged=false
  width=1;height=1;aspect=1;drawCalls=0;triangles=0;backend:string;adapter:string
@@ -186,10 +198,17 @@ export class View {
    const intended=this.opts.distance==='wide'?1:this.opts.distance==='close'?-1:0
    this.framing=mix(this.framing||0,intended,snap?1:1-Math.exp(-dt*5.61))
    const wide=Math.max(0,this.framing),close=Math.max(0,-this.framing)
-   // Never while aiming, on a ladder or in a leap: those have their own view.
-   const loose=b.aiming||!!p.link||!!p.flight||menu
+   // Never on a ladder or in a leap: those have their own view. With a bow
+   // only if the player asked for it.
+   const height=this.opts.height,own=!!p.link||!!p.flight||menu,loose=own||b.aiming
    const press=loose?0:crowding(b.units,p,b.faceYaw)
-   this.crowdBlend=snap?press:easeCrowd(this.crowdBlend,press,dt,loose)
+   if(height==='auto'||own)this.crowdBlend=snap?press:easeCrowd(this.crowdBlend,press,dt,loose)
+   else{
+     const goal=height==='high'?1:0
+     this.crowdBlend=snap?goal:easeHeight(this.crowdBlend,goal,dt)
+   }
+   this.natural=!loose&&(height==='auto'?this.crowdBlend:press)>.4?'high':'low'
+   this.bowed=mix(this.bowed,b.aiming?1:0,snap?1:1-Math.exp(-dt*9))
    // Open the frame when the riders are in front. Looking back towards
    // the gate never whips the view through a half turn.
    const ridgeYaw=Math.atan2(-12-p.x,94-p.z)
@@ -208,7 +227,8 @@ export class View {
    // Above the heads and further off, looking down into the ring round him.
    // From the saddle he already looks over most of it.
    const seat=p.mounted?2.42:1.47,saddle=p.mounted?.55:1
-   const rise=(1.2+.1*wide-.2*close)*saddle,tilt=.29*cap(1.1-b.facePitch)*saddle,retreat=(1.85+.2*wide-.35*close)*saddle
+   // An arrow flies along the view, so with a bow the lens rises without tilting.
+   const rise=(1.2+.1*wide-.2*close)*saddle,tilt=.29*cap(1.1-b.facePitch)*saddle*(1-(height==='high'?this.bowed:0)),retreat=(1.85+.2*wide-.35*close)*saddle
    if(this.crowdBlend>.004){
      const arm=p.mounted?5.58:3.45,bow=b.facePitch+this.pitchDelta
      let room=this.fits(intersects,x,y+seat,z,angle,bow,arm,rise,tilt,retreat)
@@ -246,7 +266,7 @@ export class View {
    let back=p.mounted?5.58+.49*wide-1.09*close:p.link?4.78:3.45+.66*wide-1.11*close
    if(b.aiming&&!p.link)back=mix(3.47+.35*wide-.83*close,2.64,this.zoom)
    if(!p.alive)back+=1.8
-   back+=crowd*retreat+ridgeView*2.78+vault*(1.06+.84*close)
+   back+=crowd*retreat*(1-.75*this.zoom)+ridgeView*2.78+vault*(1.06+.84*close)
    if(opening)back=mix(back,2.31,opening)
    // Show his feet on the board and leave the lane to the target clear.
    // Shorten the boom when looking back up the flight of stairs.

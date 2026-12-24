@@ -13,6 +13,8 @@ export class Controls {
  private deaf=0
  /** Esc is down. Its release would let go of the mouse again, so the mouse waits for it. */
  private leaving=false
+ /** How far the wheel has turned in one go, and when it last did. */
+ private rolled=0;private rolledAt=0
  /** Set while the options wait for a key to put on an action. */
  capturing:((code:string)=>void)|null=null
  constructor(public canvas:HTMLCanvasElement,public opts:Options,/** code: what the key means to the pages. raw: the key itself. */
@@ -65,6 +67,15 @@ export class Controls {
        this.dx+=e.movementX;this.dy+=e.movementY
      }
    })
+   document.addEventListener('wheel',e=>{
+     if(!this.active||e.ctrlKey||!e.deltaY)return
+     // One notch or one swipe is one wish. A touchpad sends dozens of small steps.
+     if(e.timeStamp-this.rolledAt>220||this.rolled*e.deltaY<0)this.rolled=0
+     this.rolledAt=e.timeStamp
+     const before=Math.abs(this.rolled)
+     this.rolled+=e.deltaY*(e.deltaMode?30:1)
+     if(before<30&&Math.abs(this.rolled)>=30)this.onKey(e.deltaY<0?'Raise':'Lower','Wheel')
+   },{passive:true})
    window.addEventListener('blur',()=>{
      this.clear();this.leaving=false
      if(this.active)this.onKey('Blur','Blur')
@@ -134,7 +145,7 @@ export class Controls {
      if(!this.active){page(i,s);continue}
      const a=(Object.keys(layout) as Action[]).find(k=>layout[k]===i)
      if(a==='pause'){this.onKey('KeyP','Pad');break}
-     const code=a&&({heroes:'KeyH',tree:'KeyB',map:'KeyT',view:'KeyV'} as Partial<Record<Action,string>>)[a]
+     const code=a&&({heroes:'KeyH',tree:'KeyB',map:'KeyT',view:'KeyV',height:'KeyX'} as Partial<Record<Action,string>>)[a]
      if(code)this.onKey(code,'Pad')
      else if(a){this.edge.add('Pad:'+a);if(a==='evade')this.onKey('Space','Pad')}
      if(a==='sprint')this.running=!this.running
