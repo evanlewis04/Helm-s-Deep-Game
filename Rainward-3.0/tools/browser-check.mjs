@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 const browserName=process.argv[2]||'chrome'
 assert.ok(['edge','chrome'].includes(browserName))
 const base='http://127.0.0.1:'+Number(process.env.PORT||4184)+'/'
+const sizes=[[1366,768],[1366,650],[1280,720],[1024,768]]
 const browser=await chromium.launch({channel:browserName==='chrome'?'chrome':'msedge',headless:true,chromiumSandbox:true,
  args:['--enable-gpu','--disable-background-timer-throttling',...(process.platform==='win32'?['--use-angle=d3d11','--force_high_performance_gpu']:[])]})
 try{
@@ -31,16 +32,34 @@ try{
    await panel('title')
  }
  const state=()=>page.evaluate(()=>window.rainward.state())
+ /** No page may need scrolling, or run past an edge, on a small laptop. */
+ const fits=async name=>{
+   for(const [width,height] of sizes){
+     await page.setViewportSize({width,height});await wait(120)
+     const over=await page.evaluate(()=>[...document.querySelectorAll('.sheet,.report-body,.under,.company-card')].map(e=>{
+       const r=e.getBoundingClientRect()
+       return [e.className,Math.max(0,e.scrollHeight-e.clientHeight-1),Math.max(0,e.scrollWidth-e.clientWidth-1),r.top<0||r.left<0||r.bottom>innerHeight||r.right>innerWidth]
+     }).filter(x=>x[1]||x[2]||x[3]))
+     assert.deepEqual(over,[],name+' at '+width+'x'+height)
+   }
+   await page.setViewportSize({width:1366,height:768});await wait(120)
+ }
  const saved=slot=>page.evaluate(k=>JSON.parse(localStorage.getItem('rainward3'+k)||'null'),slot)
  console.log(browserName,browser.version())
+ // Lets a whole battle pass in a minute without the debug switch.
+ await page.addInitScript(()=>{
+   const real=performance.now.bind(performance);let clock=0,at=0
+   window.pace=1;performance.now=()=>{const n=real();clock+=(n-at)*window.pace;at=n;return clock}
+ })
  // A player from an older version: the old mix, a raid side with rules that
- // no longer exist, and a book with two upgrades to spend.
+ // no longer exist, a book with two upgrades to spend and two champions who
+ // hold more upgrades than anyone may now.
  await page.addInitScript(()=>{
    if(localStorage.getItem('checkSeeded'))return
    localStorage.setItem('checkSeeded','1')
    localStorage.setItem('rainward3Options',JSON.stringify({preset:'balanced',aa:'fxaa',volume:.7,music:.68,sfx:.9,mute:true,hints:true}))
    localStorage.setItem('rainward3Match',JSON.stringify({side:'ash',mode:'free',length:'slice',seed:137}))
-   localStorage.setItem('rainward3Book',JSON.stringify({gorv:{xp:330,perks:[]},nobody:{xp:9,perks:['x']}}))
+   localStorage.setItem('rainward3Book',JSON.stringify({gorv:{xp:330,perks:[]},...Object.fromEntries(['vark','serin'].map(who=>[who,{xp:5400,perks:['arms','might','gift','raid'].flatMap(b=>[1,2,3].map(n=>who+'.'+b+n))}])),nobody:{xp:9,perks:['x']}}))
  })
  // Normal play must ignore every debug-only URL field without the local switch.
  await open('?auto=1&role=tor&side=ash&density=1.8&phase=dawn&replay=match')
@@ -50,7 +69,7 @@ try{
  await click('help');await panel('help')
  assert.match(await value('.help-grid'),/renown/)
  await click('back');await click('options');await panel('options')
- assert.equal(await page.inputValue('#preset'),'balanced')
+ assert.equal(await page.inputValue('#preset'),'auto')
  assert.equal(await page.inputValue('#aa'),'fxaa')
  assert.deepEqual([await page.inputValue('#volume'),await page.inputValue('#music'),await page.inputValue('#sfx'),await page.inputValue('#mute')],['80','90','50','yes'])
  await page.locator('#hints').selectOption('no')
@@ -62,16 +81,35 @@ try{
  assert.deepEqual(await pressed(),['ash','slice','soldier','conquest','raider'])
  await click('side','ward');assert.equal(await chosen('mode'),'chronicle')
  await click('mode','free');await click('side','ash');assert.equal(await chosen('mode'),'conquest')
- await click('side','ward');assert.equal(await chosen('mode'),'free');await click('side','ash')
+ await click('side','ward');assert.equal(await chosen('mode'),'free')
+ await click('mode','stand');assert.equal(await chosen('mode'),'stand');assert.match(await value('.omen'),/plan/i)
+ await click('side','ash');assert.equal(await chosen('mode'),'conquest')
  await click('challenge','warlord');assert.match(await value('.label.split em'),/40% more/)
  assert.deepEqual([(await saved('Match')).mode,(await saved('Match')).challenge],['conquest','warlord'])
  await click('challenge','soldier')
  const signs=new Set()
- for(let i=0;i<24&&signs.size<3;i++){signs.add(await value('.omen strong'));await click('night')}
+ for(let i=0;i<24&&signs.size<3;i++){signs.add(await page.locator('.omen strong').first().textContent());await click('night')}
  assert.ok(signs.size>=3,'another night should bring other omens')
  // Champions: mouse, arrow keys, Enter, refund, and a book that outlives the page.
+ assert.match(await value('.changed'),/Grâsh and Caelan have theirs back/)
+ await fits('title');await click('amend');await panel('tree')
+ assert.deepEqual(await page.locator('.tab-name').evaluateAll(x=>x.map(e=>e.firstChild.textContent)),['Grâsh Blacktusk','Caelan'])
+ await key('Escape');await panel('title');assert.equal(await page.locator('.changed').count(),0)
+ // Seen once is enough, even if nothing was learned.
+ await open('');assert.equal(await page.locator('.changed').count(),0)
  await click('tree');await panel('tree')
  assert.equal(await page.locator('.tab').count(),3)
+ // The fork: down to its first side, take it, and be told why the other is closed.
+ const grash=async()=>(await saved('Book')).vark.perks.map(p=>p.slice(5))
+ await page.locator('[data-val="vark.arms1"]').first().focus()
+ for(let i=0;i<3;i++){await key('Enter');await key('ArrowDown')}
+ assert.deepEqual(await grash(),['arms1','arms2','arms3'])
+ await key('Enter');assert.match(await value('.tree-foot p'),/Give back Headsman/)
+ await key('Backspace');assert.equal((await grash()).length,3)
+ await key('ArrowUp');await key('Backspace');assert.deepEqual(await grash(),['arms1','arms2'])
+ await key('ArrowDown');await key('Enter');assert.deepEqual(await grash(),['arms1','arms2','arms3b'])
+ await page.locator('.undo[data-val="vark.arms3b"]').click();assert.equal((await grash()).length,2)
+ for(let i=1;i<4;i++){await key(String(i));await fits('tree '+i)}
  await key('3');assert.match(await value('.tree-who h2'),/Gorvath/)
  assert.equal(await page.locator('.path .ready').count(),4)
  await click('learn','gorv.arms1')
@@ -80,13 +118,51 @@ try{
  assert.deepEqual((await saved('Book')).gorv.perks,['gorv.arms1','gorv.arms2'])
  await page.locator('[data-val="gorv.gift3"]').click({force:true});assert.match(await value('.tree-foot p'),/first/)
  assert.equal((await saved('Book')).gorv.perks.length,2)
- await click('refund');assert.deepEqual(await saved('Book'),{gorv:{xp:330,perks:[]}})
+ await click('refund');assert.deepEqual([(await saved('Book')).gorv,(await saved('Book')).version],[{xp:330,perks:[]},3])
  await click('learn','gorv.might1');await key('Escape');await panel('title')
  await open('')
  assert.deepEqual((await saved('Book')).gorv.perks,['gorv.might1'])
- assert.equal(await value('.under .count'),'1')
+ assert.equal(await value('.under .count'),'6')
  await key('b');await panel('tree');await key('b');await panel('title')
  console.log('Older saves, side rules, challenge, omens, upgrade tree and its book passed')
+ // Burdens stay on, the battle of the day leaves the player's own book and
+ // choices alone, and a change of graphics comes back to the same battle.
+ await click('burdens');await panel('burdens');await fits('burdens')
+ await key('Enter');await key('ArrowRight');await key('Enter')
+ assert.equal(await page.locator('.load .on').count(),2);assert.match(await value('.total'),/2 taken/)
+ await key('Escape');await panel('title');await open('')
+ assert.deepEqual((await saved('Match')).burdens,['heavy','thin']);assert.match(await value('[data-act="burdens"]'),/2 · \+12%/)
+ await click('burdens');await panel('burdens');await click('unburden');await click('back');await panel('title')
+ await click('journal');await panel('journal');assert.match(await value('#menu'),/No nights yet/);await key('Escape');await panel('title')
+ const own=await saved('Book'),choices=await saved('Match')
+ await click('daily');await panel('daily');await fits('daily')
+ const dayName=await value('.daily-sheet h2')
+ for(let i=0;i<5;i++){await key('ArrowRight');await fits('daily, champion '+i)}
+ await click('fight-day');await panel('play');await wait(500);await key('p');await panel('pause')
+ assert.match(await value('#menu'),/champions are lent/)
+ assert.deepEqual(await saved('Book'),own);assert.deepEqual(await saved('Match'),choices)
+ await click('options');await panel('options');await fits('options');await page.locator('#aa').selectOption('off')
+ await Promise.all([page.waitForEvent('load'),click('apply')])
+ await page.locator('#load').waitFor({state:'hidden',timeout:65000});await panel('play');await wait(300);await key('p');await panel('pause')
+ assert.match(await value('#menu'),/champions are lent/)
+ // The rest of it, quickly. The end is written down once and shown after.
+ await click('resume');await page.evaluate(()=>{pace=14});await page.keyboard.down('w')
+ await page.waitForFunction(()=>document.getElementById('menu').classList.contains('result'),undefined,{timeout:260000,polling:200})
+ await page.keyboard.up('w');await page.evaluate(()=>{pace=1})
+ const past=await saved('Annals')
+ assert.deepEqual([past.nights.length,past.fought,past.days.length,past.days[0].tries],[1,1,1,1])
+ assert.ok(past.nights[0].match.daily);assert.equal(past.nights[0].score,past.days[0].score)
+ const now=await saved('Book');for(const who in own)if(who!=='version')assert.deepEqual(now[who].perks,own[who].perks)
+ assert.match(await value('.report .eyebrow'),new RegExp(dayName));assert.equal(await page.locator('[data-act="swap"]').count(),0)
+ await fits('result');await click('scored');assert.equal(await page.locator('.parts').isVisible(),true);await fits('result, scored')
+ await click('copy');await wait(200)
+ assert.match(await page.evaluate(()=>document.querySelector('.by-hand')?.value??document.querySelector('[data-act="copy"]').textContent),/Copied|^Rainward daily/)
+ await click('title');await panel('title');assert.match(await value('[data-act="daily"]'),/Your best/)
+ assert.equal((await saved('Annals')).fought,1)
+ await key('Escape');await click('journal');await panel('journal');await fits('journal')
+ await click('relive');await panel('play');await wait(300);await key('p');await panel('pause')
+ assert.match(await value('#menu'),/Battle of the day/);await click('title');await panel('title')
+ console.log('Burdens, battle of the day, resume, journal and result pages passed')
  for(const side of ['ash','ward']){
    await click('side',side)
    await click('mode',side==='ward'?'chronicle':'conquest')
@@ -328,6 +404,33 @@ try{
  await panel('result');await click('swap');await panel('title')
  assert.equal(await chosen('side'),'ward')
  console.log('Resolve, raid marks, upgrades in battle, result and its exits passed')
+ // Three lives and one champion: counted on the screen, and refused with a reason.
+ await open('?debug=1&saga=1&side=ash&mode=conquest&seed=137')
+ await click('burdens');await panel('burdens');for(const k of ['one','plain','lives'])await click('burden',k)
+ await click('back');await panel('title')
+ await click('tree');await panel('tree');assert.match(await value('.tree-who'),/fight without upgrades in your next battle/);await key('b');await panel('title')
+ await click('start');await panel('play')
+ await page.evaluate(()=>{const r=rainward;r.freeze(true);r.jump('breach','raider');r.b.earn(2000,'Objective');r.advance(1)})
+ assert.equal(await value('#lives'),'3 lives left')
+ await key('h');await panel('heroes');assert.match(await value('.roster'),/one champion tonight/);await key('1');await panel('play')
+ await page.evaluate(()=>{const r=rainward;r.b.player.shield=0;r.b.hit(r.b.player,null,1e5,0);r.advance(1)})
+ assert.match(await value('#death'),/2 lives left/)
+ await page.evaluate(()=>{const r=rainward;for(let i=0;i<40&&!r.b.player.alive;i++)r.advance(15)})
+ await key('h');await page.evaluate(()=>rainward.advance(1))
+ assert.match(await value('#toast'),/One champion a night/);assert.equal(await value('#lives'),'2 lives left')
+ assert.equal((await saved('Annals')).fought,1)
+ console.log('Three lives, one champion and plain hands passed')
+ // Rohan's own night: the fury bar, the last door and a heavy blow by key.
+ await open('?debug=1&saga=1&side=ward&mode=stand&length=short&seed=12')
+ await click('start');await panel('play')
+ await page.evaluate(()=>{const r=rainward;r.freeze(true);r.jump('breach','warden');r.advance(20);r.freeze(false)})
+ assert.match(await value('#resolve'),/fury/i);assert.match(await value('#door'),/Gate \d+%/)
+ await page.keyboard.down('c')
+ await page.waitForFunction(()=>rainward.b.player.heavy)
+ await page.keyboard.up('c')
+ assert.ok(await page.evaluate(()=>rainward.b.player.stamina<100))
+ await key('p');await panel('pause');assert.match(await value('#menu'),/plan/i)
+ console.log('Last Stand, breath and the heavy blow passed')
  await open('?debug=1')
  await click('start');await panel('play')
  await page.evaluate(()=>{const r=window.rainward;r.replay(null);r.freeze(false)})

@@ -7,6 +7,7 @@ import {linePosition} from './assault'
 import {guardPost} from './reserves'
 import {mountedContact} from './riding'
 import {archer,grounded} from './muster'
+import {captainMove,crushing,duellist,raise,veteran} from './stance'
 import type {Battle} from './battle'
 
 const room=(u:Pt)=>Math.floor((u.x+66)/5)+32*Math.floor((u.z+50)/5)
@@ -28,10 +29,12 @@ function rankPost(u:Fighter,centre:number,sign:number,depth=11){
 export class Crowd {
  bins:Fighter[][]=Array.from({length:32*34},()=>[])
  full=0;medium=0
+ /** Foes in the middle of a blow at the player. */
+ pressing=0;crushing=0;private ring=0
  constructor(public b:Battle){}
  // Keep the flow graph in sync with the ladder queue. After the blast
  // the player can still climb, but the companies take the breach or road.
- private route(u:Fighter,goal:Pt){
+ route(u:Fighter,goal:Pt){
    const b=this.b
    const dz=goal.z-u.z
    // Beyond the last kerb there is no wall, gate, ladder or hole. All of
@@ -108,10 +111,13 @@ export class Crowd {
  }
  prepare(){
    for(const cell of this.bins)cell.length=0
-   this.full=this.medium=0
-   const p=this.b.player
+   this.full=this.medium=this.pressing=this.crushing=this.ring=0
+   // In a scene the men in the picture think as fast as those round the player do.
+   const p=this.b.player,c=this.b.scene??p
+   for(const u of this.b.units)if(u.alive&&u.target===0&&u.action==='swing'&&!u.landed&&u.side!==p.side){this.pressing++;if(crushing(u))this.crushing++}
+   for(const u of this.b.units)if(u.alive&&u.waits>this.b.time&&u.side!==p.side&&sq(u,p)<20)this.ring++
    for(const u of this.b.units)if(u.alive){
-     const close=sq(u,p)<(u.active?25*25:22*22)
+     const close=sq(u,c)<(u.active?25*25:22*22)
      u.active=u.player||close||u.elite||!!u.link||u.crewSlot>=0||u.company==='courier'
      if(u.active)this.full++;else this.medium++
      if(!u.link&&!u.flight)this.bins[room(u)]?.push(u)
@@ -138,7 +144,7 @@ export class Crowd {
    const b=this.b,d=b.d,o=d.order,ward=u.side==='ward',p=d.phase
    const lane=u.lane,div=u.id%10,off=(u.id%5)-2
    if(u.company==='refuge')return KEEP
-   if(u.company==='sentry'&&u.post)return u.post
+   if((u.company==='sentry'||u.company==='quarry')&&u.post)return u.post
    // Followers keep a loose half ring behind their champion's shoulders.
    if(u.company==='band'&&b.player.alive&&!b.player.link&&!b.player.flight&&sq(u,b.player)<45*45){
      const a=b.player.yaw+Math.PI+(u.id%7-3)*.5
@@ -165,12 +171,12 @@ export class Crowd {
    if(u.company==='courier')return FUSE
    if(o?.task==='horn'&&u.company==='sally'&&u.role==='tor')return KEEP
    if(o?.task==='counter'&&u.company==='sally')return road(14,-off)
-   if(u.company==='ione'&&p==='breach'&&!d.fallen)return at(14.2,-6.8)
+   if(u.company==='ione'&&p==='breach'&&!d.held&&!d.fallen)return at(14.2,-6.8)
    if(o?.task==='colours'&&d.carried&&u.id%4===0)return at(Math.round(b.player.x/4)*4,Math.round(b.player.z/4)*4)
    if(u.company==='rider'&&p==='dawn')return at(-16-off*2,46+(u.id%3)*2)
    if(d.charge){
      if(!ward&&d.phase==='sortie'&&o&&o.z<3&&!b.field.open)return GATE
-     if(d.conquest&&o?.place===HALL)return div<8||u.company==='reserve'||u.company==='flank'?o:ward?guardPost(u):rankPost(u,5.1,1,6)
+     if(d.siege&&o?.place===HALL)return div<8||u.company==='reserve'||u.company==='flank'?o:ward?guardPost(u):rankPost(u,5.1,1,6)
      if(!o)return at(-20,47)
      if(d.phase==='sortie'){
        if(!ward&&u.id%4===0&&o.z<12)return rankPost(u,18,1,7)
@@ -222,7 +228,8 @@ export class Crowd {
        return linePosition(l,l.queue.indexOf(u.id))
      }
      if(u.y>5&&u.z<2.2){
-       if(o&&div<3)return at(o.x+off,-2.4)
+       // Once over the top, a company near the order leaves its own ladder for it.
+       if(o&&div<(b.m.saga&&sq(u,o)<441?6:3))return at(o.x+off,-2.4)
        return at(l.x+off,-2)
      }
      if(o)return o
@@ -273,6 +280,7 @@ export class Crowd {
      }
      return
    }
+   if(b.scene&&b.stage.direct(u))return
    const goal=this.destination(u)
    u.goal=goal
    // The first climbers fan out to attack the adjacent hook. Do not all
@@ -317,14 +325,25 @@ export class Crowd {
    let minScore=reach*reach
    const covers=b.d.phase==='retreat'||b.d.phase==='breach'||b.d.charge
    const running=dist(u,goal)>11&&covers
+   const barred=u.side!==b.player.side&&!arch&&u.surge<=0&&u.company!=='intercept'&&!b.d.carried&&!this.turnFor(u)
+   // A few may wait their turn. Anybody else gets on with the battle.
+   let waiting=false
+   if(barred&&b.player.alive&&sq(u,b.player)<20){
+     const place=u.waits>b.time
+     waiting=place||this.ring<b.terms.press+1
+     if(waiting&&!place)this.ring++
+   }
+   // A place is kept between decisions, which come further apart than a tick.
+   u.waits=waiting?b.time+.75:-10
    for(const v of b.units){
      if(v.side===u.side||!v.alive)continue
      const q=sq(u,v)
      if(q>reach*reach||(!arch&&Math.abs(v.y-u.y)>1.7)||retreat||running&&q>9&&!arch)continue
      if(v.link&&v.link.value<.8&&!arch)continue
+     if(barred&&v.player&&!waiting)continue
      if(hunter&&v.company!=='courier'&&!v.player&&q>4.1)continue
      let rank=q
-     if(v.player)rank=u.surge>0?rank*.38:rank*1.07+.23
+     if(v.player)rank=(u.surge>0?rank*.38:rank*1.07+.23)+(barred?5:0)
      if(v.company==='courier'||v.company==='bearer')rank*=.24
      if(hunter&&v.company==='courier')rank*=arch?.015:.2
      if(rank<minScore&&(arch&&q>9.92?field.sight(u,v):field.contact(u,v))){nearest=v;minScore=rank}
@@ -336,7 +355,19 @@ export class Crowd {
      const range=arch&&d>3.15?reach:(u.mounted?2.5:u.look==='pikeman'?2.65:u.look==='troll'?2.75:u.look==='climber'||u.look==='goblin'||u.role==='tor'?1.61:1.86)+u.id%4*.06
      if(d<=range){
        u.intent.x=u.intent.z=0
-       if(u.cd<=0&&u.guard<=0)startAttack(b,u,nearest,arch&&d>3.15,a)
+       if(nearest.player&&!arch){
+         if(barred){this.circle(u,nearest,d,a);return}
+         if(u.cd<=0&&u.guard<=0&&duellist(u)&&!u.mounted){
+           const move=captainMove(b,u),crush=move==='crush'&&!this.crushing
+           if(move==='guard'){raise(u,1.05);u.cd=.35}
+           else{startAttack(b,u,nearest,false,a,0,crush);if(crush)this.crushing++}
+           return
+         }
+       }
+       if(u.cd<=0&&u.guard<=0)startAttack(b,u,nearest,arch&&d>3.15,a,0,
+         // An old hand among the guards puts his whole back into one in three.
+         nearest.player&&veteran(u)&&!this.crushing&&b.rng.next()<.34)
+       if(nearest.player&&u.action==='swing'&&!u.landed&&crushing(u))this.crushing++
        else if(u.cd>.31&&!arch&&u.look!=='troll'&&u.action==='idle'&&b.rng.next()<.22)u.guard=.02
        return
      }
@@ -401,6 +432,24 @@ export class Crowd {
    u.intent.x=(q.x-u.x)/d+(q.z-u.z)/d*drift
    u.intent.z=(q.z-u.z)/d-(q.x-u.x)/d*drift
  }
+ /** Room for one more blow at the player. A captain's bout keeps the others out. */
+ private turnFor(u:Fighter){
+   const b=this.b,t=b.terms
+   // Never two crushing blows at once. Only one can be answered.
+   if(this.crushing>0&&crushing(u))return false
+   if(duellist(u)&&b.duel?.foe===u)return true
+   const most=b.duel?Math.max(0,t.press-3):t.press
+   return this.pressing<most&&b.time-b.lastBlow>=t.gap
+ }
+ /** Wait just out of reach, stepping round to an open side. */
+ private circle(u:Fighter,v:Fighter,d:number,a:number){
+   const field=this.b.field,ring=(this.b.duel?3.6:2.7)+(u.id%3)*.3
+   const way=u.id%2?1:-1,back=cap((ring-d)*.9,-.6,.8)
+   let x=Math.cos(a)*way*.42-Math.sin(a)*back,z=-Math.sin(a)*way*.42-Math.cos(a)*back
+   if(!field.pass(u.x+x*1.6,u.z+z*1.6,u.y)){x=Math.cos(a)*-way*.42;z=-Math.sin(a)*-way*.42
+     if(!field.pass(u.x+x*1.6,u.z+z*1.6,u.y))x=z=0}
+   u.intent.x=x;u.intent.z=z;u.target=v.id
+ }
  assaulting(target:Fighter,side:Fighter['side']){
    let n=0
    for(const k of nearby)for(const u of this.bins[room(target)+k])if(u.side===side&&u.alive&&sq(u,target)<10)n++
@@ -412,7 +461,7 @@ export class Crowd {
    let busy=animateAttack(b,u,dt)
    if(u.guard>0){
      u.guard+=dt
-     if(u.guard>.53||busy)u.guard=0
+     if(u.brace<=0&&u.guard>.53||busy)u.guard=0
    }
    u.decision-=dt
    if(u.decision<=0&&!busy&&u.stun<=0){
@@ -426,7 +475,7 @@ export class Crowd {
    const walk=Math.min(1,Math.hypot(x,z))
    const inRain=b.d.phase==='rain'
    const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='band'?(sq(u,b.player)>36?5.6:3.4):u.company==='courier'?2.58:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
-   const pace=busy||u.stun>0||u.guard>0?0:stride
+   const pace=busy||u.stun>0||u.guard>0?0:b.scene?stride*b.stage.haste(u):stride
    const focus=b.units[u.target]
    if(focus?.alive&&sq(focus,u)<900&&!inRain&&!busy){
      u.yaw+=turn(u.yaw,face(u,focus))*cap(dt*9)

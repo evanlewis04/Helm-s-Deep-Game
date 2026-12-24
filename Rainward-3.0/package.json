@@ -10,7 +10,11 @@
     "test": "tsx --test tests/*.test.ts tools/perf/*.test.ts",
     "test:art": "node --import tsx tools/art/check.mjs",
     "test:browser": "node tools/browser-check.mjs",
+    "test:keep": "node tools/browser-keep.mjs",
+    "test:paint": "node tools/perf/first-use.mjs",
     "portable": "node tools/standalone.mjs",
+    "app": "npm run build && node tools/app/build.mjs",
+    "test:app": "node tools/app/check.mjs",
     "start": "node serve.mjs",
     "benchmark": "node tools/perf/bench.mjs"
   },

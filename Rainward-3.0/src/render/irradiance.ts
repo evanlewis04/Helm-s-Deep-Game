@@ -82,6 +82,8 @@ vec2 fieldAt(vec3 p){
  vec3 g=p+vec3(${ox}.,-.5,${oz}.);
  float edge=min(min(g.x,${nx}.-g.x),min(g.z,${nz}.-g.z));
  float fade=smoothstep(.05,3.,min(edge,${ny-1}.-g.y));
+ // The valley and the far wards stand outside the volume altogether.
+ if(fade<=0.)return vec2(1.,0.);
  g.y=clamp(g.y,0.,${ny-2}.999);
  g.z=clamp(g.z,.5,${nz-1}.5);
  vec2 u=vec2(g.x/${nx}.,(g.z/${nz}.+floor(g.y))/${ny}.);

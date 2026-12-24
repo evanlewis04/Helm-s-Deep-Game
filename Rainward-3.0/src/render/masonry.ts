@@ -1,7 +1,8 @@
 import {Mesh} from '@babylonjs/core/Meshes/mesh'
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer'
 import {roadX,roadScale,upperZ} from '../sim/roads'
-import type {Light,Surface} from './light'
+import {Turn,type Light,type Surface} from './light'
+import {casters} from './caster'
 export type V=[number,number,number]
 export type Dye=[number,number,number,number]
 export const paint=(r=1,g=r,b=r,ao=1):Dye=>[r,g,b,ao]
@@ -11,7 +12,9 @@ const plus=(a:V,b:V):V=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]]
 const cross=(a:V,b:V):V=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const len=(v:V)=>Math.hypot(...v)
 const unit=(v:V,s=1):V=>{const t=s/(len(v)||1);return [v[0]*t,v[1]*t,v[2]*t]}
-const sizes:Record<Surface,number>={rampart:5.8,flagstone:5.6,earth:8.2,shale:11,iron:2.4,oak:3.7}
+const sizes:Record<Surface,number>={rampart:5.8,flagstone:5.6,earth:8.2,shale:11,leaf:11,iron:2.4,oak:3.7}
+// Trim stands proud of the wall it is fixed to, and paving lies on its core.
+const grain:Record<Surface,number>={iron:0,oak:.1,shale:.2,flagstone:.3,rampart:.4,earth:.5,leaf:.6}
 class Block {
  p:number[]=[];n:number[]=[];uv:number[]=[];color:number[]=[];ind:number[]=[]
  constructor(public type:Surface){}
@@ -25,6 +28,8 @@ export class Stonework {
  // Bake the reflection and curved roads directly into the vertex buffers.
  // Character, weapon, banner and mounted rigs never go through this builder.
  profile:'straight'|'span'|'refuge'='straight'
+ /** Which piece of a large batch a triangle belongs to, by survey position. */
+ sector?:(x:number,z:number)=>number
  constructor(public light:Light,public label='Hornburg',private survey=false){}
  private bend(p:V):V{
    if(this.profile==='straight')return p
@@ -73,6 +78,8 @@ export class Stonework {
    }
  }
  face(mat:Surface,a:V,b:V,c:V,d:V|null,color:Dye=white,scale=1,uv?:(v:V)=>[number,number]){
+   // Needles and hides are known by their codes and leave the rock's batch.
+   if(mat==='shale'&&(Math.abs(color[3]-.083)<.001||Math.abs(color[3]-.137)<.001))mat='leaf'
    let block=this.batches.get(mat)
    if(!block){block=new Block(mat);this.batches.set(mat,block)}
    const i=block.p.length/3
@@ -155,9 +162,10 @@ export class Stonework {
    this.face(mat,a,e,r,g,color,scale);this.face(mat,f,b,q,t,color,scale)
    this.face(mat,g,r,t,q,color,scale);this.face(mat,e,a,b,f,mul(color,.74),scale)
  }
- cylinder(mat:Surface,x:number,y:number,z:number,r:number,top:number,h:number,sides=12,color:Dye=white,rot=0){
+ cylinder(mat:Surface,x:number,y:number,z:number,r:number,top:number,h:number,sides=12,color:Dye=white,rot=0,leave?:(side:number)=>boolean){
    this.bound(x,y+h*.5,z,Math.max(r,top)*2,h,Math.max(r,top)*2,rot,true)
    for(let i=0;i<sides;i++){
+     if(leave?.(i))continue
      const p=(j:number,a:number,b:number):V=>[x+Math.sin(j*6.2831853/sides+rot)*a,y+b,z+Math.cos(j*6.2831853/sides+rot)*a]
      const a=p(i,r,0),b=p(i+1,r,0),c=p(i+1,top,h),d=p(i,top,h)
      this.face(mat,a,b,c,d,color)
@@ -203,8 +211,33 @@ export class Stonework {
      this.face('flagstone',p(a,k,f),p(a,k,g),p(b,k,g),p(b,k,f),cc)
    }
  }
- build(shadows=true){
-   for(const [kind,g] of this.batches){
+ /** Cut a batch into pieces that can be culled one by one. The triangles keep
+  * their order and the vertices their normals, so nothing shows at a joint. */
+ private pieces(g:Block):Block[]{
+   const cut=this.sector
+   if(!cut)return [g]
+   const out=new Map<number,{b:Block;at:Map<number,number>}>()
+   for(let t=0;t<g.ind.length;t+=3){
+     const first=g.ind[t]*3,key=cut(g.p[first],g.p[first+2])
+     let part=out.get(key)
+     if(!part)out.set(key,part={b:new Block(g.type),at:new Map()})
+     for(let k=t;k<t+3;k++){
+       const v=g.ind[k],b=part.b
+       let i=part.at.get(v)
+       if(i===undefined){
+         part.at.set(v,i=b.p.length/3)
+         b.p.push(g.p[v*3],g.p[v*3+1],g.p[v*3+2]);b.n.push(g.n[v*3],g.n[v*3+1],g.n[v*3+2])
+         b.uv.push(g.uv[v*2],g.uv[v*2+1]);b.color.push(g.color[v*4],g.color[v*4+1],g.color[v*4+2],g.color[v*4+3])
+       }
+       b.ind.push(i)
+     }
+   }
+   return [...out.values()].map(x=>x.b)
+ }
+ /** A mesh whose corners are rewritten as it falls has to cast them itself. */
+ build(shadows=true,itself=false){
+   const parts=shadows&&!itself?[...this.batches.values()].filter(g=>g.ind.length):[]
+   for(const [kind,whole] of this.batches)for(const g of this.pieces(whole)){
      if(g.ind.length===0)continue
      const m=new Mesh(this.label+' · '+kind,this.light.scene)
      if(this.survey){
@@ -216,10 +249,16 @@ export class Stonework {
      m.setVerticesData(VertexBuffer.UVKind,new Float32Array(g.uv),false,2)
      m.setVerticesData('tint',new Float32Array(g.color),false,4)
      m.setIndices(g.p.length/3>=65535?new Uint32Array(g.ind):new Uint16Array(g.ind))
-     m.material=this.light.mat(kind);m.isPickable=false
-     if(shadows)this.light.cast(m)
+     m.material=this.light.mat(kind,/^(Ladder |Bronze horn)/.test(this.label));m.isPickable=false
+     // The valley lies behind whatever stands in it.
+     if(this.label==='Valley')this.light.order(m,kind==='shale'||kind==='leaf'?Turn.hills:Turn.ground)
+     else this.light.order(m,Turn.stone+grain[kind])
+     if(kind==='flagstone'||kind==='rampart'||kind==='shale'&&this.label==='The broken flank')
+       if(/^(Hornburg|Upper Hornburg|Sealed spillway|The broken flank|Valley)$/.test(this.label))this.light.bulk(m)
+     if(itself)this.light.cast(m)
      this.meshes.push(m)
    }
+   if(parts.length)this.meshes.push(...casters(this.light,this.label,parts,['Hornburg','The broken flank','Bronze horn'].includes(this.label)?16:0))
    this.batches.clear()
    return this.meshes
  }

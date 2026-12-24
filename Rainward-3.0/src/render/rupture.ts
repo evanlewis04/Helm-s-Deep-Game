@@ -13,20 +13,28 @@ export function ignition(w:Weather,b:Battle,time:number,dir:Vector3,eye:Vector3)
   const heat=.33+.67*phase
   const pulse=.5+.5*cos(time*(remaining>1.4?9:18))
   const z=eye.z>=-.8?3.58:-5.29,side=z>0?1:-1
-  w.fire.add(13,.108,3.9,9.74,0,0,0,0,9.74,10,0,[1.61,.149,.045,.453+.203*pulse])
+  // The ring on the ground is for a man who has to get out of it.
+  if(!w.sun.stage)w.fire.add(13,.108,3.9,9.74,0,0,0,0,9.74,10,0,[1.61,.149,.045,.453+.203*pulse])
   w.card(w.fire,13,1.36,3.93,1.51+phase,2+phase,1,.41,[3.7,1.52,.39,heat])
   w.card(w.fire,13,1.32,3.94,3.1,3.1,0,0,[1.1,.28,.046,heat])
   if(remaining>5.8)return
+  // Seen from the court, the fire comes up behind the bars of the rear arch.
+  if(side<0){
+    w.fire.add(13,1.5,-4.32,2.3,0,0,0,1.9,0,0,0,[2.9,.86,.17,phase*(.72+.2*pulse)])
+    w.fire.add(13,.95,-4.3,1.15,0,0,0,1.15,0,0,0,[5.6,2.5,.72,phase*phase*(.75+.25*pulse)])
+    w.card(w.fire,13,1.05,-4.62,1.15,1.05+.5*phase,1,.77,[3.3,1.3,.32,phase*.8])
+    w.fire.add(13,.09,-6.6,3.4,0,0,0,0,2.9,0,0,[1.61,.29,.06,phase*(.4+.15*pulse)])
+  }
   const web=smooth((2.63-remaining-.27*(side===-1?1:0))/2.56)
   const detail=w.sun.options.preset!=='low'
   if(web>0)for(let i=0;i<(detail?7:4);i++){
     const xSlope=(i%2?1:-1)*(.33+1.12*(i%3)),a=hash(i+67)
-    const y0=side>0?1.91:.48
+    const y0=side>0?1.91:1.7
     const root=(u:number)=>{
       const x=13+(u*1.44+.35)*xSlope+.20*sin(19*u+5*i)*u+.113*sin(46*u+a)
       const y=y0+u*(4.19+1.72*a)+.162*sin(u*14+a)+.061*cos(23*u)
       const front=side===1
-      const depth=front?(y<3.68&&abs(x-13)<2.36?3.83:y>6.58?3.32:3.038):-5.06
+      const depth=front?(y<3.68&&abs(x-13)<2.36?3.83:y>6.58?3.32:3.038):y<3.76&&abs(x-13)<2.55?-5.44:-5.06
       return {x,y,z:depth+side*.014}
     }
     const progress=cap(web*(1.19-.28*a)-.083*a)
@@ -48,7 +56,7 @@ export function ignition(w:Weather,b:Battle,time:number,dir:Vector3,eye:Vector3)
     const r=t*(.31+hash(i+18)*1.81)
     const x=13+1.28*cos(a)*r,y=.44+1.83*phase+t*(1.07+hash(168+i)*3.64)-t*t*1.65
     const p={x,y,z:z+side*(.43+r)}
-    w.fire.line(p,{x:x-.12*cos(a),y:y-.127,z:p.z-.078*side},.017,[4.4,1.19,.13,(1-t)*heat],dir)
+    w.fire.line(p,{x:x-.12*cos(a),y:y-.127,z:p.z-.078*side},.026,[4.4,1.5,.24,(1-t)*heat],dir,11)
     if(i%7===0)w.card(w.smoke,p.x,p.y,t*.82*side+p.z,.3+t,.62+t,2,a,[.23,.173,.112,.32*(1-t)])
   }
   // Small mortar jets along the crest are visible to a defender directly
@@ -128,7 +136,7 @@ export function rupture(w:Weather,t:number,dir:Vector3,eye:Vector3){
       const alpha=cap(1-age*(j%7===0?.31:.633))*(j%5===0?1:.71)
       const dy=(3.79+v*13.83-13.82*age)*.017
       if(alpha>0)w.fire.line({x,y,z},{x:x-.449*sin(a)*drag,y:y-dy,z:z-.449*cos(a)*drag},
-        .015+v*.026,[6.72,1.76+.77*v,.16,alpha],dir)
+        .024+v*.034,[6.72,2.1+.77*v,.32,alpha],dir,11)
     }
   }
   if(t<4.83)for(let j=0;j<(low?5:14);j++){

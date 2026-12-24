@@ -6,11 +6,51 @@ import {Random,type Mode,type Phase,type Side,type Vec} from './core'
 export type Challenge='story'|'soldier'|'warlord'
 export const challenges:Record<Challenge,{name:string;info:string;given:number;taken:number;foes:number;xp:number;
  /** How far each order or raid shakes the Hornburg. */
- sway:number}>={
- story:{name:'Story',info:'Softer blows and a quicker host.',given:1.2,taken:.66,foes:1.35,xp:.8,sway:1.3},
- soldier:{name:'Soldier',info:'A fair fight.',given:1,taken:1,foes:1,xp:1,sway:1.17},
- warlord:{name:'Warlord',info:'Harder blows. 40% more experience.',given:.94,taken:1.36,foes:.8,xp:1.4,sway:.82}
+ sway:Record<Side,number>;
+ /** Foes who may swing at the player at once, and seconds between their blows. */
+ press:number;gap:number;
+ /** How often a foe answers a blow in the right way. */
+ wit:number;
+ /** Ground given up by falling, and seconds in the ring before an order counts. */
+ loss:number;stand:number;
+ /** How hard the enemy presses at every marker, and how long foes rest between blows at the player. */
+ tide:Record<Side,number>;pace:number;
+ /** An order in which the player fell is not credited to him. */
+ strict?:boolean;
+ /** Share of the orders before dawn a Chronicle asks for. */
+ quota:Record<Side,number>;
+ /** What an order won without the player's help is worth in a siege for the keep. */
+ idle:number;
+ /** How long the player's own fallen take to return, beside the usual wait. */
+ mates:Record<Side,number>}>={
+ story:{name:'Story',info:'Softer blows, two attackers at once.',given:1.2,taken:.66,foes:1.35,xp:.8,sway:{ward:1.3,ash:1.3},press:2,gap:.5,wit:.5,loss:0,stand:1,tide:{ward:.94,ash:.94},pace:1.15,quota:{ward:.45,ash:.45},idle:.7,mates:{ward:.8,ash:.8}},
+ soldier:{name:'Soldier',info:'A fair fight. Falling costs a little ground.',given:1,taken:1,foes:1,xp:1,sway:{ward:1.17,ash:1.17},press:3,gap:.35,wit:1,loss:.08,stand:1.5,tide:{ward:1,ash:1},pace:1,quota:{ward:.45,ash:.45},idle:.7,mates:{ward:1.25,ash:1}},
+ warlord:{name:'Warlord',info:'Guard, parry and dodge or lose. 40% more experience.',given:.94,taken:2,foes:.65,xp:1.4,sway:{ward:.84,ash:.9},press:4,gap:.24,wit:1.35,loss:.2,stand:4,tide:{ward:1.6,ash:1.18},pace:.75,quota:{ward:.53,ash:.27},idle:0,strict:true,mates:{ward:2.9,ash:1}}
 }
+/** Handicaps for those who want them. They stack on any challenge, and each
+ * adds to experience and score. The full share is paid on Warlord, where they
+ * bite. An easier night pays less for the same load. */
+export type Burden='heavy'|'thin'|'breath'|'iron'|'dark'|'one'|'plain'|'lives'
+export const burdens:Record<Burden,{name:string;info:string;xp:number}>={
+ heavy:{name:'Heavy hands',info:'Blows against you land 35% harder.',xp:.12},
+ thin:{name:'Thin ranks',info:'Your fallen soldiers take half as long again to return.',xp:.12},
+ breath:{name:'Short breath',info:'Breath returns a third slower, and drawing a bow costs more of it.',xp:.1},
+ iron:{name:'Iron captains',info:'Enemy captains and trolls are 40% harder to bring down.',xp:.05},
+ dark:{name:'No warnings',info:'Nothing marks or sounds an incoming blow.',xp:.1},
+ one:{name:'One champion',info:'Once your champion falls, you fight on foot.',xp:.15},
+ plain:{name:'Plain hands',info:'Champions fight without their upgrades or other weapons.',xp:.2},
+ lives:{name:'Three lives',info:'Your third fall ends the night.',xp:.2}
+}
+export const LIVES=3
+/** Keep the ones this version knows, each once and in their own order. */
+export const loadOf=(raw:unknown):Burden[]=>Array.isArray(raw)?(Object.keys(burdens) as Burden[]).filter(k=>raw.includes(k)):[]
+const paid:Record<Challenge,number>={story:.25,soldier:.5,warlord:1}
+/** The most a load can add. */
+export const HEAVIEST=.6
+/** What a load is worth on this challenge, as a share. Bare hands are only a
+ * loss to one with something to leave at home, so they pay by his upgrades. */
+export const worth=(list:readonly Burden[]|undefined,on:Challenge,upgrades=7)=>
+ Math.min(HEAVIEST,(list??[]).reduce((n,k)=>n+burdens[k].xp*(k==='plain'?Math.min(1,upgrades/7):1),0)*paid[on])
 export type Omen='clear'|'blood'|'downpour'|'trolls'|'drums'|'oath'|'dry'|'haste'
 export interface Sign{name:string;info:string;
  /** All blows, all arrows, and how soon each army's fallen return. */
@@ -68,7 +108,7 @@ export function survey(seed:number,height:(x:number,z:number)=>number):Spoil[]{
 }
 
 /** Three small ambitions a night. Each pays out once, on the spot. */
-export type Tally='fell'|'captain'|'raid'|'parry'|'gift'|'order'|'flawless'|'ladder'|'streak'
+export type Tally='fell'|'captain'|'raid'|'parry'|'gift'|'order'|'flawless'|'ladder'|'streak'|'break'
 export interface Deed{id:Tally;text:string;goal:number;count:number;done:boolean}
 export const DEED_XP=110
 export function deedsFor(seed:number,side:Side,mode:Mode,length:'slice'|'short'|'full'):Deed[]{
@@ -76,13 +116,14 @@ export function deedsFor(seed:number,side:Side,mode:Mode,length:'slice'|'short'|
  const n=(v:number)=>Math.max(1,Math.round(v*k))
  const ash=side==='ash',big=length!=='slice'
  const pool:[Tally,string,number][]=[
-   ['fell','Fell # foes yourself',n(40)],
+   ['fell','Fell # foes yourself',n(32)],
    ['captain',ash?'Fell # captains of Rohan':'Fell # captains or trolls of Isengard',n(2)],
    ['raid',ash?'Raid # stores or banners':'Save # stores or banners',n(4)],
    ['parry','Parry # blows',n(5)],
    ['gift','Fell # foes with your special',n(8)],
    ['order','Win # orders in a row',big?4:3],
-   ['streak','Fell # foes without falling',n(20)],
+   ['streak','Fell # foes without falling',n(16)],
+   ['break','Fell # foes while they reel',n(6)],
  ]
  if(!ash)pool.push(['ladder','Push down # ladders',n(2)])
  for(let i=pool.length-1;i>0;i--){const j=r.int(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}

@@ -1,0 +1,14 @@
+/* Scenes. The picture runs between two bars, and the only words are in the lower one. */
+#bars{inset:0;pointer-events:none}
+#bars i{position:absolute;left:0;right:0;height:11.5vh;background:#030608}
+#bars i:first-child{top:0}#bars i+i{bottom:0}
+#hud.staged>*{visibility:hidden}
+#hud.staged>#bars,#hud.staged>#caption{visibility:visible}
+#hud.staged #bars i{animation:bar .22s ease-out}
+#hud.staged #bars i+i{animation-name:bar-up}
+@keyframes bar{from{transform:translateY(-100%)}}
+@keyframes bar-up{from{transform:translateY(100%)}}
+#bars span{position:absolute;right:3vw;bottom:0;height:11.5vh;display:flex;align-items:center;gap:.5em;font-size:.92rem;letter-spacing:.05em;color:#cfd3cb;opacity:0;transition:opacity .25s;text-shadow:none}
+#bars.skip span{opacity:.85}
+#hud.staged>#caption{bottom:0;height:11.5vh;display:flex;align-items:center;gap:.1em;max-width:70%;background:none;padding:0;font-size:1.24rem}
+#hud.staged>#caption b{flex:none;white-space:nowrap}

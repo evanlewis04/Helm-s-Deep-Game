@@ -2,7 +2,19 @@
 import {at,cap,dist,face,hero,neutral,sq,turn,type Fighter,type Input,type Pt,type Role} from './core'
 import {trees} from './ascent'
 import {bestMelee,courierThreat} from './combat'
+import {crushing,duellist} from './stance'
 import type {Battle} from './battle'
+/** The blow that will land first on the player, and the seconds left to answer it. */
+function incoming(b:Battle){
+ const p=b.player
+ let from:Fighter|null=null,left=1
+ for(const u of b.units){
+   if(!u.alive||u.target!==0||u.action!=='swing'||u.landed||u.side===p.side||sq(u,p)>14)continue
+   const t=u.duration*.6-u.actionTime
+   if(t<left){left=t;from=u}
+ }
+ return from?{from,left}:null
+}
 export class Replay {
  yaw=0;pitch=.2;version=-1
  dest:Pt|null=null;last=-1;goalKey=''; choose?:Role;turnAt=0
@@ -15,7 +27,8 @@ export class Replay {
    const q=d.objective(),o=d.order
    let target:Pt=q,yaw=this.yaw,pitch=.27
    if(this.kind!=='film'&&b.unlocked&&!p.link&&!p.flight){
-     out.choose=this.choose??(b.ward?phase==='fuse'?'kesh':phase==='dawn'?'vela':phase==='breach'?'tor':'serin':'vark')
+     const want=this.choose??(b.ward?phase==='fuse'?'kesh':phase==='dawn'?'vela':phase==='breach'?'tor':'serin':'vark')
+     out.choose=b.heroes.includes(want)?want:b.heroes[0]
    }
    if(b.choices&&b.champion)for(const perk of trees[b.champion])if(b.learn(perk.id))break
    if(phase==='rain'){
@@ -63,7 +76,7 @@ export class Replay {
        .sort((s,v)=>sq(s,p)-sq(v,p))[0]
      const raid=!!site&&(dist(site,p)<2.3||!!o&&d.elapsedOrder<o.seconds*.45)
      if(raid)target=site!
-     const best=bestMelee(b,p,this.yaw,5.6,Math.PI)
+     const mark=d.quarry,best=mark?.alive&&mark.side!==p.side&&sq(mark,p)<31&&Math.abs(mark.y-p.y)<2?mark:bestMelee(b,p,this.yaw,5.6,Math.PI)
      const near=dist(p,target)
      const prio=b.usePrompt.startsWith('Hold')||!b.ward&&b.usePrompt.includes('climb')
      if(o?.task==='ladder'&&(!b.ward&&p.y<4||b.ward&&p.y>6)&&near<2.5)out.use=true
@@ -71,9 +84,17 @@ export class Replay {
      if(!b.ward&&p.y<2&&p.z>=3&&b.field.ladders.some(l=>l.locked&&sq(p,l.foot)<5))out.use=true
      const combat=!d.carried&&best&&(near<8.4||sq(p,best)<7)&&(!out.use||p.hp<32)
      if(combat&&best){
-       target=best;out.attack=true
+       target=best;out.attack=p.stamina>20||p.winded
        if(p.cool<=0&&!isCourier)out.ability=true
-       if(best.action==='swing'&&best.progress>.39&&best.progress<.69&&p.action==='idle'&&p.id===0&&!b.aiming)out.block=true
+       const threat=incoming(b)
+       if(!b.aiming&&!p.mounted){
+         // Meet a blow with the shield at the last moment, or step out of it.
+         if(threat&&threat.left<.52){
+           const behind=Math.abs(turn(this.yaw,face(p,threat.from)))>1.5
+           if(!behind){out.attack=false;out.block=threat.left<.29||p.guard>0;target=threat.from}
+           if((behind||crushing(threat.from)&&p.guard>.3)&&threat.left<.24&&p.dash<=0)out.evade=out.attack=true
+         }else if(p.stamina>46&&!p.winded&&best.reel<=0&&(best.guard>0||best.stun>.4||best.look==='mauler'||best.look==='troll'||duellist(best)))out.heavy=true
+       }
      }
      if(!out.use&&!combat&&near>1.42){
        const key=phase+d.index+':'+b.field.version+':'+p.link+':'+d.carried

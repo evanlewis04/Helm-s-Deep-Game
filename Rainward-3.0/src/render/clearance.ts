@@ -26,7 +26,7 @@ const cell=(x:number,z:number)=>(Math.floor(x*.25)+60)*256+Math.floor(z*.25)+60
 export class Clearance {
  bins=new Map<number,Box[]>()
  add(group:string,x:number,y:number,z:number,w:number,h:number,d:number,yaw:number,round=false){
-   if(w<.128&&d<.128||h<.255&&w<.74&&d<.74||y-h*.5>16||y+h*.5<.62||group==='Valley'||group.startsWith('Ladder')||group==='Tide gate'||group==='Field gear')return
+   if(w<.128&&d<.128||h<.255&&w<.74&&d<.74||y-h*.5>16||y+h*.5<.62||group==='Valley'||group.startsWith('Ladder')||group==='Tide gate'||group==='Field gear'||group==='Hall door')return
    const a=w*.5+.2,b=d*.5+.2,cs=Math.cos(yaw),sn=Math.sin(yaw)
    const state=group==='The broken flank'?2:group==='Sealed spillway'?1:0
    const box:Box={x,y0:y-h*.5-.16,y1:y+h*.5+.16,z,a,b,cs,sn,round,state}

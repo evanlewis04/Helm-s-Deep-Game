@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1a2b"/><stop offset=".55" stop-color="#1d3f55"/><stop offset="1" stop-color="#d98f45"/></linearGradient>
+  <radialGradient id="glow" cx="128" cy="150" r="120" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe3a4"/><stop offset=".35" stop-color="#f0ac58" stop-opacity=".85"/><stop offset="1" stop-color="#f0ac58" stop-opacity="0"/></radialGradient>
+  <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#33505d"/><stop offset="1" stop-color="#0d1b24"/></linearGradient>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#243c48"/><stop offset="1" stop-color="#08121a"/></linearGradient>
+  <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#ffe5b1"/><stop offset=".55" stop-color="#e3b266"/><stop offset="1" stop-color="#9a6a33"/></linearGradient>
+  <clipPath id="tile"><rect x="10" y="10" width="236" height="236" rx="46"/></clipPath>
+ </defs>
+ <g clip-path="url(#tile)">
+  <rect width="256" height="256" fill="url(#sky)"/><rect width="256" height="256" fill="url(#glow)"/>
+  <g class="fine" stroke="#cfe6ee" stroke-width="3" stroke-linecap="round" opacity=".42"><path d="M58 34l-9 26M98 26l-7 20M196 30l-9 26M222 68l-8 23M36 88l-8 23M206 112l-7 20M58 122l-6 18"/></g>
+  <path fill="url(#stone)" d="M88 210V92h-10V58h20v14h20V58h20v14h20V58h20v34h-10v118z"/>
+  <path fill="#ffd68a" d="M120 122q0-12 8-16 8 4 8 16v18h-16z"/>
+  <path fill="url(#wall)" d="M0 256V166h22v14h24v-14h26v14h26v-14h60v14h26v-14h26v14h24v-14h22v90z"/>
+  <path fill="#ffc267" d="M108 256v-34q2-20 20-26 18 6 20 26v34z"/><path class="fine" stroke="#4a2c15" stroke-width="5" fill="none" d="M128 198v58M117 212v44M139 212v44M108 228h40M108 243h40"/>
+ </g>
+ <rect x="13" y="13" width="230" height="230" rx="43" fill="none" stroke="url(#rim)" stroke-width="7"/>
+</svg>

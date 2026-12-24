@@ -1,0 +1,81 @@
+/** Colours a champion can choose. A set names new colours for the stuffs his
+ * own kit is made of. Every corner of the finished mesh keeps its shading and
+ * takes the new hue of the stuff it was nearest to, so cloth laid down in ten
+ * different files changes together and the shape is never touched. */
+import {surfaceOf} from './dress'
+import type {Look} from './types'
+
+/** Cloth, leather, metal, crude iron and fur. The rest is never dyed: skin, wood, horn and light. */
+type Stuff='C'|'L'|'M'|'I'|'H'
+const stuffOf=(code:number):Stuff|''=>code>1.01?'':code>=.9?'I':code>.2?'M':code>-.5?'C':code< -1.55&&code>-2.45?'L':code< -3.55&&code>-4.45?'H':''
+/** Stuff, its usual colour, then the same stuff in each of the three sets. 0 leaves it alone. */
+type Ink=[stuff:Stuff,own:number,a:number,b:number,c:number]
+const inks:Partial<Record<Look,Ink[]>>={
+ // Ash and bone, fen green, black and gold.
+ vark:[['C',0x531b15,0x45423c,0x313b20,0x19181c],['C',0x2a1412,0x3b3833,0x222817,0x2c1f12],['C',0x130a0a,0x1c1b1a,0x10140b,0x0c0b0d],
+   ['I',0x312928,0x504e4a,0x363b2e,0x1e1e22],['I',0x3d3f42,0x4f4f4d,0x40443b,0x26272b],['I',0x946948,0xb5a98c,0x8a8459,0xc0915a],['I',0x6c4533,0x7b705d,0x5f6440,0x8f6740],
+   ['L',0x201411,0x2a2623,0x1b1b10,0x15110f],['L',0x3c261b,0x4a443c,0x353019,0x241c15]],
+ // Bog grey, night blue, black and gold.
+ rusk:[['C',0x502117,0x5f6157,0x252f42,0x1b1a1d],['C',0x281311,0x33352e,0x171c28,0x2a1d11],['C',0x1a1c18,0x22241f,0x171a21,0x111113],['C',0x7c5a3f,0x6d6c5c,0x555c68,0x4a3c28],
+   ['I',0x755533,0x74715f,0x727c8b,0xb5885a],['I',0xbc925c,0xa19c84,0xa3adba,0xcc9c68],
+   ['L',0x542215,0x4b4c40,0x272f40,0x231b14],['L',0x371a13,0x33342c,0x1c222e,0x1c1510],['L',0x482e21,0x46413a,0x2f3340,0x2c2219],['L',0x2b211c,0x2a2925,0x1e212a,0x1b1613]],
+ // Slate, furnace, black and gold.
+ gorv:[['C',0x4e140e,0x363d44,0x702d15,0x1a181b],['C',0x2a1412,0x24292d,0x3a1a10,0x2b1e12],['C',0x161010,0x15181b,0x1c100b,0x0d0c0e],['C',0x9a753b,0xb4b7b0,0xb47e3a,0xc0925a],
+   ['I',0x434649,0x49535e,0x3b322f,0x27282c],['I',0x2b2d31,0x2b3239,0x272120,0x191a1d],['I',0x767470,0x7b858d,0x8a7464,0x8f7656],['I',0x836134,0x8b9298,0xcf7a2c,0xbe8f55],
+   ['L',0x1a100e,0x191b1d,0x1f120c,0x120e0c],['L',0x3b261b,0x33363a,0x4a2a18,0x241b14]],
+ // Winter white, deep blue, white and gold.
+ serin:[['C',0x1c3a33,0xa3aaa4,0x223a5c,0xb8b098],['C',0x0f221d,0x4f6062,0x141f33,0x4f3820],['C',0x182021,0x3c484b,0x182033,0x433426],['C',0x171b16,0x4b5351,0x182238,0x54432f],
+   ['M',0xa7946f,0xbcc4c0,0xb4a57c,0xc89b62],['M',0x6e5736,0x7f8a8a,0x7a6a45,0xa87c4c],['M',0x566264,0x7b8788,0x56637a,0x8b8c84],
+   ['L',0x2e2421,0x4a443e,0x262934,0x4b3822],['L',0x4f3324,0x6d6052,0x3b3432,0x6e4b2a],['H',0x4d443a,0x8b8a84,0x4a4a50,0x7d6a4c]],
+ // Bracken, dusk blue, white and gold.
+ kesh:[['C',0x30432d,0x74481f,0x3a4960,0xb4ad97],['C',0x192d25,0x3c2a19,0x202a3a,0x52422d],['C',0x222f2c,0x46331f,0x2a3546,0x7d745c],
+   ['C',0x5e3217,0x7c5129,0x737d90,0x8f6236],['C',0x4a2616,0x553e26,0x4a5670,0x75502c],
+   ['M',0xbb9963,0xc08a4a,0xabb4bb,0xcc9c64],['L',0x4e3224,0x5a3a22,0x3a3a44,0x6f4f2f],['L',0x2e1c19,0x35211a,0x24262f,0x46311f]],
+ // Iron grey, forest, white and gold.
+ tor:[['C',0x58271c,0x4d565c,0x25472d,0xb0a88f],['C',0x5d2a17,0x5a6266,0x3a5426,0x8f653c],['C',0x0b1915,0x1b2226,0x101c14,0x44301a],['C',0x1a1918,0x1d2022,0x171b15,0x3a3224],
+   ['M',0x583921,0x565d62,0x4b452c,0x95693c],['M',0x9a6b3a,0x9ca4a8,0xa5804b,0xc89a62],['M',0x2c3439,0x343a3f,0x24332c,0x54544f],['M',0x373738,0x43474a,0x373b36,0x6e6e69],
+   ['L',0x211412,0x222426,0x1c1d14,0x3b291a],['L',0x422a1e,0x3f4042,0x38331f,0x5f4329]],
+ // Ember, evening blue, white and gold.
+ vela:[['C',0x77786e,0x80492f,0x55678a,0xb6af9a],['C',0x18242b,0x2f1712,0x161d2c,0x4d3722],['C',0x0f221d,0x42180d,0x131d30,0x3d2c17],['C',0x324650,0x7a321b,0x2f3f5c,0x825b34],['C',0x7e8685,0xb98a62,0x8590a8,0xb9b29d],
+   ['M',0xa88b5d,0xcf8f45,0xaab4c2,0xc89a62],['M',0xc0a87a,0xdfaa62,0xc3ccd6,0xd3aa78],['L',0x251714,0x2c1610,0x1c1f2d,0x3f2c1a]],
+ // Chestnut, storm blue, white and gold.
+ rider:[['C',0x144634,0x7a3a1f,0x2c4562,0xb2ab95],['C',0x14211b,0x32190f,0x18212f,0x9f9786],['C',0x0e211c,0x331a10,0x141f33,0x4a351d],['C',0x90642d,0xb79663,0x7c8ba3,0xa4733c],
+   ['M',0x243834,0x573423,0x2a3a57,0x8f8b7b],['M',0x232f31,0x3e2a20,0x252f42,0x66614f],['M',0x927541,0xa87c4a,0x9aa5b0,0xc4955a],['M',0x6d7568,0x7d7468,0x6b7787,0x90918a],
+   ['L',0x2d1c18,0x3a2016,0x23252e,0x45301e],['L',0x482e21,0x5b3420,0x383941,0x68492b],['H',0x897754,0xa9875a,0x8d95a0,0xb9ad8c]],
+ // His horse wears the same.
+ horse:[['C',0x1c5040,0x7a3a1f,0x2c4562,0xb2ab95],['M',0xd6ab5d,0xc99a5c,0xb4bdc6,0xcda066]]
+}
+const lum=(r:number,g:number,b:number)=>.299*r+.587*g+.114*b+.0001
+const split=(n:number):[number,number,number]=>[(n>>16)/255,(n>>8&255)/255,(n&255)/255]
+/** The colours of a finished mesh in set 1, 2 or 3. */
+export function redye(look:Look,dye:number,own:Float32Array):Float32Array{
+ const list=inks[look],out=own.slice()
+ if(!dye||!list)return out
+ const known=list.map(([stuff,from,...to])=>{
+   const [r,g,b]=split(from),s=r+g+b,q=split(to[dye-1])
+   return {stuff,x:r/s,y:g/s,l:lum(r,g,b),q}
+ })
+ for(let i=0;i<out.length;i+=4){
+   const stuff=stuffOf(surfaceOf(own[i+3]))
+   if(!stuff)continue
+   const r=own[i],g=own[i+1],b=own[i+2],s=r+g+b
+   if(s<.004)continue
+   let best=known[0],near=.0052
+   let found=false
+   for(const k of known){
+     if(k.stuff!==stuff)continue
+     const d=(r/s-k.x)**2+(g/s-k.y)**2
+     if(d<near){near=d;best=k;found=true}
+   }
+   if(!found)continue
+   const f=lum(r,g,b)/best.l
+   for(let k=0;k<3;k++)out[i+k]=Math.min(1,best.q[k]*f)
+ }
+ return out
+}
+/** Three small patches that stand for a set on a page: its cloth, its second
+ * colour and its metal, a little brighter than the mesh, which is lit. */
+const shown:Partial<Record<Look,[number,number,number]>>={vark:[0,1,5],rusk:[0,1,5],gorv:[0,3,7],serin:[0,1,4],kesh:[0,3,5],tor:[0,1,5],vela:[0,3,6],rider:[0,3,6]}
+export function patches(look:Look,dye:number):string[]{
+ return (shown[look]??[]).map(i=>'#'+split(inks[look]![i][dye+1] as number).map(v=>Math.round(255*Math.min(1,v**.72)).toString(16).padStart(2,'0')).join(''))
+}

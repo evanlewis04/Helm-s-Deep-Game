@@ -43,6 +43,18 @@ export function vault(s:Stonework,x:number,y:number,z0:number,z1:number,r:number
  }
 }
 
+/** A plain wall that follows an arch from its springing up to a level top, so
+ * that nothing shows through the joints of the voussoirs laid before it. */
+export function archway(s:Stonework,x:number,y:number,r:number,top:number,face:number,back:number,tint=paint(),n=15){
+ for(let i=0;i<n;i++){
+   const at=(j:number,z:number):V=>[x+r*Math.cos(j*Math.PI/n),y+r*Math.sin(j*Math.PI/n),z]
+   const a=at(i,face),b=at(i+1,face),up:V=[a[0],top,face],over:V=[b[0],top,face],low=Math.min(a[1],b[1])
+   if(face>back)s.face('rampart',a,up,over,b,tint);else s.face('rampart',b,over,up,a,tint)
+   s.face('rampart',at(i,back),a,b,at(i+1,back),tint)
+   s.bound((a[0]+b[0])/2,(low+top)/2,(face+back)/2,a[0]-b[0],top-low,Math.abs(face-back),0)
+ }
+}
+
 export function gateCrown(s:Stonework){
  vault(s,27,11.05,-2.984,3.394,4.34,16.25)
  for(const z of [-3.12,3.6]){

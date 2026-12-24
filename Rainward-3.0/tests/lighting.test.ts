@@ -134,12 +134,13 @@ test('landscape materials keep the entire pixel quad through the last normal der
  const filter=main.indexOf('filteredRoughness(')
  assert.ok(filter>main.lastIndexOf('texture2D('))
  assert.ok(filter>main.indexOf('tangentFrame('))
- assert.ok(main.indexOf('landscapeTint(')>filter)
+ // Needles and hides have a shader of their own and need no early way out.
+ assert.ok(S.leafFrag.includes('landscapeTint(')&&!main.includes('landscapeTint('))
  assert.doesNotMatch(main.slice(0,filter),/\b(?:discard|return)\b/)
  assert.ok(S.artFrag.includes('filteredRoughness(n,rough)'))
 })
 
-test('Babylon preprocesses the GLSL and the offline toolchain converts all 52 stages to WGSL',async()=>{
+test('Babylon preprocesses the GLSL and the offline toolchain converts all 58 stages to WGSL',async()=>{
  const {stageCount}=await import(new URL('../tools/lighting/check.mjs',import.meta.url).href)
- assert.equal(stageCount,52)
+ assert.equal(stageCount,58)
 })

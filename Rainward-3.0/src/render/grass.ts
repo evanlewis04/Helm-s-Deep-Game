@@ -28,7 +28,7 @@ export class Grass {
    m.setVerticesData('position',p,false,3);m.setVerticesData('blade',q,false,4);m.setIndices(ind)
    m.alwaysSelectAsActiveMesh=true;m.isPickable=false
    const mat=new ShaderMaterial('Turf',light.scene,{vertexSource:grassVert,fragmentSource:grassFrag},{
-     attributes:['position','blade'],uniforms:['viewProjection','weather','skyLight','center','eye','lamps','contacts','broken'],
+     attributes:['position','blade'],uniforms:['viewProjection','weather','skyLight','center','eye','lamps','tones','contacts','broken'],
      samplers:['clouds','shadowMap','lightField']})
    mat.backFaceCulling=false;m.material=mat;light.materials.push(mat)
    light.turf=m

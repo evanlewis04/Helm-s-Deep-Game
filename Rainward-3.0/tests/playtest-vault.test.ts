@@ -77,7 +77,8 @@ test('a moving vault target can escape without transferring the blow to a bystan
 test('a perfect deflection locks attacks, power and evade until the player recovers',()=>{
   for(const key of ['attack','ability','evade'] as const){
     const {b,p,target}=arena('serin')
-    target(13,20.8).guard=.1
+    // Captains turn a cut aside. The ranks only cover up.
+   const v=target(13,20.8);v.deputy='Drazh Sootmane';v.guard=.1
     b.step({...neutral(),attack:true})
     for(let i=0;i<30&&!p.stun;i++)b.step(neutral())
     assert.ok(p.stun>STEP)

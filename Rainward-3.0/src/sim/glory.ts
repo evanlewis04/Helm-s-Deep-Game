@@ -1,4 +1,4 @@
-import {at,dist,face,hero,kits,soldier,sq,type Fighter,type Pt,type Role,type Side} from './core'
+import {at,dist,face,hero,kits,quickdraw,soldier,sq,type Fighter,type Pt,type Role,type Side} from './core'
 import {entry,isChampion,rankAt,summit,trees} from './ascent'
 import {challenges,DEED_XP,loot,regionOf,type Spoil,type Tally} from './saga'
 import {boss} from './ballistics'
@@ -18,25 +18,33 @@ const BAND_LIMIT=9
 export class Glory{
  /** Earned on foot before the first champion was chosen. */
  pool=0
+ /** Captains and trolls the player felled. */
+ captains=0
  /** Kills until this moment count as made with the special. */
  giftUntil=-1
+ /** What the last fall gave back, for the message about it. */
+ again=''
  /** Rohan's bowmen cannot shoot until this moment, or shoot harder. */
  silentUntil=-1;fletchedUntil=-1
  private readyAt=new Map<number,number>()
  private second:{at:number;x:number;z:number;y:number}|null=null
  constructor(private b:Battle){}
  /** Harder nights teach more. A long one spreads its lessons out. */
- private get rate(){const b=this.b;return challenges[b.challenge].xp*b.sign.xp*(b.m.length==='full'?.6:1)}
+ private get rate(){const b=this.b;return challenges[b.challenge].xp*(b.m.again?1:b.sign.xp)*(1+b.bonus)*(b.m.length==='full'?.6:1)*
+   // These two are only ever called at dawn, and have one phase to learn in.
+   (b.phase==='dawn'&&(b.player.role==='vela'||b.player.role==='rider')?2:1)}
  /** Experience goes to the champion in play. On foot half of it goes to the
   * last one led, and before any choice it waits for the first. */
  gain(n:number){
    const b=this.b,p=b.player
    n*=this.rate
-   if(!(n>0))return
+   if(!(n>0)||b.stage.over)return
    if(!hero(p.role))n*=.5
    b.gained+=n
    const who=isChampion(p.role)?p.role:b.champion
    if(!who){this.pool+=n;return}
+   // A lent champion learns nothing. What was earned goes home to the player's own.
+   if(b.lent){b.owed[who]=(b.owed[who]??0)+n;return}
    const r=entry(b.book,who),before=rankAt(r.xp).rank
    r.xp=Math.min(summit,r.xp+n)
    const now=rankAt(r.xp).rank
@@ -60,17 +68,24 @@ export class Glory{
    const who=b.heroes.reduce((a,r)=>xp(r)>xp(a)?r:a)
    if(!isChampion(who))return
    this.pool=0;b.heir=who
+   if(b.lent){b.owed[who]=(b.owed[who]??0)+n;return}
    const r=entry(b.book,who);r.xp=Math.min(summit,r.xp+n)
  }
  tally(id:Tally,n=1){
    const b=this.b,d=b.deeds.find(x=>x.id===id)
-   if(!d||d.done)return
+   if(!d||d.done||b.stage.over)return
    d.count=Math.min(d.goal,d.count+n)
    if(d.count<d.goal)return
    d.done=true
    b.message('Deed done   ·   '+d.text,3.4,'deed');b.emit('chime',b.player,1.1)
-   this.gain(DEED_XP);b.earn(30,'Deed done')
-   if(b.d.conquest)b.d.shake(4)
+   if(!b.m.again)this.gain(DEED_XP)
+   b.earn(30,'Deed done')
+   if(b.d.siege)b.d.shake(4)
+ }
+ /** A scene of n seconds began at this moment. Rewards and deadlines wait for it. */
+ postpone(since:number,n:number){
+   for(const k of ['giftUntil','silentUntil','fletchedUntil'] as const)if(this[k]>since)this[k]+=n
+   for(const [id,t] of this.readyAt)this.readyAt.set(id,t+n)
  }
  /** Start a run of deeds over again. */
  lapse(id:Tally){
@@ -80,14 +95,28 @@ export class Glory{
  /** Someone fell. Called once for each death. */
  felled(v:Fighter,by:Fighter|null){
    const b=this.b,p=b.player
+   this.again=''
+   if(b.stage.over)return
    if(v.player){this.lapse('streak');return}
+   if(v.look==='troll'&&dist(v,p)<45)b.herald.react('troll')
    if(by===p){
-     const named=boss(v)
-     this.gain(named?40:1.6);this.tally('fell');this.tally('streak')
+     const named=boss(v)||!!v.deputy
+     if(named){
+       this.captains++
+       if(b.traits.renew&&p.cool>0){
+         // Rusk's quick hands last as long as his cooldown says, so his start over.
+         const fast=quickdraw(p)>0
+         p.cool=fast?p.coolMax:0
+         if(fast)this.giftUntil=b.time+quickdraw(p)
+         this.again='   ·   '+p.kit.ability+(fast?' renewed':' ready')
+       }
+     }
+     this.gain(v.deputy?24:named?40:1.6);this.tally('fell');this.tally('streak')
      if(named){
        this.tally('captain')
-       if(b.m.saga&&v.look!=='troll'){b.earn(20,'Captain felled');b.message((v.kit.name===kits[soldier(v.side)].name?'Captain':v.kit.name)+' felled',2.2)}
+       if(b.m.saga&&v.look!=='troll'){b.earn(20,'Captain felled');b.message((b.nameOf(v)===kits[soldier(v.side)].name?'Captain':b.nameOf(v))+' felled'+this.again,2.2)}
      }
+     if(v.reel>0)this.tally('break')
      if(b.time<this.giftUntil){
        this.tally('gift')
        const t=b.traits
@@ -95,7 +124,13 @@ export class Glory{
        if(t.echo&&p.role==='kesh')p.cool=Math.max(0,p.cool-2)
      }
    }
-   if(b.d.conquest&&v.side==='ward'&&hero(v.role))b.d.shake(by===p?3:b.m.length==='full'?.2:1)
+   if(b.d.siege&&v.side!==b.m.side&&(hero(v.role)||v.deputy))b.d.shake(by===p?5:b.m.length==='full'?.2:1)
+   if(b.m.saga&&(hero(v.role)&&v.namedPost||v.deputy)){
+     // Beaten by the crowd he limps off for a minute. Felled by the player, or
+     // hunted down, he is gone and somebody else takes his place.
+     v.respawn=60
+     if(by===p||b.d.quarry===v)b.lose(v)
+   }
  }
  ignite(v:Fighter,dps:number,seconds:number,by:Fighter|null){
    if(!v.alive)return
@@ -112,6 +147,7 @@ export class Glory{
    const b=this.b
    u.burning=Math.max(0,u.burning-dt)
    if((b.tick+u.id)%15===0)b.hit(u,b.units[u.torch]??null,u.scorch*.5,0,false,true)
+   if(!u.alive&&!u.link)b.aftermath.burn({x:u.x,y:b.field.height(u.x,u.z),z:u.z},u.look==='troll'?1.9:1.05)
    if(!u.alive||u.burning<=0)u.burning=u.scorch=0
  }
  /** Soldiers who march with the player until they fall. */
@@ -175,7 +211,7 @@ export class Glory{
  update(){
    const b=this.b,d=b.d
    if(this.second&&b.time>=this.second.at)this.quake()
-   if(b.tick%10||!b.spoils.length)return
+   if(b.tick%10||!b.spoils.length||b.scene)return
    const open=d.phase==='breach'&&d.held?['wall']:regionOf[d.phase]
    for(const s of b.spoils){
      if(s.state==='done')continue
@@ -204,6 +240,12 @@ export class Glory{
      const u=b.create('warden',q.x,q.z,'line',1);u.arriving=true;near.push(u)
    }
    near.forEach((u,i)=>{u.company='sentry';u.lane=i%4;u.post=at(s.x+(i?1.5:-1.5),s.z+(s.region==='wall'?1.3:1.2))})
+ }
+ /** A raid or a field action is finished. Some champions gain by it. */
+ reap(){
+   const b=this.b,p=b.player,t=b.traits
+   if(t.band)this.follow(t.band,p.role==='rusk'?'goblin':undefined)
+   if(t.haul&&p.alive){b.heal(p,p.max);p.cool=0}
  }
  /** The site within arm's reach, if there is one. */
  at():Spoil|null{
@@ -254,10 +296,10 @@ export class Glory{
      if(d.order&&!d.order.route)d.bonus(side,.1)
    }else if(s.kind==='cage'){this.follow(3);b.emit('knock',s,.4)}
    else b.emit('knock',s,.4)
-   if(t.band)this.follow(t.band,p.role==='rusk'?'goblin':undefined)
+   this.reap()
    for(const u of b.units)if(u.company==='sentry'&&u.post&&sq(u.post,s)<9){u.company='line';u.post=null}
    b.message(loot[s.kind][ash?'ashDone':'wardDone'],2.8,'raid');b.emit('chime',p,.9)
-   if(d.conquest)d.shake(shaken*(1+t.dread))
+   if(d.siege)d.shake(shaken*(1+t.dread))
  }
 }
 /** Upgrades by identifier, for messages and saved books. */

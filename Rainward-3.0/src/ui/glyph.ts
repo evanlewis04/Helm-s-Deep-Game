@@ -1,3 +1,4 @@
+import {label as named} from '../bindings'
 import {device} from '../insignia'
 import type {Person} from '../art/types'
 const art:Record<string,string>={
@@ -51,19 +52,30 @@ const art:Record<string,string>={
  ring:'<circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="20"/>',
  hand:'<path d="M14 27V12q0-4 3-4t3 4v10V7q0-4 3-4t3 4v15V9q0-4 3-4t3 4v15-8q0-3 3-3t3 3v14q0 15-13 15-8 0-12-7L6 31q-1-5 3-5z"/>',
  host:'<circle cx="24" cy="13" r="6"/><circle cx="9" cy="19" r="4"/><circle cx="39" cy="19" r="4"/><path d="M13 43V33q0-9 11-9t11 9v10M4 40v-7q0-5 5-5M44 40v-7q0-5-5-5"/>',
+ answer:'<path d="M9 41 31 19M31 19l3-9 8-4-3 9-8 4ZM8 31l10 10M5 45l6-6M8 20A15 15 0 0 1 24 7M8 20 4 12m4 8 8-4"/>',
+ maul:'<path d="M9 5h30v15H9zM9 12H4M44 12h-5M21 20v17h6V20M5 44h38M12 37l-5-5M36 37l5-5"/>',
+ rage:'<path d="M24 42 6 24C-3 11 14 1 24 13 34 1 51 11 42 24zM24 13l-6 8 11 5-7 8"/>',
+ candle:'<path d="M17 23h14v20H17zM10 43h28M24 23v-5M24 18c-8-4-5-9 0-15 5 6 8 11 0 15ZM17 30q4 4 5-1"/>',
+ wind:'<path d="M4 17h25q8 0 8-6t-6-6q-6 0-6 5M4 25h33q7 0 7 6t-6 6q-6 0-6-5M4 33h16q6 0 6 5t-5 5q-4 0-4-4"/>',
+ crown:'<path d="M8 34 4 12l12 9 8-15 8 15 12-9-4 22zM8 42h32"/>',
+ feast:'<path d="M12 5h24q2 20-12 21Q10 25 12 5ZM24 26v14M14 43h20M13 14h22M36 8q8 0 7 7t-10 6"/>',
+ blind:'<path d="M4 24q20-24 40 0-20 24-40 0ZM8 42 40 6"/><circle cx="24" cy="24" r="6"/>',
+ book:'<path d="M24 11Q15 4 4 8v31q11-4 20 3 9-7 20-3V8Q33 4 24 11zM24 11v31M10 16q5-1 9 1M10 24q5-1 9 1M29 17q4-2 9-1M29 25q4-2 9-1"/>',
  // Interface marks.
  lock:'<path d="M9 22h30v20H9zM15 22v-6q0-10 9-10t9 10v6M24 29v6"/>',
  check:'<path stroke-width="4" d="M8 26 20 38 41 11"/>',
  moon:'<path d="M37 31A19 19 0 1 1 21 6a15 15 0 0 0 16 25ZM36 6v9m-4-5h9"/>',
  again:'<path d="M40 24a16 16 0 1 1-5-12M36 3v10H26"/>',
  rise:'<path d="M9 25 24 9l15 16M9 40l15-16 15 16"/>',
+ door:'<path d="M26 14V6H8v36h18v-8M18 24h22M32 16l8 8-8 8"/>',
  keep:'<path d="M9 43V18H5V6h7v5h7V6h10v5h7V6h7v12h-4v25zM19 43V32q0-6 5-6t5 6v11M9 18h30"/>',
 }
 /** Whether a name has a drawing. Unknown names fall back to the sun. */
 export const drawn=(name:string)=>Object.hasOwn(art,name)
 export const glyph=(name:string,cls='')=>`<svg aria-hidden="true" class="glyph ${cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">${art[name]||art.sun}</svg>`
 export const abilityArt:Record<string,string>={serin:'rally',kesh:'leap',tor:'quake',vark:'charge',gorv:'horn',rusk:'bow',vela:'sun',rider:'horse',warden:'bash',raider:'hook',runner:'fire'}
-export const kbd=(name:string)=>`<kbd>${name}</kbd>`
+/** A key by the letter the game was written with, shown as the one the player uses. */
+export const kbd=(name:string)=>`<kbd>${named(name)}</kbd>`
 // One source for the equipped icon, its label and the name on the R key.
 const melee:Record<Person,[string,string]>={
  warden:['sword','Sword'],serin:['sword','Sword'],tor:['quake','War hammer'],
@@ -72,9 +84,10 @@ const melee:Record<Person,[string,string]>={
  vela:['staff','Beacon staff'],gorv:['quake','Gate-cleaver'],kesh:['bow','Longbow'],rusk:['bow','Horn bow'],
  goblin:['sword','Scavenged blade'],hillman:['axes','Long axe'],mauler:['quake','Siege maul'],bowman:['bow','Short bow'],troll:['quake','Tree trunk']
 }
-export function weaponLabel(look:Person,aim:boolean){
- const [icon,label]=melee[look]
- if(look==='kesh'||look==='vela'||look==='rusk'||look==='bowman')return {icon,label,swap:'RMB · Focus'}
+/** A champion's weapon goes by the name he chose it by. */
+export function weaponLabel(look:Person,aim:boolean,own=''){
+ const [icon,kind]=melee[look],label=own||kind
+ if(look==='kesh'||look==='vela'||look==='rusk'||look==='bowman')return {icon,label,swap:named('RMB')+' · Focus'}
  return aim?{icon:'bow',label:'Longbow',swap:kbd('R')+' '+label}:{icon,label,swap:kbd('R')+' Bow'}
 }
 export const clock=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')

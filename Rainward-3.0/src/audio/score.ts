@@ -119,8 +119,8 @@ export function read(b:Battle,scene:Scene='play'):Moment{
  let slipping=0
  for(let i=d.ledger.length-1;i>=0&&d.ledger[i].winner!==p.side;i--)slipping++
  const hurt=p.alive?cap(1.3-1.7*p.hp/Math.max(1,p.max)):.3
- return {scene,side:b.m.side,conquest:d.conquest,phase:b.phase,held:d.held,charge:d.charge,running:d.runnerLive,
+ return {scene,side:b.m.side,conquest:d.siege,phase:b.phase,held:d.held,charge:d.charge,running:d.runnerLive,
    pressure:cap(.55*(1-Math.exp(-near/6))+.2*cap(d.opposing)+.35*hurt+(b.time-b.lastEffort<4?.14:0)),
-   fuse:d.timeToBlast,after:b.time-d.blownAt,resolve:d.resolve,order:d.index,slipping,
+   fuse:d.timeToBlast,after:b.time-d.blownAt,resolve:d.stand?d.storming?d.door:100:d.resolve,order:d.index,slipping,
    closing:d.list.length>0&&d.index>=d.list.length-1,win:d.result?d.result.win:null}
 }

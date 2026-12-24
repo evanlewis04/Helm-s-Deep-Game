@@ -169,7 +169,7 @@ export class Siege {
        for(let j=0;j<5;j++)w.heat(x+(hash(j+k)-.5)*2.6,y+(hash(j*3+k)-.6)*1.8,z+.5,(1+hash(j)*.8)*burn+.01,time+j,true)
        if(h<1.7)for(let j=0;j<26;j++){
          const a=j*2.399,v=3+hash(j+k)*7,s:Vec={x:x+Math.sin(a)*v*h,y:y+(hash(j*2)*9)*h-6*h*h,z:z+.4+Math.abs(Math.cos(a))*v*h*.8}
-         w.fire.line(s,{x:s.x-Math.sin(a)*.4,y:s.y+.5*h,z:s.z-.3},.045,[5.1,1.5,.18,1-h/1.7],dir)
+         w.fire.line(s,{x:s.x-Math.sin(a)*.4,y:s.y+.5*h,z:s.z-.3},.075,[5.1,1.9,.34,1-h/1.7],dir,11)
        }
        for(let j=0;j<6;j++)w.card(w.smoke,x-h*.9*hash(j),y+1+h*1.6+j*.7,z+.7,1.4+h*.75+j*.2,1.4+h*.75,8.7,j+k*.3,[.13,.115,.105,.42*(1-h/7)])
      }
@@ -211,8 +211,8 @@ export class Downfall {
  private battle?:Battle;private level=0;private clock=0
  update(w:Weather,b:Battle,time:number){
    const d=b.d,late=d.phase==='retreat'||d.phase==='sortie'||d.phase==='dawn'
-   const won=d.conquest&&d.result?.winner==='ash'
-   const aim=!d.conquest?0:won?1.3:late?smooth((35-d.resolve)/35):0
+   const won=d.siege&&d.result?.winner==='ash'
+   const aim=!d.siege?0:won?1.3:d.stand?d.storming?smooth((55-d.door)/55):0:late?smooth((35-d.resolve)/35):0
    if(this.battle!==b){this.battle=b;this.level=aim;this.clock=time}
    const dt=cap(time-this.clock,0,.2);this.clock=time
    this.level=won?Math.max(this.level,aim):this.level+cap(aim-this.level,-dt*.09,dt*.13)

@@ -1,6 +1,7 @@
 import {Random,TAU,cap} from '../sim/core'
 import {Stonework,mul,paint,type V,type Dye} from './masonry'
 import {relief} from './gate'
+import {hallRoom} from './halldoor'
 import type {Flag} from './fortress'
 const {sin,cos}=Math
 const ash=paint(1.13,1.118,1.087),rim=paint(1.279,1.264,1.193)
@@ -104,14 +105,16 @@ function mixStone(x:number,z:number){
 
 /** Circular wards continue up into the rock behind the stone hall.
  * These walls are above the traversable court and outside the shadow volume. */
-function tier(s:Stonework,x:number,z:number,r:number,foot:number,top:number,lightEvery:number){
+function tier(s:Stonework,x:number,z:number,r:number,foot:number,top:number,lightEvery:number,room=false){
  const n=2*Math.ceil(r*1.67)
  for(let i=0;i<n;i++){
    const a=i*TAU/n,sn=sin(a),cs=cos(a)
    const w=2*r*Math.tan(Math.PI/n)
    const loc=(dr:number,y:number):V=>[x+(r+dr)*sn,y,z+(r+dr)*cs]
    const shade=i%3===0?.931:1
-   s.box('rampart',...loc(0,(foot+top)/2),w+.166,top-foot,3.394,paint(shade),a)
+   // The great hall lies behind the foot of these. The keep wall hides the change.
+   const low=room&&cs>0&&Math.abs(x+r*sn-28)<4.8?17.2:foot
+   s.box('rampart',...loc(0,(low+top)/2),w+.166,top-low,3.394,paint(shade),a)
    s.box('flagstone',...loc(1.528,top-1.74),w+.423,.204,.714,band,a)
    s.box('flagstone',...loc(1.604,top-.151),w+.548,.34,1.041,rim,a)
    s.box('rampart',...loc(1.573,top+.687),w*.731,1.37,.938,ash,a)
@@ -127,34 +130,22 @@ function tier(s:Stonework,x:number,z:number,r:number,foot:number,top:number,ligh
 /** Herringbone timbers, a pitched hall and a crest frame the horn court. */
 export function highHouse(s:Stonework,flags:Flag[]){
  const distant=new Stonework(s.light,'Upper Hornburg',true)
- tier(distant,26.6,-62,21.51,5.23,28.652,6)
+ tier(distant,26.6,-62,21.51,5.23,28.652,6,true)
  tier(distant,26.6,-62,15.61,26.26,38.05,4)
  tier(distant,26.6,-62,11.33,37.027,45.55,6)
  turret(distant,31.6,-65,6.42,29.8,true,37.84,flags)
  turret(distant,11.6,-58,4.16,19.36,false,24.81,flags)
  turret(distant,48.2,-49.9,5.76,29.85,false,13.951,flags)
  // The shield wall's base descends into the escarpment, never open sky.
- distant.cylinder('shale',27,0,-65,31,24,21,25,band)
+ // The two sides that would stand in the great hall are left out.
+ distant.cylinder('shale',27,0,-65,31,24,21,25,band,0,i=>i===0||i===24)
  distant.build(false)
- s.box('rampart',29,14.76,-42,23,23,11)
+ hallRoom(s)
  s.box('flagstone',29,25.81,-42,24,.68,11.63,ash)
  s.box('flagstone',29,17.953,-42,24,.354,11.744,band)
  s.arch(28,13,-36.39,3.3,.85,1.15,rim,19)
  s.arch(28,13,-36.49,4.227,.179,.984,band,21)
- s.box('oak',28,11.23,-36.417,6.65,6.86,.88,dark)
- for(let j=0;j<16;j++){
-   const dx=(j-7.5)*.411
-   const h=5+Math.sqrt(3.274**2-dx*dx)
-   s.box('oak',28+dx,8+h*.5,-35.976,.393,h,.141,mul(wood,.91+.113*cos(j*13)))
- }
- relief(s,28,14.541,-35.83,1.204)
  for(const side of [-1,1]){
-   for(let j=0;j<3;j++){
-     const x=28+side*1.691,y=8.633+j*1.916
-     s.box('iron',x,y,-35.811,3.16,.152,.133,iron)
-     for(let i=0;i<4;i++)s.pole('iron',[x+i*.743-1.119,y,-35.746],[x+i*.743-1.119,y,-35.651],.072,gold,6,.039)
-   }
-   s.beam('oak',[28+side*.15,9,-35.717],[28+side*3.19,12.246,-35.717],.151,.132,dark)
    const x=28+side*4.017
    s.box('flagstone',x,10.459,-36.1,1.01,5.394,1.17,rim)
    for(const h of [8.28,8.75,12.69,13.047])s.block(x,h,-36.107,1.32,.264,1.226,ash,h*x,.036)

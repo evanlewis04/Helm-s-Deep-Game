@@ -24,13 +24,14 @@ const convert=(code,opts)=>new Promise(resolve=>Process(code,opts,resolve))
 const emit=process.argv.includes('--browser-stages'),stages=[]
 let count=0
 for(const [label,v,f] of [
- ['stone',S.stoneVert,S.stoneFrag],['figures',S.artVert,S.artFrag],
+ ['stone',S.stoneVert,S.stoneFrag],['figures',S.artVert,S.artFrag],['hidden player',S.veilVert,S.veilFrag],
  ['sky',S.skyVert,S.skyFrag],['grass',S.grassVert,S.grassFrag],['solid shadows',S.castSolid,S.castFrag],
- ['actor shadows',S.castMan,S.castFrag],
+ ['actor shadows',S.castMan,S.castFrag],['needles and hides',S.stoneVert,S.leafFrag],['wall depth',S.massVert,S.massFrag],
  ['parallax study',S.stoneVert,studyStone(S.stoneFrag,'pom')],
  ['planar study',S.stoneVert,studyStone(S.stoneFrag,'planar')]
 ]){
  const near=label==='stone'?['CLOSE_DETAIL']:[]
+ if(label==='figures')near.push('FADES')
  const variants=label==='stone'||label==='figures'?[[],['RAIN_RINGS',...near],['RAIN_RINGS','VOLUME_MIST',...near],['MANUAL_SRGB']]:[[]]
  if(label==='stone')for(const kind of ['EARTH','SHALE','MASONRY']){
    for(const q of [[],['RAIN_RINGS','CLOSE_DETAIL'],['RAIN_RINGS','VOLUME_MIST','CLOSE_DETAIL'],['MANUAL_SRGB']])variants.push([...q,kind])

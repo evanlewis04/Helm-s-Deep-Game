@@ -1,0 +1,42 @@
+/* Gear, the second face of the upgrade panel. */
+.faces{display:flex;align-items:center;flex:none}
+.faces button{padding:.5em 1em;border:1px solid var(--line);background:#0b161d;color:#aebabc;font:600 1rem var(--text)}
+.faces button+button{border-left:0}.faces button.on{background:var(--wash);color:#fff5d6;border-color:var(--tint)}
+.faces button:hover{color:#fff5d6}.faces kbd{margin-left:.6em}
+.gear-body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(16px,2vw,34px)}
+.gear-lists{display:flex;flex-direction:column;gap:clamp(12px,2.2vh,26px)}
+.gear-lists h3{font:600 1.12rem/1.15 var(--serif);margin:0 0 .55em;color:var(--tint)}
+.gear-lists ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1vh,11px)}
+.gear-dyes{grid-template-columns:1fr 1fr}
+.gear-lists button{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.8rem;row-gap:.2rem;align-items:center;text-align:left;padding:clamp(.5rem,1.15vh,.85rem) .9rem;border:1px solid #aabaaf31;background:#0b161d;color:#a5b2b4;cursor:default}
+.gear-dyes button{grid-template-columns:auto minmax(0,1fr)}
+.gear-name{font:600 1.08rem/1.2 var(--text);color:#d5dedb}
+.gear-info{grid-column:1;grid-row:2;font-size:.96rem;line-height:1.28}
+.gear-state{display:flex;gap:.4em;align-items:center;font:600 .82rem/1.2 var(--text);letter-spacing:.04em;white-space:nowrap}
+.gear-arms .gear-state{grid-column:2;grid-row:1/3}.gear-dyes .gear-state{grid-column:2}
+.gear-state .glyph{width:1.1em;height:1.1em}
+.cloths{grid-row:1/3;display:flex;width:3.1rem;height:2.2rem;border:1px solid #0009;outline:1px solid #ffffff1f}
+.cloths i{flex:1}.cloths i:first-child{flex:2}
+.gear-lists .worn button{border-color:#d9b375a8;background:linear-gradient(150deg,#3a2c15,#191610 72%)}
+.gear-lists .worn .gear-name{color:#fff1cf}.gear-lists .worn .gear-state{color:#f0cd92}.worn .gear-info{color:#d6cdb8}
+.gear-lists .locked .gear-name,.gear-lists .locked .gear-info{opacity:.66}
+.gear-lists .tried button{border:1px dashed var(--tint)}
+.free .gear-lists button{cursor:pointer}.free .gear-lists button:hover{border-color:var(--tint);filter:brightness(1.15)}
+.free .own .gear-state{color:var(--tint)}
+.gear-lists button:focus-visible{outline-offset:2px;z-index:1}
+.gear-figure{position:relative;display:flex;flex-direction:column;min-height:min(46vh,430px)}
+.gear-figure .tree-art{flex:1;border:1px solid var(--line)}
+.gear-who{margin-top:auto;padding:.8em 0 0}.gear-who .eyebrow{color:var(--tint)}
+.tree .gear-who h2{font:600 1.34rem/1.16 var(--serif);margin:.2em 0 .2em}.tree .gear-who p{margin:0;font-size:.95rem}
+.gear.free .tree-tabs{width:calc((100% - clamp(16px,2vw,34px))*1.12/2.12)}
+.gear.free .tab{gap:.45em;padding-right:.3em}.gear.free .tab i{display:none}.gear.free .tab .face{width:2.4rem}
+/* He stands behind the page, so on his side there is no page. */
+.panels.gearing{background:none;backdrop-filter:none}
+.sheet.gear.free{background:none;border-color:transparent;box-shadow:none}.sheet.gear.free:before{display:none}
+.gear.free .tab{background:#0b161de8}.gear.free .tab.on{background:linear-gradient(100deg,var(--wash),#0e1d24ee)}
+.gear.free .gear-lists{padding:clamp(12px,2vh,22px) clamp(14px,1.4vw,24px);background:#09121ae6;border:1px solid var(--line)}
+.gear.free .gear-figure{cursor:grab;touch-action:none;user-select:none}.gear.free .gear-figure:active{cursor:grabbing}
+.gear.free .gear-who{text-align:center;pointer-events:none;text-shadow:0 1px 3px #000,0 0 14px #000}.gear.free .gear-who p{color:#dbe3e0}
+.gear.free .tree-foot{padding:.6em .9em;background:#09121ae6;border:1px solid var(--line)}
+@media(max-height:760px){.gear-lists button{padding-block:.42rem}.gear-info{font-size:.91rem;line-height:1.2}.gear-lists h3{margin-bottom:.35em}}
+@media(max-width:1100px){.gear-body{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.gear .tab{height:2.9rem}.gear.free .tree-tabs{width:calc((100% - clamp(16px,2vw,34px))*1.3/2.3)}}

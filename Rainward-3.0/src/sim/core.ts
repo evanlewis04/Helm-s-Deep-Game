@@ -1,9 +1,9 @@
 import type {Book,Traits} from './ascent'
-import type {Challenge,Omen} from './saga'
+import type {Burden,Challenge,Omen} from './saga'
 
 export type Side = 'ward' | 'ash'
 /** Conquest is Isengard's own night. The Hornburg can fall to it. */
-export type Mode = 'chronicle' | 'free' | 'conquest'
+export type Mode = 'chronicle' | 'free' | 'conquest' | 'stand'
 export type Duration = 'slice' | 'short' | 'full'
 export type Role = 'warden'|'raider'|'serin'|'kesh'|'tor'|'vela'|'rider'|'vark'|'runner'|'rusk'|'gorv'
 export type Assault = 'raider'|'pikeman'|'climber'|'goblin'|'hillman'|'mauler'|'bowman'|'troll'
@@ -34,13 +34,28 @@ export interface Match {
  omen?:Omen
  /** What the champions have learned so far. The battle works on a copy. */
  book?:Book
+ /** Handicaps the player took on, for more experience and a higher score. */
+ burdens?:Burden[]
+ /** The date of a daily battle. Its champions are borrowed for the night. */
+ daily?:string
+ /** A night fought before. Its deeds and omen are known, so they teach nothing new. */
+ again?:boolean
+ /** Show the great moments of the night as short scenes. */
+ scenes?:boolean
 }
 export const defaultMatch:Match = {side:'ward',mode:'chronicle',length:'short',seed:137,density:1}
 export interface Options {
- preset:Preset; aa:AA; shake:number; sensitivity:number; volume:number; music:number; sfx:number; mute:boolean; hints:boolean; map:boolean; renderer:'auto'|'webgl'|'webgpu'
+ preset:Preset; aa:AA; shake:number; sensitivity:number; volume:number; music:number; sfx:number; mute:boolean; hints:boolean; map:boolean; steady:boolean; renderer:'auto'|'webgl'|'webgpu'
  distance:'standard'|'close'|'wide'
+ /** Short scenes at the great moments, and lines read aloud by the computer. */
+ scenes:boolean; speech:boolean
+ /** The preset is chosen by the game, and a controller may shake in the hand. */
+ auto:boolean; rumble:boolean
+ /** Battles take the whole screen. On one laptop Windows froze its whole desktop
+  * for half a second at a time with a window, and never in full screen. */
+ fullscreen:boolean
 }
-export const defaults:Options = {preset:'balanced',aa:'fxaa',shake:0.55,sensitivity:1,volume:.8,music:.9,sfx:.5,mute:false,hints:true,map:true,renderer:'auto',distance:'standard'}
+export const defaults:Options = {preset:'balanced',aa:'fxaa',shake:0.55,sensitivity:1,volume:.8,music:.9,sfx:.5,mute:false,hints:true,map:true,steady:true,renderer:'auto',distance:'standard',scenes:true,speech:false,auto:true,rumble:true,fullscreen:true}
 export type Action = 'idle'|'climb'|'swing'|'shoot'|'block'|'hit'|'fall'|'ride'|'leap'|'cast'|'slide'
 export interface Kit { name:string; title:string; ability:string; abilityInfo:string; hp:number; dmg:number; range:number; speed:number; cycle:number; cool:number; side:Side; tag:string }
 export const kits:Record<Role,Kit>={
@@ -82,12 +97,12 @@ export interface AimPivot {offset:number; height:number; back:number}
 export interface Input {
  pivot?:AimPivot
  right:number; forward:number; yaw:number; pitch:number; attack:boolean; block:boolean; sprint:boolean; use:boolean
- evade:boolean; ability:boolean; secondary:boolean; mount:boolean; bow:boolean; choose?:Role
+ evade:boolean; ability:boolean; heavy?:boolean; secondary:boolean; mount:boolean; bow:boolean; choose?:Role
 }
 export function neutral(yaw=0,pitch=.23):Input {
  return {right:0,forward:0,yaw,pitch,attack:false,block:false,sprint:false,use:false,evade:false,ability:false,secondary:false,mount:false,bow:false}
 }
-export type FX = 'draw'|'shaft'|'strike'|'parry'|'knock'|'heal'|'arrow'|'light'|'blast'|'ladder'|'splash'|'horn'|'start'|'chime'|'fire'|'mount'|'foot'|'hoof'|'rung'|'fall'|'thunder'|'swing'|'roll'|'gate'|'rock'|'voice'|'roar'
+export type FX = 'brace'|'draw'|'shaft'|'strike'|'parry'|'knock'|'heal'|'arrow'|'light'|'blast'|'ladder'|'splash'|'horn'|'start'|'chime'|'fire'|'mount'|'foot'|'hoof'|'rung'|'fall'|'thunder'|'swing'|'roll'|'gate'|'rock'|'voice'|'roar'
 export interface Effect extends Vec {
  kind:FX; t:number; id:number; power:number; end?:Vec; side?:Side
  source?:number; target?:number; skill?:Role|Assault; facing?:number; radius?:number
@@ -96,6 +111,10 @@ export interface Effect extends Vec {
 export interface Voice { time:number; title:string; text:string; until:number }
 export interface Objective extends Pt {label:string; hint:string; tag:string; progress:number; status:string; target?:number}
 export interface Outcome {win:boolean;winner:Side;title:string;detail:string;score:number;duration:number;preview?:boolean}
+/** A great moment, shown from where it can be seen. It is a point on the ground
+ * with a time to start and end. The battle holds the player safe and still. */
+export type SceneKind='wall'|'hall'|'ending'
+export interface Scene extends Pt {kind:SceneKind; since:number; until:number; winner:Side}
 export interface Climb {index:number;value:number;dir:1|-1}
 export interface Waypoint extends Vec {target?:number}
 export interface Flight {points:Waypoint[]; time:number; duration:number; type:'leap'|'slide'|'drop'|'rush'; passed:number; draw?:number}
@@ -115,6 +134,25 @@ export class Fighter implements Vec {
  post:Pt|null=null
  counter=0;riposte=false;steady=0;precise=false;highAim=false
  hoofAt=-5;lastHorse=-1
+ /** Breath for blows, dodges and blocks. Only the player's runs out. */
+ stamina=100;rest=0;winded=false
+ /** How shaken an enemy's stance is, and seconds left reeling once it breaks. */
+ posture=0;poiseAt=-10;reel=0
+ /** Until these moments he cannot be broken again, or staggered by light blows. */
+ firmUntil=-10;rootedUntil=-10;hopAt=-10
+ /** Until when he holds a place in the ring round the player. */
+ waits=-10
+ /** Seconds a soldier keeps his guard set, and blows left in a captain's run. */
+ brace=0;combo=0
+ heavy=false
+ /** The player's guard went up again before he had settled. */
+ flurry=false;guardEnd=-10;caught=false
+ /** Named stand-in for a fallen captain. */
+ deputy=''
+ /** Thrown by the blow that felled him. */
+ slung=false
+ /** How far he has walked out of the picture, from 0 to 1. */
+ away=0
  x=0; y=0; z=0; px=0; py=0; pz=0; yaw=0; oldYaw=0; priorStride=0;stride=0; speed=0
  hp=100;max=100;action:Action='idle';actionTime=0;duration=0;landed=false;variant=0;aim=0; dead=0;respawn=0
  guard=0;shield=0;hurt=0;stun=0;buff=0;evade=0;cd=0;cool=0;dash=0;injury=0;source=-1
@@ -132,7 +170,7 @@ export class Fighter implements Vec {
    this.px=this.x=x;this.py=this.y=y;this.pz=this.z=z;this.oldYaw=this.yaw=yaw
    return this
  }
- act(a:Action,duration=0){if(a!=='swing')this.riposte=false;this.action=a;this.actionTime=0;this.duration=duration;this.landed=false}
+ act(a:Action,duration=0){if(a!=='swing')this.riposte=this.heavy=false;this.action=a;this.actionTime=0;this.duration=duration;this.landed=false}
 }
 /** Full heel-to-heel stride. Slower soldiers shorten their step. */
 export function strideDelta(u:Fighter,metres:number){

@@ -3,7 +3,8 @@ import type {Battle} from './battle'
 import {RUSH_SECONDS} from './core'
 import {SIDE_ARCH} from './field'
 import {lance} from './riding'
-import {attackCone,facing,impact,maxContacts,reach,stepSpeed,swingDamage,timing} from './weapon'
+import {drawing,effort,OPENED,REEL,RECOVERED,COST,answer,crushing,duellist,meet,refresh,spend,strain,unsettle,veteran,window} from './stance'
+import {attackCone,crushTime,facing,impact,maxContacts,reach,stepSpeed,swingDamage,timing} from './weapon'
 
 import {boss,breast,eyeLevel,lead,playerNock,stature,traceBow,type Arrow} from './ballistics'
 export type {Arrow} from './ballistics'
@@ -73,7 +74,11 @@ export function bestMelee(b:Battle,u:Fighter,yaw:number,range:number,cone=1.45){
  return best
 }
 
-export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number,blockable=true,directArrow=false){
+export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number,blockable=true,directArrow=false,missile=false){
+ if(v.player&&b.scene)return false
+ // Only the weapon in hand can be a heavy blow, a riposte or a quick cut. What
+ // is already in flight, on fire or in the ground is none of those.
+ const swung=!!u&&blockable&&!directArrow&&!missile,heavy=swung&&u!.heavy,riposte=swung&&u!.riposte
  // A spawn timer, aura or melee parry cannot stand in for an actual board.
  if(!v.alive||(!directArrow&&(v.shield>0||v.evade>.06||v.flight?.type==='leap'))||b.d.phase==='rain')return false
  const p=b.player
@@ -87,45 +92,92 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
  }
  const against=u?face(v,u):0
  v.hitSide=Math.sin(against-v.yaw)
+ let guardBroken=false,guardLost=false
  const canBlock=blockable&&u&&v.guard>0&&Math.abs(turn(v.yaw,against))<1.63
  if(v.player&&u){
    b.attackAt=b.time;b.attackFrom=against;b.protected=!!canBlock
  }
  if(canBlock){
-   const perfect=v.guard<.34+(v.traits?.parry??0)&&dist(v,u!)<4
+   const perfect=v.guard<window(v)&&dist(v,u!)<4&&!(u!.player&&(heavy||!duellist(v)))
    const clash=b.emit('parry',{x:v.x+Math.sin(against)*.55,y:v.y+(v.mounted?2:1.22),z:v.z+Math.cos(against)*.55},perfect?1:.6)
    clash.source=u!.id;clash.target=v.id
    if(perfect){
+     // Read it before the recoil wipes it.
+     const big=crushing(u!)
      u!.stun=Math.max(u!.stun,u!.player?.36:.83);u!.act('hit',u!.player?.36:.45)
      if(u!.player&&b.hitTick!==b.tick){b.feedback=1;b.hitText='Deflected'}
      if(v.player){
+       if(b.time-b.parryAt>.4)refresh(v,18)
+       b.parryAt=b.time;v.caught=true
        v.shield=Math.max(v.shield,.21);v.cd=Math.min(v.cd,.065)
+       if(!unsettle(b,u!,big?52:35))b.pause(.05)
        b.earn(4,'Counter');b.glory.tally('parry');b.feedback=1;b.hitText='Parry'
        if(v.role==='serin'&&!v.mounted)v.counter=1
      }
      return false
    }
-   damage*=v.player?.12:.21;kick*=.22
+   if(v.player){
+     // A crushing blow goes through a plain block, and so does any blow
+     // against a man with no breath left to hold his arm up.
+     const broken=(crushing(u!)||v.winded)&&b.time-b.brokenAt>2,beside=besideCourier(b)
+     spend(v,(broken?COST.crush:strain(damage))*(beside?.5:1))
+     if(broken){
+       guardLost=true;b.brokenAt=b.time
+       v.guard=0;v.stun=Math.max(v.stun,beside?.25:.5);v.act('hit',.5);v.guardEnd=b.time
+       damage*=.6;kick*=.6;b.feedback=1;b.hitText='Guard broken';b.pause(.06)
+     }else{damage*=.12;kick*=.22;v.caught=true}
+   }else if(u!.player&&heavy){
+     v.guard=v.brace=0;damage*=.7
+     if(!unsettle(b,v,45)){v.stun=Math.max(v.stun,.85);v.act('hit',.5)}
+     b.pause(.05);guardBroken=true
+   }else{
+     damage*=.21;kick*=.22
+     // One who knows the work does not wait behind the board.
+     if(u!.player&&(veteran(v)||duellist(v))&&v.stun<=0){v.guard=v.brace=0;v.cd=0;v.decision=0}
+   }
+ }
+ // A marked captain is the player's to save or to fell.
+ if(u&&!u.player){
+   if(b.d.quarry===v)damage*=v.hp<v.max*.3?.1:.24
+   else if(b.duel?.foe===v)damage*=.35
  }
  if(v.player&&u&&!u.player)damage*=v.buff>0?.49:.74
  if(u?.buff)damage*=1.26
  if(u&&b.sign.blows!==1)damage*=b.sign.blows
- if(v.player&&u)damage*=b.terms.taken*(1-(v.traits?.armour??0))
+ if(b.has('iron')&&v.side!==b.m.side&&(boss(v)||v.deputy))damage/=1.4
+ if(v.player&&u)damage*=b.terms.taken*(b.has('heavy')?1.35:1)*(1-(v.traits?.armour??0))
  else if(u?.player){
    damage*=b.terms.given
+   if(v.reel>0)damage*=OPENED
+   // Quick cuts skate off sealed iron and a troll's hide.
+   else if(swung&&!heavy&&!riposte&&!u.mounted){
+     if(v.look==='mauler')damage*=.42
+     else if(v.look==='troll')damage*=.6
+   }
    if(u.traits?.finish&&v.hp<v.max*.35)damage*=1+u.traits.finish
+   // Grash parries so often that three seconds would hardly ever run out.
+   if(u.traits?.counter&&b.time-b.parryAt<(u.role==='vark'?1:3))damage*=1+u.traits.counter
+   if(u.traits?.fury&&u.hp<u.max*.4)damage*=1+u.traits.fury
  }
  const hp=v.hp
  damage=Math.max(0,damage)
  v.hp=Math.max(0,v.hp-damage)
- v.hurt=.22;v.injury=b.time;v.source=u?.id??-1
+ const kept=v.player&&v.hp<=0&&!!v.traits?.last&&!b.spared
+ if(kept){
+   b.spared=true;v.hp=Math.max(1,Math.round(v.max*v.traits!.last))
+   b.message('Not yet',1.8);b.emit('chime',v,1.2);b.impact=Math.max(b.impact,.5);b.pause(.1)
+ }
+ v.hurt=.22;v.injury=b.time;if(v.player&&u)b.injured=b.time
+ v.source=u?.id??-1
  if(u&&kick){
    v.vx-=Math.sin(against)*kick;v.vz-=Math.cos(against)*kick
    if(v.look==='troll'){
      // Weight. Only a hammer, a lance or a parry makes it check its swing.
      v.vx*=.25;v.vz*=.25
      if(kick>=7){v.stun=Math.max(v.stun,.42);v.act('hit',.42)}
-   }else if(kick>=4&&!v.player){
+   }else if(kick>=4&&!v.player&&!(u.player&&!heavy&&!riposte&&blockable&&b.time<v.rootedUntil)){
+     // Once shaken by a hammer he plants his feet. The next light swing only hurts.
+     if(u.player&&blockable&&!u.mounted)v.rootedUntil=b.time+2.2
      v.stun=Math.max(v.stun,Math.min(kick*.101,1.2))
      v.act('hit',.45)
    }
@@ -140,18 +192,39 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
    if(u.role==='vark')b.recoverRush(hp-v.hp)
    if(u.traits?.leech)b.heal(u,(hp-v.hp)*u.traits.leech)
  }
- if(v.player){v.shield=canBlock?.09:.31;b.impact=Math.max(b.impact,canBlock?.17:.43)}
+ if(v.player&&u&&!canBlock&&v.action==='swing'&&v.heavy&&!v.landed&&(crushing(u)||u.elite||u.look==='pikeman')){
+   // Caught in the middle of the big one. Ordinary cuts only hurt.
+   v.stun=Math.max(v.stun,.3);v.act('hit',.36);refresh(v,16)
+ }
+ if(u?.player&&v.hp>0){
+   if(duellist(v)&&swung)meet(b,v)
+   if(!guardBroken&&!canBlock)unsettle(b,v,riposte?40:heavy?45:!blockable&&!directArrow?34:directArrow?5:u.role==='tor'||u.role==='gorv'?14:u.mounted?20:5)
+   if(heavy)b.pause(.04)
+ }
+ if(guardBroken&&v.hp>0){b.feedback=1;b.hitText=v.reel>0?'Off balance':'Guard broken'}
+ else if(u?.player&&v.hp>0&&v.reel>REEL-.01)b.hitText=riposte?b.hitText+'  ·  Off balance':'Off balance'
+ if(v.player){v.shield=kept?1.6:guardLost?.7:canBlock?.09:.31;b.impact=Math.max(b.impact,canBlock?.17:.43)}
  if(v.hp<=0){
    v.dead=.001;v.respawn=v.player?4:b.rng.range(4,9)*b.muster[v.side]*(v.side==='ward'&&b.d.storming?2:1)
    v.burning=0;b.glory.felled(v,u)
    if(v.look==='troll'){
      v.respawn=v.respawn*4+30;b.emit('roar',v,1.1);b.emit('knock',v,1.2);b.emit('fall',v,1);b.impact=Math.max(b.impact,.5)
-     if(u?.player){b.earn(30,'Troll felled');b.message('Troll felled',2.4)}
+     if(u?.player){b.earn(30,'Troll felled');b.message('Troll felled'+b.glory.again,2.4)}
    }
    v.link=null;v.flight=null;v.guard=0;v.act('fall',v.look==='troll'?1.7:1.15)
-   if(v.player){b.deaths++;b.emit('fall',v,1)}
+   v.slung=!!u?.player&&heavy&&v.look!=='troll'
+   if(!v.player)v.variant=v.slung?0:(v.id*7+Math.floor(b.time*3))%4
+   if(v.player){
+     b.deaths++;b.emit('fall',v,1);b.duel=null
+     if(u)b.d.fell(u.side)
+   }
    if(u?.player){
-     b.kills++
+     // One breath a swing, however many it fells.
+     if(b.breathAt!==b.tick&&(!directArrow||u.traits?.gust)){b.breathAt=b.tick;refresh(u,(directArrow?0:10)+(u.traits?.gust??0))}
+     if(heavy)b.pause(.05)
+   }
+   if(u?.player){
+     if(!b.stage.over)b.kills++
      const ally=b.units.find(a=>a.alive&&a!==u&&a.side===u.side&&a.hp<a.max*.6&&sq(a,v)<16)
      if(ally)b.earn(6,'Ally saved')
    }
@@ -170,26 +243,42 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
  }
  return true
 }
-export function startAttack(b:Battle,u:Fighter,v:Fighter|null,shoot:boolean,yaw:number,pitch=0){
+export function startAttack(b:Battle,u:Fighter,v:Fighter|null,shoot:boolean,yaw:number,pitch=0,heavy=false){
  // Burned stores leave Rohan's bowmen nothing to shoot for a while.
  if(shoot&&!u.player&&u.side==='ward'&&b.time<b.glory.silentUntil)return
  if(u.cd>0||u.stun>0||u.link||u.action==='swing'||u.action==='shoot'||u.action==='cast'||u.evade>0)return
  const ai=!u.player
  u.riposte=u.role==='serin'&&u.counter>0&&!u.mounted&&!shoot
- const length=timing(u,shoot)
+ if(shoot||u.riposte||u.mounted)heavy=false
+ const length=heavy?ai?crushTime:timing(u,false)*(u.role==='tor'||u.role==='gorv'?1.36:1.58):timing(u,shoot)
  if(shoot&&u.role!=='vela'&&(u.player||sq(b.player,u)<18**2))b.emit('draw',u,u.player?1:.24).source=u.id
  if(u.look==='troll')b.emit('roar',u,.8)
- u.act(shoot?'shoot':'swing',length);u.variant=(u.variant+1)%3
+ u.act(shoot?'shoot':'swing',length);u.variant=heavy?0:(u.variant+1)%3;u.heavy=heavy
+ if(ai&&v?.player&&crushing(u))b.emit('brace',u,1)
  u.target=v?.id??-1
  u.yaw=v?face(u,v):yaw
  u.aim=shoot&&v?Math.atan2(v.y-u.y-.3,dist(u,v)):-pitch
- u.cd=length+(ai?b.rng.range(.48,1.28):.025)
+ u.cd=length+(ai?b.rng.range(.48,1.28)*(v?.player?b.terms.pace:1):.025)
  u.guard=0
  if(u.player&&!u.mounted&&!shoot&&v&&dist(u,v)>1.4){
    const speed=stepSpeed(u)
    u.vx+=Math.sin(u.yaw)*speed;u.vz+=Math.cos(u.yaw)*speed
  }
  if(u.riposte)u.counter=0
+ if(ai){
+   // Two quick cuts from a captain, then a breath.
+   if(v?.player&&veteran(u)&&heavy)u.cd+=1.2
+   if(v?.player&&duellist(u)&&!shoot){
+     meet(b,u);u.combo=heavy||u.combo?0:1
+     if(u.combo)u.cd=length+.07
+   }
+   if(v?.player&&!shoot)b.lastBlow=b.time
+   return
+ }
+ spend(u,shoot?drawing(u,b.has('breath')):heavy?COST.heavy:u.riposte||u.winded?0:effort(u))
+ if(shoot)return
+ const range=reach(u)+.5
+ for(const e of b.units)if(e.alive&&e.side!==u.side&&sq(u,e)<range*range&&Math.abs(e.y-u.y)<2&&Math.abs(turn(u.yaw,face(u,e)))<1)answer(b,u,e,heavy)
 }
 /** Another person in the arc can still take a cut after its
  * original target leaves. Use this exact geometry to forecast that danger. */
@@ -211,7 +300,7 @@ export function swing(b:Battle,u:Fighter){
  const front=b.units[u.target]
  const connect=(v:Fighter)=>{
    if(!inSwing(b,u,v))return
-   const dmg=swingDamage(u)*(u.player&&!u.riposte&&u.variant===0?1.18:1)*(hits===0?1:.68)
+   const dmg=swingDamage(u)*(u.player&&!u.riposte&&!u.heavy&&u.variant===0?1.18:1)*(hits===0?1:u.heavy?.6:.68)
    if(hurt(b,v,u,dmg,impact(u))){
      hits++
      if(u.riposte)b.hitText='Riposte · '+b.hitText
@@ -293,9 +382,10 @@ export function updateShots(b:Battle,dt:number){
        if(v&&h.surface==='flesh'){
          const named=boss(v)
          const clean=b.sign.arrows<1&&!h.head?v.max*b.sign.arrows*(1+(s.source.traits?.dmg??0)):v.hp
-         const damage=named?s.damage:Math.max(s.damage,clean/b.terms.given+1)
+         const plate=v.look==='mauler'&&!h.head&&s.source.player&&!ranged(s.source.role)
+         const damage=plate?v.max*.34:named?s.damage:Math.max(s.damage,clean/b.terms.given+1)
          if(hurt(b,v,s.source,damage,s.precision?4.8:1.7,false,true)){
-           const label=s.precision&&h.head?'Precision':h.head?'Headshot':named?'Captain':'Arrow'
+           const label=s.precision&&h.head?'Precision':h.head?'Headshot':plate?'Armour':named?'Captain':'Arrow'
            b.hitText=label+'  ·  '+b.hitText
          }
        }else if(h.surface==='shield'){
@@ -305,6 +395,7 @@ export function updateShots(b:Battle,dt:number){
        }
        const f=b.emit('shaft',h,h.surface==='shield'?1.15:1,s.from)
        f.surface=h.surface;f.source=s.source.id;f.target=v?.id
+       if(!v&&h.surface!=='flesh'&&h.surface!=='shield')b.aftermath.stick(h,s.from)
        if(v&&h.surface==='flesh'){
          if(s.burn)b.glory.kindle(v,s.burn,s.source)
          // Trace the same moment again without the man already struck.
@@ -316,12 +407,22 @@ export function updateShots(b:Battle,dt:number){
    }
    if(s.time<s.duration)continue
    const v=s.target
+   let struck=false
    if(v&&v.alive&&dist(v,s.to)<(s.source.player?3.35:2.15)&&Math.abs(s.to.y-v.y)<3&&b.field.sight(s.from,v)){
-     if(hurt(b,v,s.source,s.damage,s.magic?5:s.precision?4.8:1.7)&&s.precision)b.hitText='Precision · '+b.hitText
+     struck=true
+     if(hurt(b,v,s.source,s.damage,s.magic?5:s.precision?4.8:1.7,true,false,true)&&s.precision)b.hitText='Precision · '+b.hitText
      if(s.burn)b.glory.ignite(v,s.burn,3,s.source)
      if(s.magic)for(const other of b.units){
        if(other.alive&&other.side!==s.source.side&&other!==v&&sq(other,v)+(other.y-v.y)**2<9&&b.field.sight(v,other))
-         hurt(b,other,s.source,s.damage*.42,4)
+         hurt(b,other,s.source,s.damage*.42,4,true,false,true)
+     }
+   }
+   if(!struck&&!s.magic){
+     // It flew past him and into the ground a little further on.
+     const n=Math.max(.01,dist(s.from,s.to)),drop=s.to.y-b.field.height(s.to.x,s.to.z)
+     if(drop<2.2){
+       const x=s.to.x+(s.to.x-s.from.x)/n*drop*1.4,z=s.to.z+(s.to.z-s.from.z)/n*drop*1.4
+       if(b.field.walkable(x,z))b.aftermath.stick({x,y:b.field.height(x,z)+.05,z},{x:s.from.x,y:s.from.y+n*.35,z:s.from.z})
      }
    }
    b.shots.splice(i,1)
@@ -385,6 +486,7 @@ export function power(b:Battle,yaw:number){
      if(!b.field.clear(p,q))break
      end=q
    }
+   p.heavy=p.riposte=false
    p.flight={points:[{x:p.x,y:p.y,z:p.z},{x:end.x,y:b.field.height(end.x,end.z),z:end.z}],type:'rush',time:0,duration:.55,passed:0}
    p.act('swing',.55)
  }else{

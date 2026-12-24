@@ -74,7 +74,7 @@ export class Bearing {
    p.action=u.action;p.progress=u.duration&&u.active?cap((u.actionTime-(1-a)*STEP)/u.duration):u.progress
    p.variant=u.variant;p.aim=this.aim;p.mounted=u.mounted;p.bow=u.bow||u.company==='bow'
    p.slideDraw=u.flight?.draw;p.hops=(u.flight?.points.length??2)-1
-   p.heading=this.yaw;p.turn=this.bend;p.riposte=u.riposte;p.rush=u.flight?.type==='rush';p.hitSide=u.hitSide
+   p.heading=this.yaw;p.turn=this.bend;p.riposte=u.riposte;p.heavy=u.heavy;p.fell=u.action==='fall'&&!u.mounted?u.variant&3:0;p.rush=u.flight?.type==='rush';p.hitSide=u.hitSide
    p.carry=u.carry;p.carrySide=u.carrySide;p.charge=u.charge;p.scale=scale
    p.ladderY=u.link&&u.approach===0?y:undefined;p.over=u.link?smooth((u.link.value-.815)/.185):0
    p.slopeX=p.slopeZ=0;p.rail=p.fork=undefined
@@ -109,6 +109,7 @@ interface Sample {
  look:Look
  action:Pose['action']
  variant:number
+ heavy:boolean
  born:number
  bow:boolean
  mounted:boolean
@@ -140,12 +141,12 @@ export class Poses{
    let slot=this.cache[u.id]
    if(!slot||slot.mounted!==p.mounted){
      slot=this.cache[u.id]={data:new Float32Array(PITCH*lines),hz:0,frame:-1,look,
-       action:p.action,variant:p.variant,born:0,mounted:p.mounted,bow:!!p.bow}
+       action:p.action,variant:p.variant,heavy:!!p.heavy,born:0,mounted:p.mounted,bow:!!p.bow}
    }
    if(slot.hz!==hz||slot.frame!==frame||slot.look!==look||slot.action!==p.action||
-      slot.variant!==p.variant||slot.bow!==!!p.bow||u.timeAlive<slot.born){
+      slot.variant!==p.variant||slot.heavy!==!!p.heavy||slot.bow!==!!p.bow||u.timeAlive<slot.born){
      slot.hz=hz;slot.frame=frame;slot.look=look;slot.action=p.action
-     slot.variant=p.variant;slot.bow=!!p.bow;slot.born=u.timeAlive
+     slot.variant=p.variant;slot.heavy=!!p.heavy;slot.bow=!!p.bow;slot.born=u.timeAlive
      this.solved+=lines
      pose(look,p,slot.data)
      if(p.mounted)pose('horse',p,slot.data,PITCH)

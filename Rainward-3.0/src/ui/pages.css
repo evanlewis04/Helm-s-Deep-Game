@@ -1,0 +1,118 @@
+/* The title's own pages, the end of a night, and the count of lives. */
+.nightly{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);background:#05091133}
+.nightly .action{margin:0;border:0;background:none;padding:.6em .8em;justify-content:flex-start;text-align:left;gap:.65em;font-weight:600;font-size:1rem;letter-spacing:.01em}
+.nightly .action+.action{border-left:1px solid var(--line)}
+.nightly .action:hover{background:#80623542}
+.nightly .glyph{color:var(--gold);width:1.45em;height:1.45em}
+.nightly small{display:block;font-weight:500;font-size:.88em;line-height:1.25;color:#b9c6ca;white-space:nowrap}
+.earn.changed{display:flex;align-items:center;gap:.8em;text-align:left;padding:.7em .9em;background:#3a2c1599;text-wrap:pretty}
+.earn.changed .action{width:auto;margin:0;padding:.45em .9em;border-color:var(--gold);color:#ffe6ad}
+/* Four links in the row under the big button, five with the count beside one. */
+.title-left .under{gap:.7em}.title-left .under .link{padding-inline:.3em;letter-spacing:.06em}
+/* Shared by the pages below. */
+.halves{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(18px,2.4vw,40px)}
+.foot{display:flex;align-items:center;justify-content:center;gap:1.4em;margin-top:clamp(10px,1.8vh,20px)}
+.foot .action{width:auto;margin:0}.foot .primary{min-width:15rem;padding:.85em 1.6em}
+.foot .link:disabled{opacity:.35;cursor:default;color:#bac4c3}
+.sheet .eyebrow+h2{margin-bottom:.35em}
+:is(.load-sheet,.daily-sheet,.journal-sheet) h2{font-size:clamp(26px,2.05vw,40px)}
+:is(.load-sheet,.daily-sheet,.journal-sheet)>p{margin:.2em 0 .9em}
+:is(.daily-sheet,.journal-sheet,.report) :is(h3,h4){font:600 .8rem/1.3 var(--text);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:0 0 .4em}
+:is(.daily-sheet,.journal-sheet,.report) .tally{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:.9em 0 0;padding:.7em 0;text-align:center}
+:is(.daily-sheet,.journal-sheet,.report) .tally b{font-size:1.24rem;line-height:1.2}
+:is(.daily-sheet,.journal-sheet,.report) .tally span{letter-spacing:.05em}
+/* Burdens */
+.load-sheet{width:min(94vw,900px)}
+.load{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.load button{display:grid;grid-template-columns:auto 1fr auto;gap:.85em;text-align:left;padding:.7em .95em;border:1px solid #aabaaf31;background:#0e1d2485;color:#b9c4c1}
+.load button:hover{border-color:#e3c181a6}
+.load strong{display:block;font:600 1.1rem/1.2 var(--text);color:#e6e2d3}
+.load b{font-weight:600;color:#98a5a3;font-variant-numeric:tabular-nums}
+.load .glyph{width:1.8em;height:1.8em;color:#8f9da0}
+.load .on{border-color:var(--gold);background:linear-gradient(120deg,#4a3817,#1a1710 80%);color:#dcd2ba}
+.load .on strong{color:#fff1cf}.load .on b,.load .on .glyph{color:#ffe0a0}
+.sheet .total{margin:.9em 0 0;text-align:center}.total b{color:#ffe6ad;font-weight:600}
+/* The battle of the day */
+.daily-sheet{width:min(95vw,980px)}
+.terms{list-style:none;margin:0;padding:0;display:grid;gap:.62em}
+.terms li{display:grid;grid-template-columns:auto 1fr;gap:.75em;align-items:start}
+.terms .glyph{width:1.6em;height:1.6em;color:#b9a9d8;margin-top:.1em}
+.terms:not(.slim) li:first-child>.glyph{color:var(--tint,#79cfc1)}.daily-sheet.ash{--tint:#ec987c}
+.terms b{font-weight:600;font-size:1.06rem;color:#f3ead4}
+.sheet .terms p{margin:0;font-size:.98rem;line-height:1.28}
+.terms.slim{gap:.42em}.terms.slim .glyph{color:#d9b375}
+.faces{display:flex;gap:7px;margin-bottom:.6em}
+.faces .face{width:4.1rem;height:4.1rem;overflow:hidden;border:1px solid #aabaaf31;background:#0a1218;opacity:.62}
+.faces .face:hover,.faces .on{opacity:1;border-color:var(--gold)}
+.faces img{position:absolute;left:0;top:0;width:100%;height:200%;object-fit:cover;object-position:50% 0;transform:translateY(-17%)}
+.ash .faces img{transform:translateY(-25%)}.ash .faces [data-val=vark] img{object-position:0 0;transform:translateY(-38%)}.ash .faces [data-val=gorv] img{object-position:36% 0;transform:translateY(-30%)}
+.daily-sheet .lent h4{font:600 1.16rem/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--bone)}
+/* Journal */
+.journal-sheet{width:min(95vw,980px)}
+.journal-sheet>.tally{margin:.2em 0 1em}
+.nights{height:min(55vh,500px);overflow:auto;border:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#6b5c3f transparent}
+.nights button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:.8em;text-align:left;padding:.5em .8em;border-bottom:1px solid #d8bd861c;color:#aab6b7;outline-offset:-3px}
+.nights strong{display:block;color:#e6e2d3;font-weight:600}.nights b{font-weight:600;color:#d8c9a4;font-variant-numeric:tabular-nums}
+.nights .glyph{color:#85c7c9}.nights .ash .glyph{color:#da825f}.nights .on{background:#80623542}.nights button:hover{background:#8062352b}
+/* The whole entry scrolls, and its button stays in view. */
+.opened{height:min(55vh,500px);display:flex;flex-direction:column;min-width:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6b5c3f transparent}.opened>*{flex-shrink:0}
+.journal-sheet .opened h3{font:600 1.4rem/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--bone);margin:.1em 0 .2em}
+.sheet .opened p{margin:.45em 0 0;font-size:1rem;line-height:1.3}.opened p b{color:#f3ead4;font-weight:600;margin-right:.25em}
+.opened p .glyph{width:1.15em;height:1.15em;color:var(--gold);margin-right:.4em}
+.opened .turned{flex:none;margin-top:.7em}
+.opened .turns{overflow:visible;margin:0;align-content:start}
+.opened .action small{display:block;font-size:.84em;font-weight:500;color:#aab6b7;margin-top:.1em}.opened .action{text-align:left;margin:.7em 0 0;margin-top:auto;padding:.6em 1em}.opened .turned+.action{margin-top:.7em}.opened .action{position:sticky;bottom:0;background:#101a21}
+.unsaved{color:#ffd59a!important}.new-day{color:#ffe3a6!important;text-align:center;margin:.4em 0!important}
+/* The end of a night: what happened on the left, what it brought on the right. */
+.sheet.wide-report{width:min(94vw,1000px);text-align:left}
+.sheet.report{display:flex;flex-direction:column;overflow:hidden;padding-block:clamp(14px,2.4vh,34px)}
+.report-body{flex:1 1 auto;min-height:0;overflow:auto}
+.wide-report .report-body{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(20px,2.6vw,42px)}
+.outcome{text-align:center}.outcome .sun{height:clamp(38px,6.4vh,64px)}
+.sheet .outcome h2{font-size:clamp(25px,2vw,38px);margin:.1em 0 .25em}
+.sheet .outcome p{margin:.4em 0;font-size:1rem;line-height:1.34}
+.score{display:flex;align-items:baseline;justify-content:center;gap:.5em;margin-top:.35em}
+.score b{font:600 2.3rem/1.05 var(--serif);color:#ffe6ad}.score span{color:#b9c6ca}
+.sheet .score em{color:#c4cfce;margin-left:.5em}.sheet .score .new{color:#ffe08d;font-weight:600}
+.report .outcome .link{margin:.1em auto .3em;text-transform:none;letter-spacing:.02em;font-size:.98rem;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#bac4c355}
+.report .outcome .tally{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:.5em 0;margin:.2em 0 .7em}
+.parts{display:none;width:100%;border-collapse:collapse;border-block:1px solid var(--line);margin:.2em 0 .7em;color:#cfd7d5}
+.parts td{padding:.2em .2em;text-align:left}.parts td+td{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.parts tr:last-child td{border-top:1px solid var(--line);color:#ffe3a6}
+.report.scored .parts{display:table}.report.scored .outcome .tally{display:none}
+.borne .glyph{width:1.2em;height:1.2em;color:var(--gold);margin-right:.4em}
+.gained{display:flex;flex-direction:column;min-height:0;text-align:left}
+.gained h3+*{margin-bottom:.8em}.sheet .gained p{margin:.2em 0;font-size:1rem;line-height:1.35}
+.gained .rank span{letter-spacing:.02em;text-transform:none;font-size:1rem}
+.opened-up{list-style:none;padding:0;margin:0 0 .8em;display:grid;gap:.25em}
+.opened-up li{display:flex;gap:.5em;align-items:center;color:#ffe3a6}.opened-up .glyph{width:1.15em;height:1.15em}
+.opened-up b{font-weight:600;color:#fff1cf}
+.gained .chronicle{flex:1 1 7em;min-height:5.2em;max-height:none;margin:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#6b5c3f transparent}
+.gained .turns{margin:0}
+.sheet .gained .night{text-align:left;margin:.6em 0 0;padding-top:.6em}
+.report .foot{flex:none;border-top:1px solid var(--line);margin-top:.9em;padding-top:.9em;gap:.9em;flex-wrap:wrap}
+.report .foot .primary{margin:0;max-width:none;min-width:13rem;padding:.75em 1.4em}
+.by-hand{flex:1 1 15em;min-width:0;user-select:text;background:#0c161c;border:1px solid #d7cbad47;color:#e7ded1;padding:.4em .6em}
+/* Under the bars, where nothing else is drawn. */
+#lives{position:absolute;right:0;top:100%;margin-top:.15em;font-weight:600;font-size:.9rem;color:#f1e6cf;white-space:nowrap}
+#lives.last{color:#ffa27f}
+@media(max-width:1300px){.title-left .under{gap:.4em}.title-left .under .link{letter-spacing:.03em}}
+@media(max-width:1120px){.title-left .under .link .glyph{display:none}.title-left .under{gap:.7em}}
+@media(max-height:800px){.terms{gap:.45em}.load button{padding:.55em .85em}.faces .face{width:3.5rem;height:3.5rem}.halves+.tally{margin-top:.6em}}
+@media(max-height:680px){.terms{gap:.3em}.terms.slim{gap:.24em}.sheet .terms p{font-size:.94rem;line-height:1.2}.faces .face{width:3rem;height:3rem}
+ .nights,.opened{height:54vh}.foot .primary{padding:.7em 1.4em}.outcome .sun{display:none}}
+@media(max-width:999px){.halves,.wide-report .report-body{grid-template-columns:1fr}.gained .chronicle{flex:none}.nights{height:30vh}.opened{height:auto}}
+@media(max-width:700px){.load{grid-template-columns:1fr}}
+/* Keys, and a battle that waits */
+.sheet.keys{width:min(91vw,900px)}
+.key-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.key-grid>div{display:grid;grid-template-columns:minmax(0,1fr) 6.6em 6.6em;gap:.5em;align-items:center;min-height:2.75rem;border-top:1px solid var(--line)}
+.key-grid button{border:1px solid #d2cdb355;background:#0b141ada;color:#eee7d6;font:600 .96em/1.2 var(--text);border-radius:3px;padding:.48em .3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key-grid button:hover,.key-grid button:focus-visible{border-color:#e3c181}
+.key-grid button.on{border-color:#ffdf9d;color:#ffe7ad;background:#80623566}
+.either .action.primary .glyph{position:static}.either{display:grid;grid-template-columns:1.75fr 1fr;gap:9px;align-items:stretch}
+.waits{margin:.1em 0 .2em;color:#c4cfce;font-size:.95rem;line-height:1.3;text-align:center}
+@media(max-width:760px){.key-grid{grid-template-columns:1fr}}
+@media(max-height:720px){.key-grid>div{min-height:2.2rem}.key-grid button{padding:.3em}}
+@media(max-height:820px) and (min-height:681px){.settings .entry{min-height:2.3em}.settings .entry select{padding:.24em .5em}.opts-grid h3{margin-top:.8em}}
+@media(max-height:680px){.settings .entry{min-height:2.16em}.settings .entry select{padding:.2em .43em}.opts-grid h3{margin-top:.7em;padding-bottom:.4em}}

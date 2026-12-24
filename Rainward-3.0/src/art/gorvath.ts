@@ -18,7 +18,7 @@ const steel=(c:C,a:number,j:number,v=1)=>grain(tint(c,v*(1+.13*sin(5*a+.7*j)+.09
 type Shell=(u:number,v:number,d?:number)=>V
 
 /** A square pyramid nail, the kind that studs a fortress door. */
-function stud(g:Forge,p:V,n:V,r=.011,c=worn){
+export function stud(g:Forge,p:V,n:V,r=.011,c=worn){
   g.frame(p,n,()=>{
     const q:V[]=[[-r,-.003,-r],[r,-.003,-r],[r,-.003,r],[-r,-.003,r]],top:V=[0,r*.92,0]
     for(let i=0;i<4;i++)g.tri(q[(i+1)%4],q[i],top,tint(c,[.8,1,1.2,.92][i]))
@@ -31,7 +31,7 @@ function nailAt(g:Forge,at:Shell,u:number,v:number,d=0,r=.011,c=worn){
 }
 /** A forged hinge strap laid over a shell. It leaves the knuckle wide,
  * narrows along its length and opens again in a spear point. */
-function hinge(g:Forge,at:Shell,a:[number,number],b:[number,number],w:number,c:C,lift=.009,nails=3){
+export function hinge(g:Forge,at:Shell,a:[number,number],b:[number,number],w:number,c:C,lift=.009,nails=3){
   const rows=g.near?18:5,cols=g.near?6:2
   const du=b[0]-a[0],dv=b[1]-a[1]
   // Width is measured in metres on the shell, not in its own coordinates.
@@ -55,7 +55,7 @@ function hinge(g:Forge,at:Shell,a:[number,number],b:[number,number],w:number,c:C
   }
 }
 /** Chain between points. The links alternate and hang in the last plane. */
-function chain(g:Forge,points:V[],r:number,c=black){
+export function chain(g:Forge,points:V[],r:number,c=black){
   let i=0
   for(let k=1;k<points.length;k++){
     const a=points[k-1],b=points[k],d=Math.hypot(...vsub(b,a)),m=max(1,Math.round(d/(r*1.62)))

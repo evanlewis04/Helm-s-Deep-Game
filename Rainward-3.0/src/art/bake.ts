@@ -80,3 +80,33 @@ export function bake(m:Model,look:Look){
    for(let j=0;j<3;j++)c[4*i+j]=Math.min(1,c[4*i+j]*Math.max(.2,shade))
  }
 }
+
+/** Put the outer pieces of a figure first. He is lit twice over otherwise: the
+ * head before the helm that hides it, the body before the coat and the shield.
+ * Which corner belongs to which triangle, and so the picture, stay the same. */
+export function outward(m:Model,look:Look){
+ const {positions:p,joints:q,indices:t}=m,count=q.length
+ pose(look,{time:0,stride:0,speed:0,action:'idle',progress:0,variant:0,aim:0,mounted:false,style:0},matrix)
+ const w=new Float32Array(count*3),up=new Int32Array(count)
+ for(let i=0;i<count;i++){
+   up[i]=i
+   for(let r=0;r<3;r++){const e=q[i]*12+r*4;w[3*i+r]=matrix[e]*p[3*i]+matrix[e+1]*p[3*i+1]+matrix[e+2]*p[3*i+2]+matrix[e+3]}
+ }
+ // Triangles that share corners form one piece, and a piece stays whole.
+ const root=(a:number)=>{while(up[a]!==a)a=up[a]=up[up[a]];return a}
+ for(let k=0;k<t.length;k+=3){const a=root(t[k]);up[root(t[k+1])]=a;up[root(t[k+2])]=a}
+ const pieces=new Map<number,{at:number[];out:number;area:number}>()
+ for(let k=0;k<t.length;k+=3){
+   const id=root(t[k]),a=3*t[k],b=3*t[k+1],c=3*t[k+2]
+   let g=pieces.get(id)
+   if(!g)pieces.set(id,g={at:[],out:0,area:0})
+   const ux=w[b]-w[a],uy=w[b+1]-w[a+1],uz=w[b+2]-w[a+2],vx=w[c]-w[a],vy=w[c+1]-w[a+1],vz=w[c+2]-w[a+2]
+   // The triangles are wound for a left-handed world, hence the turned cross.
+   const nx=uz*vy-uy*vz,ny=ux*vz-uz*vx,nz=uy*vx-ux*vy
+   g.at.push(k);g.out+=w[a]*nx+(w[a+1]-1.05)*ny+w[a+2]*nz;g.area+=Math.hypot(nx,ny,nz)
+ }
+ const order=[...pieces.values()].sort((a,b)=>b.out/(b.area||1)-a.out/(a.area||1)),out=t.slice()
+ let n=0
+ for(const g of order)for(const k of g.at){out[n++]=t[k];out[n++]=t[k+1];out[n++]=t[k+2]}
+ return out
+}

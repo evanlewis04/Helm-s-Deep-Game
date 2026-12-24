@@ -28,26 +28,32 @@
 .rank .bar{height:5px;margin:4px 0}.rank .bar i{width:0;background:linear-gradient(90deg,#bb874d,#ffe4ac)}
 .tree .tree-who p{margin:.75em 0 0;font-size:.96rem;line-height:1.32}
 .tree .purse.some{color:#ffe6ad;font-weight:600}.purse b{font-weight:700;font-size:1.15em}
-.tree .tree-who .how{color:#97a5a8;font-size:.88rem;margin-top:.5em}
+.tree .tree-who p+p{margin-top:.4em}.tree .tree-who .bare{color:#ffc19a}.tree .tree-who .how{color:#97a5a8;font-size:.88rem;margin-top:.5em}
 .paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,20px)}
 .path{display:flex;flex-direction:column}
 .path header{display:flex;align-items:center;gap:.65em;padding:0 .2em .55em;border-bottom:1px solid var(--line);margin-bottom:clamp(10px,1.6vh,18px);color:var(--tint)}
 .path header .glyph{width:1.95em;height:1.95em}
 .path h3{font:600 1.12rem/1.15 var(--serif);margin:0;color:var(--bone);white-space:nowrap}
 .path header small{font-size:.84em;color:#97a5a8}
-.path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(3,1fr);flex:1;gap:clamp(12px,2.1vh,24px)}
+.path ol{--gap:clamp(9px,1.5vh,18px);list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:auto;flex:1;gap:var(--gap)}
 .path li{position:relative;display:flex;--edge:#aabaaf2b;--ink:#8f9da0}
 /* The path between two steps lights up once the first is learned. */
-.path li+li:before{content:'';position:absolute;left:1.75rem;top:calc(-1*clamp(12px,2.1vh,24px));height:clamp(12px,2.1vh,24px);width:2px;margin-left:-1px;background:#55636a}
+.path li+li:before{content:'';position:absolute;left:1.5rem;top:calc(-1*var(--gap));height:var(--gap);width:2px;margin-left:-1px;background:#55636a}
 .path li.learned+li:before{background:var(--gold);box-shadow:0 0 7px #e9c58a80}
-.path button{flex:1;display:grid;grid-template-columns:2.35rem minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:.65rem;align-items:start;align-content:start;text-align:left;padding:.62rem .7rem .55rem .58rem;border:1px solid var(--edge);background:#0b161d;color:var(--ink);cursor:default}
-.medal{grid-row:1;width:2.35rem;height:2.35rem;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;background:#0c161c}
-.medal .glyph{width:1.4rem;height:1.4rem}
+/* One or the other: the two sides of a fork are joined by a word, not a line. */
+.path .other{margin-top:6px}
+.path li.other:before,.path li.learned+li.other:before{content:'or';left:50%;top:calc((var(--gap) + 6px)/-2);width:2.4em;height:1.2em;margin:0;transform:translate(-50%,-50%);z-index:1;font:600 .8rem/1.1 var(--text);text-align:center;color:#c9d0cb;background:#101d24;box-shadow:none;border-radius:.6em}
+.path button{flex:1;display:grid;grid-template-columns:2rem minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:.6rem;align-items:start;align-content:start;text-align:left;padding:.5rem .6rem .5rem .5rem;border:1px solid var(--edge);background:#0b161d;color:var(--ink);cursor:default}
+.path .undo{position:absolute;right:0;top:0;flex:none;display:grid;grid-template:1fr/1fr;place-items:center;width:1.9rem;height:1.9rem;padding:0;border:0;background:none!important;color:#d9b375;cursor:pointer;opacity:.7;z-index:1}
+.path .undo:hover,.path .undo:focus-visible{opacity:1;color:#fff1cf}.undo .glyph{width:1rem;height:1rem}
+.path li:has(.undo) .perk-name{padding-right:1.1rem}
+.medal{grid-row:1;width:2rem;height:2rem;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;background:#0c161c}
+.medal .glyph{width:1.25rem;height:1.25rem}
 .perk-name{align-self:center;font:600 1.06rem/1.15 var(--text);color:#c9d0cb}
-.perk-name small{display:block;font:600 .68rem/1.3 var(--serif);letter-spacing:.12em;color:inherit;opacity:.65}
-.perk-info{grid-column:1/-1;margin-top:.42rem;font-size:.95rem;line-height:1.27;color:#a5b2b4;text-wrap:pretty}
-.perk-state{grid-column:1/-1;align-self:end;margin-top:.4rem;display:flex;gap:.4em;align-items:center;font:600 .78rem/1.2 var(--text);letter-spacing:.05em}
-.perk-state .glyph{width:1.1em;height:1.1em}
+.perk-name small{display:block;font:600 .68rem/1.35 var(--serif);letter-spacing:.12em;color:#a9b3b0;white-space:nowrap}
+.perk-name i{font:600 .76rem/1 var(--text);letter-spacing:.03em;color:var(--ink);margin-left:.3em}
+.perk-name i .glyph{width:1em;height:1em;margin-right:.25em;vertical-align:-.12em}
+.perk-info{grid-column:1/-1;margin-top:.36rem;font-size:.95rem;line-height:1.24;color:#a5b2b4;text-wrap:pretty}
 .path .learned{--edge:#d9b375a8;--ink:#f0cd92}
 .path .learned button{background:linear-gradient(150deg,#3a2c15,#191610 72%)}
 .path .learned .medal{background:linear-gradient(135deg,#ffe7ad,#cf9f60);color:#201a10;border-color:#ffe6ad}
@@ -55,12 +61,12 @@
 .path .ready{--edge:var(--tint);--ink:var(--tint)}
 .path .ready button{cursor:pointer;background:linear-gradient(150deg,var(--wash),#0c171d 78%)}
 .path .ready .perk-name{color:#fffaf0}.path .ready .perk-info{color:#d5dedb}
-.path .ready .perk-state{color:#ffe6ad}
+.path .ready .perk-name i{color:#ffe6ad}
 .path .ready button:hover{border-color:#ffe6ad;filter:brightness(1.2)}
 .path .ready .medal{animation:beckon 1.7s ease-in-out infinite alternate}
 @keyframes beckon{to{border-color:#ffe6ad;color:#ffe6ad;outline:3px solid #ffe6ad33}}
-.path .locked .medal,.path .locked .perk-info{opacity:.62}
-.path .locked button{background:#0a1319}
+.path :is(.locked,.shut,.full) .medal,.path :is(.locked,.shut,.full) .perk-info{opacity:.68}
+.path :is(.locked,.shut,.full) button{background:#0a1319}
 .path .just button{animation:learned .9s ease-out}
 @keyframes learned{0%{filter:brightness(2.4);transform:scale(1.035)}100%{filter:none;transform:none}}
 .path button:focus-visible{outline-offset:2px;z-index:1}
@@ -69,8 +75,10 @@
 .tree-foot .action{margin:0;width:auto}
 .tree-foot .link:disabled{opacity:.35;cursor:default;color:#bac4c3}
 @media(max-height:760px){
- .path button{padding:.45rem .55rem .4rem .5rem}
- .perk-info{margin-top:.28rem;font-size:.91rem;line-height:1.22}.perk-state{margin-top:.26rem}
+ .path button{padding:.4rem .5rem}
+ .perk-info{margin-top:.26rem;font-size:.91rem;line-height:1.2}
+ .medal{width:1.9rem;height:1.9rem}
+ .path ol{--gap:9px}.path header,.tree-tabs{margin-bottom:10px}.tree-foot{margin-top:10px}
  .tab{height:3rem}.tab .face{width:2.8rem}
  .tree .tree-who .how{display:none}
  .tree-foot .action{padding:.6em 1em}

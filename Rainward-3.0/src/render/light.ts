@@ -17,7 +17,10 @@ import {RawTexture} from '@babylonjs/core/Materials/Textures/rawTexture'
 import {RenderTargetTexture} from '@babylonjs/core/Materials/Textures/renderTargetTexture'
 import {Constants} from '@babylonjs/core/Engines/constants'
 import {CreateBox} from '@babylonjs/core/Meshes/Builders/boxBuilder'
-import type {Mesh} from '@babylonjs/core/Meshes/mesh'
+import {Mesh} from '@babylonjs/core/Meshes/mesh'
+import type {SubMesh} from '@babylonjs/core/Meshes/subMesh'
+import type {AbstractMesh} from '@babylonjs/core/Meshes/abstractMesh'
+import {RenderingGroup} from '@babylonjs/core/Rendering/renderingGroup'
 import {Effect} from '@babylonjs/core/Materials/effect'
 import {PostProcess} from '@babylonjs/core/PostProcesses/postProcess'
 import {FxaaPostProcess} from '@babylonjs/core/PostProcesses/fxaaPostProcess'
@@ -25,15 +28,20 @@ import type {FreeCamera} from '@babylonjs/core/Cameras/freeCamera'
 import {Random,cap,mix,smooth,type Options,type Vec} from '../sim/core'
 import type {Battle} from '../sim/battle'
 import * as S from './shaders'
-export type Surface='rampart'|'flagstone'|'iron'|'shale'|'oak'|'earth'
+export type Surface='rampart'|'flagstone'|'iron'|'shale'|'oak'|'earth'|'leaf'
+/** Solid things are drawn from near to far, as far as a fixed order can say. What
+ * is hidden when its turn comes is never lit, and lighting is the dear part. The
+ * player's veil and then the player follow the world that may hide them. The
+ * fallen come last: one lying across his boots is no reason to show the veil. */
+export const Turn={mass:-1,near:0,mid:1,stone:2,ranks:3,ground:4,hills:5,sky:6,veil:7,player:8,fallen:9} as const
 export interface Torch extends Vec {power:number;phase:number;kind:'torch'|'ember'|'beacon'|'window';fragile?:boolean}
 const params:Record<Surface,number[]>={
   // Slope, relief depth in tile widths, pooled water, metal.
   rampart:[.98,.0125,.21,0],flagstone:[.92,.0085,.95,0],iron:[.75,.003,0,.78],
-  shale:[1.02,.010,.06,0],oak:[.95,.0045,.09,0],earth:[.98,.0085,.68,0]
+  shale:[1.02,.010,.06,0],oak:[.95,.0045,.09,0],earth:[.98,.0085,.68,0],leaf:[0,0,0,0]
 }
 // Repeats of the shared close-up sheet inside one tile of each material.
-const span:Record<Surface,string>={rampart:'4.3',flagstone:'4.1',iron:'2.1',shale:'7.7',oak:'1.3',earth:'5.9'}
+const span:Record<Surface,string>={rampart:'4.3',flagstone:'4.1',iron:'2.1',shale:'7.7',oak:'1.3',earth:'5.9',leaf:'1.'}
 export function cloudField(){
  const n=512,arr=new Float32Array(n*n),r=new Random(1403)
  let weight=.49
@@ -67,12 +75,14 @@ export function cloudField(){
 export class Light {
  readonly clearance=new Clearance()
  readonly materials:ShaderMaterial[]=[]
- readonly surfaces=new Map<Surface,ShaderMaterial>()
+ readonly surfaces=new Map<string,ShaderMaterial>()
  readonly assets=new Map<string,Texture>()
  readonly torches:Torch[]=[]
  readonly weather=new Vector4(0,0,0,0)
  readonly skyLight=new Vector4()
  readonly lamps=Array<number>(32).fill(0)
+ readonly reach=Array<number>(8).fill(0)
+ readonly tones=Array<number>(24).fill(0)
  readonly shadowWeights=new Vector2()
  readonly contacts=Array<number>(32).fill(0)
  private readonly scores=new Float32Array(9)
@@ -85,7 +95,16 @@ export class Light {
  readonly shadow:RenderTargetTexture
  readonly casts:ShaderMaterial
  readonly castFigure:ShaderMaterial
- readonly figure:ShaderMaterial
+ readonly mass:ShaderMaterial
+ /** Soldiers, with and without the dither they fade in. Only a material that
+  * can throw a pixel away has to light it before its depth is known. */
+ readonly figure:ShaderMaterial;readonly whole:ShaderMaterial
+ /** One mesh for each soldiers' material, for the readiness probe. */
+ readonly fitted:[ShaderMaterial,Mesh][]=[]
+ readonly veil:ShaderMaterial
+ /** A mesh that wears the veil, for the readiness probe. */
+ veiled?:Mesh
+ private readonly turns=new Map<AbstractMesh,number>()
  readonly grade:PostProcess
  readonly glow:PostProcess[]=[]
  turf?:Mesh
@@ -104,6 +123,7 @@ export class Light {
    c.gammaSpace=false
    c.wrapU=c.wrapV=Texture.WRAP_ADDRESSMODE
    const sky=CreateBox('Overcast',{size:480},scene)
+   this.order(sky,Turn.sky)
    sky.infiniteDistance=false;sky.alwaysSelectAsActiveMesh=true;sky.isPickable=false
    this.sky=new ShaderMaterial('Cloud vault',scene,{vertexSource:S.skyVert,fragmentSource:S.skyFrag},{attributes:['position'],uniforms:['viewProjection','eye','weather','skyLight'],samplers:['clouds']})
    sky.material=this.sky;this.sky.backFaceCulling=false;this.sky.disableDepthWrite=true
@@ -117,18 +137,41 @@ export class Light {
    this.shadow.renderList=[];scene.customRenderTargets.push(this.shadow)
    this.casts=new ShaderMaterial('Cast stone',scene,{vertexSource:S.castSolid,fragmentSource:S.castFrag},{attributes:['position'],uniforms:['world','skyLight','center']})
    this.casts.backFaceCulling=false
+   // Depth alone, and a hair behind the true face, so that the face itself
+   // always passes and only what lies behind it is spared.
+   this.mass=new ShaderMaterial('Mass',scene,{vertexSource:S.massVert,fragmentSource:S.massFrag},{attributes:['position'],uniforms:['world','viewProjection']})
+   this.mass.backFaceCulling=false;this.mass.disableColorWrite=true
+   this.mass.zOffset=.25;this.mass.zOffsetUnits=8
    this.castFigure=this.fig(true)
-   this.figure=this.fig(false)
-   this.figure.setTexture('albedo',this.tex('iron')).setTexture('normalMap',this.tex('iron-n'))
+   this.figure=this.fig(false,'#define FADES');this.whole=this.fig(false)
+   const men=[this.figure,this.whole]
+   for(const m of men)m.setTexture('albedo',this.tex('iron')).setTexture('normalMap',this.tex('iron-n'))
    if(q!=='low'){
      const wear=RawTexture.CreateRGBATexture(wearTile(),512,512,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE)
      wear.gammaSpace=false;wear.wrapU=wear.wrapV=Texture.WRAP_ADDRESSMODE
-     this.figure.setTexture('wear',wear)
+     for(const m of men)m.setTexture('wear',wear)
      const fibre=RawTexture.CreateRGBATexture(fibreTile(),512,512,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE)
      fibre.gammaSpace=false;fibre.wrapU=fibre.wrapV=Texture.WRAP_ADDRESSMODE
-     this.figure.setTexture('fibre',fibre)
+     for(const m of men)m.setTexture('fibre',fibre)
    }
-   this.materials.push(this.figure)
+   this.materials.push(...men)
+   // Passes only behind what is already drawn, and leaves no depth of its own.
+   this.veil=new ShaderMaterial('Hidden player',scene,{vertexSource:S.veilVert,fragmentSource:S.veilFrag},{
+     attributes:['position','normal','part','tint'],uniforms:['viewProjection','weather','eye','palette','veil'],samplers:['jointsTex']
+   })
+   this.veil.depthFunction=Constants.GREATER;this.veil.disableDepthWrite=true;this.veil.setFloat('veil',0)
+   // Limbs overlap within the figure. The brightest layer wins at each pixel
+   // instead of adding up, so the veil stays one even shape. It is sorted with
+   // the solid meshes, where nobody else sets or clears a blend. Bind and
+   // unbind always come in pairs, a skipped draw reaches neither.
+   const engine=scene.getEngine()
+   this.veil.onBindObservable.add(()=>engine.setAlphaMode(Constants.ALPHA_MAX,true))
+   this.veil.onUnBindObservable.add(()=>engine.setAlphaMode(Constants.ALPHA_DISABLE,true))
+   // The picture is the same in any order, but whatever is hidden when its
+   // turn comes is never lit. So those who stand nearest go first, then the
+   // fortress, the open ground, the cliffs round it all and the sky.
+   const turn=(s:SubMesh)=>this.turns.get(s.getMesh())??Turn.stone
+   scene.setRenderingOrder(0,(a,b)=>turn(a)-turn(b)||RenderingGroup.PainterSortCompare(a,b))
    Effect.ShadersStore['rainwardGradePixelShader']=S.gradeFrag
    Effect.ShadersStore['rainwardBrightPixelShader']=S.brightFrag
    Effect.ShadersStore['rainwardSoftPixelShader']=S.softFrag
@@ -142,16 +185,16 @@ export class Light {
    pass('Soften across','rainwardSoft',.125,1.5,0);pass('Soften down','rainwardSoft',.125,0,1.5)
    this.grade=new PostProcess('Storm exposure','rainwardGrade',['grade'],['world','glint'],.125,camera,Texture.BILINEAR_SAMPLINGMODE,scene.getEngine(),false,null,Constants.TEXTURETYPE_HALF_FLOAT)
    this.grade.onApply=fx=>{
-     fx.setFloat4('grade',this.exposure,this.hurt,this.wound,0)
+     fx.setFloat4('grade',this.exposure,this.hurt,this.wound,smooth((this.weather.y-.2)/.55))
      fx.setTextureFromPostProcess('world',this.glow[0]);fx.setTextureFromPostProcess('glint',this.glow[1])
    }
    if(options.aa==='msaa')this.glow[0].samples=4
    if(options.aa==='fxaa')new FxaaPostProcess('Final edge filter',1,camera)
  }
- private fig(shadow:boolean){
-   const m=new ShaderMaterial(shadow?'Cast soldiers':'Coat of mail',this.scene,{vertexSource:shadow?S.castMan:S.artVert,fragmentSource:shadow?S.castFrag:S.artFrag},{
-     attributes:['position','normal','part','tint'],uniforms:['viewProjection','weather','skyLight','center','eye','lamps','palette','broken'],
-     samplers:shadow?['jointsTex']:['jointsTex','albedo','normalMap','shadowMap','lightField','clouds','wear','fibre'],defines:[...this.defines]
+ private fig(shadow:boolean,...kind:string[]){
+   const m=new ShaderMaterial(shadow?'Cast soldiers':'Coat of mail'+kind.join('').replace(/#define/g,''),this.scene,{vertexSource:shadow?S.castMan:S.artVert,fragmentSource:shadow?S.castFrag:S.artFrag},{
+     attributes:['position','normal','part','tint'],uniforms:['viewProjection','weather','skyLight','center','eye','lamps','tones','reach','palette','broken','press'],
+     samplers:shadow?['jointsTex']:['jointsTex','albedo','normalMap','shadowMap','lightField','clouds','wear','fibre'],defines:[...this.defines,...kind]
    })
    // The loft builder emits LH winding. Leave thin panels double-sided in
    // the shadow map, and avoid shading the inside of each overlapping rank.
@@ -159,11 +202,65 @@ export class Light {
    return m
  }
  bones(tex:RawTexture,width:number,height:number){
-   for(const mat of [this.figure,this.castFigure])mat.setTexture('jointsTex',tex).setVector2('palette',new Vector2(1/width,1/height))
+   for(const mat of [this.figure,this.whole,this.castFigure,this.veil])mat.setTexture('jointsTex',tex).setVector2('palette',new Vector2(1/width,1/height))
+ }
+ private readonly plots:{mesh:Mesh;x:number;y:number;z:number;w:number;h:number;d:number}[]=[]
+ /** Note where a still caster stands, so that the shadow map can leave it out. */
+ plot(mesh:Mesh,p:ArrayLike<number>){
+   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity]
+   for(let i=0;i<p.length;i++){lo[i%3]=Math.min(lo[i%3],p[i]);hi[i%3]=Math.max(hi[i%3],p[i])}
+   this.plots.push({mesh,x:(lo[0]+hi[0])/2,y:(lo[1]+hi[1])/2,z:(lo[2]+hi[2])/2,w:(hi[0]-lo[0])/2,h:(hi[1]-lo[1])/2,d:(hi[2]-lo[2])/2})
+ }
+ private readonly sides=new Float64Array(16)
+ private light0=new Float64Array(5)
+ /** Set the picture that shadows are wanted for. Call it after update(). */
+ aim(dir:Vector3,fov:number,aspect:number){
+   const s=Math.sqrt(Math.max(1e-6,1-dir.y*dir.y)),rx=dir.z/s,rz=-dir.x/s
+   const ux=-dir.y*dir.x/s,uy=s,uz=-dir.y*dir.z/s
+   const h=Math.tan(fov/2),w=h*aspect,a=this.sides,p=1/Math.hypot(1,w),q=1/Math.hypot(1,h),e=this.eye
+   for(let k=0;k<4;k++){
+     const m=k&1?-1:1,o=k*4
+     if(k<2){a[o]=(dir.x*w+m*rx)*p;a[o+1]=dir.y*w*p;a[o+2]=(dir.z*w+m*rz)*p}
+     else{a[o]=(dir.x*h+m*ux)*q;a[o+1]=(dir.y*h+m*uy)*q;a[o+2]=(dir.z*h+m*uz)*q}
+     a[o+3]=-(a[o]*e.x+a[o+1]*e.y+a[o+2]*e.z)
+   }
+   const {x,y,z}=this.skyLight,l=Math.hypot(x,z),b=this.light0
+   b[0]=z/l;b[1]=-x/l;b[2]=-y*x/l;b[3]=l;b[4]=-y*z/l
+   for(const o of this.plots)o.mesh.isVisible=this.shades(o.x,o.y,o.z,o.w,o.h,o.d)
+ }
+ /** Can the shadow of a box fall anywhere in the picture? The box is swept
+  * down the light to the lowest ground there is. A side of the view that has
+  * the whole sweep behind it settles it, and so does the edge of the map. */
+ shades(x:number,y:number,z:number,w:number,h:number,d:number){
+   const c=this.center,b=this.light0,n=this.skyLight,{abs,max}=Math,dx=x-c.x,dy=y-c.y,dz=z-c.z
+   if(abs(b[0]*dx+b[1]*dz)>34.2+abs(b[0])*w+abs(b[1])*d)return false
+   if(abs(b[2]*dx+b[3]*dy+b[4]*dz)>34.2+abs(b[2])*w+b[3]*h+abs(b[4])*d)return false
+   const far=max(0,y+h+11)/max(.05,n.y),a=this.sides
+   for(let o=0;o<16;o+=4){
+     const fall=-(a[o]*n.x+a[o+1]*n.y+a[o+2]*n.z)*far
+     if(a[o]*x+a[o+1]*y+a[o+2]*z+a[o+3]+abs(a[o])*w+abs(a[o+1])*h+abs(a[o+2])*d+max(0,fall)<-.4)return false
+   }
+   return true
  }
  cast(mesh:Mesh,figure=false){
    this.shadow.renderList!.push(mesh)
    this.shadow.setMaterialForRendering(mesh,figure?this.castFigure:this.casts)
+ }
+ /** Lay down the depth of a wall before anything is lit. The shape follows the
+  * wall: it is its child and shares its buffers. */
+ bulk(mesh:Mesh){
+   const m=new Mesh(mesh.name+' / mass',this.scene)
+   mesh.geometry!.applyToMesh(m)
+   m.parent=mesh;m.material=this.mass;m.isPickable=false
+   this.order(m,Turn.mass)
+ }
+ /** The place of a solid mesh in the drawing order, see Turn. */
+ order(mesh:AbstractMesh,turn:number){this.turns.set(mesh,turn)}
+ /** A mesh is about to go: it has no turn and casts nothing. */
+ forget(mesh:Mesh){
+   const list=this.shadow.renderList!,i=list.indexOf(mesh)
+   if(i>=0)list.splice(i,1)
+   this.turns.delete(mesh)
  }
  torch(x:number,y:number,z:number,power=22,kind:Torch['kind']='torch',fragile=false){
    this.torches.push({x,y,z,power,phase:x*23+z*.65,kind,fragile})
@@ -179,20 +276,22 @@ export class Light {
    t.anisotropicFilteringLevel=this.options.preset==='low'?2:this.options.preset==='balanced'&&!srgb?4:8
    this.assets.set(name,t);return t
  }
- mat(type:Surface){
-   let m=this.surfaces.get(type)
+ /** `fade` is for what thins out before the lens: the ladders and the horn. */
+ mat(type:Surface,fade=false){
+   const key=type+(fade?' / fading':''),leaf=type==='leaf'
+   let m=this.surfaces.get(key)
    if(m)return m
-   m=new ShaderMaterial(type,this.scene,{vertexSource:S.stoneVert,fragmentSource:S.stoneFrag},{
-     attributes:['position','normal','uv','tint'],uniforms:['world','viewProjection','weather','skyLight','eye','center','lamps','surface','broken','contacts','shadowWeights'],
-     samplers:['albedo','normalMap','grit','shadowMap','lightField','clouds'],
-     defines:[...this.defines,'#define SPAN '+span[type],...(type==='earth'?['#define EARTH']:type==='shale'?['#define SHALE']:
+   m=new ShaderMaterial(key,this.scene,{vertexSource:S.stoneVert,fragmentSource:leaf?S.leafFrag:S.stoneFrag},{
+     attributes:['position','normal','uv','tint'],uniforms:['world','viewProjection','weather','skyLight','eye','center','lamps','tones','reach','surface','broken','contacts','shadowWeights'],
+     samplers:leaf?['clouds']:['albedo','normalMap','grit','shadowMap','lightField','clouds'],
+     defines:[...this.defines,...(fade?['#define FADE']:[]),'#define SPAN '+span[type],...(type==='earth'?['#define EARTH']:type==='shale'?['#define SHALE']:
        type==='rampart'||type==='flagstone'?['#define MASONRY']:[])]
    })
-   if(this.options.preset!=='low')m.setTexture('grit',this.tex('grit-n'))
-   m.setTexture('albedo',this.tex(type)).setTexture('normalMap',this.tex(type+'-n'))
+   if(this.options.preset!=='low'&&!leaf)m.setTexture('grit',this.tex('grit-n'))
+   if(!leaf)m.setTexture('albedo',this.tex(type)).setTexture('normalMap',this.tex(type+'-n'))
    m.setVector4('surface',Vector4.FromArray(params[type]))
    m.backFaceCulling=false
-   this.surfaces.set(type,m);this.materials.push(m)
+   this.surfaces.set(key,m);this.materials.push(m)
    return m
  }
  // Texture readiness alone does not mean the compiled surface is drawable.
@@ -202,9 +301,20 @@ export class Light {
    let complete=true
    for(const image of this.assets.values())if(!image.isReady())complete=false
    for(const material of this.surfaces.values())if(!material.isReady())complete=false
-   if(!this.sky.isReady())complete=false
+   if(!this.sky.isReady()||this.mass&&!this.mass.isReady())complete=false
+   for(const [m,mesh] of this.fitted??[]){
+     // Nobody wears it yet, and Babylon has another program for nobody. Ask
+     // for the one that draws men.
+     const n=mesh.forcedInstanceCount
+     mesh.forcedInstanceCount=1
+     if(!m.isReady(mesh,true,mesh.subMeshes[0]))complete=false
+     mesh.forcedInstanceCount=n
+   }
+   if(this.veiled&&!this.veil.isReady(this.veiled,true,this.veiled.subMeshes[0]))complete=false
    for(const p of this.glow??[])if(!p.isReady())complete=false
-   return complete&&!!this.figure.getEffect()?.isReady()&&this.grade.isReady()
+   // Nobody need wear a material yet for it to be ready.
+   const dressed=this.fitted?.length||this.figure.getEffect()?.isReady()
+   return complete&&!!dressed&&this.grade.isReady()
  }
  private snapShadow(x:number,y:number,z:number,day:number){
    // A fixed-size orthographic frustum must step in *light-space*
@@ -223,8 +333,22 @@ export class Light {
    const a=Math.round(da/texel)*texel-da,b=Math.round(db/texel)*texel-db
    this.center.set(x+a*ax+b*bx,y+b*by,z+a*az+b*bz)
  }
+ /** What the hour alone decides: moon or sun, mist, bounce, sky, and the two
+  * axes of the shadow map. The shaders read these where they worked them out. */
+ private shade(day:number,flash:number){
+   const t=this.tones,n=this.skyLight,h=Math.hypot(n.x,n.z)*34,m=smooth((day-.16)/.66)
+   const put=(k:number,x:number,y:number,z:number)=>{t[k]=x;t[k+1]=y;t[k+2]=z}
+   put(0,mix(.371,1.5,m),mix(.718,.86,m),mix(1.087,.37,m))
+   put(4,mix(.032,.158,day),mix(.077,.192,day),mix(.119,.258,day))
+   put(8,mix(.101,.214,day),mix(.123,.186,day),mix(.147,.149,day))
+   put(12,mix(.182,.47,day)+.73*flash,mix(.321,.68,day)+.86*flash,mix(.453,.98,day)+flash)
+   put(16,n.z/h,0,-n.x/h)
+   put(20,-n.y*n.x/h,(n.z*n.z+n.x*n.x)/h,-n.y*n.z/h)
+ }
+ /** The middle of the scene on show. Lamps and shadows gather there instead of round the player. */
+ stage:Vec|null=null
  private pickLights(b:Battle,time:number,day:number,menu:boolean){
-   const p=b.player,eye=this.eye
+   const p=this.stage??b.player,eye=this.eye
    const x=mix(eye.x,p.x,menu?0:.70),y=mix(eye.y,p.y+1.2,menu?0:.70),z=mix(eye.z,p.z,menu?0:.70)
    const cost=this.scores,chosen=this.nearest
    cost.fill(Infinity);chosen.length=0
@@ -284,6 +408,15 @@ export class Light {
    }
    for(let i=0;i<8;i++)c[i*4+3]*=smooth((dist[8]-dist[i])/Math.max(.75,dist[8]*.31))
  }
+ /** The box round every place within ten metres of a burning lamp. */
+ private enclose(){
+   const l=this.lamps,r=this.reach
+   for(let a=0;a<3;a++){
+     let lo=Infinity,hi=-Infinity
+     for(let i=0;i<32;i+=4)if(l[i+3]>.001){lo=Math.min(lo,l[i+a]);hi=Math.max(hi,l[i+a])}
+     r[a]=lo<=hi?(lo+hi)/2:0;r[a+4]=lo<=hi?(hi-lo)/2+10.01:-1
+   }
+ }
  update(b:Battle,eye:Vector3,time:number,menu=false){
    this.eye=eye
    if(!this.field){
@@ -303,18 +436,22 @@ export class Light {
    // The signed pulse shares the exposure pass. A guarded chip should read
    // like the mint shield arc even though it still costs a little health.
    const guarded=b.protected&&b.attackAt===p.injury
-   this.hurt=p.hurt*(guarded?-1.54:3.43)
-   this.wound=menu?0:p.alive?cap((.34-p.hp/p.max)*2):.25
-   this.exposure=1.078-.197*day-.026*boom
-   this.snapShadow(eye.x,menu?6:p.y,eye.z,day)
+   this.hurt=this.stage?0:p.hurt*(guarded?-1.54:3.43)
+   this.wound=menu||this.stage?0:p.alive?cap((.34-p.hp/p.max)*2):.25
+   this.exposure=1.078+.07*day-.026*boom
+   const s=this.stage
+   if(s)this.snapShadow(mix(eye.x,s.x,.5),s.y,mix(eye.z,s.z,.5),day)
+   else this.snapShadow(eye.x,menu?6:p.y,eye.z,day)
+   this.shade(day,flash)
    this.sky.setVector3('eye',eye).setVector4('weather',this.weather).setVector4('skyLight',this.skyLight)
-   this.pickLights(b,time,day,menu)
+   this.pickLights(b,time,day,menu);this.enclose()
    this.turf?.setEnabled(eye.z>-19&&eye.z<118)
    for(const mat of this.materials){
      mat.setVector3('eye',eye).setVector4('weather',this.weather).setFloat('broken',b.field.broken?1:0)
-       .setVector4('skyLight',this.skyLight).setArray4('lamps',this.lamps).setVector3('center',this.center).setTexture('shadowMap',this.shadow)
-     if(mat!==this.figure)mat.setArray4('contacts',this.contacts).setVector2('shadowWeights',this.shadowWeights)
+       .setVector4('skyLight',this.skyLight).setArray4('lamps',this.lamps).setArray4('tones',this.tones).setArray4('reach',this.reach).setVector3('center',this.center).setTexture('shadowMap',this.shadow)
+     if(mat!==this.figure&&mat!==this.whole)mat.setArray4('contacts',this.contacts).setVector2('shadowWeights',this.shadowWeights)
    }
+   this.veil.setVector3('eye',eye).setVector4('weather',this.weather)
    for(const mat of [this.castFigure,this.casts])mat.setVector4('skyLight',this.skyLight).setVector3('center',this.center)
  }
 }

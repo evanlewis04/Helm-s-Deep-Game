@@ -2,14 +2,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Battle} from '../src/sim/battle'
 import {Replay} from '../src/sim/replay'
-import {champions,entry,learn,open,plain,rankAt,restore,spare,step,summit,TOP_RANK,traitsOf,trees} from '../src/sim/ascent'
+import {BOOK,champions,entry,learn,open,plain,rankAt,restore,rival,spare,step,summit,TOP_RANK,traitsOf,trees} from '../src/sim/ascent'
 import {deedsFor,omenOf,omens,pitches} from '../src/sim/saga'
 import {hurt} from '../src/sim/combat'
 import {defaultMatch,face,kits,neutral,phases,quickdraw,type Match,type Role} from '../src/sim/core'
 import {reach,swingDamage,timing} from '../src/sim/weapon'
 
 const raid:Match={...defaultMatch,side:'ash',mode:'conquest',saga:true,seed:1}
-const master=(who:Role)=>Object.fromEntries(champions.filter(c=>c===who).map(c=>[c,{xp:summit,perks:trees[c].map(p=>p.id)}]))
+/** Every first choice at once, more than a player can hold, to exercise each effect. */
+const master=(who:Role)=>Object.fromEntries(champions.filter(c=>c===who).map(c=>[c,{xp:summit,perks:trees[c].filter(p=>p.fork!=='b').map(p=>p.id)}]))
 
 test('Isengard can take the Hornburg, and only by fighting for it',()=>{
  const b=new Battle(raid),r=new Replay('match');r.choose='vark'
@@ -39,13 +40,14 @@ test('a champion takes several minutes of work, and less after a fall',()=>{
  const first=b.heroCost
  assert.ok(b.select('gorv'));assert.ok(b.heroCost<first)
 })
-test('every champion has twelve upgrades that all change something real',()=>{
+test('every champion has sixteen upgrades that all change something real',()=>{
  for(const who of champions){
   const tree=trees[who]
-  assert.equal(tree.length,12);assert.equal(new Set(tree.map(p=>p.id)).size,12)
+  assert.equal(tree.length,16);assert.equal(new Set(tree.map(p=>p.id)).size,16);assert.equal(new Set(tree.map(p=>p.name)).size,16)
   for(const p of tree){
    assert.ok(Object.values(p.fx).some(v=>v>0),p.id)
    assert.ok(p.name.length<24&&p.info.length<110,p.id)
+   assert.equal(!!p.fork,p.tier===3);assert.equal(rival(who,p)?.branch,p.fork&&p.branch)
   }
  }
  assert.equal(rankAt(summit).rank,TOP_RANK)
@@ -57,10 +59,10 @@ test('upgrades follow their path, cost a rank each and survive a damaged save',(
  assert.equal(open('vark',r,'vark.arms2'),'locked');assert.ok(!learn('vark',r,'vark.arms2'))
  assert.ok(learn('vark',r,'vark.arms1')&&learn('vark',r,'vark.arms2'));assert.equal(spare(r),0)
  assert.ok(!learn('vark',r,'vark.might1'))
- assert.deepEqual(restore(JSON.parse(JSON.stringify(book))),book)
+ assert.deepEqual(restore({...JSON.parse(JSON.stringify(book)),version:BOOK}),book)
  for(const bad of [null,7,'x',[],{vark:{xp:'9'}},{vark:null}])assert.deepEqual(restore(bad),{})
  // More upgrades than the experience could buy, an unknown one and a skipped step.
- const odd=restore({vark:{xp:step(0),perks:['vark.arms2','vark.arms1','vark.might1','none']}})
+ const odd=restore({version:BOOK,vark:{xp:step(0),perks:['vark.arms2','vark.arms1','vark.might1','none']}})
  assert.equal(odd.vark!.perks.length,1)
 })
 test('upgrades change the blade, the body and the special',()=>{

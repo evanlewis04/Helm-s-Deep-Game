@@ -27,6 +27,7 @@ The visual research covered broad costume construction, such as how padding, mai
 | Babylon.js 9.40.0 | The Babylon.js team and contributors. [Apache License 2.0](public/licenses/Babylon-Apache-2.0.md) and [upstream notice](public/licenses/Babylon-NOTICE.md). The server distribution includes the package’s [GLSLang and TWGSL loaders and WebAssembly](public/gpu/) for the optional WebGPU backend. |
 | Cinzel, Fontsource 5.3.1 | Latin weights 500, 600 and 700. © 2020 The Cinzel Project Authors. [SIL Open Font License 1.1](public/licenses/Cinzel-OFL.txt). |
 | Barlow Semi Condensed, Fontsource 5.3.1 | Latin weights 400, 500, 600 and 700. © 2017 The Barlow Project Authors. [SIL Open Font License 1.1](public/licenses/Barlow-Semi-Condensed-OFL.txt). |
+| Microsoft WebView2 1.0.4314.35, Windows app only | © Microsoft Corporation. [BSD-style licence](tools/app/lib/LICENSE.txt). The two DLLs carry Microsoft's signature and were copied from another program on this computer. The app icon was drawn for Rainward: [icon](tools/app/icon.svg). |
 
 The standalone HTML embeds notices in `third-party-notices`. The server ships the same texts in `dist/licenses`. The [lockfile](package-lock.json) records the development dependencies. Browser binaries, FFmpeg, Python packages, npm caches and temporary captures are excluded from the archive.
 

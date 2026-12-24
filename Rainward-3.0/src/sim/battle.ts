@@ -1,4 +1,4 @@
-import {Fighter,Random,STEP,at,cap,dist,face,hero,kits,mix,smooth,neutral,phases,ranged,soldier,sq,turn,type Effect,type FX,type Input,type Match,type Phase,type Pt,type Role,type Side,type Vec,type Voice} from './core'
+import {Fighter,Random,STEP,at,cap,dist,face,hero,kits,mix,smooth,neutral,phases,ranged,soldier,sq,turn,type Effect,type FX,type Input,type Match,type Phase,type Pt,type Role,type Side,type Vec,type Voice,type Scene} from './core'
 import {road,roadX,upper} from './roads'
 import {Field,FORD,FUSE,blastPost,GATE,HALL,KEEP,LADDERS,STAIRS,stair,type Ladder} from './field'
 import {assignCrews,bearLadder,locateLadder,updateQueue,forkPoint} from './assault'
@@ -9,10 +9,16 @@ import {Crowd} from './crowd'
 import {reservePoint,convoyPost,wavePost} from './reserves'
 import {mountedContact,ride,saddle} from './riding'
 import {attackCone,targetReach} from './weapon'
+import {lieutenants,planOf,shuffled,type Plan} from './night'
+import {COST,STAMINA,breathe,spend,steadyOn,updateDuel,type Duel} from './stance'
 import {enlist,vigour} from './muster'
 import {entry,isChampion,learn,rankAt,spare,traitsOf,plain,type Book,type Champion,type Traits} from './ascent'
-import {challenges,deedsFor,omenOf,omens,survey,type Challenge,type Deed,type Omen,type Sign,type Spoil} from './saga'
+import {challenges,deedsFor,LIVES,omenOf,omens,survey,worth,type Burden,type Challenge,type Deed,type Omen,type Sign,type Spoil} from './saga'
 import {Glory} from './glory'
+import {Herald} from './herald'
+import {retell} from './lines'
+import {Stage} from './stage'
+import {Aftermath} from './aftermath'
 import {animateAttack,bestAim,bestMelee,hurt,power,startAttack,updateFlight,updateShots,type Arrow} from './combat'
 export type Spawn='order'|'wall'|'field'|'gate'|'keep'|'ford'|'courtyard'
 const late=(p:Phase)=>phases.indexOf(p)>=3
@@ -42,18 +48,51 @@ export class Battle {
  /** Who keeps the experience of a night fought wholly on foot. */
  heir:Champion|null=null
  gained=0;rankAt=-10
+ /** Experience from a daily battle, still to be paid to the player's own champions. */
+ readonly owed:Partial<Record<Champion,number>>={}
+ /** The scene on show, only ever set when the match asks for scenes. */
+ scene:Scene|null=null
+ readonly stage=new Stage(this)
+ /** Seconds of the night, without those spent watching a scene. */
+ get fought(){return this.stage.fought}
+ /** One killing blow has already been survived in this life. */
+ spared=false
  readonly glory=new Glory(this)
+ readonly herald=new Herald(this)
+ /** The fallen, spent arrows and burnt ground. Only the picture looks at them. */
+ readonly aftermath=new Aftermath(this)
  /** How soon each army's fallen return, as a multiple of the usual wait. */
  readonly muster:Record<Side,number>
  get terms(){return challenges[this.challenge]}
+ private readonly load:ReadonlySet<Burden>
+ has(k:Burden){return this.load.has(k)}
+ /** Falls left before the night is over, or -1 when there is no limit. */
+ get lives(){return this.has('lives')?Math.max(0,LIVES-this.deaths):-1}
+ /** What tonight's handicaps add to experience and score, as a share. */
+ get bonus(){return worth(this.m.burdens,this.challenge,this.champion?this.book[this.champion]?.perks.length??0:0)}
+ /** The champions of a daily battle are lent as they are. */
+ get lent(){return !!this.m.daily}
  rushUntil=-1;rushRestored=0
+ /** The bout with a captain, and when a foe last swung at the player. */
+ duel:Duel|null=null;lastBlow=-10;breathAt=-1;parryAt=-10;brokenAt=-10;injured=-10
+ /** Seconds the picture holds still on a heavy contact. Display only. */
+ hold=0
+ private heavyAt=-10
+ /** The host's plan tonight. */
+ readonly plan:Plan|null
+ /** Captains who are gone until tomorrow, and where they fell. */
+ readonly gone=new Map<Role,string>()
+ private names:Record<Side,string[]>;private heirs=new Map<number,string>()
  constructor(public m:Match,phase:Phase='rain',look?:Role,spawn:Spawn='order'){
-   this.rng=new Random(m.seed)
+   this.rng=new Random(m.seed);this.load=new Set(m.burdens)
    this.challenge=m.challenge??'soldier'
    this.omen=m.omen??(m.saga?omenOf(m.seed):'clear');this.sign=omens[this.omen]
-   const foes=this.terms.foes,friend=m.challenge==='story'?.8:1,storm=m.mode==='conquest'?.85:1
+   const foes=this.terms.foes,friend=m.saga?this.terms.mates[m.side]:m.challenge==='story'?.8:1,storm=m.mode==='conquest'?.85:1
    this.muster={ward:this.sign.ward*(m.side==='ward'?friend:foes),ash:this.sign.ash*(m.side==='ash'?friend*storm:foes)}
-   this.book=structuredClone(m.book??{})
+   if(this.has('thin'))this.muster[m.side]*=1.5
+   this.book=structuredClone(m.book??{});this.plan=m.saga?planOf(m.seed):null
+   const deal=new Random(m.seed*71+311)
+   this.names={ward:shuffled(lieutenants.ward,deal),ash:shuffled(lieutenants.ash,deal)}
    if(m.saga){
      this.spoils.push(...survey(m.seed,(x,z)=>this.field.height(x,z)))
      this.deeds.push(...deedsFor(m.seed,m.side,m.mode,m.length))
@@ -74,24 +113,28 @@ export class Battle {
   * back after a fall costs less than the first. */
  get heroCost(){return Math.round((this.m.length==='slice'?340:this.m.length==='short'?480:640)*(this.swaps?.6:1)/10)*10}
  /** Upgrades the champion in play could take right now. */
- get choices(){return this.champion?spare(this.book[this.champion]):0}
+ get choices(){return this.champion&&!this.lent&&!this.has('plain')?spare(this.book[this.champion]):0}
  get rank(){return rankAt(this.champion?this.book[this.champion]?.xp??0:0)}
  learn(id:string){
    const who=this.champion
-   if(!who||!learn(who,entry(this.book,who),id))return false
+   if(!who||this.lent||this.has('plain')||!learn(who,entry(this.book,who),id))return false
    this.refit();return true
  }
  /** Read the champion's upgrades again, and grow into any new health. */
  refit(){
    const p=this.player
-   this.traits=isChampion(p.role)?traitsOf(p.role,this.book):plain()
+   this.traits=isChampion(p.role)&&!this.has('plain')?traitsOf(p.role,this.book):plain()
    p.traits=isChampion(p.role)?this.traits:null
    const max=p.kit.hp+this.traits.hp
    if(p.alive&&max>p.max)p.hp+=max-p.max
    p.max=max;p.hp=Math.min(p.hp,max)
  }
- get unlocked(){return this.renown>=this.heroCost&&!hero(this.player.role)&&this.player.alive}
- get heroes():Role[]{return this.ward?(this.d.phase==='dawn'?['serin','kesh','tor','vela','rider']:['serin','kesh','tor']):['vark','rusk','gorv']}
+ /** Nobody else will come tonight. */
+ get alone(){return this.has('one')&&this.swaps>0}
+ get unlocked(){return !this.alone&&this.renown>=this.heroCost&&!hero(this.player.role)&&this.player.alive}
+ /** Every champion this side can call, and those still able to answer. */
+ get heroes():Role[]{return this.roster.filter(r=>!this.gone.has(r))}
+ get roster():Role[]{return this.ward?(this.d.phase==='dawn'?['serin','kesh','tor','vela','rider']:['serin','kesh','tor']):['vark','rusk','gorv']}
  get aiming(){return this.player.bow||ranged(this.player.role)}
  get phase(){return this.d.phase}
  get mountReady(){
@@ -127,10 +170,11 @@ export class Battle {
  place(u:Fighter,x:number,z:number,y?:number){
    const q=this.field.nearest(x,z,y)
    u.place(q.x,this.field.height(q.x,q.z),q.z,u.side==='ward'?0:Math.PI)
-   u.max=u.player?u.kit.hp+(u.traits?.hp??0):u.company==='courier'?168:u.elite?194:u.side==='ward'?86:74*vigour(u)
+   u.max=u.player?u.kit.hp+(u.traits?.hp??0):u.company==='courier'?168:u.elite?hero(u.role)?this.m.length==='full'?460:360:u.deputy?this.m.length==='full'?300:240:194:u.side==='ward'?86:74*vigour(u)
    u.hp=u.max;u.dead=0;u.burning=u.scorch=0;u.link=null;u.flight=null;u.fixed=false;u.guard=0;u.stun=0;u.buff=0
    u.crewSlot=-1;u.carry=u.charge=u.chargeTime=u.gallop=u.yawRate=u.hitSide=u.approach=0;u.steer=u.yaw
    u.lastHorse=-1;u.hoofAt=-5
+   u.stamina=STAMINA;u.rest=u.posture=u.reel=u.brace=u.combo=0;u.winded=u.flurry=u.slung=false;u.guardEnd=u.firmUntil=u.rootedUntil=u.hopAt=-10
    u.counter=u.steady=u.surge=0;u.riposte=u.highAim=u.precise=false;u.surgeLane=-1
    u.vx=u.vz=u.speed=u.timeAlive=u.dx=u.dz=u.hurt=u.cool=u.dash=u.evade=0;u.target=-1;u.decision=0
    u.intent=at(0,0);u.bow=false;u.shield=u.player?2.5:.75;u.mounted=false;u.injury=this.time
@@ -197,6 +241,7 @@ export class Battle {
    if(where==='field')return at(26,19)
    if(where==='courtyard')return at(13,-15)
    if(p==='rain')return def?at(28,-2.45):at(25,23)
+   if(d.order?.task==='dig')return def?at(29,-2.4):at(26,6)
    if(p==='wall'||p==='fuse'&&d.order||d.held&&p==='breach'){
      const o=d.order
      if(o?.task==='gate')return road(def?5:20,1)
@@ -220,7 +265,7 @@ export class Battle {
      if(d.held)return def?at(-26,-10):at(-27,6)
      return def?at(-20,-29):at(10,-15)
    }
-   if(d.conquest&&d.order?.place===HALL)return at(-27,-9)
+   if(d.storming)return def?at(-28,-29):at(-27,-9)
    if(p==='sortie'&&!d.charge)return def?at(-27,-15):at(-23.64,7.64)
    if(p==='sortie')return road(def?Math.max(-8,(d.order?.z??8)-10):Math.max(7,(d.order?.z??5)+9))
    return def?at(-22,39):at(-8,56)
@@ -267,9 +312,9 @@ export class Battle {
    this.rallyAvailable=false;this.rallyProgress=0;this.releaseClimb=false;this.rungUntil=-1;this.rung=-1;this.focus=null;this.usePrompt='';this.useAmount=0
  }
  select(role:Role){
-   if(!this.unlocked||!this.heroes.includes(role)||this.player.link||this.player.flight)return false
+   if(!this.unlocked||!this.heroes.includes(role)||this.marked(role)||this.player.link||this.player.flight)return false
    this.assignCaptains(role)
-   const p=this.player;p.role=role;p.elite=true;this.champion=role as Champion;this.refit();p.hp=p.max;p.shield=1.65;p.cool=0;p.cd=0;p.stun=0
+   const p=this.player;p.role=role;p.elite=true;this.champion=role as Champion;this.spared=false;this.refit();p.hp=p.max;p.stamina=STAMINA;p.winded=false;p.shield=1.65;p.cool=0;p.cd=0;p.stun=0
    if(role==='rider'&&this.mountReady&&!p.mounted)saddle(p,true)
    p.bow=false;p.guard=p.counter=p.steady=0;p.precise=p.riposte=false;p.act(p.mounted?'ride':'idle');this.renown=0;this.swaps++;this.everHero=true
    this.emit('heal',p,.86);this.message(p.kit.name+'  ·  '+p.kit.ability+(this.choices?'   ·   B to spend '+this.choices+(this.choices>1?' upgrades':' upgrade'):''),this.choices?3.4:2.1)
@@ -277,7 +322,7 @@ export class Battle {
    return true
  }
  earn(amount:number,reason:string){
-   if(!this.player.alive||hero(this.player.role)||this.renown>=this.heroCost||this.d.phase==='rain')return
+   if(this.stage.over||!this.player.alive||hero(this.player.role)||this.alone||this.renown>=this.heroCost||this.d.phase==='rain')return
    const gain=Math.min(amount,this.heroCost-this.renown)
    this.renown+=gain;this.earned+=gain
    if(reason===this.lastEarn&&this.time-this.earnTime<1.3){
@@ -290,10 +335,11 @@ export class Battle {
      this.message('Hero ready   ·   H to choose',4,'ready');this.emit('chime',this.player,1.22)
    }
  }
- say(title:string,text:string,dur=4){this.voice={title,text,time:this.time,until:this.time+dur}
+ say(title:string,text:string,dur=4){this.voice={title,text:this.m.saga?retell(text,this.m.seed):text,time:this.time,until:this.time+dur}
  }
  message(text:string,dur=2,kind=''){
    // Once the fortress falls, that is the only news.
+   if(this.scene||this.stage?.over){this.stage.tell(text,dur,kind);return}
    if(this.d?.fallAt>=0&&kind!=='chapter')return
    this.toast={text,kind,until:this.time+dur}}
  emit(kind:FX,u:Vec,power=1,end?:Vec){
@@ -303,6 +349,12 @@ export class Battle {
    return effect
  }
  hit(v:Fighter,u:Fighter|null,d:number,k:number,blockable=true,direct=false){return hurt(this,v,u,d,k,blockable,direct)}
+ /** How fast the player's breath returns, beside the usual. */
+ private get ease(){return this.has('breath')?.67:1}
+ pause(seconds:number){this.hold=Math.max(this.hold,seconds)}
+ /** The enemy is hunting this captain now. Nobody can take his place until it is over. */
+ marked(role:Role){const q=this.d.quarry;return !!q?.alive&&q.side===this.m.side&&q.namedPost===role}
+ nameOf(u:Fighter){return u.deputy||(u.company==='ione'?'Captain Ione':u.kit.name)}
  heal(u:Fighter,n:number){if(u.alive)u.hp=Math.min(u.max,u.hp+n)}
  /** Only the captain's own charge starts a recovery window. A captured
   * cache or a rally can grant a damage buff without refreshing it. */
@@ -313,8 +365,67 @@ export class Battle {
    if(gain>0){this.heal(p,gain);this.rushRestored+=gain}
  }
  offerRegroup(){this.rallyAvailable=true;this.rallyTime=this.time;this.rallyProgress=0}
+ /** Gone for the night. The post passes to a lieutenant after a while. */
+ lose(v:Fighter){
+   const d=this.d,name=this.nameOf(v),role=v.namedPost,place=d.order?.place??'the wall'
+   if(role&&role!==this.player.role){
+     // Rohan's or Isengard's own list must never run dry.
+     if(v.side===this.m.side&&this.heroes.length<2)return
+     this.gone.set(role,place)
+   }
+   const next=this.names[v.side].shift()
+   v.namedPost=undefined;v.company='captain'
+   if(next)this.heirs.set(v.id,next);else v.elite=false
+   v.respawn=next?role?22:75:9
+   d.turn(name+' fell at '+place+'.'+(next&&role?' '+next+' takes the post.':''),false)
+   const ours=v.side===this.m.side
+   if(ours)this.herald.mourn(v,next,this.names[v.side].length);else this.herald.beat(v)
+ }
+ /** Bring one captain to the marker for a hunt. Never the champion the
+  * player has raised: a lieutenant stands in for that one. */
+ markCaptain(o:Order,side:Side):Fighter{
+   const mine=side===this.m.side,y=this.field.height(o.x,o.z)
+   const best=mine?[...this.heroes].sort((a,c)=>(this.book[c as Champion]?.xp??0)-(this.book[a as Champion]?.xp??0))[0]:null
+   const spared=(r?:Role)=>mine&&(r===this.champion||r===this.player.role||this.heroes.length<2||r===best&&(this.book[r as Champion]?.xp??0)>0)
+   // A captain in plain sight never vanishes. He walks to the marker, or if
+   // there is no way for him to walk it, somebody else is chosen.
+   const p=this.player,seen=(v:Fighter)=>dist(v,p)<18&&Math.abs(v.y-p.y)<3
+   const walks=(v:Fighter)=>Math.abs(v.y-y)<=2&&dist(v,o)<40
+   let u=this.units.filter(v=>v.side===side&&!v.player&&v.alive&&!v.link&&!v.flight&&!v.mounted&&v.look!=='troll'&&(!seen(v)||walks(v))&&
+     (v.deputy||v.namedPost&&v.role===v.namedPost&&!spared(v.namedPost))).sort((a,c)=>Number(!!a.deputy)-Number(!!c.deputy)||sq(a,o)-sq(c,o))[0]
+   if(!u){
+     u=this.create(soldier(side),o.x,o.z,'captain',1);u.deputy=this.names[side].shift()??(side==='ward'?'Guard captain':'Uruk captain')
+     u.elite=true;if(side==='ash')u.assault='raider'
+     this.place(u,o.x,o.z,y)
+   }
+   const afoot=seen(u)&&walks(u)
+   if(!afoot&&(dist(u,o)>9||Math.abs(u.y-y)>2)){
+     const spot=wavePost(this,side,o.x,o.z,u)
+     if(spot){this.place(u,spot.x,spot.z);u.arriving=true}
+   }
+   u.hp=u.max;u.shield=1.6;u.company='quarry';u.post=at(o.x,o.z);u.decision=0
+   for(let j=0;j<4;j++){
+     const c=afoot?o:u,q=this.field.nearest(c.x+Math.cos(j*1.57+.6)*2.2,c.z+Math.sin(j*1.57+.6)*2.2,afoot?y:u.y)
+     if(sq(q,p)<36&&!mine)continue
+     const g=this.reserve(side,q.x,q.z,'reserve')
+     if(side==='ash')enlist(g,this.m.seed+j,'wave')
+     g.buff=5
+   }
+   return u
+ }
+ release(u:Fighter){if(u.company==='quarry'){u.company='captain';u.post=null}}
  private reinforcement(u:Fighter){
    const d=this.d,def=u.side==='ward',q=this.rng
+   // Nobody appears out of the air in front of the picture.
+   if(this.scene&&(this.stage.over||def&&this.scene.kind==='hall')){u.respawn=u.dead+1;return}
+   const heir=this.heirs.get(u.id)
+   if(heir){
+     this.heirs.delete(u.id)
+     u.deputy=heir;u.role=soldier(u.side);u.elite=true;u.company='captain'
+     if(!def)u.assault='raider'
+   }else if(u.deputy&&!u.elite)u.deputy=''
+   // Lost for the night with nobody left to follow him: a soldier fills the gap.
+   else if(hero(u.role)&&!u.namedPost)u.role=soldier(u.side)
    if(['refuge','courier','fallen','retired','rider','reserve','flank','bearer','band'].includes(u.company)){u.respawn=1e6;return}
    if(u.company==='sentry'){u.company='line';u.post=null}
    let x=0,z=0
@@ -357,7 +468,7 @@ export class Battle {
  deployRunner(){
    const r=this.create('runner',FUSE.x,65,'courier',2)
    r.max=r.hp=this.ward?(this.m.length==='full'?205:179):100
-   for(let i=0;i<6;i++){
+   for(let i=0;i<(this.m.saga?this.d.escorts:6);i++){
      const u=this.create('raider',FUSE.x-(i%2?2.5:-2.5),54+i*2,'escort',2)
      u.shield=0
    }
@@ -393,13 +504,15 @@ export class Battle {
      this.emit('arrow',{x:FUSE.x,y:2,z:19},1,{x:u.x,y:u.y+1.03,z:u.z})
      this.hit(u,null,1e4,0);this.emit('fall',u,.87)
    }
-   this.say(this.ward?'Liswen':'Grâsh',this.ward?'Ione is down at the arch! Bring her colours back to Stream Court.':'Their captain has fallen. Take that banner to the field!',5.5)
+   this.d.speak(this.ward?'kesh':'vark',this.ward?'Ione is down at the arch! Bring her colours back to Stream Court.':'Their captain has fallen. Take that banner to the field!',5.5)
    return u?at(u.x,u.z):at(14.8,-6.9)
  }
  startRetreat(){
    for(let i=0;i<9;i++){
      const q=this.d.held?at(-8-i*.78,-2):at(10-i,-18-i*.95)
-     this.create('warden',q.x,q.z,'refuge',2)
+     const u=this.create('warden',q.x,q.z,'refuge',2)
+     // Tired and carrying their wounded. They need the road kept open.
+     if(this.m.saga){u.max=70;u.hp=48}
    }
    // The warlord himself comes up the road behind the broken wall.
    if(this.m.saga&&!this.units.some(u=>u.namedPost==='gorv')){
@@ -431,7 +544,7 @@ export class Battle {
      }
      if(sq(u,o)>1){o.x=u.x;o.z=u.z;u.arriving=true}
    }
-   u.company='bearer';u.elite=true;u.max=u.hp=435
+   u.company='bearer';u.elite=true;u.max=u.hp=this.m.saga&&this.d.phase==='sortie'?760:435
    u.mounted=this.d.charge&&side==='ward'
    u.shield=2.18;u.buff=0;u.stun=0;u.guard=0;u.cd=0;u.decision=0;u.act('idle')
    for(let j=0;j<6;j++){
@@ -468,6 +581,38 @@ export class Battle {
      enlist(u,this.m.seed+j,'wave');u.max=u.hp=108*vigour(u);u.buff=5;u.shield=1.4
    }
  }
+ /** Room for a storming party: a place for each man, on one level, near where
+  * they come from and never in the player's lap. Fewer places, fewer men. */
+ private footing(from:Pt,n:number,space:number,parapet=false){
+   const f=this.field,p=this.player,y=f.height(from.x,from.z),found:Pt[]=[]
+   const spots:Pt[]=[]
+   if(parapet)for(let i=0;i<20;i++)for(const z of [1,-.1,-1.2])for(const way of i?[1,-1]:[1])spots.push(at(from.x+i*1.3*way,z))
+   else for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++)spots.push(at(from.x+i*1.35,from.z+j*1.35))
+   for(const q of spots.sort((a,c)=>sq(a,from)-sq(c,from))){
+     if(found.length>=n)break
+     if(!f.walkable(q.x,q.z)||Math.abs(f.height(q.x,q.z)-y)>(parapet?.6:1.6)||!f.clear(from,q))continue
+     if(Math.abs(p.y-y)<3&&dist(q,p)<space)continue
+     if(this.units.some(v=>v.alive&&Math.abs(v.y-y)<2.4&&sq(v,q)<1.2))continue
+     found.push(q)
+   }
+   return found
+ }
+ private land(spots:Pt[]){
+   spots.forEach((q,j)=>{
+     const u=this.reserve('ash',q.x,q.z,'flank')
+     enlist(u,this.m.seed+j,'wave');u.max=u.hp=108*vigour(u);u.buff=6;u.shield=1
+   })
+ }
+ /** On Warlord a Breach is short of orders, so each brings a storming party of its own. */
+ surge(o:Order,n:number){
+   // Along the parapet, up the road to a shut gate, or behind the men already in the court.
+   if(o.task==='gate'&&!this.field.open)return this.land([road(10),road(18),road(26)].map(q=>this.footing(q,n,12)).sort((a,c)=>c.length-a.length)[0])
+   if(this.field.height(o.x,o.z)>5&&Math.abs(o.z)<3)return this.land(this.footing(o,n,9,true))
+   const from=wavePost(this,'ash',o.x,o.z)
+   if(from)this.land(this.footing(from,n,12))
+ }
+ /** Isengard's own rush for the chain while the second charge is hauled up. */
+ rushArch(o:Order,n=8){this.land(this.footing(o,n,5,true))}
  flankingWave(order:Order){
    const d=this.d
    if(d.index<1)return
@@ -491,10 +636,18 @@ export class Battle {
    }
    if(added&&d.index%4===0)this.emit('start',{...start,y:this.field.height(start.x,start.z)},.46)
  }
+ /** Whoever holds a captain's post tonight. On a real night the dead and the
+  * carried off do not come when called, so a lieutenant may answer. */
+ private stander(role:Role){
+   if(!this.m.saga)return this.units.find(u=>u.role===role&&!u.player)
+   const side=kits[role].side
+   return this.units.find(u=>u.namedPost===role&&u.role===role&&u.alive&&!u.player)??
+     (this.gone.has(role)?this.units.find(u=>u.side===side&&u.deputy&&u.alive&&!u.player&&u.company!=='sally'&&u.company!=='quarry'):undefined)
+ }
  counterAttack(){
    for(const role of ['serin','tor'] as const){
      if(this.player.role===role)continue
-     const u=this.units.find(u=>u.role===role&&!u.player)
+     const u=this.stander(role)
      if(!u)continue
      if(!u.alive||dist(u,GATE)>14&&dist(u,this.player)>18&&!u.flight&&!u.link){
        const spot=wavePost(this,'ward',role==='serin'?-24.6:-23.53,role==='serin'?5.8:4.66,u)
@@ -513,13 +666,16 @@ export class Battle {
    this.emit('start',{...GATE,y:8},.57)
  }
  sortie(){
-   for(let i=0;i<(this.d.hornDenied?5:9);i++){
+   // Every guard brought home puts another man in the saddle.
+   const riders=this.m.saga&&this.d.saved+this.d.lost>0?Math.max(3,Math.min(9,4+Math.max(0,this.d.saved-4))-(this.d.hornDenied?3:0)):this.d.hornDenied?5:9
+   if(this.m.saga)this.d.turn(this.d.saved+' of 9 guards reached the Hornburg. '+riders+' riders answered the horn.')
+   for(let i=0;i<riders;i++){
      const spot=wavePost(this,'ward',-24-(i%3)*2.4,-5-3.8*Math.floor(i/3))
      if(!spot)continue
      const u=this.create('warden',spot.x,spot.z,'column',3)
      u.arriving=true;u.mounted=true
    }
-   const captain=this.units.find(u=>u.role==='serin'&&!u.player)
+   const captain=this.stander('serin')
    if(captain&&this.player.role!=='serin'){
      if(!captain.alive||dist(captain,KEEP)>24&&dist(captain,this.player)>18&&!captain.flight&&!captain.link){
        const spot=wavePost(this,'ward',-26.4,-13,captain)
@@ -722,11 +878,13 @@ export class Battle {
    if(p.stun>0){
      // The short recoil is committed, including the special and dodge keys.
      // Looking around stays live throughout it.
-     this.usePrompt='';this.useAmount=0;p.guard=0
+     this.usePrompt='';this.useAmount=0;p.guard=0;breathe(p,dt,this.ease)
      p.actionTime+=dt;p.speed*=.74
      this.field.move(p,p.vx*dt,p.vz*dt)
      return
    }
+   breathe(p,dt,this.ease)
+   if(i.heavy)this.heavyAt=this.time
    if(i.choose)this.select(i.choose)
    if(i.bow&&!ranged(p.role)&&!p.link&&!p.chargeTime&&p.action!=='cast'){p.bow=!p.bow;p.act('idle');p.guard=0}
    if(i.mount&&this.mountReady&&!p.link&&!p.flight){
@@ -752,20 +910,33 @@ export class Battle {
    const using=this.use(i,dt,busy)
    if(p.link||p.flight)return
    if(i.block&&!this.aiming&&!busy&&!using){
+     if(!p.guard){p.flurry=this.time-p.guardEnd<.5;p.caught=false}
      p.guard+=dt;p.action='block';p.yaw=i.yaw
-   }else p.guard=0
+   }else{
+     if(p.guard)p.guardEnd=p.caught?-10:this.time
+     p.guard=0
+   }
    const sy=Math.sin(i.yaw),cy=Math.cos(i.yaw)
    const size=Math.hypot(i.forward,i.right)
    const x=(sy*i.forward+cy*i.right)/Math.max(1,size),z=(cy*i.forward-sy*i.right)/Math.max(1,size)
    if(i.evade&&p.dash<=0&&!p.mounted&&!using){
      const dir=size>0?Math.atan2(x,z):i.yaw+Math.PI
-     p.vx=Math.sin(dir)*17;p.vz=Math.cos(dir)*17;p.evade=.32;p.dash=1.85*(1-this.traits.wind);p.guard=0
+     const spent=p.winded,leap=spent?11:17
+     spend(p,COST.dodge)
+     p.vx=Math.sin(dir)*leap;p.vz=Math.cos(dir)*leap;p.evade=spent?.2:.32;p.dash=1.85*(1-this.traits.wind);p.guard=0
      this.emit('roll',p,.8);p.act('idle');busy=false
    }
    const bow=this.aiming
    this.focus=bow?bestAim(this,i.yaw,i.pitch,i.pivot):bestMelee(this,p,i.yaw,targetReach(p),attackCone(p))
-   if(i.attack&&!busy&&!using&&!p.chargeTime&&this.phase!=='rain'&&!p.guard&&p.evade===0){
-     startAttack(this,p,this.focus,bow,i.yaw,i.pitch);busy=p.action==='swing'||p.action==='shoot'
+   // A press lands a moment early as often as not. Remember it for a beat.
+   const heavy=this.time-this.heavyAt<.3&&!p.mounted&&!p.winded&&p.action!=='shoot'
+   // Up close the big blow is a shove with whatever is in hand.
+   if(heavy&&p.bow&&!busy)p.bow=false
+   // Asked for in the middle of a cut, it follows that cut.
+   if(p.action==='swing'&&!p.heavy&&!p.winded&&!p.mounted&&!i.block&&!i.evade&&this.time-this.heavyAt<.3)this.heavyAt=this.time
+   if((i.attack||heavy)&&!busy&&!using&&!p.chargeTime&&this.phase!=='rain'&&!p.guard&&p.evade===0){
+     startAttack(this,p,this.focus,bow&&!heavy,i.yaw,i.pitch,heavy);if(p.heavy||p.riposte)this.heavyAt=-10
+     busy=p.action==='swing'||p.action==='shoot'
    }
    if(!busy&&!p.guard){
      p.action=p.mounted?'ride':'idle'
@@ -797,9 +968,10 @@ export class Battle {
    if(p.mounted)mountedContact(this,p,moved,dt)
  }
  step(i:Input=neutral(this.faceYaw,this.facePitch)){
-   if(this.d.result)return
+   if(this.d.result&&!this.scene)return
    const dt=STEP;this.tick++;this.time=this.tick*dt
-   if(this.player.alive&&(i.forward||i.right||i.attack||i.block||i.use||i.evade||i.secondary||i.ability||i.mount))this.lastEffort=this.time
+   if(this.scene){if(!this.stage.run(dt))return;i=neutral(this.faceYaw,this.facePitch)}
+   if(this.player.alive&&(i.forward||i.right||i.attack||i.heavy||i.block||i.use||i.evade||i.secondary||i.ability||i.mount))this.lastEffort=this.time
    if(!i.use)this.releaseClimb=false
    this.feedback=Math.max(0,this.feedback-dt*2.1);this.impact=Math.max(0,this.impact-dt*2.3)
    while(this.effects.length&&this.time-this.effects[0].t>7)this.effects.shift()
@@ -807,13 +979,20 @@ export class Battle {
      this.emit('thunder',{...FUSE,y:50},.6);this.nextBolt=this.time+this.rng.range(26,48)
    }
    this.working=null
-   this.d.update(dt);this.ladders(dt);this.crowd.prepare()
+   const d=this.d
+   this.d.update(dt);this.ladders(dt);this.crowd.prepare();updateDuel(this)
    for(const u of this.units){
      u.px=u.x;u.py=u.y;u.pz=u.z;u.oldYaw=u.yaw;u.priorStride=u.stride
      if(!u.alive){
+       const lain=u.dead
        u.dead+=dt;u.actionTime+=dt;u.hurt=Math.max(0,u.hurt-dt)
+       this.aftermath.rest(u,lain)
+       if(u.slung&&u.dead<.5){this.field.move(u,u.vx*dt,u.vz*dt);u.vx*=.86;u.vz*=.86}
        if(u.dead>=u.respawn){
-         if(u.player)this.deployPlayer('order',soldier(this.m.side))
+         if(u.player){
+           if(this.scene)continue
+           if(!this.lives&&d.fallAt<0){d.finish(true);break}
+           this.spared=false;this.deployPlayer('order',soldier(this.m.side))}
          else this.reinforcement(u)
        }
        continue
@@ -822,14 +1001,16 @@ export class Battle {
      u.surge=Math.max(0,u.surge-dt)
      u.shield=Math.max(0,u.shield-dt);u.stun=Math.max(0,u.stun-dt)
      u.hurt=Math.max(0,u.hurt-dt);u.buff=Math.max(0,u.buff-dt);u.dash=Math.max(0,u.dash-dt)
+     if(!u.player)steadyOn(this,u,dt)
      u.cd=Math.max(0,u.cd-dt);u.cool=Math.max(0,u.cool-dt);u.evade=Math.max(0,u.evade-dt)
      if(u.player&&this.time-u.injury>5)this.heal(u,dt*(hero(u.role)?7:9))
      if(u.player&&this.traits.regen)this.heal(u,dt*this.traits.regen)
      if(u.burning>0){this.glory.burn(u,dt);if(!u.alive)continue}
      if(u.crewSlot>=0)bearLadder(u,this.field.ladders[u.lane],dt)
-     else if(u.flight)updateFlight(this,u,dt,u.player?i:undefined)
-     else if(u.link)this.ascending(u,dt)
+     else if(u.flight){if(u.player)breathe(u,dt,this.ease);updateFlight(this,u,dt,u.player?i:undefined)}
+     else if(u.link){if(u.player)breathe(u,dt,this.ease);this.ascending(u,dt)}
      else if(u.player)this.control(i,dt)
+     else if(u.away>0)this.stage.leave(u,dt)
      else if(u.active)this.crowd.run(u,dt)
      else if((this.tick+u.id)%3===0)this.crowd.run(u,dt*3)
      const movedX=u.x-u.px,movedZ=u.z-u.pz
@@ -840,7 +1021,7 @@ export class Battle {
      }
      u.vx*=.836;u.vz*=.836
    }
-   updateShots(this,dt);this.glory.update()
+   updateShots(this,dt);this.aftermath.update();this.glory.update();this.herald.update();this.stage.after()
  }
  state(){
    const p=this.player,d=this.d

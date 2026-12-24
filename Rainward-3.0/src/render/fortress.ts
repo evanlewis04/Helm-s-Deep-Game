@@ -1,11 +1,12 @@
 import {FieldGear} from './gear'
-import {gateCrown,gates} from './gate'
+import {archway,gateCrown,gates} from './gate'
 import {turret,highHouse,arcade,stairTread,causeway} from './hornburg'
 import {valley} from './valley'
 import {Grass} from './grass'
 import {parapet,siegeLadder} from './deeping'
 import {Demolition} from './demolition'
 import {brokenMasonry} from './fracture'
+import {HallDoor} from './halldoor'
 import type {Mesh} from '@babylonjs/core/Meshes/mesh'
 import {Random,TAU,cap,mix,smooth,type Vec} from '../sim/core'
 import {LADDERS as hooks,STAIRS as steps,ridgePlan as ridge,surface} from '../sim/field'
@@ -22,7 +23,7 @@ export class Fortress {
  drains:Vec[]=[]
  rng=new Random(3613)
  arch:Mesh[]=[];ruin:Mesh[]=[];door:Mesh[]=[];ladders:Mesh[][]=[];flags:Flag[]=[]
- gear:FieldGear;ramHead:Mesh[]=[];private debris:Demolition; private wasBroken=false;doorY=0
+ gear:FieldGear;hall:HallDoor;ramHead:Mesh[]=[];private debris:Demolition; private wasBroken=false;doorY=0
  constructor(public sun:Light){
    valley(sun,this.flags);new Grass(sun)
    this.gear=new FieldGear(sun)
@@ -35,13 +36,14 @@ export class Fortress {
    this.wall(a,-18,-8,true)
    this.spillway(a)
    this.arch=a.build()
+   this.hall=new HallDoor(sun)
    this.rubble();this.makeDoor();this.ladderKit();this.debris=new Demolition(sun)
    for(const f of this.flags){f.x=-f.x;if(f.yaw)f.yaw=-f.yaw}
    for(const d of this.drains)d.x=-d.x
  }
  private wall(s:Stonework,a:number,b:number,fragile=false){
    const width=b-a,x=(b+a)/2
-   s.box('rampart',x,3.56,-1,width,8.12,8,paint(1,1.01,1.03))
+   if(fragile)this.culvert(s,a,b);else s.box('rampart',x,3.56,-1,width,8.12,8,paint(1,1.01,1.03))
    parapet(s,a,b,fragile,this.drains)
    s.box('flagstone',x,6.97,3.04,width,.46,.46,cream)
    s.box('rampart',x,6.5,2.98,width,.55,.18,foot)
@@ -57,7 +59,8 @@ export class Fortress {
        s.box('flagstone',xx,.68,3.34,1.38,1.79,1.48,foot)
      }
      if(STAIRS.some(s=>Math.abs(s-xx)<3.8))continue
-     s.box('rampart',xx,3.75,-5.22,.89,7.9,1.12,foot)
+     // One pier steps aside for the mouth of the culvert.
+     s.box('rampart',fragile&&xx>a+5?xx+2.4:xx,3.75,-5.22,.89,7.9,1.12,foot)
      if(Math.abs(xx+26)>3.9)this.brazier(s,xx,8,-4.89,.68,fragile)
      if(!fragile&&(xx<-42||Math.abs(xx+6.75)<.5)){
        s.cylinder('oak',xx,8,-4.49,.071,.043,5.5,9,foot)
@@ -71,6 +74,26 @@ export class Fortress {
        s.box('iron',xx,7.18,3.43,.075,1.86,.065,brass)
      }
    }
+ }
+ /** The span over the culvert, with its mouth open to the court. The parts keep
+  * the lines of one solid block, so the courses run on over the joints. */
+ private culvert(s:Stonework,a:number,b:number){
+   const tint=paint(1,1.01,1.03),c=-13,mouth=-4.15,face=-5
+   const wall=(x0:number,x1:number,y0:number,y1:number,z0:number,z1:number)=>s.box('rampart',(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,x1-x0,y1-y0,z1-z0,tint)
+   wall(a,b,-.5,7.62,mouth,3);wall(a,c-1.95,-.5,7.62,face,mouth);wall(c+1.95,b,-.5,7.62,face,mouth);wall(c-1.95,c+1.95,3.33,7.62,face,mouth)
+   archway(s,c,1.18,1.95,3.33,face,mouth,tint)
+   s.box('shale',c,1.6,mouth-.03,3.9,3.5,.05,shadow)
+   s.box('shale',c,.01,-4.6,3.9,.05,.9,paint(.42,.5,.55))
+   s.arch(c,1.18,-5.04,1.93,.58,.74,cream)
+   for(const k of [-1,1]){
+     s.box('flagstone',c+k*2.2,.59,-5.1,.56,1.18,.84,cream)
+     s.box('flagstone',c+k*2.2,1.12,-5.12,.68,.18,.96,foot)
+   }
+   for(let i=-4;i<=4;i++){
+     const x=i*.42,h=1.18+Math.sqrt(1.95**2-x*x)
+     s.box('iron',c+x,h/2,-4.93,.1,h,.1,iron)
+   }
+   for(const y of [.72,1.62,2.42])s.box('iron',c,y,-4.93,2*Math.sqrt(1.95**2-Math.max(0,y-1.18)**2),.13,.13,iron)
  }
  private spillway(s:Stonework){
    s.arch(-13,1.18,3.36,1.93,.58,.85,cream)
@@ -361,6 +384,7 @@ export class Fortress {
      ram.position.y=oakOpen?-.85:-ram.position.z*.175
    }
    for(const m of this.door)m.position.y=this.doorY
+   this.hall.update(b,time)
    for(const l of b.field.ladders)for(const m of this.ladders[l.index]){
      m.position.set(l.x+l.haulX,heel(l),5+l.haul)
      m.rotation.y=l.haulYaw

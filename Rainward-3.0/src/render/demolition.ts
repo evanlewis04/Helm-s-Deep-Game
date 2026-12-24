@@ -56,7 +56,7 @@ export class Demolition {
      const lag=shell?Math.hypot(y,x)*.031+rng.range(-.035,.043):rng.range(0,.157)
      this.pieces.push({x,y,z,vx,vy,vz,lag,spin:(shell?rng.range(1.23,5.14):rng.range(5.5,15.8))*(j%2?1:-1),axis:rng.range(.39,1.31),impact,rebound:shell?rng.range(.077,.176):rng.range(.14,.32),size})
    }
-   const mesh=this.mesh=s.build(true)[0]
+   const mesh=this.mesh=s.build(true,true)[0]
    this.local=new Float32Array(mesh.getVerticesData(VertexBuffer.PositionKind)!)
    this.face=new Float32Array(mesh.getVerticesData(VertexBuffer.NormalKind)!)
    this.xyz=new Float32Array(this.local.length);this.normal=new Float32Array(this.face.length)

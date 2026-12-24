@@ -663,7 +663,7 @@ export class Spoils {
        const a=j*2.4+n,v=.7+2.1*hash(j+n*3),d=u*.434*v,y=u*.434*(1.1+1.9*hash(j+n))-4.9*(u*.434)**2
        const p={x:hit.x+sin(a)*d,y:hit.y+y,z:hit.z+cos(a)*d}
        if(j%3===2)w.smoke.add(p.x,p.y,p.z,.03*cos(a+u*9),.01,.03*sin(a+u*9),0,.011,.006,4,0,[.19,.12,.07,f])
-       else w.fire.line({x:p.x-sin(a)*.05,y:p.y+.03,z:p.z-cos(a)*.05},p,.008,[5.2,2.3,.55,f*f],dir)
+       else w.fire.line(p,{x:p.x-sin(a)*.07,y:p.y-.03+.08*u,z:p.z-cos(a)*.07},.015,[5.2,2.3,.55,f*f],dir,11)
      }
    }
    if(ash&&!metal){
@@ -692,7 +692,7 @@ export class Spoils {
      const p={x:from.x+sin(a)*v*t,y:from.y+y,z:from.z+cos(a)*v*t}
      if(p.y<s.y)continue
      if(j%2&&ash)w.smoke.add(p.x,p.y,p.z,.045*cos(a+t*14),.02,.045*sin(a+t*14),0,.013,.009,4,0,[.2,.13,.075,1-t/.8])
-     else w.fire.line({x:p.x-sin(a)*.07,y:p.y-.02,z:p.z-cos(a)*.07},p,.011,ash?[5.2,1.9,.35,1-t/.8]:[3.4,2.6,1.2,1-t/.8],dir)
+     else w.fire.line(p,{x:p.x-sin(a)*.09,y:p.y-.04+.12*t,z:p.z-cos(a)*.09},.018,ash?[5.2,1.9,.35,1-t/.8]:[3.4,2.6,1.2,1-t/.8],dir,11)
    }
    w.card(w.fire,from.x,from.y+.2,from.z,.95,.95,0,0,ash?[2.4,.9,.2,Math.exp(-t*6)*.8]:[2,1.5,.7,Math.exp(-t*5)*.6])
  }

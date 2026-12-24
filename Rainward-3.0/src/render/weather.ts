@@ -18,15 +18,28 @@ import type {Light} from './light'
 const vert=`
 precision highp float;
 attribute vec3 position;attribute vec4 tint;attribute vec4 params;
-uniform mat4 viewProjection;
+uniform mat4 viewProjection;uniform vec3 eye;
 varying vec4 paint;varying vec4 q;
-void main(){paint=tint;q=params;gl_Position=viewProjection*vec4(position,1.);}
+void main(){
+ paint=tint;q=vec4(sign(params.x),params.yzw);
+ gl_Position=viewProjection*vec4(position,1.);
+ // A card of light or smoke is flat, and the stone behind a torch would cut it
+ // off in a straight line. It is tested as if it stood a little nearer.
+ float lead=(abs(params.x)-1.)*8.;
+ if(lead>.001&&gl_Position.w>.1){
+   vec3 v=eye-position;float d=max(.01,length(v));
+   vec4 near=viewProjection*vec4(position+v*(min(lead,.5*d)/d),1.);
+   if(near.w>.09)gl_Position.z=near.z/near.w*gl_Position.w;
+ }
+}
 `
 const frag=`
 precision highp float;
 varying vec4 paint;varying vec4 q;uniform sampler2D clouds;uniform vec4 weather;
 void main(){
  vec2 uv=q.xy;float r=dot(uv,uv);float alpha=0.;vec3 col=paint.rgb;
+ // Glows, smoke and dust are round and have ended here.
+ if(r>=1.&&(q.z<.5||q.z>=1.5&&q.z<2.5||q.z>=8.5&&q.z<=9.5))discard;
  if(q.z<.5){
    alpha=pow(max(0.,1.-sqrt(r)),2.);
  }else if(q.z<1.5){
@@ -63,6 +76,15 @@ void main(){
    alpha=max(0.,1.-abs(uv.x))*(.36+.81*haze)*v*(.85+.15*uv.y);
  }else if(q.z<8.5){
    alpha=1.-smoothstep(.06,.92,abs(uv.x));
+ }else if(q.z>10.5){
+   // A flying spark: a white-hot head at the near end, a tail that thins and
+   // reddens, and a breath of light about it.
+   float y=uv.y*.5+.5,x=abs(uv.x);
+   float slim=mix(.42,.1,smoothstep(.04,1.,y));
+   float core=1.-smoothstep(slim*.35,slim,x);
+   float length1=smoothstep(0.,.09,y)*pow(1.-y,1.5);
+   col=mix(col*vec3(1.,.62,.4),col*vec3(1.25,1.45,2.2)+vec3(.5,.34,.16),core*(1.-smoothstep(0.,.55,y)));
+   alpha=length1*(core+.2*(1.-x)*(1.-x));
  }else if(q.z>9.5){
    float dist=abs(sqrt(r)-.82);
    float heat=smoothstep(.01,.12,dist);
@@ -93,19 +115,23 @@ export class Sprites {
    const m=this.m
    m.setVerticesData('position',this.p,true,3);m.setVerticesData('tint',this.c,true,4);m.setVerticesData('params',this.q,true,4)
    m.setIndices(indices);m.alwaysSelectAsActiveMesh=true;m.isPickable=false;m.alphaIndex=order
-   const mat=this.shader=new ShaderMaterial('Atmosphere '+order,sun.scene,{vertexSource:vert,fragmentSource:frag},{attributes:['position','tint','params'],uniforms:['viewProjection','weather'],samplers:['clouds'],needAlphaBlending:true})
+   const mat=this.shader=new ShaderMaterial('Atmosphere '+order,sun.scene,{vertexSource:vert,fragmentSource:frag},{attributes:['position','tint','params'],uniforms:['viewProjection','weather','eye'],samplers:['clouds'],needAlphaBlending:true})
    mat.backFaceCulling=false;mat.alphaMode=add?Constants.ALPHA_ADD:Constants.ALPHA_COMBINE
    mat.disableDepthWrite=true;mat.setTexture('clouds',sun.cloud);m.material=mat
  }
  add(x:number,y:number,z:number,rx:number,ry:number,rz:number,ux:number,uy:number,uz:number,kind:number,seed:number,c:C){
    if(this.count>=this.max)return
    const i=this.count++*4
+   // How much nearer than it is the card may be tested, by its kind and size.
+   // Whatever lies on the ground or is as thin as a line stays where it is.
+   const tall=Math.abs(uy),flat=tall<.5*Math.hypot(ux,uz)
+   const lead=flat?0:kind<.5?Math.min(1.7,.9*Math.max(tall,Math.hypot(rx,rz))):kind<1.5?Math.min(.55,.5*tall):kind<2.5||kind>8.5&&kind<9.5?Math.min(1.5,.7*tall):0,edge=1+lead/8
    for(let j=0;j<4;j++){
      const s=j===1||j===2?1:-1,t=j<2?-1:1
      const a=(i+j)*3,b=(i+j)*4
      this.p[a]=x+rx*s+ux*t;this.p[a+1]=y+ry*s+uy*t;this.p[a+2]=z+rz*s+uz*t
      this.c[b]=c[0];this.c[b+1]=c[1];this.c[b+2]=c[2];this.c[b+3]=c[3]
-     this.q[b]=s;this.q[b+1]=t;this.q[b+2]=kind;this.q[b+3]=seed
+     this.q[b]=s*edge;this.q[b+1]=t;this.q[b+2]=kind;this.q[b+3]=seed
    }
  }
  line(a:Vec,b:Vec,w:number,c:C,dir:Vector3,kind=3){
@@ -115,7 +141,7 @@ export class Sprites {
    this.add(a.x+x,a.y+y,a.z+z,rx*s,ry*s,rz*s,x,y,z,kind,0,c)
  }
  feed(sun:Light){
-   this.shader.setVector4('weather',sun.weather)
+   this.shader.setVector4('weather',sun.weather).setVector3('eye',sun.eye)
    this.m.setEnabled(this.count>0)
    this.m.subMeshes[0].indexCount=this.count*6
    if(this.count){
@@ -128,6 +154,28 @@ export class Sprites {
 }
 const fract=(x:number)=>x-Math.floor(x)
 const hash=(x:number)=>fract(Math.sin(x*762.33+3.6)*9124.253)
+/** How long the last spark of a blow lives. */
+const SPARK=.62
+/** Sparks off iron. Each flies its own arc, cools from white to a dull red,
+ * and hops once where it meets the ground. Its tail is the way it came in the
+ * last fortieth of a second, so quick ones draw out and slow ones do not. */
+export function sparks(fire:Sprites,f:Vec&{id:number},t:number,n:number,pale:boolean,ground:number,eye:Vec,dir:Vector3){
+ const d=Math.hypot(f.x-eye.x,f.y-eye.y,f.z-eye.z),width=Math.max(.017,d*.0021)
+ for(let j=0;j<n;j++){
+   const id=f.id*13+j,life=.2+(SPARK-.2)*hash(id+3)**1.6
+   if(t>=life)continue
+   const a=TAU*hash(id),speed=1.5+6.2*hash(id+7)**1.7,lift=.2+3.6*hash(id+11)
+   const where=(s:number)=>{
+     const r=speed*(1-Math.exp(-3.2*s))/3.2
+     let y=f.y+lift*s-6.4*s*s
+     if(y<ground+.03){y=ground+.03+(ground+.03-y)*.3}
+     return {x:f.x+Math.sin(a)*r,y,z:f.z+Math.cos(a)*r}
+   }
+   const k=t/life,glow=(1-k)*(1-k*.4)
+   fire.line(where(t),where(Math.max(0,t-.026-.012*hash(id+5))),width*(1-.45*k),
+     pale?[4.4-1.4*k,4.1-2.5*k,4.6-4.2*k,glow]:[5.4-1.8*k,2.7-2*k,.8-.74*k,glow],dir,11)
+ }
+}
 export class Weather {
  smoke:Sprites;fire:Sprites;cloth:Standards;rain:Rain;siege:Siege;spoils:Spoils;downfall:Downfall
  rx=1;rz=0
@@ -168,6 +216,42 @@ export class Weather {
    }
    this.card(this.smoke,x-.52+flick,y+1.39*k,z,.84*k,1.47*k,2,x,[.097,.079,.074,.34*near])
  }
+ /** What earlier fighting left on the ground: burns, spent arrows, and the
+  * dark patch under each of the fallen. */
+ private remains(b:Battle,time:number,dir:Vector3,eye:Vector3){
+   const c=this.army,f=b.field,day=b.d.dawn,{bodies,shafts,scorches}=b.aftermath,low=this.sun.options.preset==='low'
+   const flat=(x:number,y:number,z:number,r:number,kind:number,seed:number,ink:C)=>{
+     const dy=(a:number,o:number)=>cap((f.height(x+a,z+o)-f.height(x-a,z-o))*.5,-r*.7,r*.7)
+     this.smoke.add(x,y,z,r,dy(r,0),0,0,dy(0,r),r,kind,seed,ink)
+   }
+   for(const s of scorches){
+     if(!c.inView(s.x,s.y,s.z,s.r))continue
+     flat(s.x,s.y+.066,s.z,s.r*1.5,2,s.x*1.3+s.z,[.006,.005,.005,.92])
+     const heat=1-(time-s.t)/14
+     if(heat>0)for(let j=0;j<5;j++){
+       const a=j*2.4+s.x,r=s.r*(.2+.6*hash(j+s.z)),g=heat*(.6+.4*Math.sin(time*(2+j)+j*3))
+       this.fire.add(s.x+Math.sin(a)*r,s.y+.09,s.z+Math.cos(a)*r,.13,0,0,0,0,.1,0,0,[3.2,.62,.06,.8*g])
+     }
+   }
+   for(let i=bodies.length-1,n=0;i>=0&&n<(low?26:96);i--,n++){
+     const v=bodies[i]
+     if(!c.inView(v.x,v.y,v.z,2.4))continue
+     const left=smooth(b.aftermath.left(v,time)*1.3),k=v.mounted?1.6:1
+     flat(v.x,v.y+.072,v.z,.95*k,0,v.id,[.002,.003,.004,.8*left])
+     // It spreads for a while after he has fallen, and rain and mud take it in.
+     const spread=smooth((time-v.t+1)/5)
+     if(!low)flat(v.x+.3*Math.sin(v.id),v.y+.069,v.z+.3*Math.cos(v.id),(.5+.55*spread)*k,2,v.id*.37,v.side==='ward'?[.017,.003,.0025,.72*left]:[.011,.006,.004,.72*left])
+   }
+   const wood=1+3.2*day
+   for(let i=shafts.length-1;i>=0;i--){
+     const s=shafts[i],d=Math.hypot(s.x-eye.x,s.y-eye.y,s.z-eye.z)
+     if(d>(low?17:32)||d<.6||!c.inView(s.x,s.y,s.z,.8))continue
+     const a=time-s.t,q=a<.6?.05*Math.sin(93*a)*Math.exp(-9*a):0,fade=1-smooth((d-(low?12:25))/6)
+     const tail={x:s.x+s.dx,y:s.y+s.dy+q,z:s.z+s.dz},w=Math.max(.011,d*.0011)
+     this.smoke.line(s,tail,w,[.105*wood,.07*wood,.04*wood,fade],dir,4)
+     this.smoke.line({x:s.x+s.dx*.76,y:s.y+s.dy*.76+q,z:s.z+s.dz*.76},tail,w*2.6,[.2*wood,.19*wood,.165*wood,.9*fade],dir,8)
+   }
+ }
  private objectives(b:Battle,time:number,dir:Vector3,eye:Vector3){
    const d=b.d,o=d.order,gear=this.fortress.gear
    if(d.runnerLive&&d.ignition>=0&&!d.held){
@@ -192,7 +276,7 @@ export class Weather {
        this.fire.add(-29.97,10.36+u*2,-22.09+u*6,size,0,0,0,size,0,5,i,[1.38,.83,.27,.41*(1-u)*(1-k)])
      }
    }
-   if(!o||o.task==='ladder'||o.task==='gate'||o.task==='horn'&&d.hornAt>0)return
+   if(this.sun.stage||!o||o.task==='ladder'||o.task==='gate'||o.task==='horn'&&d.hornAt>0)return
    const h=b.field.height(o.x,o.z)
    if(!this.army.inView(o.x,h+1,o.z,8))return
    const interact=d.carried||o.task==='colours'||o.task==='horn'
@@ -230,7 +314,7 @@ export class Weather {
      this.cloth.add(flag.x,flag.y,flag.z,1.17,1.613,false,-.66,flag.x*.68,2.98)
    }
    for(const u of b.units){
-     if(!c.inView(u.x,u.y+1,u.z,2.45)||u.dead>3.8)continue
+     if(!c.inView(u.x,u.y+1,u.z,2.45)||u.dead>2.2)continue
      const k=u.mounted?1.45:.9
      const y=b.field.height(u.x,u.z)
      if(!u.link&&Math.abs(y-u.y)<.5){
@@ -282,6 +366,7 @@ export class Weather {
      if(u.company==='courier'&&u.alive)this.heat(u.x,u.y+2.04,u.z,.97,time)
 
    }
+   this.remains(b,time,dir,eye)
    // Men on fire, the nearest first. The rest of the crowd hides the others.
    const lit=this.near;lit.length=0
    for(const u of b.units)if(u.burning>0&&u.alive&&c.inView(u.x,u.y+1,u.z,2))lit.push(u)
@@ -358,8 +443,8 @@ export class Weather {
          const board=f.surface==='shield',flesh=f.surface==='flesh',k=1-t/.19
          for(let j=0;j<(board?10:flesh?5:7);j++){
            const a=j*2.4+f.id,r=t*(.6+hash(j+f.id)*1.86)
-           this.card(this.fire,f.x+r*Math.cos(a),f.y+1.4*r-8*t*t,f.z+r*Math.sin(a),.044,.104,3,a,
-             board?[2.9,1.97,.83,k]:flesh?[.76,.119,.059,k]:[1.29,1.04,.79,k])
+           const p={x:f.x+r*Math.cos(a),y:f.y+1.4*r-8*t*t,z:f.z+r*Math.sin(a)}
+           this.fire.line(p,{x:p.x-.06*Math.cos(a),y:p.y-.05+.8*t,z:p.z-.06*Math.sin(a)},.02,board?[2.9,1.97,.83,k]:flesh?[.76,.119,.059,k]:[1.29,1.04,.79,k],dir,11)
          }
        }
        continue
@@ -372,13 +457,14 @@ export class Weather {
        if(c.inView(13,5,0,29))rupture(this,t,dir,eye)
        continue
      }
-     if((f.kind==='strike'||f.kind==='parry'||f.kind==='gate'||f.kind==='ladder')&&t<.44&&c.inView(f.x,f.y,f.z,2)){
-       for(let j=0;j<(f.power>.7?10:4);j++){
-         const a=j*2.41+f.id,r=t*(1+hash(j)*4.6)
-         const x=f.x+Math.sin(a)*r,y=f.y+t*(.61+hash(j+f.id)*3.7)-7*t*t,z=f.z+Math.cos(a)*r
-         this.fire.line({x,y,z},{x:x-.09*Math.sin(a),y:y-.079,z:z-.1*Math.cos(a)},.024,f.kind==='parry'?[2.4,3.9,5.6,1-t/.44]:[4.97,1.66,.19,1-t/.44],dir)
-       }
+     if((f.kind==='strike'||f.kind==='parry'||f.kind==='gate'||f.kind==='ladder')&&t<SPARK&&c.inView(f.x,f.y,f.z,2)){
+       const great=f.power>.7,low=this.sun.options.preset==='low'
+       sparks(this.fire,f,t,f.kind==='parry'?(great?22:12):great?(low?9:15):low?3:5,f.kind==='parry',b.field.height(f.x,f.z),eye,dir)
        this.card(this.fire,f.x,f.y,f.z,.53,.59,0,0,[2.14,.95,.21,cap(1-t/.148)*(f.power>.68?.59:.28)])
+       if(f.kind==='strike'&&great&&t<.3)for(let j=0;j<6;j++){
+         const a=j*2.4+f.id*1.7,r=t*(.8+2.3*hash(j+f.id*3)),p={x:f.x+Math.sin(a)*r,y:f.y+t*(.4+2*hash(j*5+f.id))-6*t*t,z:f.z+Math.cos(a)*r}
+         this.smoke.line(p,{x:p.x-.05*Math.sin(a),y:p.y+.05-.2*t,z:p.z-.05*Math.cos(a)},.014,[.075,.007,.005,.8*(1-t/.3)],dir)
+       }
      }
      if(f.kind==='light'&&f.power===2&&f.skill){
        const p=b.player,a=cap((time-b.time)*30)
@@ -419,7 +505,7 @@ export class Weather {
    }
    this.siege.update(this,b,time,dir,eye,menu)
    this.spoils.update(this,b,time,dir,eye,menu)
-   if(!menu)this.downfall.update(this,b,time)
+   if(!menu){this.downfall.update(this,b,time);this.fortress.hall.smoke(this,b,time,dir,eye)}
    this.rain.update(b,c,this.fire,time,eye,dir,this.rx,this.rz,this.fortress.drains)
    this.smoke.feed(this.sun);this.fire.feed(this.sun);this.cloth.feed()
  }

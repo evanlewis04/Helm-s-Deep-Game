@@ -8,7 +8,10 @@ uniform vec3 eye;
 uniform vec4 weather;
 uniform vec4 skyLight;
 uniform vec3 center;
+// What the hour alone decides is worked out once a frame, see Light.
+uniform vec4 tones[6];
 uniform vec4 lamps[8];
+uniform vec4 reach[2];
 uniform sampler2D shadowMap;
 uniform sampler2D clouds;
 `+sampleField+`
@@ -29,13 +32,12 @@ vec3 readColor(vec3 x){
  #endif
 }
 vec3 sunDir(){return skyLight.xyz;}
-vec3 lunar(){return mix(vec3(.371,.718,1.087),vec3(1.16,.618,.209),smoothstep(.16,.82,weather.y));}
-vec3 mistBase(){return mix(vec3(.032,.077,.119),vec3(.313,.298,.302),weather.y);}
-vec3 groundLight(){return mix(vec3(.101,.123,.147),vec3(.214,.186,.149),weather.y);}
-vec3 skylight(){return mix(vec3(.182,.321,.453),vec3(.521,.672,.842),weather.y)+vec3(.73,.86,1.)*weather.z;}
+vec3 lunar(){return tones[0].rgb;}
+vec3 mistBase(){return tones[1].rgb;}
+vec3 groundLight(){return tones[2].rgb;}
+vec3 skylight(){return tones[3].rgb;}
 vec3 toLight(vec3 v){
- vec3 n=sunDir(),x=normalize(cross(vec3(0.,1.,0.),n)),y=cross(n,x);
- return vec3(dot(x,v)/34.,dot(y,v)/34.,.5-dot(v,n)/146.);
+ return vec3(dot(tones[4].xyz,v),dot(tones[5].xyz,v),.5-dot(v,sunDir())/146.);
 }
 float shadowDepth(vec2 pos){
  // One level only. Both the edge test and the mist loop can diverge
@@ -102,7 +104,8 @@ vec3 haze(vec3 rgb,vec3 p,vec3 view,float d){
  #endif
  vec3 fog=mistBase()*(.9+.24*max(view.y,0.))*(.72+.28*illumination);
  float backlight=glow*glow*glow;
- fog+=lunar()*(glow*(.126+day*(.225+.345*backlight))*illumination+weather.z*.71);
+ // Toward the sun the air burns gold. Away from it, it is only blue.
+ fog+=lunar()*(glow*(.126+day*(.225+.345*backlight))*illumination+day*.085*look*look*look+weather.z*.71);
  return mix(rgb,fog,min(a,.986));
 }
 vec3 fres(vec3 f,float d){return f+(1.-f)*fifth(1.-saturate1(d));}
@@ -191,7 +194,7 @@ vec3 lit(vec3 p,vec3 rawN,vec3 n,vec3 base,float rough,float metal,float ao,vec3
  vec3 amb=mix(groundLight(),skylight(),up)*(.766+.234*occ)*mix(.472,1.,field.x);
  amb+=flame*field.y*(.654-.339*weather.y)*(.71+.29*up);
  vec3 rgb=diffuse*amb*ao;
- vec3 key=lunar()*(1.87+3.44*weather.y)+vec3(2.4,2.84,3.35)*weather.z;
+ vec3 key=lunar()*(1.87+5.9*weather.y)+vec3(2.4,2.84,3.35)*weather.z;
  #ifndef SOLID
    key=mix(key,vec3(dot(key,vec3(.32,.5,.18)))*vec3(1.,1.03,1.07),.8*metal);
  #endif
@@ -219,7 +222,9 @@ vec3 lit(vec3 p,vec3 rawN,vec3 n,vec3 base,float rough,float metal,float ao,vec3
    rgb+=rim*lunar()*(.099+.114*material.x+.121*metal)*(.38+.62*crown)*(.561+.439*field.x)*ao;
    rgb+=diffuse*vec3(.054,.059,.066)*(.63+.37*up)*ao;
  #endif
- for(int j=0;j<8;j++){
+ // Nothing outside this box lies within ten metres of any lamp.
+ vec3 rim3=abs(p-reach[0].xyz)-reach[1].xyz;
+ if(max(rim3.x,max(rim3.y,rim3.z))<0.)for(int j=0;j<8;j++){
    vec4 lamp=lamps[j];
    vec3 off=lamp.xyz-p;float ds=dot(off,off);
    if(ds<100.&&lamp.w>.001){
@@ -357,11 +362,42 @@ void skin(){
 export const artVert=artHeader+`
 void main(){skin();gl_Position=viewProjection*vec4(pos,1.);}
 `
+/* The part of the player that something hides. The depth is compared from a
+   little nearer the lens, so grass, wet stone and the rung under his hand do
+   not count as cover. A shield pressed into the wall before him is not behind
+   it either: only what stands nearer than the man himself can cover him. The
+   place on the screen stays exact. */
+export const veilVert=artHeader+`
+uniform vec3 eye;
+void main(){
+ skin();
+ vec3 ray=pos-eye;
+ float far=max(.001,length(ray));
+ ray/=far;
+ float past=dot(pos-vec3(world3.x,pos.y,world3.z),ray)+.1;
+ vec4 nearer=viewProjection*vec4(pos-ray*min(max(.3,past),far*.5),1.);
+ gl_Position=viewProjection*vec4(pos,1.);
+ gl_Position.z=nearer.z/nearer.w*gl_Position.w;
+}
+`
+export const veilFrag=`
+precision highp float;
+varying vec3 pos;varying vec3 N;varying float coverage;
+uniform vec3 eye;
+uniform vec4 weather;
+uniform float veil;
+void main(){
+ float rim=1.-abs(dot(normalize(N),normalize(eye-pos)));
+ vec3 c=mix(vec3(.112,.077,.037),vec3(.62,.42,.2),rim*rim*rim*.8);
+ gl_FragColor=vec4(c*(1.+1.2*weather.y)*veil*coverage,1.);
+}
+`
 export const artFrag=`
 precision highp float;
 varying vec3 pos;varying vec3 N;varying vec4 dye;varying vec3 local;varying vec3 bind;varying vec2 status;varying float coverage;varying vec2 warpaint;
 uniform sampler2D albedo;
 uniform sampler2D normalMap;
+uniform float press;
 #ifdef RAIN_RINGS
 uniform sampler2D wear;
 uniform sampler2D fibre;
@@ -457,7 +493,8 @@ void main(){
    // part itself, so the grain never slides or stretches in a swing.
    vec4 kind=vec4(cloth,leather+orc,(skin-orc)+.0001,armor);
    float scale=dot(kind,vec4(8.4,6.3,13.,2.7))+orc*5.+wood*3.+hair;
-   vec3 lx=dFdx(local),ly=dFdy(local);
+   // Every derivative is taken before the branch: WebGPU refuses them inside.
+   vec3 lx=dFdx(local),ly=dFdy(local),px=dFdx(pos),py=dFdy(pos);
    float texels=max(length(lx),length(ly))*scale*512.;
    float level=max(0.,log2(texels)-.35);
    float visible=(1.-smoothstep(4.,9.,texels))*(1.-max(max(hair,eyeball),max(tooth,wood)));
@@ -468,7 +505,7 @@ void main(){
      if(m.y>.06){vec3 q=slope(local.xz*scale,kind,level);g+=m.y*vec3(q.x,0.,q.y);h+=m.y*q.z;}
      if(m.z>.06){vec3 q=slope(local.xy*scale,kind,level);g+=m.z*vec3(q.x,q.y,0.);h+=m.z*q.z;}
      g*=512.*scale*visible*(cloth*.00042+leather*.0007+(skin-orc)*.00016+orc*.00052+armor*.00034);
-     vec3 px=dFdx(pos),py=dFdy(pos),r1=cross(py,n),r2=cross(n,px);
+     vec3 r1=cross(py,n),r2=cross(n,px);
      float det=dot(px,r1);
      n=normalize(abs(det)*n-sign(det)*(dot(g,lx)*r1+dot(g,ly)*r2));
      float cavity=(h-.52)*visible;
@@ -479,10 +516,13 @@ void main(){
  rough=mix(rough,.2,eyeball);
  vec3 c=lit(pos,rawN,n,base,filteredRoughness(n,rough),metal,occ,vec3(cloth+.55*hair,.3*skin,0.));
  if(dye.a>1.5)c+=dye.rgb*(dye.a-1.)*3.4;
+ #ifdef FADES
  if(coverage<.999&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))>coverage)discard;
+ #endif
  float edge=pow(max(0.,1.-abs(dot(n,normalize(eye-pos)))),2.5);
  if(statusCode>=40.)c+=vec3(1.,.113,.024)*(.029+.42*edge);
- else if(statusCode>=20.)c+=vec3(.98,.81,.48)*(.0048+.04*edge);
+ // The player carries a faint light of his own, and more of it in a press.
+ else if(statusCode>=20.)c+=vec3(.98,.76,.42)*(.0048+.04*edge+press*(.004+.26*edge*sqrt(edge))*(1.-.45*weather.y));
  c+=vec3(1.,.227,.047)*max(0.,status.x)*.234;
  c+=vec3(.11,.61,.57)*max(0.,-status.x)*.021;
  gl_FragColor=vec4(c,1.);
@@ -526,34 +566,6 @@ vec2 rings(vec2 uv,float time){
  float envelope=(1.-smoothstep(.64,.98,r))*smoothstep(.04,.17,r)*(1.-t);
  envelope*=1.-smoothstep(.08,.39,abs(r-t));
  return delta*(sin(wave)*envelope/max(.11,r));
-}
-#endif
-// These two materials use only explicit LODs. Finish computing the normal
-// derivatives and mip selection of the shared rock surface before branching.
-#ifdef SHALE
-vec3 landscapeTint(vec3 rawN){
- vec3 toP=pos-eye;float dist=max(.01,length(toP));
- // Absorption by overlapping needles, with a little transmitted light.
- // A rough dielectric lobe on each triangular spray read as white facets.
- if(abs(dye.a-.083)<.001){
-   // Break each flat spray into bunches of needles.
-   vec2 comb=vec2(pos.x*.83+pos.z*.71,pos.y*1.15);
-   float needles=textureLod(clouds,comb*1.31,0.).r+.62*textureLod(clouds,comb.yx*3.7+.31,0.).r;
-   if(needles<.615&&dist<95.)discard;
-   float capLight=.41+.31*abs(rawN.y)+.22*abs(dot(rawN,sunDir()));
-   float green=textureLod(clouds,pos.xz*.127+pos.y*.045,1.).r;
-   vec3 light=skylight()*capLight+lunar()*(.051+.18*weather.y);
-   vec3 tint=linearColor(dye.rgb)*(.11+.30*green)*(.55+.75*(needles-.4))*light;
-   return haze(tint,pos,toP/dist,dist);
- }
- // The camp shares the landscape batch. The fabric diffuses moonlight
- // on both sides and picks up a trace of warm light from the doorway.
- float nap=textureLod(clouds,st*1.957,1.).r;
- vec3 radiance=skylight()*(.27+.22*abs(rawN.y));
- radiance+=lunar()*(.18+.42*weather.y)*abs(dot(rawN,sunDir()));
- radiance+=flame*(.19-.129*weather.y);
- vec3 tint=linearColor(dye.rgb)*radiance*(.64+.37*nap);
- return haze(tint,pos,toP/dist,dist);
 }
 #endif
 void main(){
@@ -702,12 +714,6 @@ void main(){
  // WGSL requires the entire pixel quad at dFdx/dFdy. A per-fragment early
  // exit before this point also breaks automatic mip selection on WebGL.
  r=filteredRoughness(n,r);
- #ifdef SHALE
- if(abs(dye.a-.083)<.001||abs(dye.a-.137)<.001){
-   gl_FragColor=vec4(landscapeTint(rawN),1.);
-   return;
- }
- #endif
  float ao=mix(bump.b,1.,.23*pool)*min(1.,abs(dye.a));
  #ifdef SHALE
  ao*=mix(1.,ledge.b,cliff);
@@ -715,9 +721,60 @@ void main(){
  vec3 c=lit(pos,rawN,n,col,r,surface.w,ao,vec3(0.,0.,pool));
  if(abs(dye.a)>1.1)c+=linearColor(dye.rgb)*.41*(abs(dye.a)-1.);
  // Fade ladder rails and the horn only inside the camera's near field.
+ // Only what can fade carries a discard: it costs the early depth test.
+ #ifdef FADE
  if(dye.a<0.&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))>smoothstep(1.29,2.64,d))discard;
+ #endif
  gl_FragColor=vec4(c,1.);
 }
+`
+/* Pine sprays and tent hides. They have meshes of their own, so that the rock
+   needs neither their branch nor their discard, and they none of its maps. */
+export const leafFrag=`
+precision highp float;
+varying vec3 pos;varying vec3 N;varying vec2 st;varying vec4 dye;
+#define SOLID
+`+lighting+`
+vec3 landscapeTint(vec3 rawN){
+ vec3 toP=pos-eye;float dist=max(.01,length(toP));
+ // Absorption by overlapping needles, with a little transmitted light.
+ // A rough dielectric lobe on each triangular spray read as white facets.
+ if(abs(dye.a-.083)<.001){
+   // Break each flat spray into bunches of needles.
+   vec2 comb=vec2(pos.x*.83+pos.z*.71,pos.y*1.15);
+   float needles=textureLod(clouds,comb*1.31,0.).r+.62*textureLod(clouds,comb.yx*3.7+.31,0.).r;
+   if(needles<.615&&dist<95.)discard;
+   float capLight=.41+.31*abs(rawN.y)+.22*abs(dot(rawN,sunDir()));
+   float green=textureLod(clouds,pos.xz*.127+pos.y*.045,1.).r;
+   vec3 light=skylight()*capLight+lunar()*(.051+.18*weather.y);
+   vec3 tint=linearColor(dye.rgb)*(.11+.30*green)*(.55+.75*(needles-.4))*light;
+   return haze(tint,pos,toP/dist,dist);
+ }
+ // The camp shares the landscape batch. The fabric diffuses moonlight
+ // on both sides and picks up a trace of warm light from the doorway.
+ float nap=textureLod(clouds,st*1.957,1.).r;
+ vec3 radiance=skylight()*(.27+.22*abs(rawN.y));
+ radiance+=lunar()*(.18+.42*weather.y)*abs(dot(rawN,sunDir()));
+ radiance+=flame*(.19-.129*weather.y);
+ vec3 tint=linearColor(dye.rgb)*radiance*(.64+.37*nap);
+ return haze(tint,pos,toP/dist,dist);
+}
+void main(){gl_FragColor=vec4(landscapeTint(normalize(N)),1.);}
+`
+/* The depth of the great walls, laid down before anything is lit. */
+export const massVert=`
+precision highp float;
+attribute vec3 position;
+uniform mat4 world;
+uniform mat4 viewProjection;
+void main(){
+ vec3 pos=(world*vec4(position,1.)).xyz;
+ gl_Position=viewProjection*vec4(pos,1.);
+}
+`
+export const massFrag=`
+precision highp float;
+void main(){gl_FragColor=vec4(0.);}
 `
 /* Turf. The root wraps around the eye in a 60 m tile. */
 export const grassVert=`
@@ -735,6 +792,10 @@ float slope(vec2 p){
 void main(){
  vec2 at=eye.xz+mod(position.xz-eye.xz+30.,60.)-30.;
  float d=length(at-eye.xz);
+ // No grass grows here, see grow below. Spare the texture reads and the feet.
+ if(d+position.y*5.>=30.||at.y<=4.4||abs(at.x)>=47.){
+   pos=N=look=vec3(0.);gl_Position=vec4(2.,2.,2.,1.);return;
+ }
  float cover=textureLod(clouds,at*.029+.13,0.).r,silt=textureLod(clouds,at*.17+.4,0.).r;
  float bend=clamp((at.y-9.)/28.,0.,1.);
  float road=mix(-27.+18.*bend*bend*(2.-bend),-19.+4.*sin(.068*at.y),smoothstep(37.,62.,at.y));
@@ -849,8 +910,8 @@ void main(){
  float h=max(d.y,0.),day=weather.y;
  float l=max(0.,dot(dir,d));
  float glow=pow(l,9.);
- vec3 zen=mix(vec3(.002,.009,.023),vec3(.046,.157,.31),day);
- vec3 hor=mix(vec3(.039,.091,.142),vec3(.663,.415,.245),day);
+ vec3 zen=mix(vec3(.002,.009,.023),vec3(.030,.128,.31),day);
+ vec3 hor=mix(vec3(.039,.091,.142),vec3(.86,.395,.165),day);
  vec3 sky=mix(hor,zen,pow(h,.48));
  vec2 uv=d.xz/(.17+abs(d.y))*.13+vec2(weather.x*.00175,weather.x*.00072);
  float f=skyField(uv);
@@ -858,7 +919,7 @@ void main(){
  float clearance=smoothstep(.34,.947,day)*smoothstep(.864,.999,l);
  float den=smoothstep(.236,.596,f-.261*clearance);
  float lining=clamp((f-g)*7.,-.51,.72);
- vec3 storm=mix(vec3(.013,.029,.049),vec3(.145,.207,.297),day);
+ vec3 storm=mix(vec3(.013,.029,.049),vec3(.112,.160,.262),day);
  vec3 cloudColor=storm*(.68+1.09*f+lining);
  vec3 lum=mix(vec3(.273,.59,.946),vec3(1.,.482,.136),smoothstep(.13,.842,day));
  float side=clamp(1.-1.55*f+.68*g,.13,.94);
@@ -927,7 +988,10 @@ void main(){
  c*=grade.x*(1.-v*.55);
  c=film(max(vec3(.0),c-.001));
  float tone=dot(c,vec3(.21,.71,.08));
- c=mix(vec3(tone),c,1.075);
+ // Morning has air and distance to lose itself in. It keeps firmer darks and
+ // more colour, so that the sun reads as sun and the shade as shade.
+ c=mix(c,c*c*(3.-2.*c),.30*grade.w);
+ c=mix(vec3(tone),c,1.075+.17*grade.w);
  // Cold shadows and warm lights, a quiet version of a night grade.
  c*=mix(vec3(.93,1.,1.075),vec3(1.035,1.,.955),smoothstep(.02,.45,tone));
  c=pow(max(vec3(.0),c),vec3(.454545));

@@ -42,6 +42,10 @@ export interface Pose {
   /** The paired-axe charge and the marshal's counter following a parry. */
   rush?:boolean
   riposte?:boolean
+  /** The slow, committed blow. It goes further back and higher. */
+  heavy?:boolean
+  /** Which of four ways the dead man goes down. */
+  fell?:number
   /** Horizontal ladder on the inner shoulder. Side is relative to the bearer. */
   carry?:number
   carrySide?:number

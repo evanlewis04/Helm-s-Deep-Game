@@ -5,7 +5,10 @@ import {matchChoices,modeFor,nightfall,read,readBook,readMatch,readOptions,write
 import {champions,learn,entry,summit,trees,type Book} from '../src/sim/ascent'
 import {perkIcon} from '../src/ui/ascent'
 import {drawn} from '../src/ui/glyph'
+import {burdenIcon} from '../src/ui/pages'
 import {loot} from '../src/sim/saga'
+import {Battle} from '../src/sim/battle'
+import * as shelfOf from '../src/ui/keep'
 function shelf(throws=false){
  const map=new Map<string,string>()
  ;(globalThis as any).localStorage={getItem:(k:string)=>{if(throws)throw Error('blocked');return map.get(k)??null},setItem:(k:string,v:string)=>{if(throws)throw Error('full');map.set(k,v)}}
@@ -39,8 +42,8 @@ test('saved battles become valid ones',()=>{
 })
 test('the book survives a round trip, and blocked storage never throws',()=>{
  shelf()
- const book:Book={};entry(book,'gorv').xp=400
- assert.ok(learn('gorv',book.gorv!,'gorv.raid1'))
+ const book:Book={};Object.assign(entry(book,'gorv'),{xp:summit,arm:2,dye:1})
+ for(const id of ['raid1','raid2','raid3b'])assert.ok(learn('gorv',book.gorv!,'gorv.'+id))
  write('Book',book);assert.deepEqual(readBook(),book)
  shelf(true)
  assert.equal(write('Book',book),false);assert.deepEqual(readBook(),{})
@@ -53,5 +56,34 @@ test('nights differ and stay inside the seed range',()=>{
 test('every upgrade and raid site has a drawing of its own',()=>{
  assert.ok(summit>0)
  for(const who of champions)for(const p of trees[who])assert.ok(drawn(perkIcon(who,p)),p.id)
- for(const k of Object.keys(loot))assert.ok(drawn(k),k)
+ for(const k of [...Object.keys(loot),...Object.values(burdenIcon)])assert.ok(drawn(k),k)
+})
+test('quality is automatic unless somebody chose otherwise',()=>{
+ assert.equal(readOptions(null).opts.auto,true)
+ assert.equal(readOptions({...defaults,auto:undefined,preset:'high'}).opts.auto,false,'an older choice stays')
+ assert.equal(readOptions({...defaults,auto:undefined}).opts.auto,true)
+ assert.equal(readOptions({...defaults,auto:false,rumble:false}).opts.auto,false)
+})
+test('a battle waits on the shelf, and only a whole one comes back',()=>{
+ const map=shelf();(globalThis as any).localStorage.removeItem=(k:string)=>map.delete(k)
+ const b=new Battle({side:'ash',mode:'conquest',length:'full',seed:5,density:1,saga:true,book:{vark:{xp:120,perks:[]}}},'wall');for(let i=0;i<300;i++)b.step()
+ assert.equal(shelfOf.waiting(),null);assert.equal(shelfOf.fetch(),null)
+ assert.equal(shelfOf.keep(b,{vark:{xp:100,perks:[]}},5,{phase:'wall',role:'raider',spawn:'order'},77),true)
+ const w=shelfOf.waiting()!;assert.deepEqual([w.side,w.at],['ash',77]);assert.ok(w.name&&w.fought)
+ const k=shelfOf.fetch()!;assert.deepEqual([k.battle.time,k.battle.rng.seed,k.began.vark!.xp,k.chosen,k.start.phase],[b.time,b.rng.seed,100,5,'wall'])
+ // Somebody else's text in the first line does no harm on the title page.
+ const text=map.get('rainward3Battle')!,quiet=console.warn;console.warn=()=>{}
+ try{
+   map.set('rainward3Battle',text.replace(w.name,'<img src=x>'));assert.ok(!/[<>]/.test(shelfOf.waiting()!.name))
+   for(const bad of ['x','{}\n{}',text.slice(0,-9),text.replace('{"v":1','{"v":0')]){map.set('rainward3Battle',bad);assert.equal(shelfOf.fetch(),null);assert.equal(map.has('rainward3Battle'),false)}
+ }finally{console.warn=quiet}
+ b.d.result={} as any;assert.equal(shelfOf.keep(b,{},5,{phase:'wall',role:'raider',spawn:'order'}),false)
+ b.d.result=null;shelf(true);const warn=console.warn;console.warn=()=>{}
+ try{assert.equal(shelfOf.keep(b,{},5,{phase:'wall',role:'raider',spawn:'order'}),false);assert.equal(shelfOf.refused,true);assert.equal(shelfOf.waiting(),null)}finally{console.warn=warn}
+})
+
+test('battles take the whole screen until the player says otherwise',()=>{
+ assert.equal(readOptions(null).opts.fullscreen,true)
+ assert.equal(readOptions({version:2,volume:.4}).opts.fullscreen,true)
+ assert.equal(readOptions({version:2,fullscreen:false}).opts.fullscreen,false)
 })

@@ -4,9 +4,11 @@ import { horseMesh } from './horse'
 import { personMesh } from './person'
 import { bake } from './bake'
 import { physique } from './physique'
+import { tips, type Hero } from './armsmith'
 export { pose, sizes } from './motion'
 export { JOINTS } from './types'
 export type { Look, Pose, Model, Lod } from './types'
+export { isHero, outfit, redye } from './outfit'
 
 export function buildModel(look:Look,lod:Lod,plain=false,shaded=true):Model {
   const g=new Forge(lod,plain)
@@ -20,14 +22,16 @@ export function buildModel(look:Look,lod:Lod,plain=false,shaded=true):Model {
 
 /** Read the active weapon's striking end after pose(). Coordinates precede
  * actor yaw, world translation and instance scale. Keep a previous sample
- * for a trail. The caller determines when the attack is active. */
+ * for a trail. The caller determines when the attack is active. Arm is the
+ * weapon he chose, zero for his own. */
 export function bladeTip(look:Look,variant:number,matrix:Float32Array,offset:number,
-                         out:{x:number,y:number,z:number}):boolean {
+                         out:{x:number,y:number,z:number},arm=0):boolean {
   if(look==='horse'||look==='runner'||offset<0||offset+24*12>matrix.length)return false
   const m=matrix,b=offset+21*12
   const bow=m[b]*m[b]+m[b+4]*m[b+4]+m[b+8]*m[b+8]>.01
   let i=offset+15*12,x=0,y=.968,z=0
-  if(bow){i=b;y=.804;z=-.11}
+  const own=arm?tips[look as Hero]?.[arm]:undefined
+  if(bow){i=b;y=own&&(look==='kesh'||look==='rusk')?own[1]:.804;z=-.11}
   else if(look==='kesh'||look==='rusk'||look==='bowman')return false
   else if(look==='serin'){x=.141;y=.968}
   else if(look==='raider'){x=.124;y=.901}
@@ -44,6 +48,7 @@ export function bladeTip(look:Look,variant:number,matrix:Float32Array,offset:num
     x=.236;y=.676
   }else if(look==='tor'){x=.231;y=.828}
   else if(look==='vela'){y=1.106}
+  if(own&&!bow){x=own[0];y=own[1]}
   if(!(m[i]*m[i]+m[i+4]*m[i+4]+m[i+8]*m[i+8]>.01))return false
   out.x=m[i]*x+m[i+1]*y+m[i+2]*z+m[i+3]
   out.y=m[i+4]*x+m[i+5]*y+m[i+6]*z+m[i+7]

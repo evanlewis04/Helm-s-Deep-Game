@@ -137,6 +137,8 @@ export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
   const swing=a==='swing'?ease(v/.269)*(1-ease((v-.736)/.264)):0
   const cut=ease((v-.34)/.305),tail=ease((v-.557)/.214)
   const wind=swing*(1-cut),contact=swing*cut*(1-tail),follow=swing*tail
+  // A heavy blow is drawn from the hips and carried through with the back.
+  const heft=p.heavy&&a==='swing'&&!mounted&&!bow?1:0
   const rush=axes&&p.rush&&swing&&!mounted,riposte=look==='serin'&&p.riposte&&swing&&!mounted&&!bow
   const backhand=variant===1&&!maul&&!staff&&!bow&&!pike&&!rider&&!rush&&!riposte
   const thrust=(variant===2||pike||rider)&&!maul&&!staff&&!bow&&!riposte
@@ -150,7 +152,7 @@ export function pose(who:Look,p:Pose,out:Float32Array,offset=0):void {
   const spine=pike||rider||staff||maul
   const poise=p.poise
   const key=acts[a]+(mounted?16:0)+(bow?32:0)+(slung?64:0)+(rail?128:0)+(fork?256:0)+(carry>0?512:0)+(p.ladderY!==undefined?1024:0)+
-    (a==='swing'?2048*(1+abs(p.variant)%3):0)+(p.rush?16384:0)+(p.riposte?32768:0)
+    (a==='swing'?2048*(1+abs(p.variant)%3):0)+(p.rush?16384:0)+(p.riposte?32768:0)+(p.heavy&&a==='swing'?65536:0)
   let sling=slung?1:0
   if(poise){
     const old=poise.key,span=max(settle[acts[a]],((old^key)&16)?.34:0,((old^key)&32)?.2:0)
@@ -271,6 +273,7 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
     roll=.039*phase+.119*dismount
   }
   if(staff&&!climb&&!mounted)lean-=(1-fall)*(.076+.063*move+.074*charge)
+  if(heft){lean+=(.13*contact+.1*follow-.17*wind)*heft;yaw+=.2*wind*side;weight-=.055*(wind+contact)}
   if(horn){lean+=.05*horn-.2*breath;yaw=yaw*(1-.6*horn)+.1*horn;weight+=.02*breath}
   // Throw the weight ahead into a start, sit back on the heels to stop.
   lean+=.17*push*(mounted?.5:1);roll-=.15*slip*(mounted?.3:1)
@@ -286,13 +289,15 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
   let bodyY=planFeet(p,k,weight,shift,move,fast,fall,mounted,climb,slide,leap,lunge,
     lateral,forward,dodge,spread,advance,pivot,vault,support)
   let ahead=mounted?-.04-.178*fall:(lunge+.061*forward*dodge)*k,rootY=mounted?bodyY:bodyY*k
-  let topple=-1.527*fall,heel=mounted?.325*sin(PI*fall):0
+  // On his back, half turned to either side, or on his face.
+  const fell=mounted?0:p.fell??0,spin=[0,1,-1.15,.35][fell]*fall
+  let topple=(fell===3?1.49:-1.527)*fall,heel=mounted?.325*sin(PI*fall):0
   if(poise){
     lean=flow.to(0,lean);yaw=flow.to(1,yaw);roll=flow.to(2,roll)
     rootY=flow.to(3,rootY);bodyY=mounted?rootY:rootY/k
     shift=flow.to(4,shift);ahead=flow.to(5,ahead);topple=flow.to(6,topple);heel=flow.to(7,heel)
   }
-  r.bone(0,-1,shift,rootY,ahead,topple,0,heel,k)
+  r.bone(0,-1,shift,rootY,ahead,topple,spin,heel,k)
   r.bone(1,0,0,0,0,lean,yaw,roll)
   const nod=-.83*lean-.65*p.aim*max(aiming,charge)+.056*move-.095*Number(climb)-.18*hit+.091*ready*cloth-.164*rally+.091*signal+.1*horn-.2*breath-.08*push
   const gaze=-.84*yaw+.047*sin(t*1.3+p.variant)*(1-s)+(look==='kesh'?.17*glance*calm:0)+(orc?calm*(.09*glance+.13*ease((sin(t*.71+p.variant*1.9)-.86)/.09)):0)+.204*ready*weapon+.162*bank+.277*force
@@ -462,6 +467,7 @@ weight-=.021*calm;yaw+=.085*glance*calm;lean+=.036*calm+.05*gait;roll*=1-.45*gai
       turn=turn*(1-swing)+(bow?.242*contact:0)+side*(windYaw*wind+(thrust?-.147:reverse?1.102:-.718)*follow)
       tilt=tilt*(1-swing)+side*((reverse?.61:maul?-.189:-.473)*wind+(bow?-.076:0)*contact+(reverse?-.435:thrust?.051:.328)*follow)
       elbow+=.436*wind;poleY+=.364*wind
+      if(heft&&!thrust){y+=.075*wind;z-=.05*wind;pitch-=.24*wind}
       // The butt of a long staff passes under the arm, not through the ribs.
       if(staff){x+=.235*contact+.2*follow+.16*4*swing*(1-swing)*tail;turn-=.2*contact;z+=.09*4*swing*(1-swing)*tail}
       else if(who==='troll'){x+=.12*contact+.13*follow;turn-=.13*contact;z+=4*swing*(1-swing)*(.06+.16*tail)}

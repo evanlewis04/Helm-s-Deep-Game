@@ -21,7 +21,7 @@ function exposed(p:Fighter,left:number,tick=STEP){
 }
 export function warningArc(b:Battle,u:Fighter){
  const p=b.player
- if(!u.alive||u.side===p.side||u.action!=='swing'||u.landed||sq(p,u)>=14)return false
+ if(b.scene||!u.alive||u.side===p.side||u.action!=='swing'||u.landed||sq(p,u)>=14)return false
  if(!exposed(p,u.duration*.6-u.actionTime,u.active?STEP:.1))return false
  if(u.target===0)return Math.abs(p.y-u.y)<=2.2&&b.field.contact(p,u)
  // Once its original target slips out of reach, an enemy's swing can
@@ -33,7 +33,7 @@ export function warningArc(b:Battle,u:Fighter){
 
 export function warnings(b:Battle):Warning[]{
  const p=b.player
- if(!p.alive||p.link&&p.link.value<.70||p.flight||b.phase==='rain')return []
+ if(!p.alive||b.scene||b.has('dark')||p.link&&p.link.value<.70||p.flight||b.phase==='rain')return []
  const candidates:Warning[]=[]
  function add(from:Fighter,left:number,arrow:boolean,progress:number,escort=false){
    candidates.push({from,left,arrow,progress:cap(progress),escort,angle:turn(b.faceYaw,face(p,from))})

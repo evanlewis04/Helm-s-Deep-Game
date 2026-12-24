@@ -20,7 +20,10 @@ export function valley(sun:Light,flags:Flag[]){
  const s=new Stonework(sun,'Valley',true)
  floor(s)
  const low=sun.options.preset==='low',high=sun.options.preset==='high'
- for(let i=0;i<4;i++)massif(s,i,low)
+ const far=new Stonework(sun,'Valley',true)
+ far.sector=(x,z)=>Math.floor((Math.atan2(x,z-9)/TAU+.5)*8)%8
+ for(let i=0;i<4;i++)massif(far,i,low)
+ far.build(false)
  // Give cliff faces and their trees local bounds for frustum culling.
  // The horizon stays one seamless mesh. The six rock batches are not
  // shadow casters, so off-camera sectors need no draws at all.
@@ -28,8 +31,8 @@ export function valley(sun:Light,flags:Flag[]){
  const bySide=(x:number,z:number)=>banksides[(x<0?0:3)+(z<18?0:z<71?1:2)]
  cliffs(bySide,low)
  trees(bySide,low?164:high?573:378)
+ banks(s,bySide,low?630:high?2360:1510)
  for(const section of banksides)section.build(false)
- banks(s,low?630:high?2360:1510)
  camp(s,flags)
  s.build(false)
 }
@@ -200,7 +203,7 @@ function tussock(s:Stonework,x:number,y:number,z:number,scale:number,rng:Random)
  }
 }
 
-function banks(s:Stonework,count:number){
+function banks(s:Stonework,sector:Sector,count:number){
  const rng=new Random(5226)
  // Clumps of flattened grass stop at the ford channel and the main road.
  for(let i=0;i<count;i++){
@@ -216,11 +219,12 @@ function banks(s:Stonework,count:number){
      const tufts=4+Math.floor(4*smooth(cover-.25))
      for(let j=0;j<tufts;j++){
        const a=x+rng.range(-.56,.76),v=z+rng.range(-.526,.554)
-       tussock(s,a,ridge(a,v),v,q,rng)
+       tussock(sector(a,v),a,ridge(a,v),v,q,rng)
      }
    }
    if(cover>.553||i%2===0){
      const scale=(Math.abs(x)>43?2.45:1)*rng.range(.058,.294)
+     const s=sector(x,z)
      s.cylinder('shale',x,y-scale*.55,z,scale,scale*.67,scale*.862,5,mul(gravel,rng.range(.69,1.1)),i)
      const dx=x+.836*scale,dz=z+scale
      s.cylinder('shale',dx,ridge(dx,dz)-scale*.34,dz,scale*.61,scale*.26,scale*.543,4,mul(gravel,.82),-i)

@@ -69,6 +69,7 @@ const scripts:Record<string,Beat[]>={
  cancel:[[.4,{forward:1}],[.25,{attack:true}],[.05,{evade:true,right:1}],[.6,{right:1}],[.5,{attack:true}],[.5,{block:true}]],
  struck:[[.3,{forward:1}],[.3,{attack:true}],[.6,{},'hit'],[.5,{block:true}],[.6,{},'hit']],
  switch:[[.4,{forward:1}],[.034,{bow:true}],[.7,{forward:1}],[1,{attack:true}],[.034,{bow:true}],[.7,{forward:1}]],
+ heavy:[[.4,{}],[.034,{heavy:true}],[1.6,{}],[.4,{forward:1}],[.034,{heavy:true}],[.3,{forward:1}],[.05,{evade:true,right:1}],[.6,{}],[.034,{heavy:true}],[.4,{}],[.6,{},'hit']],
  saddle:[[.4,{}],[.034,{mount:true}],[.8,{forward:1}],[.6,{}],[.034,{mount:true}],[.6,{}]]
 }
 /** Plays input through the real battle and yields the drawn body at 60 Hz. */
@@ -98,8 +99,8 @@ test('hands, hafts and bodies never jump between two frames',()=>{
  // A full swing moves the fist about 25 cm in a frame and a blade about 60.
  const cast:[Look,string[]][]=[
   ['warden',Object.keys(scripts)],['serin',Object.keys(scripts)],['tor',Object.keys(scripts)],
-  ['gorv',['turns','guarded','cancel','struck','switch']],['vark',['turns','cancel','switch']],['raider',['turns','cancel','switch']],
-  ['pikeman',['starts','turns','cancel','struck']],['vela',['turns','cancel','saddle']]]
+  ['gorv',['turns','guarded','cancel','struck','switch','heavy']],['vark',['turns','cancel','switch','heavy']],['raider',['turns','cancel','switch','heavy']],
+  ['pikeman',['starts','turns','cancel','struck','heavy']],['vela',['turns','cancel','saddle']]]
  for(const [look,names] of cast)for(const name of names){
   let last:number[][]|undefined,yaw=0
   for(const f of play(look,name)){
