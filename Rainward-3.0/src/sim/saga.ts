@@ -73,7 +73,7 @@ export const omenOf=(seed:number):Omen=>{
 
 /** Stores, banners and prisoners. Isengard raids them, Rohan saves them. */
 export type Loot='chest'|'arrows'|'stores'|'banner'|'cage'
-export type Region='wall'|'court'|'keep'|'field'
+export type Region='wall'|'court'|'keep'|'field'|'job'
 export interface Spoil extends Vec{id:number;kind:Loot;region:Region;yaw:number
  state:'waiting'|'ready'|'done';work:number;by?:Side;at:number}
 export const loot:Record<Loot,{name:string;ash:string;ward:string;ashDone:string;wardDone:string}>={
@@ -81,12 +81,12 @@ export const loot:Record<Loot,{name:string;ash:string;ward:string;ashDone:string
  arrows:{name:'Arrow store',ash:'Burn the arrow store',ward:'Share out the arrows',ashDone:'Arrows burned · Rohan’s bows fall silent',wardDone:'Arrows shared · Bows bite deeper'},
  stores:{name:'Winter stores',ash:'Fire the winter stores',ward:'Open the winter stores',ashDone:'Stores ablaze',wardDone:'Stores opened · The company is fed'},
  banner:{name:'House banner',ash:'Tear down the banner',ward:'Raise the banner',ashDone:'Banner torn down',wardDone:'Banner raised'},
- cage:{name:'Lock-up',ash:'Free the captives',ward:'Arm the lock-up guard',ashDone:'Captives freed · They fight for you',wardDone:'Guards armed · They follow you'}
+ cage:{name:'Lock-up',ash:'Free the captives',ward:'Let the locked-up men out',ashDone:'Captives freed · They fight for you',wardDone:'Lock-up opened · They fight for you'}
 }
 export const regionOf:Record<Phase,Region[]>={rain:[],wall:['wall'],fuse:['wall'],breach:['wall','court'],
  retreat:['court','keep'],sortie:['keep'],dawn:['field']}
 /** Surveyed spots clear of stairs, posts, the falling span and the ladders. */
-export const pitches:Record<Region,[x:number,z:number,yaw:number][]>={
+export const pitches:Record<Exclude<Region,'job'>,[x:number,z:number,yaw:number][]>={
  wall:[[24.6,-4,0],[31,-4,0],[19.6,-4,0],[-1,-4,0],[-6,-4,0]],
  court:[[26,-12,.4],[30,-27,-.5],[6,-30,.2],[-3,-14,.7],[21,-29,-.3]],
  keep:[[-21,-9,-1.2],[-36,-12,1.2],[-36,-28,.9],[-23,-31,-.4],[-34,-6,1.4]],
@@ -99,13 +99,22 @@ export function survey(seed:number,height:(x:number,z:number)=>number):Spoil[]{
    for(let i=a.length-1;i>0;i--){const j=r.int(i+1);[a[i],a[j]]=[a[j],a[i]]}
    return a
  }
- for(const region of ['wall','court','keep','field'] as Region[]){
+ for(const region of ['wall','court','keep','field'] as const){
    const kinds=deal(['chest','arrows','stores','banner','cage'] as Loot[])
    deal(pitches[region]).slice(0,3).forEach(([x,z,yaw],i)=>out.push({id:out.length,kind:kinds[i],region,x,z,y:height(x,z),yaw,
      state:'waiting',work:0,at:-1}))
  }
  return out
 }
+
+/** What the big job of the night needs: men behind bars and the arrows that
+ * rule the road. Isengard's lie below the causeway, Rohan's behind the gate. */
+export const jobPitches:Record<Side,[kind:Loot,x:number,z:number,yaw:number][]>={
+ ash:[['cage',-3,45,.3],['cage',-15,44,-.35],['cage',-10,51,0],['arrows',-10.5,24,.2]],
+ ward:[['cage',-21,-14.5,-1.2],['cage',-36,-18,1.2],['arrows',-21,-19.5,-1.2]]
+}
+export const jobSites=(side:Side,height:(x:number,z:number)=>number):Spoil[]=>jobPitches[side].map(([kind,x,z,yaw],i)=>
+ ({id:100+i,kind,region:'job',x,z,y:height(x,z),yaw,state:'waiting',work:0,at:-1}))
 
 /** Three small ambitions a night. Each pays out once, on the spot. */
 export type Tally='fell'|'captain'|'raid'|'parry'|'gift'|'order'|'flawless'|'ladder'|'streak'|'break'

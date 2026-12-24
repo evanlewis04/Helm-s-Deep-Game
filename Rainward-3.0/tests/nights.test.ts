@@ -24,7 +24,9 @@ test('a drawn night is as long as the fixed one and keeps the orders the siege t
   const m=eve({length,seed,mode:'stand'}),bare={...m,saga:false}
   for(const p of phases){
    const a=orders(p,m,held,lost),fixed=orders(p,bare,held,lost)
-   assert.equal(a.length,fixed.length,`${length} ${p} ${seed}`)
+   // The big job counts for as many orders as it replaces.
+   assert.equal(a.reduce((n,o)=>n+(o.weight??1),0),fixed.length,`${length} ${p} ${seed}`)
+   assert.equal(a.filter(o=>o.task==='ram').length,+(p==='wall'&&length!=='slice'))
    for(const o of a)assert.ok(o.seconds>14&&o.ward&&o.ash&&o.place,JSON.stringify(o))
   }
   const retreat=orders('retreat',m,held,lost)

@@ -5,12 +5,16 @@ import {road,upper} from './roads'
 import {lieutenants,preyIn,she,shuffled,tonight} from './night'
 import {chatter,nobody,succession,type Line,type Speaker} from './lines'
 import {wavePost} from './reserves'
+import {Job} from './job'
 import type {Battle} from './battle'
 
-type Task='ladder'|'gate'|'post'|'rescue'|'cache'|'ride'|'horn'|'rally'|'colours'|'counter'|'escort'|'convoy'|'hunt'|'dig'
+type Task='ladder'|'gate'|'post'|'rescue'|'cache'|'ride'|'horn'|'rally'|'colours'|'counter'|'escort'|'convoy'|'hunt'|'dig'|'ram'
 export interface Order extends Pt {task:Task;ward:string;ash:string;place:string;seconds:number;lane:number;route?:{to:Pt;side:Side};
  /** Whose captain is marked, in a hunt. */
- prey?:Side}
+ prey?:Side
+ /** A big job counts as several orders. */
+ weight?:number}
+const weigh=(list:Order[])=>list.reduce((n,o)=>n+(o.weight??1),0)
 export interface RecordEntry {phase:Phase; time:number; name:string; winner:Side; present:number; assisted:boolean}
 export const titles:Record<Phase,string>={
  rain:'A hush of steel',wall:'The Deeping Wall',fuse:'The lantern run',breach:'The broken wall',
@@ -153,6 +157,12 @@ function drawn(phase:Phase,m:Match,intact:boolean,gateLost:boolean,o:Order[],k:{
  }else if(phase==='dawn'){
    fixed[0].seconds=Math.max(fixed[0].seconds,24)
    o.push(fixed[0]);draw(n-1);o.push(fixed[n-1])
+ }else if(phase==='wall'&&m.length!=='slice'){
+   // The night's big job takes the place of the orders in the middle.
+   const weight=full?4:2
+   draw(n-weight)
+   k.add('ram',at(-9,36),'Causeway','Stop the ram','Break the gate',full?215:180)
+   const job=o.pop()!;job.weight=weight;o.splice(full?4:1,0,job)
  }else draw(n)
  return o
 }
@@ -249,7 +259,9 @@ export class Director {
  get solo(){return !!this.b.terms.strict&&!!this.b.m.saga&&this.b.m.length==='slice'&&!this.siege}
  private counts(e:RecordEntry){return !this.solo||e.winner!==this.b.m.side||e.assisted}
  get raid(){return this.tally&&!this.b.ward}
- constructor(public b:Battle){}
+ /** The long piece of work in the middle of the night. */
+ readonly job:Job
+ constructor(public b:Battle){this.job=new Job(b)}
  /** The orders a phase would hold as the night stands now. */
  preview(p:Phase){return orders(p,this.b.m,this.held,this.gateBroken)}
  get order(){return this.list[this.index]}
@@ -269,14 +281,15 @@ export class Director {
    if(!this.visited.length&&(b.m.mode==='chronicle'||b.m.mode==='free'&&b.m.saga&&b.terms.strict)&&b.m.length!=='slice'){
      // A direct deployment scores only the orders actually available to play.
      const route=phases.slice(phases.indexOf(p),phases.indexOf('dawn'))
-     const count=route.reduce((n,key)=>n+orders(key,b.m,false).length+Number(key==='fuse'),0)
+     const count=route.reduce((n,key)=>n+weigh(orders(key,b.m,false))+Number(key==='fuse'),0)
      this.raidTarget=Math.ceil(count*(b.m.saga?b.terms.quota[b.m.side]:.45))
    }
    if(!this.visited.length&&this.siege){
      const last=b.m.length==='slice'?'breach':'dawn'
      const route=phases.slice(phases.indexOf(p),phases.indexOf(last)+1)
-     this.stake=100/Math.max(1,route.reduce((n,key)=>n+orders(key,b.m,false).length+Number(key==='fuse'),0))
+     this.stake=100/Math.max(1,route.reduce((n,key)=>n+weigh(orders(key,b.m,false))+Number(key==='fuse'),0))
    }
+   if(p==='sortie'||p==='dawn')this.job.clear()
    this.phase=p;this.elapsed=0;this.visited.push(p);this.index=0;this.startTime=b.time;this.quiet=b.time+13
    if(manual){
      this.held=false;field.broken=['breach','retreat','sortie','dawn'].includes(p)
@@ -352,6 +365,8 @@ export class Director {
    if(o?.task==='counter'&&b.m.saga&&b.field.open&&!this.countered)
      Object.assign(o,at(-25,-17),{task:'post',place:'High court',ward:'Clear the high court',ash:'Hold the high court'})
    if(o?.task==='gate'&&b.m.saga&&b.field.open){o.ward='Seal the gate road';o.ash='Force the high road'}
+   if(o?.task==='gate'&&this.job.burnt&&!b.field.open){o.ward='Hold the gate road';o.ash='Storm the gate road'}
+   if(o?.task==='ram')this.job.begin()
    if(o?.route){
      this.carrier=b.standardBearer(o,o.route.side)
      this.convoyLength=Math.max(1,dist(o,o.route.to));this.convoyAt=b.time
@@ -497,7 +512,7 @@ export class Director {
    if(this.fallAt<0)this.advance()
  }
  /** Settle on the next order, or the next phase. */
- private advance(){
+ advance(){
    const b=this.b,p=b.player
    this.index++
    this.begin()
@@ -582,7 +597,7 @@ export class Director {
  }
  private gate(dt:number){
    const b=this.b
-   if(b.field.open||this.barred||this.phase==='rain')return
+   if(b.field.open||this.barred||this.phase==='rain'||this.job.on)return
    let block=0,push=0
    for(const u of b.units)if(u.alive&&sq(u,GATE)<30&&u.y>6){
      if(u.side==='ward')block+=u.player?3:1;else push+=u.player?3:1
@@ -592,7 +607,7 @@ export class Director {
    this.settleGate()
  }
  /** Down it comes, before anything else is decided on the strength of it. */
- private settleGate(){
+ settleGate(){
    const b=this.b
    if(this.gateHP<=0&&!b.field.open&&!this.barred){
      this.gateHP=0;this.gateBroken=true;b.field.open=true;b.field.rebuild()
@@ -619,6 +634,7 @@ export class Director {
    const b=this.b,o=this.order
    if(!o)return
    if(o.task==='hunt'&&this.quarry){this.chase(dt,o,this.quarry);return}
+   if(o.task==='ram'){this.job.update(dt);return}
    if(o.route&&this.carrier){
      const carrier=this.carrier,side=o.route.side
      const remain=dist(carrier,o.route.to)
@@ -663,7 +679,7 @@ export class Director {
    const x=o.x,z=o.z,y=b.field.height(x,z)
    const isL=o.task==='ladder'
    for(const u of b.units){
-     if(!u.alive||u.link||Math.abs(u.y-y)>2.65||sq(u,o)>(wide?100:44))continue
+     if(!u.alive||u.link||u.company==='captive'||Math.abs(u.y-y)>2.65||sq(u,o)>(wide?100:44))continue
      const weight=u.player&&b.contributing?3.6*(1+b.traits.sway):1
      if(u.side==='ward')w+=storm?.25:horn?.05:court?.14:weight;else a+=weight
    }
@@ -706,7 +722,7 @@ export class Director {
      // Whoever wins the gate leaves a mark on it. This, more than the ram's
      // steady work, decides whether it is standing when the retreat begins.
      if(o.task==='gate'&&b.m.saga&&!b.field.open&&!this.barred){
-       this.gateHP=cap(this.gateHP+(winner==='ward'?22:b.plan==='iron'?-52:-40),0,100)
+       this.gateHP=cap(this.gateHP+(winner==='ward'?22:this.job.burnt?-20:b.plan==='iron'?-52:-40),0,100)
        b.emit('gate',{...GATE,y:9},.9);this.settleGate()
      }
      if(o.task==='colours'&&b.m.saga){
@@ -724,9 +740,10 @@ export class Director {
    }
  }
  mark(winner:Side,name:string){
+   const weight=this.order?.task==='ram'?this.order.weight??1:1
    const assisted=!(this.b.terms.strict&&this.b.m.saga&&this.fellHere)&&(this.used||this.participation>=this.b.terms.stand)
    this.ledger.push({time:this.b.time,phase:this.phase,name,winner,present:this.participation,assisted})
-   if(this.tally&&this.phase!=='dawn'&&winner===this.b.m.side&&assisted)this.raids++
+   if(this.tally&&this.phase!=='dawn'&&winner===this.b.m.side&&assisted)this.raids+=weight
    const won=winner===this.b.m.side,glory=this.b.glory
    if(won){glory.gain(assisted?22:6);glory.tally('order')}else glory.lapse('order')
    if(name===HALL&&winner==='ash')this.hallAt=this.b.time
@@ -734,7 +751,7 @@ export class Director {
      if(winner==='ash')this.breached=true
      this.turn(winner==='ash'?'The last door fell.':'The last door held.')
    }
-   if(winner===(this.stand?'ward':'ash'))this.shake(this.stake*(assisted?1.25:this.b.terms.idle)+(name===HALL?assisted?16:9:0));else this.steady(this.stake*.4)
+   if(winner===(this.stand?'ward':'ash'))this.shake(this.stake*weight*(assisted?1.25:this.b.terms.idle)+(name===HALL?assisted?16:9:0));else this.steady(this.stake*weight*.4)
    this.last=winner;this.window=2.8
    this.b.emit('chime',this.b.player,winner===this.b.m.side?.8:.32)
  }
@@ -749,7 +766,7 @@ export class Director {
    this.fellHere=true
    if(terms.loss)this.participation=0
    const n=Math.min(terms.loss,.4-this.given)
-   if(n>0&&!this.order.route&&this.order.task!=='hunt'){this.given+=n;this.bonus(to,n);this.toll.ground=true}
+   if(n>0&&!this.order.route&&this.order.task!=='hunt'&&this.order.task!=='ram'){this.given+=n;this.bonus(to,n);this.toll.ground=true}
    if(!terms.strict)return
    // In Last Stand the host takes heart at the sight of it.
    if(this.stand){const before=this.resolve;this.steady(this.stake*HEART);this.toll.heart=this.resolve>before;return}
@@ -764,7 +781,7 @@ export class Director {
  }
  interactable(){
    const b=this.b,p=b.player,o=this.order
-   return o&&!this.used&&o.task!=='ladder'&&o.task!=='ride'&&o.task!=='escort'&&o.task!=='counter'&&o.task!=='hunt'&&!o.route&&dist(p,o)<3.5&&Math.abs(p.y-b.field.height(o.x,o.z))<2
+   return o&&!this.used&&o.task!=='ladder'&&o.task!=='ride'&&o.task!=='escort'&&o.task!=='counter'&&o.task!=='hunt'&&o.task!=='ram'&&!o.route&&dist(p,o)<3.5&&Math.abs(p.y-b.field.height(o.x,o.z))<2
  }
  interact(dt:number){
    if(!this.interactable())return
@@ -842,6 +859,10 @@ export class Director {
      return {x:u.x,z:u.z,label:def?o.ward:o.ash,target:dist(p,u)<16&&Math.abs(p.y-u.y)<4?u.id:undefined,tag:mine?'Protect':'Hunt',progress:cap(this.current),status:left+' s',
        hint:mine?'Hold them off. If '+(them?'she':'he')+' falls, '+(them?'she':'he')+' is gone for the night.':'Fell '+(them?'her':'him')+' before time runs out and '+(them?'she':'he')+' is gone for the night.'}
    }
+   if(o.task==='ram'){
+     const j=this.job
+     return this.byArch({...j.target(),label:j.steps[j.step],hint:j.hint(),tag:j.step?'The ram':'Lock-up',status:Math.floor(j.left/60)+':'+String(j.left%60).padStart(2,'0'),progress:cap(this.current)})
+   }
    let target:Pt=o
    let act=def?o.ward:o.ash
    let hint=def?'Keep enemies away from the banner.':'Fight inside the banner ring to take ground.'
@@ -881,14 +902,14 @@ export class Director {
    }else if(o.task==='ride')hint=def?'M to mount or dismount. Break through to the standard.':'Stop the mounted column. Guard the standard.'
    else if(!this.used)hint='Hold E at the marker to '+this.verb().toLowerCase()+'.'
    else hint='Order carried out. Keep control of this ground.'
-   const entering=p.z>2.75&&target.z< -2.45
-   const leaving=p.z< -2.6&&target.z>2.45
-   const arch=!b.field.open&&p.x< -13&&p.y>1.2&&target.x< -19&&(entering||leaving)
-   if(arch){
-     target=at(SIDE_ARCH,entering?2.22:-2.31)
-     hint=entering?'Use the lit passage to the left of the gate.':'Use the lit passage to the right of the gate.'
-   }
-   return {...target,label:act,hint,tag:arch?'Side passage':o.task==='horn'&&this.used?'Inner gate':this.carried?def?'Stream court':'Outer camp':o.place,status:(this.index+1)+' / '+this.list.length,progress:cap(this.current)}
+   return this.byArch({...target,label:act,hint,tag:o.task==='horn'&&this.used?'Inner gate':this.carried?def?'Stream court':'Outer camp':o.place,status:(this.index+1)+' / '+this.list.length,progress:cap(this.current)})
+ }
+ /** While the gate is shut, the way through is the passage beside it. */
+ private byArch(o:Objective):Objective{
+   const p=this.b.player,entering=p.z>2.75&&o.z< -2.45,leaving=p.z< -2.6&&o.z>2.45
+   if(this.b.field.open||p.x>= -13||p.y<=1.2||o.x>= -19||!entering&&!leaving)return o
+   return {...o,...at(SIDE_ARCH,entering?2.22:-2.31),tag:'Side passage',
+     hint:entering?'Use the lit passage to the left of the gate.':'Use the lit passage to the right of the gate.'}
  }
  verb(){
    const o=this.order,b=this.b

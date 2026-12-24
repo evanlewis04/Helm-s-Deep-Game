@@ -80,7 +80,7 @@ export class Replay {
      const near=dist(p,target)
      const prio=b.usePrompt.startsWith('Hold')||!b.ward&&b.usePrompt.includes('climb')
      if(o?.task==='ladder'&&(!b.ward&&p.y<4||b.ward&&p.y>6)&&near<2.5)out.use=true
-     if(d.interactable()||raid&&near<2.2&&(!best||sq(p,best)>9))out.use=true
+     if(d.interactable()||d.job.handle()&&(!best||sq(p,best)>9)||raid&&near<2.2&&(!best||sq(p,best)>9))out.use=true
      if(!b.ward&&p.y<2&&p.z>=3&&b.field.ladders.some(l=>l.locked&&sq(p,l.foot)<5))out.use=true
      const combat=!d.carried&&best&&(near<8.4||sq(p,best)<7)&&(!out.use||p.hp<32)
      if(combat&&best){

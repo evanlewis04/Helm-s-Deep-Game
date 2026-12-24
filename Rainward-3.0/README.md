@@ -80,6 +80,8 @@ Press **G** on that page for **Gear**. Each champion has three weapons and four 
 
 Stores, banners, war chests and a lock-up stand around the fortress. Hold **E** beside one. Isengard raids them: burning the arrows silences Rohan's bowmen, firing the stores hurts the guards nearby, and freed captives fight beside you. Rohan can save them before the host arrives.
 
+**The ram.** Part of the fight at the wall is one long job, and it decides the gate. Isengard frees a crew from the lock-ups below the causeway, brings the ram up the road under fire and breaks the gate. Hold **E** beside the ram to push it, and again to swing it. Burning the arrow store stops the volleys. Rohan opens its own lock-up for more men, cuts down the crew and holds **E** beside the ram to burn it. The steps are listed under the order.
+
 Each battle started from the title has its own seed, an omen that changes the rules a little, and three deeds that pay extra experience. Choose Story, Soldier or Warlord for the difficulty.
 
 ## Burdens, the battle of the day and the journal

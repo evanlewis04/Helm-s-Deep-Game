@@ -147,6 +147,7 @@ export class Hud {
        <div id="resolve"><div class="row"><b id="resolve-name"></b><span id="resolve-n"></span></div>
          <div class="gauge"><i id="resolve-lost"></i><i id="resolve-bar"></i></div></div>
        <div id="order-tip"></div>
+       <ol id="order-steps" hidden></ol>
      </div>
      <div id="front"><span id="score"></span><span class="time" id="game-time"></span><span id="door"></span></div>
      <canvas id="chart" aria-label="Battle map"></canvas><div id="pause-key">${kbd('T')} Map &nbsp; ${kbd('Esc')} Pause</div>
@@ -281,6 +282,9 @@ export class Hud {
    const siege=d.siege,lesson=siege&&t>3&&t<11.5
    txt('order-tip',lesson?d.stand?'Win orders, save stores and fell captains to break it'+(b.m.length==='slice'?' before the breach is lost.':'. Do not lose the last door.'):'Win orders and raid stores to break it. At zero '+(b.m.length==='slice'?'Rohan breaks.':'the Hornburg falls.'):tip)
    $('order-tip').classList.toggle('lesson',lesson)
+   const job=d.job,big=job.live&&!job.winner
+   show('order-steps',big)
+   if(big)html('order-steps',job.steps.map((s,i)=>`<li class="${i<job.step?'done':i===job.step?'now':''}">${s}</li>`).join(''))
    show('resolve',siege)
    if(siege){
      const since=t-d.shakenAt,fell=d.shaken>0&&since<2.4

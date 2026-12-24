@@ -5,6 +5,7 @@ import {Director} from './director'
 import {Crowd} from './crowd'
 import {Stage} from './stage'
 import {Glory} from './glory'
+import {Job} from './job'
 import {Herald} from './herald'
 import {Aftermath} from './aftermath'
 
@@ -15,8 +16,8 @@ import {Aftermath} from './aftermath'
  * such as a function, is an error at once and not a surprise on the way back. */
 
 /** Raise this when an old battle could be read but would no longer play right. */
-export const SNAPSHOT=1
-const kinds:Record<string,{prototype:object}>={Battle,Director,Crowd,Stage,Glory,Herald,Aftermath,Field,Ladder,Fighter,Random}
+export const SNAPSHOT=2
+const kinds:Record<string,{prototype:object}>={Battle,Director,Crowd,Stage,Glory,Job,Herald,Aftermath,Field,Ladder,Fighter,Random}
 const nameOf=new Map<object,string>(Object.entries(kinds).map(([k,c])=>[c.prototype,k]))
 /** Search results and the baked ground. A field makes them again by itself. */
 const skipped=new Set(['flows','heights','links','deltas'])
@@ -68,7 +69,7 @@ export function thaw(raw:unknown):Battle{
  // him, though every field is about to be filled in: the browser runs a battle
  // of men it has seen made a good third faster than one of strangers.
  const mould=new Battle({side:'ward',mode:'free',length:'slice',seed:1,density:.5}),spent=new Set<string>()
- const parts:Record<string,object>={Battle:mould,Director:mould.d,Crowd:mould.crowd,Stage:mould.stage,Glory:mould.glory,Herald:mould.herald,Aftermath:mould.aftermath}
+ const parts:Record<string,object>={Battle:mould,Director:mould.d,Crowd:mould.crowd,Stage:mould.stage,Glory:mould.glory,Job:mould.d.job,Herald:mould.herald,Aftermath:mould.aftermath}
  const make=(kind:string):object=>{
    if(kind==='Field')return new Field()
    if(kind==='Fighter')return new Fighter(0,'warden','ward')

@@ -378,6 +378,8 @@ export class Company {
    }
    let row=this.rows++
    this.poses.write(u,p,lod,d,hi,time,this.data,row)
+   // Locked-up men were disarmed: joints 15 and 16 are the weapon and the shield.
+   if(u.company==='captive')this.data.fill(0,row*PITCH+15*12,row*PITCH+17*12)
    if(end)this.fork.place(this.data,row*PITCH,x,y,z,yaw,end)
    const flash=u.hurt>0?(u.hurt/.22)**2*(u.source===0?b.focus===u?1:.46:.24):u.buff>0&&u.alive?-.55:0
    const danger=!b.has('dark')&&warningArc(b,u)

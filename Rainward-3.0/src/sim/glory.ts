@@ -3,6 +3,7 @@ import {entry,isChampion,rankAt,summit,trees} from './ascent'
 import {challenges,DEED_XP,loot,regionOf,type Spoil,type Tally} from './saga'
 import {boss} from './ballistics'
 import {enlist} from './muster'
+import {inside} from './job'
 import type {Battle} from './battle'
 
 /** Seconds of steady work at a raid site, before any upgrade. */
@@ -217,13 +218,13 @@ export class Glory{
      if(s.state==='done')continue
      // Work left half done slips back, whether or not anyone is near.
      if(s.work>0&&b.raiding!==s)s.work=Math.max(0,s.work-.22/3)
-     const live=(open as string[]).includes(s.region)
+     const live=s.region==='job'?d.job.live&&!d.job.winner:(open as string[]).includes(s.region)
      if(live&&s.state==='waiting'){
        s.state='ready'
        if(!this.readyAt.has(s.id)){this.readyAt.set(s.id,b.time);if(!b.ward)this.watch(s)}
      }else if(!live&&s.state==='ready'){s.state='waiting';s.work=0}
      // Left alone, a store that Rohan could have saved is lost to the host.
-     else if(b.ward&&s.state==='ready'&&s.work===0&&b.time-this.readyAt.get(s.id)!>LOST_AFTER){
+     else if(b.ward&&s.region!=='job'&&s.state==='ready'&&s.work===0&&b.time-this.readyAt.get(s.id)!>LOST_AFTER){
        s.state='done';s.by='ash';s.at=b.time
        if(s.kind==='arrows'||s.kind==='stores')b.emit('fire',s,.8)
      }
@@ -294,11 +295,21 @@ export class Glory{
      allies(16,20,10)
      b.emit(ash?'fall':'heal',s,.8)
      if(d.order&&!d.order.route)d.bonus(side,.1)
-   }else if(s.kind==='cage'){this.follow(3);b.emit('knock',s,.4)}
+   }else if(s.kind==='cage'){
+     const men=inside(b,s)
+     for(const u of men){
+       u.fixed=false;u.post=null;u.y=b.field.height(u.x,u.z);u.shield=2;u.buff=8;u.decision=0
+       if(s.region!=='job')u.company='band'
+     }
+     if(s.region!=='job'||b.ward)this.follow(Math.max(0,(s.region==='job'?4:3)-men.length))
+     if(s.region==='job')d.job.freed(s,men)
+     b.emit('knock',s,.4)
+   }
    else b.emit('knock',s,.4)
+   if(s.region==='job'&&s.kind==='arrows')d.job.freed(s,[])
    this.reap()
    for(const u of b.units)if(u.company==='sentry'&&u.post&&sq(u.post,s)<9){u.company='line';u.post=null}
-   b.message(loot[s.kind][ash?'ashDone':'wardDone'],2.8,'raid');b.emit('chime',p,.9)
+   b.message(s.region==='job'&&ash?s.kind==='cage'?'Crew freed · Two more on the ram':'Arrows burned · The road is safer':loot[s.kind][ash?'ashDone':'wardDone'],2.8,'raid');b.emit('chime',p,.9)
    if(d.siege)d.shake(shaken*(1+t.dread))
  }
 }

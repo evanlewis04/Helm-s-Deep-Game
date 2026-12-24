@@ -72,6 +72,11 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.6e
 .vs i,.bar i{height:100%;width:100%;display:block;background:var(--team);transform-origin:left;position:absolute;inset:0}
 .vs #their{background:var(--rival)}
 #order-tip{font:500 1.015rem/1.31 var(--text);color:#e6e9e4;margin-top:.54em;max-width:100%}
+#order-steps{list-style:none;margin:.7em 0 0;padding:0;display:flex;flex-direction:column;gap:.24em;font:600 .92rem/1.25 var(--text);color:#c6cbc6}
+#order-steps li{display:flex;align-items:center;gap:.6em}
+#order-steps li:before{content:'';width:.5em;height:.5em;transform:rotate(45deg);border:1px solid currentColor;flex:none}
+#order-steps .now{color:#ffe3a6}#order-steps .now:before{background:currentColor}
+#order-steps .done:before{background:currentColor;opacity:.6}
 #front{top:4.65vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1em;text-transform:uppercase;letter-spacing:.126em;font-size:.77em;color:#e0dfd6}
 #front>*{white-space:nowrap}.time{font-size:1.25em;color:#fff9ea;border-inline:1px solid #f3d99a7a;padding:0 1em;letter-spacing:.105em}
 #pause-key{top:4.44vh;right:3vw;display:flex;align-items:center;gap:.59em;font-size:.95em;letter-spacing:.06em}

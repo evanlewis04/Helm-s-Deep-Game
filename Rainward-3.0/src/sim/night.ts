@@ -95,15 +95,16 @@ export function tonight(phase:Phase,m:Match,ground:Ground,count:number,o:Made[],
    lad(first)
    deal([
      ['ladders',()=>lad(0)],['ladders',()=>lad(1)],['ladders',()=>lad(2)],['ladders',()=>lad(3)],
-     ['iron',gate],...west([['iron',()=>fort(at(-13,-1),'West postern')],['fire',()=>cache(at(-12,-2),'West watch')]]),
-     ...long([['iron',()=>moving('ash',road(34.5),road(4.84),'Chain piers','Stop the ram crew','Escort the ram crew')],
+     ...(m.length==='slice'?[['iron',gate] as Card]:[]),...west([['iron',()=>fort(at(-13,-1),'West postern')],['fire',()=>cache(at(-12,-2),'West watch')]]),
+     // The ram has a job of its own. See job.ts.
+     ...long([
        ['fire',()=>moving('ward',at(-11,-2.7),at(27,-2.7),'Parapet walk','Escort the relief bowmen','Break the relief column',37)]]),
      ['fire',()=>aide(at(27,-2),'East ladder')],
      ['fire',()=>cache(at(21,-1),'Cinder store')],
      [any,()=>fort(at(3,-2),'Culvert watch')],[any,()=>fort(at(37,-2),'East stair')],[any,()=>regroup(at(-11,-2),'West watch')]
    ],count-1,['East spur','East ladder','Culvert watch','West watch'][last])
    lad(last)
-   if(full)mark(6,count-1,[at(3,-2),'Culvert watch'],[at(30,-2),'East stair'])
+   if(full)mark(5,count-1,[at(3,-2),'Culvert watch'],[at(30,-2),'East stair'])
  }
  if(phase==='fuse')deal([
    ['fire',()=>cache(at(20,-1),'The spillway')],['fire',()=>cache(at(21,0),'Cinder store')],['fire',()=>aide(at(27,-2),'East ladder')],

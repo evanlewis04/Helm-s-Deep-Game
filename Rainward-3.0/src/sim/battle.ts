@@ -12,8 +12,9 @@ import {attackCone,targetReach} from './weapon'
 import {lieutenants,planOf,shuffled,type Plan} from './night'
 import {COST,STAMINA,breathe,spend,steadyOn,updateDuel,type Duel} from './stance'
 import {enlist,vigour} from './muster'
+import {lockUp} from './job'
 import {entry,isChampion,learn,rankAt,spare,traitsOf,plain,type Book,type Champion,type Traits} from './ascent'
-import {challenges,deedsFor,LIVES,omenOf,omens,survey,worth,type Burden,type Challenge,type Deed,type Omen,type Sign,type Spoil} from './saga'
+import {challenges,deedsFor,LIVES,omenOf,omens,survey,jobSites,worth,type Burden,type Challenge,type Deed,type Omen,type Sign,type Spoil} from './saga'
 import {Glory} from './glory'
 import {Herald} from './herald'
 import {retell} from './lines'
@@ -100,6 +101,8 @@ export class Battle {
    this.player=this.create(look??soldier(m.side),0,0,'player')
    this.d.phase=phase
    this.populate(phase)
+   if(m.saga&&m.length!=='slice'&&(phase==='rain'||phase==='wall'))this.d.job.prepare(jobSites(m.side,(x,z)=>this.field.height(x,z)))
+   lockUp(this)
    this.d.start(phase,phase!=='rain')
    this.deployPlayer(spawn,look??soldier(m.side))
    assignCrews(this)
@@ -241,6 +244,7 @@ export class Battle {
    if(where==='field')return at(26,19)
    if(where==='courtyard')return at(13,-15)
    if(p==='rain')return def?at(28,-2.45):at(25,23)
+   if(d.order?.task==='ram')return def?at(-26,d.job.step?-5.2:-9):d.job.step?road(Math.min(36,d.job.z+6),1.5):at(-8,40)
    if(d.order?.task==='dig')return def?at(29,-2.4):at(26,6)
    if(p==='wall'||p==='fuse'&&d.order||d.held&&p==='breach'){
      const o=d.order
@@ -426,7 +430,7 @@ export class Battle {
    }else if(u.deputy&&!u.elite)u.deputy=''
    // Lost for the night with nobody left to follow him: a soldier fills the gap.
    else if(hero(u.role)&&!u.namedPost)u.role=soldier(u.side)
-   if(['refuge','courier','fallen','retired','rider','reserve','flank','bearer','band'].includes(u.company)){u.respawn=1e6;return}
+   if(['refuge','courier','fallen','retired','rider','reserve','flank','bearer','band','crew','ramguard','captive'].includes(u.company)){u.respawn=1e6;return}
    if(u.company==='sentry'){u.company='line';u.post=null}
    let x=0,z=0
    if(d.phase==='dawn'){
@@ -556,10 +560,10 @@ export class Battle {
    }
    return u
  }
- private reserve(side:Side,x:number,z:number,company:string){
-   let u=this.units.find(v=>v.side===side&&v.dead>4.8&&!v.elite&&['flank','reserve'].includes(v.company))
+ reserve(side:Side,x:number,z:number,company:string){
+   let u=this.units.find(v=>v.side===side&&v.dead>4.8&&!v.elite&&['flank','reserve','ramguard','crew'].includes(v.company))
    if(!u)u=this.create(soldier(side),x,z,company)
-   else{u.company=company;this.place(u,x,z)}
+   else{u.company=company;u.lane%=4;this.place(u,x,z)}
    u.arriving=true
    return u
  }
@@ -857,7 +861,8 @@ export class Battle {
    if(site&&(!d.interactable()||sq(p,site)<sq(p,d.order))){
      const working=this.glory.work(site,i.use&&!busy&&p.evade===0,dt)
      if(i.use)return working
-   }else if(d.interactable()){
+   }else if(d.job.work(i.use&&!busy&&p.evade===0))return true
+   else if(d.interactable()){
      this.usePrompt='Hold E  ·  '+d.verb();this.useAmount=d.use
      if(i.use){d.interact(dt);return true}
    }

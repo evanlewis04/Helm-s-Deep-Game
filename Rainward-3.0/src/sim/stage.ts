@@ -174,7 +174,7 @@ export class Stage{
    }
    return null
  }
- private stays(u:Fighter){return boss(u)||!!u.deputy||!!u.namedPost||u===this.b.d.quarry||u.company==='bearer'||u.crewSlot>=0}
+ private stays(u:Fighter){return boss(u)||!!u.deputy||!!u.namedPost||u===this.b.d.quarry||u.company==='bearer'||u.company==='captive'||u.crewSlot>=0}
  /** Send a man where the picture wants him. False if he is not needed. */
  direct(u:Fighter){
    const b=this.b,q=this.cue(u)
