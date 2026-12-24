@@ -25,76 +25,141 @@ export class Boom {
    return length
  }
  private head=0;private priorHead=0
- private probe(x:number,y:number,z:number,angle:number,pitch:number,arm:number,offset:number,lift:number,check=true){
+ private probe(x:number,y:number,z:number,angle:number,pitch:number,arm:number,offset:number,lift:number){
    const c=Math.cos(angle),s=Math.sin(angle),cp=Math.cos(pitch)
    const dx=s*cp,dy=-Math.sin(pitch),dz=c*cp
    const free=this.reach(x+c*offset,y+lift,z-s*offset,dx,dy,dz,arm)
-   if(!check||free<1.15)return free
+   if(free<1.15)return free
    // An eye with clear space around it can still leave the player behind
    // an arch. Also trace from head height to the chosen end of the boom.
    const off=offset/free
    const hRay=this.reach(x,this.head,z,dx-c*off,dy+(this.head-y-lift)/free,dz+s*off,free)
    return Math.min(free,Math.max(1,hRay))
  }
- resolve(field:Field,blocks:Clearance,focus:Vector3,x:number,y:number,z:number,angle:number,pitch:number,arm:number,off:number,dt:number,reset:boolean,head:number){
+ /** The arm a pivot allows, less what the move costs. The one in use has a start. */
+ private worth(x:number,y:number,z:number,angle:number,pitch:number,arm:number,k:number,off:number,most:number){
+   const [side,lift]=this.pivot(k,off),cost=Math.abs(off-side)*.68+lift*1.42-(k===this.choice?.4:0)
+   if(arm-cost<=most)return -1
+   return this.probe(x,y,z,angle,pitch,arm,side,lift)-cost
+ }
+ /** The places the lens may look from: over the shoulder, then more central
+  * or a little higher. The first is where it belongs. */
+ private pivot(k:number,off:number):[number,number]{
+   return [k===0||k===3?off:k===1?off*.45:k===5?-.26:0,k===3||k===4?.34:k===6?.66:k===7?.94:0]
+ }
+ private choice=0;private chosen=0
+ private sideRate=0;private liftRate=0;private armRate=0
+ private vx=0;private vz=0;private spin=0
+ /** Seconds since stone last held the arm in. */
+ private clear=9
+ /** now: the length of the arm in the last picture. Returns the next one.
+  *
+  * Stone that will be in the way half a second from now draws the arm in at a
+  * walking pace, and a gap shorter than that does not let it out again. Only
+  * stone between the lens and its pivot at this very moment may cut it short. */
+ resolve(field:Field,blocks:Clearance,focus:Vector3,x:number,y:number,z:number,angle:number,pitch:number,arm:number,off:number,dt:number,reset:boolean,head:number,now:number){
    this.field=field;this.blocks=blocks
    this.head=head
    reset=reset||this.fresh||Math.abs(this.y-y)>2.5||Math.abs(this.x-x)+Math.abs(this.z-z)>2.5
    this.fresh=false
-   let side=reset?off:mix(this.side,off,1-Math.exp(-dt*8))
-   let lift=reset?0:this.lift*Math.exp(-dt*5)
-   let back=this.probe(x,y,z,angle,pitch,arm,side,lift)
-   let price=back
-   if(back<arm-.23){
-     // Prefer a slightly higher or more central shot to an abrupt zoom.
-     for(let k=0;k<7;k++){
-       const dx=k===0?0:k===1?off*.45:k===2?off:k===5?-.26:0
-       const h=k===2||k===3?.34:k===4?.66:k===6?.94:0
-       const cost=Math.abs(this.side-dx)*.68+Math.abs(this.lift-h)*1.42
-       if(arm-cost<=price)continue
-       const candidate=this.probe(x,y,z,angle,pitch,arm,dx,h)
-       if(candidate<0||candidate-cost<=price)continue
-       price=candidate-cost;back=candidate;side=dx;lift=h
-     }
+   const step=Math.max(dt,.0001),ease=reset?1:1-Math.exp(-dt*14)
+   this.vx=reset?0:mix(this.vx,cap((x-this.x)/step,-12,12),ease)
+   this.vz=reset?0:mix(this.vz,cap((z-this.z)/step,-12,12),ease)
+   const spin=this.spin=reset?0:mix(this.spin,cap(turn(this.angle,angle)/step,-4,4),ease)
+   const vy=reset?0:cap((y-this.y)/step,-15,15),vh=reset?0:cap((head-this.priorHead)/step,-16,16)
+   const dp=reset?0:cap((pitch-this.pitch)/step,-3,3)
+   // A turn of the view or a leap says little about half a second from now.
+   const ahead=(sec:number,k:number,length:number)=>{
+     const near=Math.min(sec,.16),[side,lift]=this.pivot(k,off)
+     this.head=head+vh*near
+     const free=this.probe(x+this.vx*sec,y+vy*near,z+this.vz*sec,angle+spin*Math.min(sec,.32),pitch+dp*near,length,side,lift)
+     this.head=head
+     return free
    }
-   // Forecast the same angular motion just far enough to ease into a
-   // wall before it overtakes the eye. Never add lag to the aim vector.
-   if(!reset&&dt>.0001&&back>1.1){
-     const da=cap(turn(this.angle,angle)/dt,-4,4)
-     const dp=cap((pitch-this.pitch)/dt,-3,3)
-     const dx=cap((x-this.x)/dt,-12,12),dz=cap((z-this.z)/dt,-12,12)
-     const dy=cap((y-this.y)/dt,-15,15)
-     if(Math.abs(da)+Math.abs(dp)+Math.abs(dx)+Math.abs(dy)+Math.abs(dz)>.12){
-       for(let j=1;j<=6;j++){
-         const sec=j/30,debt=sec*16
-         if(debt>=back)break
-         this.head=head+cap((head-this.priorHead)/dt,-16,16)*sec
-         const xx=x+dx*sec,yy=y+dy*sec,zz=z+dz*sec,a=angle+da*sec,p=pitch+dp*sec
-         // Another shoulder may open up in time. Projecting only the
-         // current offset would zoom even at a clear archway exit.
-         let limit=this.probe(xx,yy,zz,a,p,back,side,lift)
-         if(limit+debt<back)limit=Math.max(limit,this.probe(xx,yy,zz,a,p,back,0,0))
-         if(limit+debt<back)limit=Math.max(limit,this.probe(xx,yy,zz,a,p,back,0,.34))
-         if(limit+debt<back)limit=Math.max(limit,this.probe(xx,yy,zz,a,p,back,off,0))
-         back=Math.min(back,Math.max(0,limit)+debt)
-       }
-       this.head=head
+   // Choose a pivot and stay with it. Trying the shoulder again in every
+   // picture, and leaving it again in the next, shook the view beside a wall.
+   this.chosen+=dt
+   const held=Math.min(this.probe(x,y,z,angle,pitch,arm,...this.pivot(this.choice,off)),reset?arm:ahead(.25,this.choice,arm))
+   if(reset||held<arm-.23||this.choice&&this.chosen>.35){
+     let best=reset?0:this.choice,most=-9
+     for(let k=0;k<8;k++){
+       let value=this.worth(x,y,z,angle,pitch,arm,k,off,most)
+       if(value<=most)continue
+       // It must still be a good place in a moment.
+       if(!reset)value=Math.min(value,value+ahead(.25,k,arm)-arm)
+       if(value>most){most=value;best=k}
      }
+     // Away from stone at once. Back towards it only after a while.
+     if(best!==this.choice&&(reset||this.chosen>.35||most>held-arm+.5)){this.choice=best;this.chosen=0}
    }
-   const c=Math.cos(angle),s=Math.sin(angle)
-   focus.set(x+c*side,y+lift,z-s*side)
-   if(back<0){
+   const [goalSide,goalLift]=this.pivot(this.choice,off)
+   if(reset){this.side=goalSide;this.lift=goalLift;this.sideRate=this.liftRate=this.armRate=0;this.clear=9}
+   else for(let left=Math.min(dt,.2);left>.0001;left-=1/60){
+     // Springs without overshoot. They start and stop gently.
+     const t=Math.min(left,1/60)
+     this.sideRate+=((goalSide-this.side)*196-this.sideRate*28)*t;this.side+=this.sideRate*t
+     this.liftRate+=((goalLift-this.lift)*196-this.liftRate*28)*t;this.lift+=this.liftRate*t
+   }
+   const c=Math.cos(angle),s=Math.sin(angle),cp=Math.cos(pitch)
+   const reach=()=>this.reach(x+c*this.side,y+this.lift,z-s*this.side,s*cp,-Math.sin(pitch),c*cp,arm)
+   let free=reach()
+   // Halfway to its new place the lens may look through a corner that neither
+   // end of the way would touch. Hurry it past instead of closing the arm.
+   if(!reset&&free<now-.12){
+     const {side,lift}=this;let best=free,at=0
+     for(let i=1;i<=4&&best<now-.12;i++){
+       this.side=mix(side,goalSide,i/4);this.lift=mix(lift,goalLift,i/4)
+       const next=reach()
+       if(next>best+.2){best=next;at=i/4}
+     }
+     this.side=mix(side,goalSide,at);this.lift=mix(lift,goalLift,at);free=best
+   }
+   // The shoulder is in the stone. Draw it in just far enough.
+   for(let i=0;i<6&&free<0;i++){this.side*=.7;this.lift*=.7;this.sideRate=this.liftRate=0;free=reach()}
+   focus.set(x+c*this.side,y+this.lift,z-s*this.side)
+   if(free<0){
      // Rubble can appear around an airborne fighter on the blast tick.
      // Find a clear pivot even when the character's head is inside a block.
-     for(let i=1;i<=5&&back<0;i++)for(let k=0;k<8;k++){
+     for(let i=1;i<=5&&free<0;i++)for(let k=0;k<8;k++){
        const radius=.29*i
        const xx=x+Math.sin(angle+k*Math.PI*.25)*radius,zz=z+Math.cos(angle+k*Math.PI*.25)*radius
-       back=this.probe(xx,y+.13,zz,angle,pitch,arm,0,0)
-       if(back>=0){focus.set(xx,y+.13,zz);break}
+       free=this.probe(xx,y+.13,zz,angle,pitch,arm,0,0)
+       if(free>=0){focus.set(xx,y+.13,zz);break}
      }
    }
-   this.lift=lift;this.side=side;this.priorHead=head
-   this.x=x;this.y=y;this.z=z;this.angle=angle;this.pitch=pitch
-   return Math.max(0,back)
+   free=Math.max(0,free)
+   let want=Math.min(free,Math.max(0,this.probe(x,y,z,angle,pitch,arm,this.side,this.lift)))
+   if(!reset&&Math.abs(this.vx)+Math.abs(this.vz)+Math.abs(vy)+Math.abs(spin)+Math.abs(dp)>.12){
+     // Another pivot may be open by then, and the lens will have moved to it.
+     // A guess never brings it closer than a metre. It has to be open all the way: a pillar crossing the view shuts them in turn.
+     let most=0,steps=10
+     // He will stop at a wall, or turn. Nothing beyond it is worth a move.
+     for(let j=1;j<=steps;j++)if(this.blocked(x+this.vx*j*.05,y,z+this.vz*j*.05))steps=j-1
+     for(const k of new Set([this.choice,0,2,4])){
+       let least=want
+       for(let j=1;j<=steps&&least>most;j++){
+         const sec=j*.05,debt=sec*5
+         if(debt>=least)break
+         least=Math.min(least,Math.max(1,ahead(sec,k,least))+debt)
+       }
+       most=Math.max(most,least)
+       if(most>=want)break
+     }
+     want=most
+   }
+   this.x=x;this.y=y;this.z=z;this.angle=angle;this.pitch=pitch;this.priorHead=head
+   const stone=want<arm-.05
+   this.clear=stone?0:this.clear+dt
+   if(reset){this.armRate=0;return want}
+   // In the open the arm does as it is asked: aiming, mounting, changing view.
+   if(!stone&&this.clear>1.2){
+     this.armRate=0
+     return want<now?want:mix(now,want,Math.min((1-Math.exp(-dt*13))*.64,18*dt/(want-now+.001)))
+   }
+   // Beside stone it moves like a hand on a rail. Out is slower than in.
+   const pace=cap((want-now)*(want<now?14:4),-8,3.4+3*cap(1.6-now))
+   this.armRate=mix(this.armRate,pace,1-Math.exp(-dt*(want<now?22:9)))
+   const next=now+this.armRate*dt
+   return cap(want>=now?Math.min(next,want):Math.max(next,want),0,free)
  }
 }
