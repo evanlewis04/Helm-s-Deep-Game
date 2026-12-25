@@ -107,8 +107,8 @@ test('the war horn staggers foes and calls soldiers who follow',()=>{
 test('raid sites stand on open ground and pay when the work is finished',()=>{
  for(let seed=1;seed<=40;seed++){
   const b=new Battle({...raid,seed},seed%2?'wall':'breach')
-  // The wall's three give way to the four sites of the big job.
-  assert.equal(b.spoils.length,seed%2?13:12)
+  // The wall's three give way to the four sites of the big job. Each house has one of its own.
+  assert.equal(b.spoils.length,seed%2?16:15)
   for(const s of b.spoils)assert.ok(b.field.walkable(s.x,s.z),s.region+' '+s.x+','+s.z)
  }
  assert.ok(Object.values(pitches).every(p=>p.length>=3))

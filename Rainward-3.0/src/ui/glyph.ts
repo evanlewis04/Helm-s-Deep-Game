@@ -33,6 +33,8 @@ const art:Record<string,string>={
  stores:'<path d="M13 5h22q8 19 0 38H13Q5 24 13 5ZM8 15h32M8 33h32M20 5q-3 19 0 38M28 5q3 19 0 38"/>',
  banner:'<path d="M7 7h34M24 2v5M12 7v33l5-6 7 10 7-10 5 6V7M24 14v13m-6-7h12"/>',
  cage:'<path d="M7 43V19Q7 5 24 5t17 14v24zM16 7v36M24 5v38M32 7v36M7 27h34"/>',
+ steel:'<path d="M24 4 29 11v20H19V11zM12 31h24M24 31v11M20 44h8"/>',
+ beds:'<path d="M18 5h12v13h13v12H30v13H18V30H5V18h13z"/>',
  // Upgrade paths and what their steps change.
  arms:'<path d="M7 5 36 36M41 5 12 36M29 41l12-12M19 41 7 29M36 36l7 7M12 36l-7 7M7 5l1 8M7 5l8 1M41 5l-1 8M41 5l-8 1"/>',
  might:'<path d="M14 5q10 9 20 0l9 9-6 8v17q-13 8-26 0V22l-6-8zM24 11v31M12 30q12 6 24 0"/>',

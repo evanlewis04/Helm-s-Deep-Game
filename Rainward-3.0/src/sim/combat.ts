@@ -142,7 +142,7 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
    else if(b.duel?.foe===v)damage*=.35
  }
  if(v.player&&u&&!u.player)damage*=v.buff>0?.49:.74
- if(u?.buff)damage*=1.26
+ if(u?.buff)damage*=1.26;else if(u?.player&&b.time<b.glory.sharpUntil)damage*=1.25
  if(u&&b.sign.blows!==1)damage*=b.sign.blows
  if(b.has('iron')&&v.side!==b.m.side&&(boss(v)||v.deputy))damage/=1.4
  if(v.player&&u)damage*=b.terms.taken*(b.has('heavy')?1.35:1)*(1-(v.traits?.armour??0))

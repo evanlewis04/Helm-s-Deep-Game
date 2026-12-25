@@ -1010,6 +1010,7 @@ export class Battle {
      u.cd=Math.max(0,u.cd-dt);u.cool=Math.max(0,u.cool-dt);u.evade=Math.max(0,u.evade-dt)
      if(u.player&&this.time-u.injury>5)this.heal(u,dt*(hero(u.role)?7:9))
      if(u.player&&this.traits.regen)this.heal(u,dt*this.traits.regen)
+     if(u.player&&this.time<this.glory.fedUntil)this.heal(u,dt*3)
      if(u.burning>0){this.glory.burn(u,dt);if(!u.alive)continue}
      if(u.crewSlot>=0)bearLadder(u,this.field.ladders[u.lane],dt)
      else if(u.flight){if(u.player)breathe(u,dt,this.ease);updateFlight(this,u,dt,u.player?i:undefined)}

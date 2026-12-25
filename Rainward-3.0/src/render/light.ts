@@ -34,7 +34,7 @@ export type Surface='rampart'|'flagstone'|'iron'|'shale'|'oak'|'earth'|'leaf'
  * player's veil and then the player follow the world that may hide them. The
  * fallen come last: one lying across his boots is no reason to show the veil. */
 export const Turn={mass:-1,near:0,mid:1,stone:2,ranks:3,ground:4,hills:5,sky:6,veil:7,player:8,fallen:9} as const
-export interface Torch extends Vec {power:number;phase:number;kind:'torch'|'ember'|'beacon'|'window';fragile?:boolean}
+export interface Torch extends Vec {power:number;phase:number;kind:'torch'|'ember'|'beacon'|'window'|'candle';fragile?:boolean}
 const params:Record<Surface,number[]>={
   // Slope, relief depth in tile widths, pooled water, metal.
   rampart:[.98,.0125,.21,0],flagstone:[.92,.0085,.95,0],iron:[.75,.003,0,.78],
