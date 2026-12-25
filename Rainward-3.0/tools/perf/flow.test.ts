@@ -9,6 +9,8 @@ import { installFullSearch } from './full-search.mjs'
 const W=X1-X0+1
 function setup(n,full=false){
   const f=new Field()
+  // Every stage of the siege, with its own grilles down.
+  f.front=n%3 as 0|1|2
   f.broken=!!(n&1)
   f.open=!!(n&2)
   f.ladders.forEach((l,i)=>l.locked=!!(n&(4<<i)))
@@ -23,15 +25,15 @@ test('flow costs, tie breaks and every returned step agree with exhaustive searc
     const f=setup(n),ref=setup(n,true)
     for(const [x,z] of [[-26,1],[-13,0],[12,-3],[27,-18],[27,6],[1,-28],[-37,-9],[18,49],[15,82]]){
       const end=f.floorCell({x,z})
-      for(const climb of [false,true]){
-        const expected=ref.flow(end,climb)
+      for(const [climb,side] of [[false,'ward'],[false,'ash'],[true,'ash']]){
+        const expected=ref.flow(end,climb,0,side)
         // Query near cells first, so the same map is extended many times.
         const indices=[]
         for(let i=0;i<f.links.length;i+=37)if(f.links[i])indices.push(i)
         for(const l of f.ladders)indices.push(f.floorCell(l.foot),f.floorCell(l.top))
         indices.sort((a,b)=>expected.cost[a]-expected.cost[b])
         for(const index of indices){
-          const got=f.flow(end,climb,index)
+          const got=f.flow(end,climb,index,side)
           if(got.head<got.tail)early++
           queries++
           let from=index,hops=0

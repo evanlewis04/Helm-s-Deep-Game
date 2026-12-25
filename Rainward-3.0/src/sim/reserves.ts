@@ -79,7 +79,7 @@ export function reservePoint(b:Battle,u:Pick<Fighter,'side'|'id'>,x:number,z:num
      cx=14-s*49;cz=71+t*22
    }else if(stair&&j<20){
      cx=(x>0?-10:37)+(s-.5)*4.4;cz=-17+t*8
-   }else if(b.phase==='breach'&&!b.d.held&&j<25){
+   }else if(b.phase==='breach'&&j<25){
      cx=34-s*44;cz=-33+t*8
    }else{
      cx=-20.86-s*16.1;cz=-32.64+t*25

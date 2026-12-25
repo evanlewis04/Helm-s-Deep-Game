@@ -12,8 +12,9 @@ export function installFullSearch(field){
   field.flows.clear()
   field.flow=fullSearch
 }
-function fullSearch(dest,climb){
-  const key=dest+':'+(+climb),cached=this.flows.get(key)
+function fullSearch(dest,climb,start,side='ash'){
+  const bar=side==='ash'?1:2
+  const key=dest+':'+(climb?1:side==='ash'?2:0),cached=this.flows.get(key)
   if(cached)return cached
   if(this.flows.size>72)this.flows.delete(this.flows.keys().next().value)
   const cost=new Float32Array(SIZE),next=new Int32Array(SIZE)
@@ -30,7 +31,7 @@ function fullSearch(dest,climb){
     const i=q[head++%q.length]
     inQ[i]=0
     const bits=this.links[i]
-    for(let k=0;k<8;k++)if(bits&(1<<k))improve(i,i+this.deltas[k],cost[i]+(k>=4?1.414:1))
+    for(let k=0;k<8;k++)if(bits&(1<<k)&&!(this.bars[i+this.deltas[k]]&bar))improve(i,i+this.deltas[k],cost[i]+(k>=4?1.414:1))
     if(climb&&cz(i)===1)for(const l of this.ladders){
       if(l.locked&&l.x===cx(i))improve(i,ix(l.x,5),cost[i]+10)
     }

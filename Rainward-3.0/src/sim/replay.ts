@@ -69,7 +69,7 @@ export class Replay {
        if(p.y>5||dist(p,q)>25)out.secondary=b.rallyAvailable
      }
      if(d.runnerLive&&d.ignition>=0&&b.rallyAvailable&&(p.y>4||dist(p,q)>23))out.secondary=true
-     if(!isCourier&&!d.carried&&b.rallyAvailable&&(dist(p,q)>29||phase==='breach'&&p.y>5&&!d.held||phase==='sortie'&&d.elapsed<3)&&d.elapsed>1.6)out.secondary=true
+     if(!isCourier&&!d.carried&&b.rallyAvailable&&(dist(p,q)>29||phase==='breach'&&p.y>5||phase==='sortie'&&d.elapsed<3)&&d.elapsed>1.6)out.secondary=true
      if(d.charge&&!p.mounted&&p.x<0&&phase==='sortie'&&b.ward)out.mount=true
      // A store close at hand is worth a detour while the order is young.
      const site=isCourier||d.carried||p.mounted?undefined:b.spoils.filter(s=>s.state==='ready'&&Math.abs(s.y-p.y)<2.4&&dist(s,p)<17)
@@ -117,7 +117,7 @@ export class Replay {
    // In the optional film driver back away while watching the charge.
    // This uses the same steering and pitch inputs as a player. No scripted
    // eye position, visibility changes, damage override or simulation pause.
-   if(this.kind==='film'&&!d.held){
+   if(this.kind==='film'){
      if(d.runnerLive&&d.ignition>=0){
        const away=face(p,q),far=dist(p,q)>1.01
        yaw=(b.ward?0:Math.PI)-.048

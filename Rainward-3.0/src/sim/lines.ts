@@ -3,7 +3,7 @@ import {Random,type Phase,type Side} from './core'
 /** Who says it. A captain's key falls back to whoever still stands. */
 export type Speaker='serin'|'kesh'|'tor'|'vela'|'rider'|'ione'|'vark'|'gorv'|'rusk'|(string&{})
 /** When a line fits: always, only with the wall down, or only while it stands. */
-export type Line=[who:Speaker,words:string,when?:'down'|'stands']
+export type Line=[who:Speaker,words:string]
 /** Each army hears its own side. Calls between the fixed moments of a night
  * are dealt from here in an order drawn from the seed, never twice. */
 export const chatter:Record<Phase,Record<Side,Line[]>>={
@@ -25,21 +25,18 @@ export const chatter:Record<Phase,Record<Side,Line[]>>={
    ['Uruk sergeant','Their archers are over the gate. Keep your heads low.']]},
  fuse:{ward:[['kesh','Bows up. The bearer first, nobody else.']],ash:[['vark','That flame goes in the arch. Carry it or die beside it.']]},
  breach:{ward:[
-   ['serin','The wall is gone. We are not. Close the gap!','down'],
-   ['ione','I’ll hold the arch. Take the wounded up the steps!','down'],
-   ['kesh','Maulers in the gap! Let them swing, then strike.','down'],
+   ['serin','The wall is gone. We are not. Close the gap!'],
+   ['ione','I’ll hold the arch. Take the wounded up the steps!'],
+   ['kesh','Maulers in the gap! Let them swing, then strike.'],
    ['tor','Mind the troll! When the club comes down, go in.'],
-   ['Hornburg guard','Spillway is flooding. Hold the high side!','down'],
-   ['serin','Every step back costs them ten. Make them pay.'],
-   ['tor','Still standing! Now they want the gate. Get down there.','stands'],
-   ['ione','The wall is ours. Watch the west hook.','stands']],
+   ['Hornburg guard','Spillway is flooding. Hold the high side!'],
+   ['serin','Every step back costs them ten. Make them pay.']],
   ash:[
-   ['vark','Spread out in the court. Do not stand in the water.','down'],
-   ['Uruk sergeant','Let the troll go first. Stay out from under it!','down'],
+   ['vark','Spread out in the court. Do not stand in the water.'],
+   ['Uruk sergeant','Let the troll go first. Stay out from under it!'],
    ['Uruk sergeant','They are forming up by the steps. Hit them now!'],
-   ['Uruk pikeman','Pikes left! Keep them off the stones!','down'],
-   ['Fen goblin','Stores in the back court! Fire them, fire them!'],
-   ['Uruk sergeant','Ram to the road! Shields over the crew!','stands']]},
+   ['Uruk pikeman','Pikes left! Keep them off the stones!'],
+   ['Fen goblin','Stores in the back court! Fire them, fire them!']]},
  retreat:{ward:[
    ['serin','Keep the road open until the last shield is through.'],
    ['kesh','I will cover the ramp. Go!'],
@@ -79,9 +76,7 @@ export const retold:Record<string,string[]>={
  'Second company, up the east stair. Take the gaps.':['Second company, to the wall! Stand wherever nobody is standing.','Second company coming up the east stair! Shift along, make room.'],
  'An arrow! Shields to the teeth. They’re moving.':['Who loosed that? No matter. Here they come. Shields up!','That was all the quiet we get. Shields up, they’re moving!'],
  'A lantern under a red pennant. They’re coming for the sluice!':['There is a light down there, under a red pennant. It is making for the sluice!','One lantern, and a crowd round it. They want the sluice!'],
- 'Lantern out, but there is a second charge under the arch. Haul it up by the chain!':['It is out! But they left a second charge under the arch. Haul it up by the chain!','Lantern out. Now the other charge, the one under the arch. Get on that chain!'],
- 'The sluice held. Turn every spear towards the gate!':['The wall is still a wall. They will try the gate next. Go!','No hole in the wall tonight. It will be the gate, then. Every spear to the gate!'],
- 'The gate is failing. Bring the wall guard in before they are cut off!':['The gate cannot last. Call the wall guard in while there is still a road!','We are losing the gate. Get the wall guard home before the way is shut!'],
+ 'Lantern out, but a spark is on the powder! Off the wall! Form up in the court!':['It is out, but the powder has caught! Off the stones, and be ready below!','Lantern down! It bought us time, not the wall. Get below and make a line!'],
  'Drop the second grate! Use the narrow arch on the east.':['Second grate, let it go! In and out by the narrow arch on the east.','Grate down! From now on we use the narrow arch on the east.'],
  'The storm is lifting. How many saddles can we fill?':['The rain is stopping. How many horses can still run?','It is getting lighter. Who here can still sit a horse?'],
  'Unbar the oak! Let them hear what bronze remembers.':['Sound it! Let every hill in the valley know we are still here!','Open the gate, and blow that horn until something falls off it!'],

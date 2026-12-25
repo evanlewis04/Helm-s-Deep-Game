@@ -1,6 +1,6 @@
 import type {Battle} from '../sim/battle'
 import type {Pt} from '../sim/core'
-import {GATE,FUSE,SAFE_RADIUS,KEEP,STAIRS,TOP,X0,X1,Z0,Z1} from '../sim/field'
+import {grilles,GATE,FUSE,SAFE_RADIUS,KEEP,STAIRS,TOP,X0,X1,Z0,Z1} from '../sim/field'
 import {road,upper} from '../sim/roads'
 
 // The keep is at the bottom. At yaw zero an advance toward the field is up.
@@ -48,6 +48,17 @@ function base(g:Brush,b:Battle){
  for(const x of [-36,-18,46])mark(g,{x,z:0},4.2,'#bcb59a')
  if(!f.open)trace(g,[{x:-31,z:1.8},{x:-25,z:1.8}],2.65,'#cb8157')
  const k=here(KEEP)
+ // Ground the host has not been let into yet lies in shadow.
+ if(f.front<2){
+   g.fillStyle='#050b10a8'
+   const dim=(x0:number,x1:number,z0:number,z1:number)=>{const a=chart(x0,z1);g.fillRect(a.x,a.y,(x1-x0)*S,(z1-z0)*S)}
+   dim(X0,-18,Z0,-1)
+   if(!f.front)dim(-18,X1,Z0,-5.5)
+ }
+ for(const q of grilles)if(q.opens!=='postern'&&f.shut(q)||q.opens==='postern'&&f.postern){
+   const along=q.x1-q.x0>q.z1-q.z0,x=(q.x0+q.x1)/2,z=(q.z0+q.z1)/2
+   trace(g,along?[{x:q.x0,z},{x:q.x1,z}]:[{x,z:q.z0},{x,z:q.z1}],2.2,f.shut(q)?'#cb8157':'#c3f6de')
+ }
  g.fillStyle='#d7cbae';g.fillRect(k.x-3.1,k.y-3.1,6.2,6.2)
  if(f.open)mark(g,GATE,2.6,'#c3f6de')
  if(f.broken)mark(g,FUSE,3.3,'#ffc67e')
@@ -70,7 +81,7 @@ export class BattleMap {
    this.ctx=el.getContext('2d')!
  }
  paint(b:Battle,o:Pt,via:Pt|null){
-   const f=b.field,p=b.player,key=+f.broken+'/'+(+f.open)
+   const f=b.field,p=b.player,key=+f.broken+'/'+(+f.open)+'/'+f.front+'/'+(+f.postern)
    if(this.last===b&&this.stamp===key&&b.time<this.next)return
    if(this.stamp!==key){
      base(this.backing.getContext('2d')!,b)
@@ -92,7 +103,7 @@ export class BattleMap {
      const {x,y}=here(u),r=u.elite?1.65:1.08
      g.fillStyle=u.side==='ward'?'#89dedf':'#f08464';g.fillRect(x-r,y-r,2*r,2*r)
    }
-   if(b.d.runnerLive&&b.d.ignition>=0&&!b.d.held){
+   if(b.d.runnerLive&&b.d.ignition>=0){
      const point=here(FUSE)
      mark(g,FUSE,SAFE_RADIUS*S,'#fc52293f')
      g.beginPath();g.arc(point.x,point.y,SAFE_RADIUS*S,0,Math.PI*2)

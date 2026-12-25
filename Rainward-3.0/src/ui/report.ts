@@ -48,7 +48,7 @@ export function report(b:Battle,book:Book,unspent:number,c:Close,again:boolean,d
        <tr><td>${b.terms.name}${load?.length?' with '+load.length+(load.length>1?' burdens':' burden'):''}</td><td>× ${s.weight.toFixed(2)}</td></tr></table>`:''}
      <div class="tally">${tally.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
      ${load?.length?`<p class="borne">${glyph('maul')}${loadLine(load,b.bonus)}</p>`:''}
-     <p>${b.d.held?'The spillway survived.':b.field.broken?'The wall was breached.':'The wall held.'} ${b.m.length!=='slice'?b.ward?b.d.saved+' of 9 escorted to safety. '+b.d.treated+' wounded recovered.':b.d.lost+' of 9 retreating guards stopped.':''}</p></section>
+     <p>${b.field.broken?'The wall was breached.':'The wall held.'} ${b.m.length!=='slice'?b.ward?b.d.saved+' of 9 escorted to safety. '+b.d.treated+' wounded recovered.':b.d.lost+' of 9 retreating guards stopped.':''}</p></section>
    ${b.m.saga?`<section class="gained"><h3>${who?kits[who].name:'Champions'}</h3>
      ${who&&rank?`<div class="rank"><b>${rank.rank}</b><div><span>+${number(Math.round(b.gained))} experience${daily?', to your own champion':''}</span><div class="bar"><i style="width:${(100*rank.into/rank.need).toFixed(1)}%"></i></div><small>${b.heir?'Learned on foot · ':''}${xpText(rank)}${rank.points?` · <em>${points(rank.points)} to choose</em>`:''}</small></div></div>`:`<p>${say('Fill the renown bar and press H to lead a champion. Champions keep the experience they earn.')}</p>`}
      ${unsaved.size?`<p class="unsaved">${UNSAVED}</p>`:''}

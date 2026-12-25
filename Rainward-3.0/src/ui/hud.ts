@@ -1,5 +1,6 @@
 import {she} from '../sim/night'
-import {cap,dist,face,hero,kits,phases,quickdraw,sq,turn,RUSH_HEALTH,type Objective} from '../sim/core'
+import {cap,dist,face,hero,kits,quickdraw,sq,turn,RUSH_HEALTH,type Objective} from '../sim/core'
+import {stages} from '../sim/director'
 import type {Battle} from '../sim/battle'
 import {FUSE,fallingSpan,clearOfBlast} from '../sim/field'
 import {BattleMap} from './map'
@@ -139,6 +140,7 @@ export class Hud {
    const chevron=`<i><svg viewBox="0 0 40 17" aria-hidden="true">${strokeWarning}${bowWarning}</svg></i>`
    base.innerHTML=`<div class="edge"></div>
      <div id="order"><div class="phase"><span id="chapter"></span><span id="fraction"></span></div>
+       <ol id="stages" aria-hidden="true"></ol>
        <div id="order-name"></div>
        <div class="vs" id="contest">
          <div><b id="our-label"></b><span><i id="our"></i></span></div>
@@ -152,6 +154,7 @@ export class Hud {
      <div id="front"><span id="score"></span><span class="time" id="game-time"></span><span id="door"></span></div>
      <canvas id="chart" aria-label="Battle map"></canvas><div id="pause-key">${kbd('T')} Map &nbsp; ${kbd('Esc')} Pause</div>
      <div id="deeds"></div>
+     <div id="watch" hidden><span id="watch-word"></span><div class="gauge"><i id="watch-bar"></i></div></div>
      <div id="duel"><strong id="duel-name"></strong><div class="gauge"><i id="duel-hp"></i></div><div class="poise"><i id="duel-poise"></i></div></div>
      ${[0,1].map(i=>`<div id="site${i}" class="site"><div></div><span></span></div>`).join('')}
      <div id="target"><div id="mark"></div><span id="mark-name"></span></div>
@@ -268,8 +271,15 @@ export class Hud {
        <span>${weapon.swap}</span></div></div>
        <div class="shortcut"><div class="keyring" id="power">${glyph(abilityArt[p.role])}<span id="cd"></span>${kbd('Q')}</div><div>${k.ability}</div></div>`)
    }
-   const phaseNo=phases.indexOf(d.phase)+1
-   txt('chapter',String(phaseNo).padStart(2,'0')+'   /   '+d.chapter)
+   txt('chapter',String(d.stage+1).padStart(2,'0')+'   /   '+d.chapter)
+   const track=stages.slice(0,d.stageCount).map((s,i)=>`<li class="${i<d.stage?'done':i===d.stage?'now':''}" title="${s}"></li>`).join('')
+   html('stages',track)
+   const slip=d.job.slip,creeping=slip.hidden&&slip.open
+   show('watch',creeping)
+   if(creeping){
+     width('watch-bar',slip.alert);txt('watch-word',slip.alert<.05?'Unseen':slip.alert<.6?'Somebody is looking':'Nearly seen')
+     $('watch').className=slip.alert>=.6?'hot':''
+   }
    txt('fraction',o.status)
    txt('order-name',o.label)
    const previous=d.ledger.at(-1)
@@ -309,7 +319,7 @@ export class Hud {
    $('breath').className='bar breath'+(p.winded?' winded':p.stamina<COST.heavy?' low':'')
    const bout=b.duel
    // The blast warning needs that place, and nobody duels beside a lit fuse.
-   show('duel',warm||!!bout?.foe.alive&&p.alive&&!(d.runnerLive&&d.ignition>=0&&!d.held))
+   show('duel',warm||!!bout?.foe.alive&&p.alive&&!(d.runnerLive&&d.ignition>=0))
    if(bout?.foe.alive){
      const f=bout.foe
      txt('duel-name',b.nameOf(f)+(f.reel>0?'  ·  Off balance':''));width('duel-hp',f.hp/f.max);width('duel-poise',f.reel>0?1:f.posture/steadiness(f))
@@ -342,11 +352,11 @@ export class Hud {
    // A new rank has its own banner beside the health bar.
    show('toast',b.toast.until>t&&b.toast.kind!=='ready'&&(b.toast.kind!=='rank'||$('learn').hidden)&&p.alive)
    if(b.toast.until>t){txt('toast',b.toast.text);$('toast').className=b.toast.kind}
-   const unsafe=d.runnerLive&&d.ignition>=0&&!d.held&&!clearOfBlast(p)
+   const unsafe=d.runnerLive&&d.ignition>=0&&!clearOfBlast(p)
    const regroup=b.rallyAvailable&&(unsafe|| (d.runnerLive&&d.ignition<0&&b.ward?Math.abs(p.x-13)>6||p.y<6:dist(p,o)>19||Math.abs(p.y-b.field.height(o.x,o.z))>4))
    const prompt=warm?'Hold E  ·  Push ladder':p.link?p.link.dir===1?'Climbing…':'Climbing down…':p.flight?'':b.usePrompt||(
      p.mounted&&d.interactable()?'M  ·  Dismount to '+d.verb().toLowerCase():
-     regroup&&!d.carried?'F  ·  '+(d.runnerLive?d.ignition>=0?d.held?'Reach the west watch':'Fall back to safety':b.ward?'Reach the lookout':'Join the escort':o.tag==='Hunt'?'Rejoin the hunt':o.tag==='Protect'||o.tag==='Intercept'?'Rejoin your company':'Rejoin at '+o.tag):
+     regroup&&!d.carried?'F  ·  '+(d.runnerLive?d.ignition>=0?'Fall back to safety':b.ward?'Reach the lookout':'Join the escort':o.tag==='Hunt'?'Rejoin the hunt':o.tag==='Protect'||o.tag==='Intercept'?'Rejoin your company':'Rejoin at '+o.tag):
      d.fallAt<0&&b.mountReady&&!p.mounted?'M  ·  Mount':'')
    show('prompt',!!prompt&&p.alive)
    if(prompt){
@@ -401,7 +411,7 @@ export class Hud {
    txt('mark-name',(offscreen?(gap?'Breach  ·  ':''):destination.tag+'  ·  ')+distance+' m')
    target.classList.toggle('gap',gap)
    target.classList.toggle('route',!!via)
-   const blast=d.runnerLive&&d.ignition>=0&&!d.held&&p.alive
+   const blast=d.runnerLive&&d.ignition>=0&&p.alive
    if(blast){
      const span=fallingSpan(p),clear=clearOfBlast(p)
      const site=v.project(FUSE.x,p.z<-4?3.1:4.46,p.z<-4?-5.1:FUSE.z)

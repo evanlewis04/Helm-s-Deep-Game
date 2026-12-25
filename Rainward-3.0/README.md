@@ -74,7 +74,7 @@ A limited number of enemies attack you at once: two on Story, three on Soldier, 
 
 A battle started from the title draws its orders from the seed. The host's plan, shown beside the omen, decides which kinds come up most. **Another night** draws a new one. Some nights ask you to bring down a named captain, or to keep one of yours alive.
 
-What happens carries forward. Stop the lantern and a second charge must be hauled up before the wall is safe. If the gate falls early, the retreat is fought inside. A captain you fell is gone for the night and a lieutenant takes the post. The pause and result screens list how the night turned.
+What happens carries forward. The wall always falls. Stopping the lantern buys Rohan time to get clear and halves the first rush through the gap. If the gate falls early, the retreat is fought inside. A captain you fell is gone for the night and a lieutenant takes the post. The pause and result screens list how the night turned.
 
 ## Champions, raids and omens
 
@@ -84,7 +84,11 @@ Press **G** on that page for **Gear**. Each champion has three weapons and four 
 
 Stores, banners, war chests and a lock-up stand around the fortress. Hold **E** beside one. Isengard raids them: burning the arrows silences Rohan's bowmen, firing the stores hurts the guards nearby, and freed captives fight beside you. Rohan can save them before the host arrives.
 
-**The ram.** Part of the fight at the wall is one long job, and it decides the gate. Isengard frees a crew from the lock-ups below the causeway, brings the ram up the road under fire and breaks the gate. Hold **E** beside the ram to push it, and again to swing it. Burning the arrow store stops the volleys. Rohan opens its own lock-up for more men, cuts down the crew and holds **E** beside the ram to burn it. The steps are listed under the order.
+**The stages.** A siege runs in order: the wall, the lantern, the lower court, the gate, the high court, the last door and first light. The strip at the top left shows where you are. Barriers keep Isengard out of the ground ahead. The stairs down from the wall open when the wall falls, and the high court opens when the gate has been fought for. The garrison can pass them at any time. The map dims what is still shut.
+
+**The ram.** The gate is one long job. Isengard frees a crew from the lock-ups below the causeway, brings the ram up the road under fire, slips in to let down the bar and breaks the gate. Hold **E** beside the ram to push it, and again to swing it. Burning the arrow store stops the volleys. Rohan opens its own lock-up for more men, cuts down the crew and holds **E** beside the ram to burn it. The steps are listed under the order.
+
+**The goat stair.** While the gate is barred the ram cannot finish it. A stair west of the causeway leads up to a forgotten grille and the high court. Hold **E** to lift the grille. Walk, stay behind the pickets and out of their sight, and hold **E** at a man's back to silence him. The bar under the crosshair shows how close they are to seeing you. Cut the winch beside the gate. Unseen, it leaves the gate far weaker than a fight does. If you do not go, somebody else cuts it later, with less effect. When you defend, raiders try the same stair, so watch the winch.
 
 Each battle started from the title has its own seed, an omen that changes the rules a little, and three deeds that pay extra experience. Choose Story, Soldier or Warlord for the difficulty.
 

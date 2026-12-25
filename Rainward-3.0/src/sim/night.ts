@@ -30,7 +30,7 @@ export interface Kit{
  hunt(p:Pt,s:string,prey:Side):void
  colours():void
 }
-export interface Ground{intact:boolean;gateLost:boolean}
+export interface Ground{gateLost:boolean}
 type Made={place:string}
 type Card=[kind:Plan|'any',make:()=>void]
 
@@ -111,17 +111,7 @@ export function tonight(phase:Phase,m:Match,ground:Ground,count:number,o:Made[],
    [any,()=>moving('ward',at(37,-2),at(4,-2),'Culvert watch','Bring arrows west','Cut the supply line')],
    ['ladders',()=>lad(2)],['ladders',()=>lad(1)],['iron',gate],[any,()=>fort(at(1,-2),'Archers’ stand')],[any,()=>fort(at(37,-2),'East stair')]
  ],count)
- if(phase==='breach'&&ground.intact){
-   pick(()=>lad(2),()=>lad(3),()=>lad(1))
-   deal([
-     ['ladders',()=>lad(2)],['ladders',()=>lad(3)],['ladders',()=>lad(1)],['iron',gate],...west([['iron',()=>fort(at(-13,-1),'West postern')],['fire',()=>cache(at(-12,-2),'West watch')]]),
-     ...(m.side==='ash'?[['fire',()=>cache(at(21,-1),'Cinder store')] as Card]:[]),
-     ...long([['iron',()=>moving('ash',road(35),road(4.7),'Chain piers','Turn back the vanguard','Lead the vanguard')]]),
-     ['fire',()=>aide(at(27,-2),'East ladder')],[any,()=>fort(at(3,-2),'Culvert watch')],[any,()=>regroup(at(-11,-2),'West watch')]
-   ],count-1,'Hornburg gate')
-   gate()
-   mark(1,count-1,[at(-4,-2),'West watch'],[at(3,-2),'Culvert watch'],[at(33,-2),'East stair'])
- }else if(phase==='breach'){
+ if(phase==='breach'){
    fort(at(13,0),'The breach')
    const late=r.int(2),colours=m.mode!=='free'
    if(colours&&!late)k.colours()
@@ -142,14 +132,14 @@ export function tonight(phase:Phase,m:Match,ground:Ground,count:number,o:Made[],
    mark(slot,slot+1,[at(8,-16),'Stream court'],[at(-2,-14),'Cistern'],[at(18,-14),'Sluice house'])
  }
  if(phase==='retreat'){
-   const {intact,gateLost}=ground
+   const {gateLost}=ground
    const inside:Card[]=[
      ['ladders',()=>fort(at(-20,-29),'The cloister')],['iron',()=>fort(at(-26,-6),'Watch gate')],
      ['fire',()=>aide(at(-26,-7),'Watch gate')],[any,()=>fort(at(-29,-12),'Linden court')],...long([[any,()=>regroup(at(-26,-19),'Linden court')],[any,()=>regroup(at(-29,-26),'Kingless hall')]])
    ]
-   if(!intact)inside.push(['ladders',()=>fort(upper(-17),'Upper ramp')],...long([['fire',()=>cache(upper(-18),'Upper ramp')]]))
+   inside.push(['ladders',()=>fort(upper(-17),'Upper ramp')],...long([['fire',()=>cache(upper(-18),'Upper ramp')]]))
    if(!gateLost)inside.push(['iron',gate],...long([['iron',()=>cache(road(7),'Ram wagon')]]))
-   if(full&&!intact)inside.push(['ladders',()=>moving('ash',upper(-12),at(-30,-6),'Linden court','Block the flank attack','Outflank the guard',36)],
+   if(full)inside.push(['ladders',()=>moving('ash',upper(-12),at(-30,-6),'Linden court','Block the flank attack','Outflank the guard',36)],
      ['fire',()=>moving('ward',upper(4),at(-26,-25),'The cloister','Guide the last patrol','Cut off the last patrol')])
    if(full&&!gateLost)inside.push(['iron',()=>moving('ash',road(21),at(-27,-12),'Watch gate','Stop their banner','Breach the high court',39)])
    deal(inside,count-2,gateLost?'High court':'The high span')

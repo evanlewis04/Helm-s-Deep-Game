@@ -7,10 +7,8 @@ test('guard every banner departure with and without a soldier to promote in plac
   for(const promote of [false,true]){
     let count=0
     for(const phase of ['wall','fuse','breach','retreat','sortie','dawn'] as const){
-      for(const intact of phase==='breach'?[false,true]:[false]){
         for(const side of ['ward','ash'] as Side[]){
-          const b=new Battle({...defaultMatch,length:'full',side,seed:137,mode:intact?'free':'chronicle'},phase)
-          if(intact){b.field.broken=false;b.d.held=true;b.d.start('breach')}
+          const b=new Battle({...defaultMatch,length:'full',side,seed:137,mode:'chronicle'},phase)
           for(const o of b.d.list.filter(o=>o.route&&o.route.side!==side)){
             count++
             const p=b.player,owner=o.route!.side
@@ -18,7 +16,7 @@ test('guard every banner departure with and without a soldier to promote in plac
             b.place(p,o.x,o.z)
             const here=promote?b.create(owner==='ward'?'warden':'raider',o.x,o.z):null
             const u=b.standardBearer(o,owner)
-            const label=[phase,intact,o.place,side,promote].join(' ')
+            const label=[phase,o.place,side,promote].join(' ')
             assert.ok(u.alive&&u.elite&&u.side===owner,label)
             if(here)assert.equal(u.id,here.id,label)
             const fresh=b.units.slice(promote?2:1)
@@ -30,9 +28,8 @@ test('guard every banner departure with and without a soldier to promote in plac
             }
           }
         }
-      }
     }
-    assert.equal(count,12)
+    assert.equal(count,10)
   }
 })
 

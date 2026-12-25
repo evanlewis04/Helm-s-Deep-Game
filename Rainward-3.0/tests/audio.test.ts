@@ -52,9 +52,9 @@ const cueNames=Object.keys(suite) as CueName[]
 const moment=(m:Partial<Moment>={}):Moment=>({...quiet,scene:'play',...m})
 const every=function*(){
  for(const side of ['ward','ash'] as const)for(const conquest of [false,true])for(const phase of phases)
-   for(const held of [false,true])for(const running of [false,true])for(const charge of [false,true])
+   for(const running of [false,true])for(const charge of [false,true])
      for(const fuse of [-1,0,.3,2,20])for(const after of [0,1,3,12,40,1e4])for(const resolve of [0,20,60,100])
-       for(const slipping of [0,1,2,5])yield moment({side,conquest,phase,held,running,charge,fuse,after,resolve,slipping,pressure:(slipping*.31)%1,closing:slipping===5})
+       for(const slipping of [0,1,2,5])yield moment({side,conquest,phase,running,charge,fuse,after,resolve,slipping,pressure:(slipping*.31)%1,closing:slipping===5})
 }
 test('the suite has a cue for every part of the night and fits its budget',()=>{
  assert.ok(cueNames.length>=18)
@@ -111,11 +111,9 @@ test('fighting pressure moves the full layer and never silences the calm one',()
  }
  assert.ok(direct(moment({phase:'sortie',charge:true})).full>direct(moment({phase:'sortie'})).full+.4)
 })
-test('the blast silences everything unless the wall was held, then one voice returns',()=>{
+test('the blast silences everything, then one voice returns',()=>{
  assert.equal(direct(moment({phase:'fuse',running:true,fuse:HUSH*.9})).cue,null)
- assert.equal(direct(moment({phase:'fuse',running:true,fuse:HUSH*.9,held:true})).cue,'lantern')
  assert.equal(direct(moment({phase:'breach',after:RUIN_AT*.9})).cue,null)
- assert.equal(direct(moment({phase:'breach',after:.5,held:true})).cue,'gap')
  assert.equal(direct(moment({phase:'breach',after:RUIN_AT+.1})).cue,'ruin')
  assert.equal(follow.ruin,'gap')
  // Both cues that follow the blast are asked for while the fuse still burns.
