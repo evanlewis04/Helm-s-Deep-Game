@@ -13,6 +13,7 @@ import {lieutenants,planOf,shuffled,type Plan} from './night'
 import {COST,STAMINA,breathe,spend,steadyOn,updateDuel,type Duel} from './stance'
 import {enlist,vigour} from './muster'
 import {lockUp} from './job'
+import {FOOT} from './postern'
 import {entry,isChampion,learn,rankAt,spare,traitsOf,plain,type Book,type Champion,type Traits} from './ascent'
 import {challenges,deedsFor,LIVES,omenOf,omens,survey,jobSites,worth,type Burden,type Challenge,type Deed,type Omen,type Sign,type Spoil} from './saga'
 import {Glory} from './glory'
@@ -101,7 +102,7 @@ export class Battle {
    this.player=this.create(look??soldier(m.side),0,0,'player')
    this.d.phase=phase
    this.populate(phase)
-   if(m.saga&&m.length!=='slice'&&(phase==='rain'||phase==='wall'))this.d.job.prepare(jobSites(m.side,(x,z)=>this.field.height(x,z)))
+   if(m.saga&&m.length!=='slice'&&['rain','wall','fuse','breach'].includes(phase))this.d.job.prepare(jobSites(m.side,(x,z)=>this.field.height(x,z)))
    lockUp(this)
    this.d.start(phase,phase!=='rain')
    this.deployPlayer(spawn,look??soldier(m.side))
@@ -185,7 +186,7 @@ export class Battle {
  }
  private populate(phase:Phase){
    const late=phases.indexOf(phase)>=3,final=phases.indexOf(phase)>=5
-   this.field.broken=late;this.field.open=phase==='dawn'||phase==='retreat';this.field.rebuild()
+   this.field.broken=late;this.field.open=phase==='dawn'||phase==='retreat';this.field.front=phase==='breach'?1:late?2:0;this.field.rebuild()
    const total=Math.round(142*this.m.density)
    for(let i=0;i<total;i++){
      const def=i<Math.floor(total*.413),lane=(i+1)%4,bridge=i%7===0
@@ -244,14 +245,13 @@ export class Battle {
    if(where==='field')return at(26,19)
    if(where==='courtyard')return at(13,-15)
    if(p==='rain')return def?at(28,-2.45):at(25,23)
-   if(d.order?.task==='ram')return def?at(-26,d.job.step?-5.2:-9):d.job.step?road(Math.min(36,d.job.z+6),1.5):at(-8,40)
-   if(d.order?.task==='dig')return def?at(29,-2.4):at(26,6)
-   if(p==='wall'||p==='fuse'&&d.order||d.held&&p==='breach'){
+   if(d.order?.task==='ram')return def?at(-26,d.job.step?-5.2:-9):d.job.slip.live?FOOT:d.job.step?road(Math.min(36,d.job.z+6),1.5):at(-8,40)
+   if(p==='wall'||p==='fuse'&&d.order){
      const o=d.order
      if(o?.task==='gate')return road(def?5:20,1)
      return def?at(Math.min(40.5,(o?.x??26)+1.5),-2.6):at(o?.x??26,18)
    }
-   if(p==='fuse'&&d.ignition>=0)return d.held?def?at(-11,-1.6):at(-12,8):blastPost(def)
+   if(p==='fuse'&&d.ignition>=0)return blastPost(def)
    if(p==='fuse'){
      if(def)return at(13,-1.7)
      const runner=d.courier
@@ -266,7 +266,6 @@ export class Battle {
    if(p==='retreat'){
      if(d.order?.task==='gate'||d.order?.task==='counter')return road(def?5:22,1)
      if(d.barred)return def?at(-26,-15):at(-23.64,7.64)
-     if(d.held)return def?at(-26,-10):at(-27,6)
      return def?at(-20,-29):at(10,-15)
    }
    if(d.storming)return def?at(-28,-29):at(-27,-9)
@@ -300,7 +299,7 @@ export class Battle {
    const q=this.d.objective()
    let yaw=face(p,q),pitch=.22
    if(this.d.phase==='rain'&&where==='order'){yaw=this.ward?-.32:Math.PI-.07;pitch=this.ward?.34:-.07}
-   else if(where==='order'&&this.d.runnerLive&&this.d.ignition>=0&&!this.d.held){yaw=this.ward?-.039:Math.PI-.041;pitch=-.063}
+   else if(where==='order'&&this.d.runnerLive&&this.d.ignition>=0){yaw=this.ward?-.039:Math.PI-.041;pitch=-.063}
    else if(this.d.phase==='fuse'&&this.ward&&!this.d.order){yaw=0;pitch=.24}
    else if(where==='order'&&!this.ward&&this.d.runnerLive&&this.d.ignition<0&&this.d.courier?.alive){
      // Look down the road. Facing the bearer directly would send the
@@ -430,7 +429,7 @@ export class Battle {
    }else if(u.deputy&&!u.elite)u.deputy=''
    // Lost for the night with nobody left to follow him: a soldier fills the gap.
    else if(hero(u.role)&&!u.namedPost)u.role=soldier(u.side)
-   if(['refuge','courier','fallen','retired','rider','reserve','flank','bearer','band','crew','ramguard','captive'].includes(u.company)){u.respawn=1e6;return}
+   if(['refuge','courier','fallen','retired','rider','reserve','flank','bearer','band','crew','ramguard','picket','creeper','captive'].includes(u.company)){u.respawn=1e6;return}
    if(u.company==='sentry'){u.company='line';u.post=null}
    let x=0,z=0
    if(d.phase==='dawn'){
@@ -439,16 +438,16 @@ export class Battle {
    }else if(d.phase==='sortie'){
      x=27-q.range(23,31);z=def?q.range(-31,-26):q.range(26,50);x=road(z,x).x
    }else if(!def&&d.phase==='retreat'){
-     if(u.id%3!==0||d.held){x=27-q.range(23.5,30.76);z=q.range(18,33);x=road(z,x).x}
+     if(u.id%3!==0){x=27-q.range(23.5,30.76);z=q.range(18,33);x=road(z,x).x}
      else{x=-q.range(-15.8,-10.5);z=q.range(-9.5,4.2)}
    }else if(u.company==='bridge'||!def&&u.id%10===9){
      x=27-q.range(24,30);z=def?-14:q.range(32,39);x=road(z,x).x
    }else if(!def){
-     x=d.phase==='breach'&&!d.held?13-q.range(-5,5):LADDERS[u.lane]-q.range(-3,3)
+     x=d.phase==='breach'?13-q.range(-5,5):LADDERS[u.lane]-q.range(-3,3)
      z=q.range(23,41)
      if(u.lane===3&&z<38)x=Math.max(x,roadX(z)+7.6)
    }else if(d.phase==='retreat'){x=-q.range(21,32);z=-31}
-   else if(d.phase==='breach'&&!d.held){x=-q.range(-21,0);z=q.range(-34,-28)}
+   else if(d.phase==='breach'){x=-q.range(-21,0);z=q.range(-34,-28)}
    else {x=STAIRS[u.lane<2?0:1];z=-13}
    const spot=reservePoint(this,u,x,z)
    if(!spot){u.respawn=u.dead+.63;return}
@@ -496,6 +495,8 @@ export class Battle {
    const n=Math.round(this.m.density*13)
    for(let i=0;i<n;i++){
      const def=i%2===0
+     // A lantern stopped in time costs the host half its first rush.
+     if(this.d.intercept&&!def&&i%4===1)continue
      enlist(this.create(def?'warden':'raider',FUSE.x-this.rng.range(-3.6,3.6),def?this.rng.range(-15,-8):this.rng.range(7,16),'line',i%4),this.m.seed,'wave')
    }
    for(const u of this.units)if(u.company==='escort'||u.company==='intercept'){u.company='line';u.bow=false}
@@ -513,7 +514,7 @@ export class Battle {
  }
  startRetreat(){
    for(let i=0;i<9;i++){
-     const q=this.d.held?at(-8-i*.78,-2):at(10-i,-18-i*.95)
+     const q=at(10-i,-18-i*.95)
      const u=this.create('warden',q.x,q.z,'refuge',2)
      // Tired and carrying their wounded. They need the road kept open.
      if(this.m.saga){u.max=70;u.hp=48}
@@ -561,7 +562,7 @@ export class Battle {
    return u
  }
  reserve(side:Side,x:number,z:number,company:string){
-   let u=this.units.find(v=>v.side===side&&v.dead>4.8&&!v.elite&&['flank','reserve','ramguard','crew'].includes(v.company))
+   let u=this.units.find(v=>v.side===side&&v.dead>4.8&&!v.elite&&['flank','reserve','ramguard','crew','picket','creeper'].includes(v.company))
    if(!u)u=this.create(soldier(side),x,z,company)
    else{u.company=company;u.lane%=4;this.place(u,x,z)}
    u.arriving=true
@@ -615,8 +616,6 @@ export class Battle {
    const from=wavePost(this,'ash',o.x,o.z)
    if(from)this.land(this.footing(from,n,12))
  }
- /** Isengard's own rush for the chain while the second charge is hauled up. */
- rushArch(o:Order,n=8){this.land(this.footing(o,n,5,true))}
  flankingWave(order:Order){
    const d=this.d
    if(d.index<1)return
@@ -626,13 +625,13 @@ export class Battle {
    let n=Math.min(Math.round(22*this.m.density)-existing,Math.round((d.index<4?10:14)*this.m.density))
    if(n<=0)return
    const bridge=order.z>-15
-   const refuge=d.held?at(-11,-2):at(8,-27)
+   const refuge=at(8,-27)
    const start=bridge?road(21):refuge
    const extra=bridge?refuge:road(8)
    const positions=[start,extra,road(31),at(FUSE.x,-9)]
    let added=0
    for(let j=0;j<n;j++){
-     const origin=positions.find((pt,i)=>(i>0||j<n*.68)&&dist(pt,this.player)>14&&dist(pt,order)>12&&(i!==3||!d.held))
+     const origin=positions.find((pt,i)=>(i>0||j<n*.68)&&dist(pt,this.player)>14&&dist(pt,order)>12)
      if(!origin)continue
      const loc=this.field.nearest(origin.x+this.rng.range(-2,2),origin.z+this.rng.range(-2.35,2.35),this.field.height(origin.x,origin.z))
      const u=this.reserve('ash',loc.x,loc.z,'flank')

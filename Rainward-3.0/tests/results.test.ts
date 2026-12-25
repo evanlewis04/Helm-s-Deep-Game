@@ -10,10 +10,10 @@ test('a stopped firebrand sends both armies to the west watch only when the wall
    b.removeCourier(b.d.courier!)
    for(let tick=0;tick<600&&b.phase==='fuse';tick++)b.step()
    assert.equal(b.phase,'breach')
-   assert.equal(b.field.broken,mode==='chronicle')
-   assert.equal(b.d.chapter,mode==='free'?'The west watch':'The broken wall')
+   assert.equal(b.field.broken,true)
+   assert.equal(b.d.chapter,'The broken wall')
    assert.equal(b.toast.text,b.d.chapter)
-   assert.equal(b.d.order.task,mode==='free'?'ladder':'post')
+   assert.equal(b.d.order.task,'post')
  }
 })
 
@@ -22,7 +22,6 @@ test('the final HUD tick never uses a fighter as its objective marker',()=>{
  for(const mode of ['chronicle','free'] as const)
  for(const length of ['slice','full'] as const){
    const b=new Battle({...defaultMatch,mode,side,length},length==='slice'?'breach':'dawn')
-   b.d.held=mode==='free'
    b.d.finish()
    for(const target of [-1,2]){
      b.player.target=target

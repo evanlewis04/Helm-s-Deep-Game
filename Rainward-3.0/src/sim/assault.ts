@@ -80,7 +80,7 @@ export function updateQueue(b:Battle,l:Ladder){
  for(let i=line.length-1;i>=0;i--){
    const u=b.units[line[i]]
    if(!u?.alive||u.link||u.flight||u.y>2||u.stun>.15||sq(u,l.foot)>55
-     ||!b.d.held&&b.phase!=='wall'&&b.phase!=='fuse')line.splice(i,1)
+     ||b.phase!=='wall'&&b.phase!=='fuse')line.splice(i,1)
  }
 }
 export function linePosition(l:Ladder,index:number){

@@ -252,7 +252,7 @@ export class Sound {
      this.drone.gain.setTargetAtTime((b.phase==='rain'?0:.009)*still,a.currentTime,.66)
      this.ambience=t+.126
    }
-   if(b.phase==='fuse'&&!d.held&&d.timeToBlast>0&&d.timeToBlast<1.38&&this.fuse<0){
+   if(b.phase==='fuse'&&d.timeToBlast>0&&d.timeToBlast<1.38&&this.fuse<0){
      this.fuse=t;voice.level=4
      voice.play('hiss',.146,0,1.38/Math.max(.76,d.timeToBlast))
      voice.tone(56,32,d.timeToBlast,.101,0,0,'sine',.32)

@@ -122,10 +122,10 @@ test('holding E to descend reserves a turn until the ascending column clears',()
 })
 
 test('the west hook keeps feeding the wall when a packed column blocks the first queued climber',()=>{
-  const b=new Battle({...defaultMatch,side:'ash',mode:'free'},'retreat')
-  b.d.held=true;b.field.broken=false;b.field.open=true;b.field.rebuild()
+  const b=new Battle({...defaultMatch,side:'ash',mode:'free'},'wall')
   b.units.length=1;b.place(b.player,26,24)
   const hook=b.field.ladders[3],entered=new Set<number>()
+  hook.locked=true;hook.lift=1;b.field.invalidate(true)
   for(let i=0;i<31;i++)b.create('raider',hook.x+i%5-2,4.9+Math.floor(i/5)*1.14)
   for(let tick=0;tick<24/STEP;tick++){
     b.step(neutral())

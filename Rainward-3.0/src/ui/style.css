@@ -61,6 +61,12 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.6e
 #order{left:3.16vw;top:4.75vh;width:clamp(274px,23.9vw,435px);isolation:isolate}
 #order:before{content:'';position:absolute;z-index:-1;inset:-6vh -12vw -9vh -6vw;background:radial-gradient(ellipse 69% 60% at 28% 39%,#030b13d6,transparent)}
 .phase{display:flex;justify-content:space-between;gap:10px;font-size:.83em;letter-spacing:.16em}
+#stages{list-style:none;display:flex;gap:4px;margin:.55em 0 .2em;padding:0}
+#stages li{flex:1;height:3px;background:#c6cbc638}
+#stages .done{background:#c6cbc6b0}#stages .now{background:#ffe3a6;box-shadow:0 0 6px #ffe3a688}
+#watch{left:50%;top:61vh;width:190px;transform:translateX(-50%);text-align:center;font:600 .86rem var(--text);color:#d9ded6;text-shadow:0 1px 4px #000}
+#watch .gauge{height:4px;margin-top:5px}
+#watch i{background:#ffe3a6}#watch.hot{color:#ff9c7c}#watch.hot i{background:#ff6a45}
 #order-name{font:600 clamp(19px,1.46vw,31px)/1.19 var(--serif);margin:.29em 0 .49em;white-space:nowrap}
 .vs{display:flex;gap:1em;position:relative;align-items:center}
 .vs>div{flex:1;display:flex;flex-direction:column;gap:4px}

@@ -216,7 +216,7 @@ export class Glory{
    const b=this.b,d=b.d
    if(this.second&&b.time>=this.second.at)this.quake()
    if(b.tick%10||!b.spoils.length||b.scene)return
-   const open=d.phase==='breach'&&d.held?['wall']:regionOf[d.phase]
+   const open=regionOf[d.phase]
    for(const s of b.spoils){
      if(s.state==='done')continue
      // Work left half done slips back, whether or not anyone is near.

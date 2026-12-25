@@ -22,6 +22,21 @@ export const KEEP = at(-28,-23)
 export const HALL='The great hall'
 export const RAMP = upper(-4)
 export const TOP = 8
+/** Grilles across the ways into the Hornburg. The garrison lifts them for its
+ * own. The host is shut out until the siege has come that far. */
+export interface Grille {name:string;x0:number;x1:number;z0:number;z1:number;opens:1|2|'postern'}
+export const grilles:Grille[]=[
+  {name:'East stair',x0:33.4,x1:40.6,z0:-7.6,z1:-5.6,opens:1},
+  {name:'West stair',x0:-13.6,x1:-6.4,z0:-7.6,z1:-5.6,opens:1},
+  {name:'Wall walk',x0:-18.9,x1:-17.1,z0:-5.4,z1:-3,opens:2},
+  {name:'Upper ramp',x0:-18.7,x1:-16.7,z0:-33.8,z1:-24.2,opens:2},
+  {name:'Side arch',x0:-24.8,x1:-22.4,z0:-.6,z1:1.4,opens:2},
+  {name:'Goat stair',x0:-43.4,x1:-40,z0:.4,z1:2.4,opens:'postern'}
+]
+/** A narrow stair up the rock west of the causeway, to a postern that the
+ * garrison trusts to be forgotten. It ends on the ledge beside the gate tower. */
+export const GOAT={x0:-43,x1:-40.2,top:4,foot:20}
+export const onGoat=(x:number,z:number,margin=0)=>x>=GOAT.x0-margin&&x<=GOAT.x1+margin&&z>=3&&z<=GOAT.foot
 export const X0=-43, X1=47, Z0=-36, Z1=97
 const W=X1-X0+1, H=Z1-Z0+1, SIZE=W*H
 const ix=(x:number,z:number)=>(Math.round(z)-Z0)*W+Math.round(x)-X0
@@ -64,6 +79,7 @@ export function ridgePlan(x:number,z:number){
 export function surface(x:number,z:number,broken:boolean){
   if(z>=3){
     if(onRoad(x,z))return roadY(z)
+    if(onGoat(x,z))return TOP*cap((GOAT.foot-z)/(GOAT.foot-GOAT.top))
     return ridge(x,z)
   }
   if(x<=-19)return TOP
@@ -81,7 +97,7 @@ export function obstruction(x:number,z:number,broken:boolean,open:boolean){
   // Merlons, brackets and the spaces between them are in the camera's
   // clearance index. Only the continuous low curb belongs here.
   if(Math.abs(z-2.65)<.45&&x> -16.5&&(!broken||Math.abs(x-13)>5.1))return 8.45
-  if(z<-36.12||x>46.95&&z<0||x< -42.8&&z<0||x< -37&&z>0&&z<3)return 24
+  if(z<-36.12||x>46.95&&z<0||x< -42.8&&z<0||x< -37&&x>GOAT.x1&&z>0&&z<3)return 24
   if(broken&&z>-9.2&&z<7&&Math.abs(x-13)>3.28&&Math.abs(x-13)<5.11&&surface(x,z,broken)===0)return .36
   return surface(x,z,broken)+bulkAt(x,z)
 }
@@ -111,12 +127,18 @@ export class Field {
   broken=false;open=false
   /** The ram stands at the gate and takes up the ground there. */
   parked=true
+  /** How far in the host has been let: the wall, the lower court, the high court. */
+  front:0|1|2=2
+  /** The forgotten door beside the gate tower has been found. */
+  postern=false
   ladders=LADDERS.map((x,i)=>new Ladder(x,i))
   version=0
   private flows=new Map<string,Flow>()
   // Geometry has only eight states. Bake their read-only cell masks at
   // first load (about 476 KiB total). Ladders and searches stay per battle.
   private static masks:{heights:Float32Array,links:Uint8Array}[]=[]
+  private static bars=new Map<number,Uint8Array>()
+  private bars!:Uint8Array
   private heights!:Float32Array
   private links!:Uint8Array
   private deltas=[-1,1,W,-W,-1+W,1+W,-1-W,1-W]
@@ -133,7 +155,7 @@ export class Field {
   walkable(x:number,z:number){
     if(x<X0||x>X1||z<Z0||z>Z1||gatePost(x,z)||bastion(x,z)||furnished(x,z))return false
     if(railHeight(x,z,.308)>0)return false
-    if(z>-3.6&&z<3.6&&x< -31.75)return false
+    if(z>-3.6&&z<3.6&&x< -31.75&&x>GOAT.x1)return false
     if(x< -28.99&&x> -30.97&&z> -26.47&&z< -21.69)return false
     if(this.parked&&x< -29.18&&x> -31.03&&z>4.95&&z<9.13)return false
     if(z>-1.02&&z<2.95&&x< -24.57&&x> -32&&!this.open)return false
@@ -167,14 +189,30 @@ export class Field {
     u.y=u.py=this.height(q.x,q.z)
     u.decision=0
   }
+  shut(g:Grille){return g.opens==='postern'?!this.postern:this.front<g.opens}
+  /** A grille that is down for this army stands here. */
+  barred(x:number,z:number,side:Side){
+    if(side==='ward'&&x>-40)return false
+    for(const g of grilles)if(x>g.x0&&x<g.x1&&z>g.z0&&z<g.z1&&(side==='ash'||g.opens==='postern')&&this.shut(g))return true
+    return false
+  }
+  private through(a:Pt,b:Pt,side:Side){
+    if(this.front===2&&this.postern)return false
+    const n=Math.ceil(dist(a,b)/.55)
+    for(let i=1;i<=n;i++)if(this.barred(a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n,side))return true
+    return false
+  }
   move(u:Fighter,dx:number,dz:number){
+    // Whoever is caught under a grille as it comes down may still step out.
+    const free=this.front===2&&this.postern||this.barred(u.x,u.z,u.side)
+    const pass=(x:number,z:number)=>this.pass(x,z,u.y)&&(free||!this.barred(x,z,u.side))
     const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dz))/.34))
     dx/=n;dz/=n
     for(let i=0;i<n;i++){
       const x=u.x+dx,z=u.z+dz
-      if(this.pass(x,z,u.y)){u.x=x;u.z=z}
-      else if(this.pass(x,u.z,u.y)){u.x=x}
-      else if(this.pass(u.x,z,u.y)){u.z=z}
+      if(pass(x,z)){u.x=x;u.z=z}
+      else if(pass(x,u.z)){u.x=x}
+      else if(pass(u.x,z)){u.z=z}
       u.y=this.height(u.x,u.z)
     }
   }
@@ -190,7 +228,7 @@ export class Field {
   }
   contact(a:Fighter,b:Fighter){
     if(a.link||b.link)return this.sight(a,b)
-    return this.clear(a,b)
+    return this.clear(a,b)&&!this.through(a,b,'ash')
   }
   sight(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number}){
     const n=Math.ceil(dist(a,b)/.6)
@@ -223,10 +261,19 @@ export class Field {
     this.invalidate()
     const m=Field.masks[+this.open+2*(+this.broken)+4*(+!this.parked)]
     this.heights=m.heights;this.links=m.links
-    if(preview&&this.broken&&preview.heights===this.heights){
+    const key=this.front*2+Number(this.postern)
+    let bars=Field.bars.get(key)
+    if(!bars){
+      // One bit for each army that cannot pass.
+      bars=new Uint8Array(SIZE)
+      for(let i=0;i<SIZE;i++)bars[i]=Number(this.barred(cx(i),cz(i),'ash'))+2*Number(this.barred(cx(i),cz(i),'ward'))
+      Field.bars.set(key,bars)
+    }
+    this.bars=bars
+    if(preview&&this.broken&&preview.heights===this.heights&&preview.front===this.front){
       // Never carry ladder edges across fields. Only ordinary ground
       // routes on exactly the same wall/gate layout can be transferred.
-      for(const [key,f] of preview.flows)if(key.endsWith(':0'))this.flows.set(key,f)
+      for(const [key,f] of preview.flows)if(!key.endsWith(':1'))this.flows.set(key,f)
       preview.flows.clear()
     }
   }
@@ -265,8 +312,8 @@ export class Field {
     }
     return best
   }
-  private flow(dest:number,climb:boolean,start:number):Flow{
-    const key=dest+':'+(+climb)
+  private flow(dest:number,climb:boolean,start:number,side:Side):Flow{
+    const key=dest+':'+(climb?1:side==='ash'?2:0),bar=side==='ash'?1:2
     let f=this.flows.get(key)
     if(!f){
       if(this.flows.size>72)this.flows.delete(this.flows.keys().next().value!)
@@ -296,7 +343,7 @@ export class Field {
         const i=queue[head++%SIZE]
         queued[i]=0
         const bits=this.links[i]
-        for(let k=0;k<8;k++)if(bits&(1<<k))improve(i,i+this.deltas[k],cost[i]+(k>=4?1.414:1))
+        for(let k=0;k<8;k++)if(bits&(1<<k)&&!(this.bars[i+this.deltas[k]]&bar))improve(i,i+this.deltas[k],cost[i]+(k>=4?1.414:1))
         if(climb&&cz(i)===1)for(const l of this.ladders){
           if(l.locked&&l.x===cx(i))improve(i,ix(l.x,5),cost[i]+10)
         }
@@ -308,17 +355,17 @@ export class Field {
   }
   next(a:Pt,b:Pt,side:Side,canClimb=true):Pt {
     const d=sq(a,b)
-    if(d<12*12&&this.clear(a,b))return b
+    if(d<12*12&&this.clear(a,b)&&!this.through(a,b,side))return b
     const i=this.floorCell(a),j=this.floorCell(b)
     if(i<0||j<0)return b
-    const f=this.flow(j,canClimb&&side==='ash',i)
+    const f=this.flow(j,canClimb&&side==='ash',i,side)
     if(f.next[i]<0)return b
     let n=i
     for(let k=0;k<6;k++){
       const v=f.next[n]
       if(v<0)break
       if(Math.abs(cz(v)-cz(n))>1)return at(cx(n),cz(n))
-      if(k>0&&!this.clear(a,at(cx(v),cz(v))))break
+      if(k>0&&(!this.clear(a,at(cx(v),cz(v)))||this.through(a,at(cx(v),cz(v)),side)))break
       n=v
     }
     return at(cx(n),cz(n))
@@ -327,10 +374,10 @@ export class Field {
    * behind a wall. Follow the same directed route as the column, including
    * newly available ladder edges. Never suggest walking over the parapet. */
   guide(a:Pt,b:Pt,side:Side){
-    if(this.clear(a,b))return null
+    if(this.clear(a,b)&&!this.through(a,b,side))return null
     const start=this.floorCell(a),end=this.floorCell(b)
     if(start<0||end<0)return null
-    const {next,cost}=this.flow(end,side==='ash',start)
+    const {next,cost}=this.flow(end,side==='ash',start,side)
     if(cost[start]>1e5)return null
     let cell=start
     let hook=false
@@ -345,7 +392,7 @@ export class Field {
     const x=cx(cell),z=cz(cell)
     const stairs=z<=-4&&z>=-22&&stairX(x)
     const ramp=onUpper(x,z,2)
-    const tag=hook?'Climb here':stairs?x<0?'West stair':'East stair':ramp?'Upper ramp':
+    const tag=hook?'Climb here':stairs?x<0?'West stair':'East stair':ramp?'Upper ramp':onGoat(x,z,1)?'Goat stair':
       this.broken&&Math.abs(x-13)<5.5&&Math.abs(z)<8?'Breach':
       x< -22&&x> -25&&Math.abs(z)<5?'Side passage':
       onRoad(x,z,.5)&&z>4?'Causeway':'Route'
@@ -353,6 +400,6 @@ export class Field {
   }
   pathLength(a:Pt,b:Pt,side:Side){
     const i=this.floorCell(a),j=this.floorCell(b)
-    return i<0||j<0?Infinity:this.flow(j,side==='ash',i).cost[i]
+    return i<0||j<0?Infinity:this.flow(j,side==='ash',i,side).cost[i]
   }
 }

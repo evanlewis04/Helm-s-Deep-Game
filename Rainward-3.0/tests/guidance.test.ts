@@ -70,16 +70,22 @@ test('the first order points at the foot, landing or return stair according to t
    assert.equal(o.x,l.x)
    assert.equal(o.z,side==='ash'?5:order.z)
    if(side==='ash')assert.match(o.hint,/raise|climb/)
+   if(side==='ash'){
+     b.place(p,l.x,0);assert.equal(b.d.objective().label,'Hold the parapet')
+   }
    b.place(p,-12,-1)
    o=b.d.objective()
    assert.doesNotMatch(o.label,/Hold the parapet/)
    assert.match(o.hint,/route|marker/)
+   if(side==='ash'){
+     // The garrison's stairs are shut to the host until the wall is down.
+     assert.ok(b.field.barred(36,-6.6,side))
+     continue
+   }
    b.place(p,27,-16)
    o=b.d.objective()
    assert.equal(o.z,order.z,'a soldier inside the curtain wall should take the stair')
    assert.ok(b.field.guide(p,o,side))
-   b.place(p,l.x,0)
-   if(side==='ash')assert.equal(b.d.objective().label,'Hold the parapet')
  }
 })
 

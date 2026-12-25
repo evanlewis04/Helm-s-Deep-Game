@@ -1,5 +1,6 @@
 import {at,cap,dist,face,mix,ranged,sq,turn,type Fighter,type Pt} from './core'
 import {ramYaw} from './job'
+import {WINCH} from './postern'
 import {onRoad,road,upper,roadX,roadScale} from './roads'
 import {Field,FUSE,GATE,HALL,KEEP,LADDERS,RAMP} from './field'
 import {animateAttack,startAttack} from './combat'
@@ -77,6 +78,7 @@ export class Crowd {
    const b=this.b
    if(this.blastMap?.open!==b.field.open||this.blastMap.parked!==b.field.parked){
      this.blastMap=new Field(true,b.field.open,b.field.parked)
+     this.blastMap.front=1;this.blastMap.rebuild()
      this.previewIndex=0
    }
    const end=Math.min(b.units.length,this.previewIndex+2)
@@ -88,7 +90,7 @@ export class Crowd {
    }
  }
  openBreach(){
-   this.b.field.broken=true;this.b.field.rebuild(this.blastMap)
+   this.b.field.broken=true;this.b.field.front=1;this.b.field.rebuild(this.blastMap)
    this.blastMap=undefined
  }
  private waiting=1
@@ -151,12 +153,15 @@ export class Crowd {
    if(u.company==='captive')return u
    if(u.company==='crew')return d.job.post(u)
    if(u.company==='ramguard')return d.job.rally(u)
+   if(u.company==='picket')return d.job.slip.post(u)
+   if(u.company==='creeper')return WINCH
    // The causeway fights round the ram, and goes in after it.
    if(d.job.on&&u.company==='bridge'&&(p==='wall'||p==='fuse'||p==='breach')){
      if(o?.task==='ram')return rankPost(u,ward?cap(d.job.z-7,GATE.z+.9,20):Math.max(5.1,d.job.z-6),ward?-1:1,ward?4:5)
      if(b.field.open)return at(-27+off*1.35,(ward?-15:-12)+(u.id%3)*(ward?-1.4:1.4))
    }
    // Followers keep a loose half ring behind their champion's shoulders.
+   if(u.company==='band'&&d.job.slip.live&&!d.job.slip.raised)return rankPost(u,13,1,4)
    if(u.company==='band'&&b.player.alive&&!b.player.link&&!b.player.flight&&sq(u,b.player)<45*45){
      const a=b.player.yaw+Math.PI+(u.id%7-3)*.5
      return b.field.nearest(b.player.x+Math.sin(a)*2.7,b.player.z+Math.cos(a)*2.7,b.player.y)
@@ -182,7 +187,7 @@ export class Crowd {
    if(u.company==='courier')return FUSE
    if(o?.task==='horn'&&u.company==='sally'&&u.role==='tor')return KEEP
    if(o?.task==='counter'&&u.company==='sally')return road(14,-off)
-   if(u.company==='ione'&&p==='breach'&&!d.held&&!d.fallen)return at(14.2,-6.8)
+   if(u.company==='ione'&&p==='breach'&&!d.fallen)return at(14.2,-6.8)
    if(o?.task==='colours'&&d.carried&&u.id%4===0)return at(Math.round(b.player.x/4)*4,Math.round(b.player.z/4)*4)
    if(u.company==='rider'&&p==='dawn')return at(-16-off*2,46+(u.id%3)*2)
    if(d.charge){
@@ -213,7 +218,7 @@ export class Crowd {
      if(ward&&u.y<3)return at(FUSE.x-off,5)
      if(ward&&u.y>=6)return at(FUSE.x-off*2,1)
    }
-   if((p==='wall'||p==='fuse'||p==='rain'||p==='breach'&&d.held)&&!u.mounted){
+   if((p==='wall'||p==='fuse'||p==='rain')&&!u.mounted){
      if(p==='wall'&&d.index===0&&u.company==='relief'&&u.id%3!==0)
        return at(37-(u.id%5)*1.2,-2.7+(u.id%2))
      if(p==='wall'&&u.surge>0&&u.surgeLane===4)
@@ -250,12 +255,12 @@ export class Crowd {
      if(d.barred&&!ward&&div<4&&u.z>1&&onRoad(u.x,u.z,.48))return rankPost(u,4.6,1,12)
      if(o&&o.task==='gate'&&(ward||u.z>=3&&onRoad(u.x,u.z,.48)))return ward?rankPost(u,b.field.open?4.55:-1.63,-1,5):rankPost(u,4.5,1,10)
      if(!ward&&u.z>2.9&&onRoad(u.x,u.z,.48)&&!b.field.open)return rankPost(u,5.22,1,12)
-     if(!ward&&d.held&&u.z>3&&!b.field.open)return b.field.ladders[3].foot
      if(div<7&&o)return o
      if(!ward)return upper(-19)
      return div<7?KEEP:guardPost(u)
    }
-   if(p==='breach'&&!d.held)return this.breachPost(u,o)
+   // The court holds what it has while the gate is fought for.
+   if(p==='breach')return this.breachPost(u,o?.task==='ram'?null:o)
    return o??at(FUSE.x,0)
  }
  private breachPost(u:Fighter,o?:Pt|null){
@@ -325,6 +330,14 @@ export class Crowd {
      if(there)u.yaw+=turn(u.yaw,Math.PI+ramYaw(b.d.job.z))*.5
      return
    }
+   const slip=b.d.job.slip,unseen=ward&&slip.hidden
+   if(u.company==='picket'&&slip.live&&!slip.raised){
+     const q=this.route(u,goal),d=dist(q,u),there=dist(u,goal)<.6
+     u.target=-1;u.decision=.12
+     u.intent.x=there?0:(q.x-u.x)/Math.max(d,.5);u.intent.z=there?0:(q.z-u.z)/Math.max(d,.5)
+     if(there)u.yaw+=turn(u.yaw,slip.look(u))*.35
+     return
+   }
    if(u.company==='refuge'&&dist(u,KEEP)<5){b.safe(u);return}
    if(u.mounted&&u.company==='column'&&b.phase==='sortie'&&b.d.charge&&
       u.z<goal.z-2.4&&(u.z<2||u.gallop>5.1||u.nextHoof<=b.time)){
@@ -354,7 +367,7 @@ export class Crowd {
    // A place is kept between decisions, which come further apart than a tick.
    u.waits=waiting?b.time+.75:-10
    for(const v of b.units){
-     if(v.side===u.side||!v.alive||v.company==='captive')continue
+     if(v.side===u.side||!v.alive||v.company==='captive'||unseen&&v.player)continue
      const q=sq(u,v)
      if(q>reach*reach||(!arch&&Math.abs(v.y-u.y)>1.7)||retreat||running&&q>9&&!arch)continue
      if(v.link&&v.link.value<.8&&!arch)continue
@@ -409,7 +422,7 @@ export class Crowd {
    }
    // The two marksmen wait on the east rise for a clear line down the road.
    if(hunter&&arch){u.intent.x=u.intent.z=0;return}
-   if(!ward&&!grounded(u)&&u.z>=3&&u.z<12&&u.y<1&&(!covers||b.d.held)){
+   if(!ward&&!grounded(u)&&u.z>=3&&u.z<12&&u.y<1&&!covers){
      const l=field.ladders.find(l=>l.locked&&l.queue.includes(u.id))??
        field.ladders.find(l=>l.locked&&sq(u,l.foot)<15&&l.queue.length<7)
      if(l){
@@ -493,7 +506,7 @@ export class Crowd {
    const x=u.intent.x,z=u.intent.z
    const walk=Math.min(1,Math.hypot(x,z))
    const inRain=b.d.phase==='rain'
-   const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='band'?(sq(u,b.player)>36?5.6:3.4):u.company==='courier'?2.58:u.company==='crew'||u.company==='ramguard'?3.5:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
+   const stride=u.company==='picket'&&!b.d.job.slip.raised?1.5:u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='band'?(sq(u,b.player)>36?5.6:3.4):u.company==='courier'?2.58:u.company==='crew'||u.company==='ramguard'?3.5:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
    const pace=busy||u.stun>0||u.guard>0?0:b.scene?stride*b.stage.haste(u):stride
    const focus=b.units[u.target]
    if(focus?.alive&&sq(focus,u)<900&&!inRain&&!busy){

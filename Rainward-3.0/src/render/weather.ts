@@ -256,7 +256,7 @@ export class Weather {
  }
  private objectives(b:Battle,time:number,dir:Vector3,eye:Vector3){
    const d=b.d,o=d.order,gear=this.fortress.gear
-   if(d.runnerLive&&d.ignition>=0&&!d.held){
+   if(d.runnerLive&&d.ignition>=0){
      ignition(this,b,time,dir,eye)
    }
    if(gear.anchor&&gear.visibility>.01){
