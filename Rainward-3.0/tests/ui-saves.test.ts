@@ -27,6 +27,11 @@ test('an older mix moves to the new balance once and other choices stay',()=>{
  assert.deepEqual(readOptions(null),{opts:defaults,moved:false})
  assert.deepEqual(readOptions({version:2,preset:'ultra',music:'loud',shake:null}).opts,defaults)
 })
+test('the camera height is kept, and is automatic for whoever never chose',()=>{
+ const {height:_,...old}=defaults
+ assert.equal(readOptions({...old,version:2}).opts.height,'auto')
+ assert.equal(readOptions({version:2,height:'low'}).opts.height,'low');assert.equal(readOptions({version:2,height:'up'}).opts.height,'auto')
+})
 test('saved battles become valid ones',()=>{
  assert.equal(readMatch(null).length,'short')
  assert.equal(readMatch({side:'ash',mode:'free'}).mode,'conquest')

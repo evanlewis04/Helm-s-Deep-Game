@@ -19,7 +19,7 @@ export function write(slot:Slot,value:object){
 }
 const record=(raw:unknown)=>raw&&typeof raw==='object'?raw as Record<string,unknown>:{}
 const allowed:Partial<Record<keyof Options,string[]>>={preset:['low','balanced','high'],aa:['fxaa','msaa','off'],
- renderer:['auto','webgl','webgpu'],distance:['standard','close','wide']}
+ renderer:['auto','webgl','webgpu'],distance:['standard','close','wide'],height:['auto','high','low']}
 /** Older versions stored music under the effects. Give those players the new
  * balance once and leave every other choice alone. */
 export function readOptions(raw:unknown):{opts:Options;moved:boolean}{

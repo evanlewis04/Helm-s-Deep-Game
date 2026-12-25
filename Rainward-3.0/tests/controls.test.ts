@@ -32,6 +32,12 @@ test('kept keys are read with care',()=>{
  assert.deepEqual(readKeys({attack:['KeyH']}),standard)
  load(readKeys(JSON.parse(JSON.stringify(mine))));assert.deepEqual({...keys},mine);reset()
 })
+test('keys kept before the camera height had one are all still there',()=>{
+ const {height:_,...old}=JSON.parse(JSON.stringify(standard)) as Record<string,string[]>
+ assert.deepEqual(readKeys(old),standard)
+ const mine=readKeys({...old,use:['KeyX'],bow:['KeyZ','KeyE']});load(mine);whole()
+ assert.deepEqual([mine.use,mine.bow,mine.height],[['KeyX'],['KeyZ','KeyE'],['KeyN']]);reset()
+})
 test('a page opens with its new key and no longer with the old one',()=>{
  reset();bind('heroes',0,'KeyY')
  assert.deepEqual([canonical('KeyY'),canonical('KeyH'),canonical('KeyB'),canonical('Escape')],['KeyH','Taken','KeyB','Escape']);reset()

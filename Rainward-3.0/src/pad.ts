@@ -2,7 +2,7 @@ import {cap} from './sim/core'
 import type {Action,Device} from './bindings'
 
 /** A controller, read once a frame. Buttons are those of the standard layout. */
-export const layout:Partial<Record<Action,number>>={evade:0,secondary:1,use:2,bow:3,ability:4,heavy:5,block:6,attack:7,pause:9,sprint:10,view:11,heroes:12,mount:13,map:14,tree:15}
+export const layout:Partial<Record<Action,number>>={evade:0,secondary:1,use:2,bow:3,ability:4,heavy:5,block:6,attack:7,height:8,pause:9,sprint:10,view:11,heroes:12,mount:13,map:14,tree:15}
 /** Sticks never rest at zero, and a long throw should turn much faster than a short one. */
 export function stick(x:number,y:number,dead=.17,curve=1){
  const n=Math.hypot(x,y)

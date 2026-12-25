@@ -114,5 +114,5 @@
 .waits{margin:.1em 0 .2em;color:#c4cfce;font-size:.95rem;line-height:1.3;text-align:center}
 @media(max-width:760px){.key-grid{grid-template-columns:1fr}}
 @media(max-height:720px){.key-grid>div{min-height:2.2rem}.key-grid button{padding:.3em}}
-@media(max-height:820px) and (min-height:681px){.settings .entry{min-height:2.3em}.settings .entry select{padding:.24em .5em}.opts-grid h3{margin-top:.8em}}
-@media(max-height:680px){.settings .entry{min-height:2.16em}.settings .entry select{padding:.2em .43em}.opts-grid h3{margin-top:.7em;padding-bottom:.4em}}
+@media(max-height:820px) and (min-height:681px){.settings .entry{min-height:2.06em}.settings .entry select{padding:.16em .5em}.opts-grid h3{margin-top:.8em}}
+@media(max-height:680px){.settings .entry{min-height:1.94em}.settings .entry select{padding:.13em .43em}.opts-grid h3{margin-top:.7em;padding-bottom:.4em}}

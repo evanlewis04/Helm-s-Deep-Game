@@ -4,7 +4,7 @@ import * as S from '../src/render/shaders'
 
 // The camera's crowd measure is plain arithmetic. No canvas or GPU is opened.
 Object.assign(globalThis,{location:new URL('file:///rainward.html')})
-const {crowding,easeCrowd}=await import('../src/render/view')
+const {crowding,easeCrowd,easeHeight,nextHeight}=await import('../src/render/view')
 type Body=Parameters<typeof crowding>[1]
 const man=(x:number,z:number,more:Partial<Body>={}):Body=>({x,y:0,z,alive:true,mounted:false,look:'warden',...more})
 const hero=man(0,0)
@@ -97,4 +97,17 @@ test('the hidden part of the player shares the skinning of his body and keeps hi
  assert.ok(S.veilVert.startsWith(S.artVert.slice(0,S.artVert.lastIndexOf('void main'))))
  assert.match(S.veilVert,/gl_Position=viewProjection\*vec4\(pos,1\.\);\s+gl_Position\.z=/)
  assert.doesNotMatch(S.veilFrag,/\bdiscard\b/)
+})
+test('the height key first shows the other view, then holds this one, then lets go',()=>{
+ assert.deepEqual([nextHeight('auto','low'),nextHeight('high','low'),nextHeight('low','low')],['high','low','auto'])
+ assert.deepEqual([nextHeight('auto','high'),nextHeight('low','high'),nextHeight('high','high')],['low','high','auto'])
+})
+test('a chosen height arrives soon, stays, and never overshoots',()=>{
+ for(const goal of [0,1]){
+   let now=1-goal
+   for(let i=0;i<45;i++){const next=easeHeight(now,goal,STEP);assert.ok(Math.abs(next-goal)<=Math.abs(now-goal));now=next}
+   assert.equal(Math.abs(now-goal)<.01,true)
+   for(let i=0;i<60;i++)now=easeHeight(now,goal,STEP)
+   assert.equal(now,goal)
+ }
 })

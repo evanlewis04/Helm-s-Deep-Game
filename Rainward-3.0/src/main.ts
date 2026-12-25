@@ -10,7 +10,7 @@ import {onSized,quit,sized} from './shell'
 import {Battle,type Spawn} from './sim/battle'
 import {Replay} from './sim/replay'
 import {STEP,cap,phases,kits,assaultKits,infantry,soldier,type Assault,type Role,type Match,type Mode,type Side,type Phase,type Options,type Input} from './sim/core'
-import {createView,type View} from './render/view'
+import {createView,nextHeight,type View} from './render/view'
 import {Savour} from './render/savour'
 import {Sound} from './sound'
 import {Controls} from './input'
@@ -567,6 +567,14 @@ function pressed(key:string,raw:string=key):unknown{
  if(panel==='play'&&key==='KeyV'){
    opts.distance=opts.distance==='standard'?'close':opts.distance==='close'?'wide':'standard'
    b.message(opts.distance==='standard'?'Shoulder view':opts.distance==='close'?'Close view':'Wide view',1.15)
+   write('Options',opts)
+   return
+ }
+ if(panel==='play'&&(key==='KeyX'||key==='Raise'||key==='Lower')){
+   const height=key==='Raise'?'high':key==='Lower'?'low':nextHeight(opts.height,view.natural)
+   if(height===opts.height)return
+   opts.height=height
+   b.message(height==='auto'?'Automatic view':height==='high'?'Raised view':'Level view',1.15)
    write('Options',opts)
    return
  }
