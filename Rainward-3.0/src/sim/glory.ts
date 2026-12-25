@@ -1,9 +1,10 @@
 import {at,dist,face,hero,kits,quickdraw,soldier,sq,type Fighter,type Pt,type Role,type Side} from './core'
 import {entry,isChampion,rankAt,summit,trees} from './ascent'
-import {challenges,DEED_XP,loot,regionOf,type Spoil,type Tally} from './saga'
+import {challenges,DEED_XP,housed,loot,regionOf,type Spoil,type Tally} from './saga'
 import {boss} from './ballistics'
 import {enlist} from './muster'
 import {inside} from './job'
+import {STAMINA} from './stance'
 import type {Battle} from './battle'
 
 /** Seconds of steady work at a raid site, before any upgrade. */
@@ -27,6 +28,8 @@ export class Glory{
  again=''
  /** Rohan's bowmen cannot shoot until this moment, or shoot harder. */
  silentUntil=-1;fletchedUntil=-1
+ /** The player hits harder, or heals as he goes, until this moment. */
+ sharpUntil=-1;fedUntil=-1
  private readyAt=new Map<number,number>()
  private second:{at:number;x:number;z:number;y:number}|null=null
  constructor(private b:Battle){}
@@ -85,7 +88,7 @@ export class Glory{
  }
  /** A scene of n seconds began at this moment. Rewards and deadlines wait for it. */
  postpone(since:number,n:number){
-   for(const k of ['giftUntil','silentUntil','fletchedUntil'] as const)if(this[k]>since)this[k]+=n
+   for(const k of ['giftUntil','silentUntil','fletchedUntil','sharpUntil','fedUntil'] as const)if(this[k]>since)this[k]+=n
    for(const [id,t] of this.readyAt)this.readyAt.set(id,t+n)
  }
  /** Start a run of deeds over again. */
@@ -224,7 +227,7 @@ export class Glory{
        if(!this.readyAt.has(s.id)){this.readyAt.set(s.id,b.time);if(!b.ward)this.watch(s)}
      }else if(!live&&s.state==='ready'){s.state='waiting';s.work=0}
      // Left alone, a store that Rohan could have saved is lost to the host.
-     else if(b.ward&&s.region!=='job'&&s.state==='ready'&&s.work===0&&b.time-this.readyAt.get(s.id)!>LOST_AFTER){
+     else if(b.ward&&s.region!=='job'&&!housed(s)&&s.state==='ready'&&s.work===0&&b.time-this.readyAt.get(s.id)!>LOST_AFTER){
        s.state='done';s.by='ash';s.at=b.time
        if(s.kind==='arrows'||s.kind==='stores')b.emit('fire',s,.8)
      }
@@ -295,6 +298,16 @@ export class Glory{
      allies(16,20,10)
      b.emit(ash?'fall':'heal',s,.8)
      if(d.order&&!d.order.route)d.bonus(side,.1)
+   }else if(s.kind==='steel'){
+     this.sharpUntil=b.time+60;allies(9,0,20);b.emit('parry',{x:s.x,y:s.y+1.1,z:s.z},.8)
+   }else if(s.kind==='feast'){
+     b.heal(p,p.max);p.stamina=STAMINA;p.winded=false
+     if(ash){shaken+=4;allies(9,40,6);b.emit('knock',s,.6)}
+     else{this.fedUntil=b.time+60;allies(12,80,6);b.emit('heal',s,.9)}
+   }else if(s.kind==='beds'){
+     b.heal(p,p.max)
+     if(ash){b.muster.ward*=1.2;b.emit('knock',s,.4)}
+     else{this.follow(4);b.emit('heal',s,.9)}
    }else if(s.kind==='cage'){
      const men=inside(b,s)
      for(const u of men){

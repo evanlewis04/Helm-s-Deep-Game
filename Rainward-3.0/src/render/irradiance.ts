@@ -1,6 +1,7 @@
 import type {Clearance} from './clearance'
 import type {Torch} from './light'
 import {cap} from '../sim/core'
+import {shutIn} from '../sim/quarters'
 
 // A 1 m volume over both courts, the wall and the causeway. RG = sky
 // visibility and warm bounce while intact, BA = the same after the breach.
@@ -68,6 +69,7 @@ export function bakeLightField(solids:Clearance, torches:Torch[]){
        }
        shade+=.076*(occupied[i+1]+occupied[i-1]+occupied[i+nx]+occupied[i-nx])
      }
+     shade=Math.max(shade,.83*shutIn(x+.5-ox,y+.5,z+.5-oz))
      texels[o]=Math.round(255*cap(1-shade,.17,1))
      texels[o+1]=Math.round(255*warmth[i]/(1.67+warmth[i]))
    }

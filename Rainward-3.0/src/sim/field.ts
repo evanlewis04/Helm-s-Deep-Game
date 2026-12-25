@@ -1,5 +1,6 @@
 import {at,cap,dist,sq,smooth, type Fighter,type Pt,type Side,type Vec} from './core'
 
+import {bulkAt,furnished,roofOver} from './quarters'
 import {onRoad,onUpper,roadEdge,roadY,upperZ,upper} from './roads'
 
 // First four are the ordered assaults. A shorter approach lets the fifth
@@ -98,8 +99,10 @@ export function obstruction(x:number,z:number,broken:boolean,open:boolean){
   if(Math.abs(z-2.65)<.45&&x> -16.5&&(!broken||Math.abs(x-13)>5.1))return 8.45
   if(z<-36.12||x>46.95&&z<0||x< -42.8&&z<0||x< -37&&x>GOAT.x1&&z>0&&z<3)return 24
   if(broken&&z>-9.2&&z<7&&Math.abs(x-13)>3.28&&Math.abs(x-13)<5.11&&surface(x,z,broken)===0)return .36
-  return surface(x,z,broken)
+  return surface(x,z,broken)+bulkAt(x,z)
 }
+/** Nothing is seen or shot through a roof. */
+const underRoof=(x:number,z:number,y:number)=>{const h=roofOver(x,z);return !!h&&y>h.y+h.eave&&y<h.y+h.ridge}
 export class Ladder {
   lift=0; locked=false; cooldown=0; last=-5; control=0; pushing=0; raised=0
   haul=0;haulX=0;haulYaw=0;bearing=0;readyAt=0;hands=0;playerAscent=-1;shouldered=false
@@ -150,7 +153,7 @@ export class Field {
   }
   height(x:number,z:number){return surface(x,z,this.broken)}
   walkable(x:number,z:number){
-    if(x<X0||x>X1||z<Z0||z>Z1||gatePost(x,z)||bastion(x,z))return false
+    if(x<X0||x>X1||z<Z0||z>Z1||gatePost(x,z)||bastion(x,z)||furnished(x,z))return false
     if(railHeight(x,z,.308)>0)return false
     if(z>-3.6&&z<3.6&&x< -31.75&&x>GOAT.x1)return false
     if(x< -28.99&&x> -30.97&&z> -26.47&&z< -21.69)return false
@@ -232,7 +235,7 @@ export class Field {
     for(let i=1;i<n;i++){
       const t=i/n,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t
       const y=a.y+1.6+(b.y-a.y-.48)*t+Math.sin(t*Math.PI)*Math.min(3,n*.045)
-      if(gatePost(x,z)||bastion(x,z)||railHeight(x,z)>y||this.height(x,z)>y+.05||(!this.open&&x< -24.66&&x> -32&&z>-.85&&z<2.6&&y<14))return false
+      if(gatePost(x,z)||bastion(x,z)||railHeight(x,z)>y||underRoof(x,z,y)||this.height(x,z)+bulkAt(x,z)>y+.05||(!this.open&&x< -24.66&&x> -32&&z>-.85&&z<2.6&&y<14))return false
     }
     return true
   }

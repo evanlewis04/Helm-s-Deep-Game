@@ -1,4 +1,5 @@
-import {Random,type Mode,type Phase,type Side,type Vec} from './core'
+import {Random,type Mode,type Phase,type Pt,type Side,type Vec} from './core'
+import {ARMS_CHEST,HEARTH_TABLE,SICKROOM} from './quarters'
 
 /** What makes one night differ from the last: a chosen challenge, an omen
  * over both armies, three deeds to attempt and stores to raid or save.
@@ -72,7 +73,7 @@ export const omenOf=(seed:number):Omen=>{
 }
 
 /** Stores, banners and prisoners. Isengard raids them, Rohan saves them. */
-export type Loot='chest'|'arrows'|'stores'|'banner'|'cage'
+export type Loot='chest'|'arrows'|'stores'|'banner'|'cage'|'steel'|'feast'|'beds'
 export type Region='wall'|'court'|'keep'|'field'|'job'
 export interface Spoil extends Vec{id:number;kind:Loot;region:Region;yaw:number
  state:'waiting'|'ready'|'done';work:number;by?:Side;at:number}
@@ -81,17 +82,27 @@ export const loot:Record<Loot,{name:string;ash:string;ward:string;ashDone:string
  arrows:{name:'Arrow store',ash:'Burn the arrow store',ward:'Share out the arrows',ashDone:'Arrows burned · Rohan’s bows fall silent',wardDone:'Arrows shared · Bows bite deeper'},
  stores:{name:'Winter stores',ash:'Fire the winter stores',ward:'Open the winter stores',ashDone:'Stores ablaze',wardDone:'Stores opened · The company is fed'},
  banner:{name:'House banner',ash:'Tear down the banner',ward:'Raise the banner',ashDone:'Banner torn down',wardDone:'Banner raised'},
- cage:{name:'Lock-up',ash:'Free the captives',ward:'Let the locked-up men out',ashDone:'Captives freed · They fight for you',wardDone:'Lock-up opened · They fight for you'}
+ cage:{name:'Lock-up',ash:'Free the captives',ward:'Let the locked-up men out',ashDone:'Captives freed · They fight for you',wardDone:'Lock-up opened · They fight for you'},
+ // One in each house, every night. They are what there is to go inside for.
+ steel:{name:'Armoury',ash:'Loot the armoury',ward:'Take up fresh steel',ashDone:'Armoury looted · You hit harder for a minute',wardDone:'Fresh steel · You hit harder for a minute'},
+ feast:{name:'Mead hall',ash:'Sack the mead hall',ward:'Share the last hot meal',ashDone:'Mead hall sacked · Rohan loses heart',wardDone:'Fed and rested · Your wounds close for a minute'},
+ beds:{name:'Healers’ house',ash:'Take the healers’ stores',ward:'Get the wounded on their feet',ashDone:'Healers’ stores taken · Rohan’s fallen return later',wardDone:'The wounded rise · They fight for you'}
 }
 export const regionOf:Record<Phase,Region[]>={rain:[],wall:['wall'],fuse:['wall'],breach:['wall','court'],
  retreat:['court','keep'],sortie:['keep'],dawn:['field']}
 /** Surveyed spots clear of stairs, posts, the falling span and the ladders. */
 export const pitches:Record<Exclude<Region,'job'>,[x:number,z:number,yaw:number][]>={
  wall:[[24.6,-4,0],[31,-4,0],[19.6,-4,0],[-1,-4,0],[-6,-4,0]],
- court:[[26,-12,.4],[30,-27,-.5],[6,-30,.2],[-3,-14,.7],[21,-29,-.3]],
- keep:[[-21,-9,-1.2],[-36,-12,1.2],[-36,-28,.9],[-23,-31,-.4],[-34,-6,1.4]],
+ court:[[26,-12,.4],[30,-27,-.5],[6,-30,.2],[-3,-14,.7],[24.5,-30.5,-.3]],
+ keep:[[-21,-9,-1.2],[-35,-15.5,1.2],[-36,-28,.9],[-23,-31,-.4],[-34,-6,1.4]],
  field:[[-31,50,.8],[4,46,-.6],[-3,64,2.6],[-27,62,2.2],[12,56,-1.4]]
 }
+/** One reason to go into each house. They never move, so a player who knows the
+ * fortress knows where to find them. */
+const HOUSED=200
+const indoors:[kind:Loot,region:Region,at:Pt,yaw:number][]=[['feast','court',HEARTH_TABLE,.5],['steel','court',ARMS_CHEST,.3],['beds','keep',SICKROOM,.6]]
+/** Such a place waits for whoever comes. It is not lost by leaving it alone. */
+export const housed=(s:Spoil)=>s.id>=HOUSED
 export function survey(seed:number,height:(x:number,z:number)=>number):Spoil[]{
  const r=new Random(seed*17+4021),out:Spoil[]=[]
  const deal=<T,>(list:readonly T[])=>{
@@ -104,6 +115,7 @@ export function survey(seed:number,height:(x:number,z:number)=>number):Spoil[]{
    deal(pitches[region]).slice(0,3).forEach(([x,z,yaw],i)=>out.push({id:out.length,kind:kinds[i],region,x,z,y:height(x,z),yaw,
      state:'waiting',work:0,at:-1}))
  }
+ for(const [kind,region,q,yaw] of indoors)out.push({id:HOUSED+out.length,kind,region,...q,y:height(q.x,q.z),yaw,state:'waiting',work:0,at:-1})
  return out
 }
 

@@ -15,6 +15,7 @@ import {ridge} from '../sim/field'
 import {variationOf} from '../art/dress'
 import {Bearings,Poses} from './poses'
 import {Lever} from './lever'
+import {Household} from './household'
 import {forkPoint,heel,railAngle,station} from '../sim/assault'
 import {warningArc} from '../ui/threats'
 import type {Battle} from '../sim/battle'
@@ -159,6 +160,7 @@ export class Company {
  private made=new Uint8Array(48);private line:Fighter[]=[];private known:Fighter[]=[];private away:number[]=[]
  private tip:Vec={x:0,y:0,z:0}
  private fork:Lever
+ private household=new Household()
  traces:Trail[]=[];beacons:Vec[]=[]
  pennants:Vec[]=[]
  // A bounded strip of contact marks under the foremost ranks.
@@ -588,6 +590,19 @@ export class Company {
        this.group('warden',0).add(x,y+.12,z,.36,1,row,-.66,.5)
        if(this.proxyShadows)this.proxies.get('warden')!.add(x,y+.12,z,.36,1,row,-.66,.5)
      }
+   }
+   for(const [s,left,seed] of this.household.seen(b)){
+     const y=b.field.height(s.x,s.z)+(s.lift??0),d=Math.hypot(s.x-this.eye.x,y+1-this.eye.y,s.z-this.eye.z)
+     if(d>58||this.rows>=ROWS-92||!this.inView(s.x,y+1,s.z,s.look==='horse'?2:1.4))continue
+     // Someone at rest gives way to a lens that has come too near.
+     const near=left*(s.look==='horse'?1:smooth((d-1)/1))
+     if(near<.03)continue
+     const row=this.rows++,t=time+seed*1.7
+     pose(s.look,{time:t,stride:0,speed:0,action:s.action,progress:s.beat?t*s.beat%1:s.hold??0,variant:seed%3,aim:0,mounted:s.look==='horse',style:seed},this.data,row*PITCH)
+     if(s.bare||s.shieldless)this.data.fill(0,row*PITCH+(s.bare?15:16)*12,row*PITCH+17*12)
+     this.group(s.look,d<4?0:d<19?1:2).add(s.x,y,s.z,s.yaw,1,row,0,variationOf(seed),near)
+     if(this.proxyShadows&&d<19)this.proxies.get(s.look)?.add(s.x,y,s.z,s.yaw,1,row,0,variationOf(seed),near)
+     this.ground(s.x,y,s.z,s.look==='horse'?1.1:.8)
    }
    this.formation(b,time)
    // Nobody reads past the last row in use, so only those rows are sent.

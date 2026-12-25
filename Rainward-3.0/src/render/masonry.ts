@@ -31,7 +31,7 @@ export class Stonework {
  /** Which piece of a large batch a triangle belongs to, by survey position. */
  sector?:(x:number,z:number)=>number
  constructor(public light:Light,public label='Hornburg',private survey=false){}
- private bend(p:V):V{
+ protected bend(p:V):V{
    if(this.profile==='straight')return p
    const [x,y,z]=p
    return this.profile==='span'?[-roadX(z)+(x-27)*roadScale(z),y,z]:[x,y,z+29+upperZ(-x)]
@@ -258,7 +258,7 @@ export class Stonework {
      if(itself)this.light.cast(m)
      this.meshes.push(m)
    }
-   if(parts.length)this.meshes.push(...casters(this.light,this.label,parts,['Hornburg','The broken flank','Bronze horn'].includes(this.label)?16:0))
+   if(parts.length)this.meshes.push(...casters(this.light,this.label,parts,['Hornburg','The broken flank','Bronze horn'].includes(this.label)?16:this.label==='Quarters'?40:0))
    this.batches.clear()
    return this.meshes
  }

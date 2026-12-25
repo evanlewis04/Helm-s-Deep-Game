@@ -1,5 +1,6 @@
 import {cap,Random,smooth,type Vec} from '../sim/core'
 import {stair} from '../sim/field'
+import {roofOver} from '../sim/quarters'
 import type {Battle} from '../sim/battle'
 import type {Company} from './company'
 import type {Light} from './light'
@@ -7,7 +8,8 @@ import type {Sprites} from './weather'
 import type {Vector3} from '@babylonjs/core/Maths/math.vector'
 
 const wrap=(x:number,size:number)=>x-Math.floor(x/size)*size
-const sheltered=(x:number,y:number,z:number)=>y<14.9&&x< -22&&x> -32.4&&z>-3.21&&z<3.44
+const sheltered=(x:number,y:number,z:number)=>y<14.9&&x< -22&&x> -32.4&&z>-3.21&&z<3.44||under(x,y,z)
+const under=(x:number,y:number,z:number)=>{const h=z<-20&&roofOver(x,z);return !!h&&y<h.y+h.ridge-.7}
 /**
  * Rain is a tiled world volume. The wraps only occur beyond the fading
  * boundary so the streaks keep a stable direction as the player turns.

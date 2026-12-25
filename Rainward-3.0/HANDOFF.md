@@ -34,6 +34,7 @@ Open the file in Chrome or Edge. No installation or server is needed. For the fa
 
 - Rules: `src/sim/ascent.ts` (upgrades, ranks, gear, old saves), `saga.ts` (burdens), `daily.ts`, `score.ts`, `stage.ts` (scenes), `answers.ts` and `herald.ts` (lines).
 - Pages: `src/ui/ascent.ts`, `gear.ts`, `pages.ts`, `report.ts`, `annals.ts` (journal). The page owns the saved book. A battle only adds what it earned, so two open tabs do not overwrite each other.
+- Houses and courtyards: `src/sim/quarters.ts` holds the plan (walls, doors, roofs, everything solid), and `src/render/quarters.ts` draws from it. Soldiers find their way on a 1 m grid, so walls run on whole metres and a solid thing must cover at least one. `src/render/household.ts` holds the people at rest and the stabled horses, who take no part in the battle.
 - Pictures: `src/render/shots.ts` (cameras), `halldoor.ts`, `savour.ts` (slow motion), `src/art/armsmith.ts` and `dyes.ts`.
 - Scenes run only when `match.scenes` is set. Debug pages need `scenes=1`.
 

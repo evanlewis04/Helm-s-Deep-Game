@@ -8,11 +8,13 @@ import {parapet,siegeLadder} from './deeping'
 import {Demolition} from './demolition'
 import {brokenMasonry} from './fracture'
 import {HallDoor} from './halldoor'
+import {quarters} from './quarters'
 import type {Mesh} from '@babylonjs/core/Meshes/mesh'
 import {Random,TAU,cap,mix,smooth,type Vec} from '../sim/core'
 import {LADDERS as hooks,STAIRS as steps,ridgePlan as ridge,surface} from '../sim/field'
 const LADDERS=hooks.map(x=>-x),STAIRS=steps.map(x=>-x)
 import {PARK,ramAt,ramYaw} from '../sim/job'
+import {roofOver} from '../sim/quarters'
 import {roadY} from '../sim/roads'
 import {heel,railAngle,tilt} from '../sim/assault'
 import type {Battle} from '../sim/battle'
@@ -43,6 +45,7 @@ export class Fortress {
    this.rubble();this.makeDoor();this.ladderKit();this.debris=new Demolition(sun)
    for(const f of this.flags){f.x=-f.x;if(f.yaw)f.yaw=-f.yaw}
    for(const d of this.drains)d.x=-d.x
+   quarters(sun,this.flags)
  }
  private wall(s:Stonework,a:number,b:number,fragile=false){
    const width=b-a,x=(b+a)/2
@@ -143,7 +146,8 @@ export class Fortress {
    for(let x=-48;x<=15;x+=5){
      s.box('rampart',x,6.2,-38,5.01,14,3)
      arcade(s,x)
-     if(x%2===0)this.brazier(s,x,0,-35.86,.98)
+     // Where a house leans on the arcade it has a fire of its own.
+     if(x%2===0&&!roofOver(-x,-35.86))this.brazier(s,x,0,-35.86,.98)
    }
    for(const x of [-49.4,45.5])for(let i=0;i<8;i++){
      const z=-34+i*5
@@ -154,16 +158,7 @@ export class Fortress {
      s.box('rampart',18.77,3.87,z,1.1,8.43,1.12,foot)
      this.brazier(s,19.3,8,z,.79)
    }
-   for(const [x,z] of [[-42,-14],[-23,-33],[35,-22],[38,-8],[-30,-33],[-2,-33],[-2,-7]]){
-     const y=this.sun.scene?surface(-x,z,false):0
-     for(let j=0;j<4;j++){
-       const xx=x+this.rng.range(-1.1,1.1),zz=z+this.rng.range(-1.2,1.2)
-       const h=this.rng.range(.84,1.2)
-       s.cylinder('oak',xx,y,zz,.49,.45,h,12,paint(.75,.77,.87))
-       for(const yy of [.14,h-.21])s.cylinder('iron',xx,y+yy,zz,.51,.49,.07,12,iron)
-     }
-     this.brazier(s,x+1.6,y,z,1.05)
-   }
+   for(const [x,z] of [[-35,-22.5],[-43.5,-6.5],[-2,-5.9],[42.3,-10.5],[20.9,-26]])this.brazier(s,x,surface(-x,z,false),z,1.05)
  }
  private bridge(s:Stonework){
    const level=(z:number)=>8*cap((37-z)/32)

@@ -2,123 +2,19 @@ import {Mesh} from '@babylonjs/core/Meshes/mesh'
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer'
 import type {Vector3} from '@babylonjs/core/Maths/math.vector'
 import {Random,TAU,cap,mix,smooth} from '../sim/core'
-import type {Loot,Spoil} from '../sim/saga'
+import {housed,type Loot,type Spoil} from '../sim/saga'
 import type {Battle} from '../sim/battle'
 import type {Light,Surface} from './light'
 import type {Weather} from './weather'
 import {Stonework,mul,paint,type Dye,type V} from './masonry'
 
-const {sin,cos}=Math
-const fract=(x:number)=>x-Math.floor(x)
-const hash=(x:number)=>fract(sin(x*762.33+3.6)*9124.253)
-const timber=paint(1.12,.95,.78),aged=paint(.78,.69,.6),dark=paint(.4,.34,.3,.8),pit=paint(.1,.08,.07,.5)
-const iron=paint(.72,.76,.79),rim=paint(.86,.9,.92),brass=paint(1.74,1.18,.6),silver=paint(2,2.05,2.1),gold=paint(2.1,1.34,.5)
-const leather=paint(.62,.4,.27),rope=paint(1.35,1.12,.8),shaft=paint(1.5,1.24,.92),straw=paint(1.95,1.5,.72)
-const grain=paint(3.1,1.95,.62),burlap=paint(2.05,1.6,1.08),linen=paint(2.3,2.12,1.75),green=paint(.2,.62,.42),wax=paint(2.5,2.25,1.7,1.05)
-const pane=paint(1.5,.62,.2)
+import {Joinery,lathe,barrel,lump,arrow,laid,coin,cup,ringlet,boards,fract,hash,timber,aged,dark,pit,iron,rim,brass,silver,gold,leather,rope,straw,grain,burlap,linen,green,wax,pane,stud} from './joinery'
 
-/** Small pieces are cut from the middle of one plank of the oak sheet, with
- * the grain along the piece. The wall mapping laid seams across every board. */
-class Joinery extends Stonework {
- private grain:V=[0,1,0];private cut=0
- next(axis:V=[0,1,0]){this.grain=axis;this.cut++}
- override face(mat:Surface,a:V,b:V,c:V,d:V|null,color?:Dye,scale=1,uv?:(v:V)=>[number,number]){
-   if(mat==='oak'&&!uv){
-     let g=this.grain
-     const e:V=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f:V=[c[0]-a[0],c[1]-a[1],c[2]-a[2]]
-     const n:V=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],size=Math.hypot(...n)||1
-     if(Math.abs(n[0]*g[0]+n[1]*g[1]+n[2]*g[2])>size*.8)g=Math.abs(g[0])>.7?[0,0,1]:[1,0,0]
-     const u:V=[(n[1]*g[2]-n[2]*g[1])/size,(n[2]*g[0]-n[0]*g[2])/size,(n[0]*g[1]-n[1]*g[0])/size]
-     const on=(p:V)=>p[0]*u[0]+p[1]*u[1]+p[2]*u[2],all=(d?[a,b,c,d]:[a,b,c]).map(on)
-     const lo=Math.min(...all),hi=Math.max(...all),k=Math.min(.29,.085/Math.max(.001,hi-lo)),mid=(lo+hi)/2
-     const plank=(Math.floor(hash(this.cut*1.7)*9)+.5)/9,off=hash(this.cut*2.3)
-     uv=p=>[plank+(on(p)-mid)*k,off+(p[0]*g[0]+p[1]*g[1]+p[2]*g[2])*.27]
-   }
-   super.face(mat,a,b,c,d,color,scale,uv)
- }
- override box(mat:Surface,x:number,y:number,z:number,w:number,h:number,d:number,color?:Dye,angle=0,scale=1){
-   this.next(h>=w&&h>=d?[0,1,0]:w>=d?[cos(angle),0,-sin(angle)]:[sin(angle),0,cos(angle)])
-   super.box(mat,x,y,z,w,h,d,color,angle,scale)
- }
- private aim(a:V,b:V){
-   const v:V=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...v)||1
-   this.next([v[0]/l,v[1]/l,v[2]/l])
- }
- override beam(mat:Surface,a:V,b:V,w:number,h=w,color?:Dye){this.aim(a,b);super.beam(mat,a,b,w,h,color)}
- override pole(mat:Surface,a:V,b:V,r:number,color:Dye,segments=7,top=r){this.aim(a,b);super.pole(mat,a,b,r,color,segments,top)}
-}
+const {sin,cos}=Math
 type Draw=(s:Joinery)=>void
 interface Bit {surface:Surface;p:Float32Array;n:Float32Array;uv:Float32Array;c:Float32Array;ind:Uint16Array}
 interface Part {name:string;pivot:V;bits:Bit[]}
 interface Kit {parts:Part[];lamp:V;tall:number}
-
-// ---- small joinery, all in site coordinates with +z towards the visitor ----
-/** Turned wood, staves and vessels. Each stave takes its own dye. */
-function lathe(s:Joinery,mat:Surface,x:number,y:number,z:number,ring:[number,number][],n:number,dye:(i:number)=>Dye,close=true,whole=false){
- const at=(i:number,[r,h]:[number,number]):V=>[x+sin(i*TAU/n)*r,y+h,z+cos(i*TAU/n)*r]
- for(let i=0;i<n;i++){
-   const c=dye(i)
-   if(!whole||!i)s.next()
-   for(let k=1;k<ring.length;k++)s.face(mat,at(i,ring[k-1]),at(i+1,ring[k-1]),at(i+1,ring[k]),at(i,ring[k]),c)
-   if(close){const top=ring[ring.length-1];s.face(mat,at(i,top),at(i+1,top),[x,y+top[1],z],null,mul(c,.8))}
- }
-}
-function barrel(s:Joinery,x:number,z:number,r:number,h:number,seed:number,lid=false){
- lathe(s,'oak',x,-.02,z,[[r*.87,0],[r*.97,h*.27],[r,h*.52],[r*.96,h*.77],[r*.86,h]],13,i=>mul(aged,.8+.45*hash(i+seed)),lid)
- if(!lid)lathe(s,'oak',x,-.02,z,[[r*.8,h],[r*.8,h*.7]],13,()=>dark)
- for(const [t,k] of [[.09,.93],[.32,1.01],[.7,1],[.92,.92]])lathe(s,'iron',x,-.02+h*t,z,[[r*k,0],[r*k+.006,.018],[r*k,.038]],13,()=>iron,false)
-}
-/** One soft closed form: a sack, a loaf, a ham, a heap of grain. */
-function lump(s:Joinery,mat:Surface,x:number,y:number,z:number,rx:number,h:number,rz:number,dye:Dye,seed:number,neck=0,sag=.5){
- const cols=10,rows=7,flat=h<Math.min(rx,rz)*1.2&&!neck
- s.grid(mat,cols,rows,(i,j)=>{
-   const a=i*TAU/cols,v=1-j/rows,wave=1+.1*sin(a*3+seed)+.07*sin(a*2-seed*3+v*5)
-   const swell=Math.max(v<.5?.09:.02,Math.pow(Math.max(0,sin(Math.PI*Math.pow(v,sag))),.55))
-   const r=neck?mix(swell,v>.82?neck*(1+2.4*(v-.86)):swell,smooth((v-.62)/.2)):swell
-   const fold=1-(neck?.16*smooth((v-.5)/.3)*(.5+.5*cos(a*5+seed)):0)
-   return {p:[x+sin(a)*rx*r*wave*fold,y+h*v,z+cos(a)*rz*r*wave*fold],color:mul(dye,(.7+.36*v)*(.9+.14*sin(a*4+seed+v*6))),uv:flat?[sin(a)*rx*r*.29+seed,cos(a)*rz*r*.29]:[i/cols*.13+seed,v*.09]}
- },true)
-}
-/** A thin shaft with two crossed vanes. No end caps, the vanes hide them. */
-function arrow(s:Joinery,a:V,b:V,seed:number){
- const c=mul(shaft,.75+.4*hash(seed)),r=.0065
- const o=(i:number):V=>[sin(i*TAU/3)*r,0,cos(i*TAU/3)*r]
- for(let i=0;i<3;i++){const p=o(i),q=o(i+1);s.face('oak',[a[0]+p[0],a[1],a[2]+p[2]],[a[0]+q[0],a[1],a[2]+q[2]],[b[0]+q[0],b[1],b[2]+q[2]],[b[0]+p[0],b[1],b[2]+p[2]],c)}
- const d=.14/Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),f:V=[mix(b[0],a[0],d),mix(b[1],a[1],d),mix(b[2],a[2],d)]
- const vane=seed%5===0?paint(.4,1.05,.66):seed%3===0?paint(1.1,.9,.6):paint(1.55,1.48,1.32),t=hash(seed+3)*3
- for(const k of [0,1]){
-   const u=.021*cos(t+k*1.57),w=.021*sin(t+k*1.57)
-   s.face('oak',[f[0]-u,f[1],f[2]-w],[f[0]+u,f[1],f[2]+w],[b[0]+u,b[1]-.01,b[2]+w],[b[0]-u,b[1]-.01,b[2]-w],vane)
- }
-}
-/** The same arrow lying in any direction. */
-function laid(s:Joinery,a:V,b:V,seed:number){
- s.pole('oak',a,b,.007,mul(shaft,.75+.4*hash(seed)),3)
- const v:V=[mix(b[0],a[0],.17),mix(b[1],a[1],.17),mix(b[2],a[2],.17)],c=paint(2.3,2.2,1.95)
- s.face('oak',[v[0],v[1]-.018,v[2]],[b[0],b[1]-.018,b[2]],[b[0],b[1]+.022,b[2]],[v[0],v[1]+.022,v[2]],c)
-}
-function coin(s:Joinery,x:number,y:number,z:number,r:number,dye:Dye,tx=0,tz=0){
- const p=(i:number,h:number):V=>[x+sin(i*TAU/6)*r,y+h+sin(i*TAU/6)*r*tx+cos(i*TAU/6)*r*tz,z+cos(i*TAU/6)*r]
- s.face('iron',p(0,0),p(1,0),p(2,0),p(3,0),dye);s.face('iron',p(3,0),p(4,0),p(5,0),p(0,0),dye)
- for(let i=0;i<6;i++)s.face('iron',p(i,-.007),p(i+1,-.007),p(i+1,0),p(i,0),mul(dye,.6))
-}
-function cup(s:Joinery,x:number,y:number,z:number,k:number,dye:Dye){
- lathe(s,'iron',x,y,z,[[.045*k,0],[.04*k,.012*k],[.012*k,.03*k],[.011*k,.07*k],[.034*k,.092*k],[.05*k,.13*k],[.053*k,.175*k]],9,i=>mul(dye,.85+.3*(i%3===0?1:.4)),false)
- lathe(s,'iron',x,y,z,[[.048*k,.175*k],[.03*k,.11*k]],9,()=>mul(dye,.3))
-}
-function ringlet(s:Joinery,x:number,y:number,z:number,r:number,w:number,dye:Dye,along:'x'|'z'){
- const p=(i:number):V=>along==='x'?[x+sin(i*TAU/8)*r,y+cos(i*TAU/8)*r,z]:[x,y+cos(i*TAU/8)*r,z+sin(i*TAU/8)*r]
- for(let i=0;i<8;i++)s.beam('iron',p(i),p(i+1),w,w,dye)
-}
-const stud=(s:Joinery,x:number,y:number,z:number,k=.022)=>s.box('iron',x,y,z,k,k,k*.8,rim,0)
-/** Boards of slightly different age, with real gaps between them. */
-function boards(s:Joinery,x0:number,x1:number,y0:number,y1:number,z:number,n:number,thick:number,dye:Dye,seed:number,flat=false){
- for(let i=0;i<n;i++){
-   const c=mul(dye,.78+.42*hash(i*3+seed)),k=(x1-x0)/n
-   if(flat)s.box('oak',x0+k*(i+.5),z,(y0+y1)/2,k-.008,thick,y1-y0,c)
-   else s.box('oak',(x0+x1)/2,y0+(y1-y0)/n*(i+.5),z,x1-x0,(y1-y0)/n-.007,thick,c)
- }
-}
 
 /** Every site carries the same storm lantern on a smith's crook, so the eye
  * learns one signal. The glass is a separate part and only lights when ready. */
@@ -362,6 +258,54 @@ const build:Record<Loot,(part:Add)=>{lamp:V;tall:number}>={
      for(let i=0;i<5;i++)ringlet(s,-.09-i*.04,.83-.02*sin(i),Z+.075,.024,.009,iron,i%2?'x':'z')
    })
    return {lamp:lantern(part,.62,.66,1.78,0),tall:1.9}
+ },
+ steel(part){
+   // A trestle with the last good blades, helms and shields on it.
+   const blade=(s:Joinery,a:V,b:V)=>{
+     const at=(t:number):V=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)],g=at(.79)
+     s.beam('iron',a,at(.78),.044,.011,rim);s.beam('oak',at(.8),b,.028,.028,leather);s.pole('iron',at(.98),at(1.03),.025,brass,6);s.box('iron',...g,.03,.028,.17,brass)
+   }
+   part('board',[0,0,0],s=>{
+     for(let i=0;i<4;i++)s.box('oak',0,.78,-.27+i*.18,1.44,.045,.172,mul(timber,.7+.4*hash(i+3)))
+     for(const x of [-.55,.55]){for(const z of [-1,1])s.beam('oak',[x,0,z*.33],[x,.76,-z*.14],.06,.05,aged);s.box('oak',x,.72,0,.07,.07,.66,aged)}
+     s.box('oak',0,.3,0,1.1,.06,.045,aged)
+     s.box('shale',.0,.807,.0,1.3,.012,.5,mul(green,1.2))
+   })
+   part('blades',[0,.82,0],s=>{for(let i=0;i<4;i++)blade(s,[-.6,.826+.004*i,-.2+i*.1],[.42,.826+.004*i,-.23+i*.115])})
+   part('best',[.1,.83,.2],s=>blade(s,[-.5,.845,.26],[.5,.845,.18]))
+   part('helms',[.52,.8,-.1],s=>{for(const [x,z] of [[.55,-.16],[.6,.14]])lathe(s,'iron',x,.812,z,[[.12,0],[.125,.09],[.1,.17],[.05,.215],[.01,.24]],10,i=>i%5?rim:brass)})
+   part('shields',[-.1,0,.42],s=>{for(const [x,z,dye] of [[-.42,.5,green],[.2,.47,paint(.85,.32,.2)]] as [number,number,Dye][]){
+     const p=(i:number,q:number,o:number):V=>[x+sin(i*TAU/14)*q,.38+cos(i*TAU/14)*q*.95+o*.26,z-cos(i*TAU/14)*q*.27+o]
+     for(let i=0;i<14;i++){s.face('oak',p(i+1,.02,.05),p(i,.02,.05),p(i,.36,.01),p(i+1,.36,.01),mul(dye,.85+.3*hash(i)));s.face('iron',p(i+1,.36,.015),p(i,.36,.015),p(i,.385,0),p(i+1,.385,0),brass);s.face('iron',p(i+1,.001,.11),p(i,.001,.11),p(i,.1,.05),p(i+1,.1,.05),rim)}
+   }})
+   part('block',[-.75,0,.1],s=>{lathe(s,'oak',-.98,0,.12,[[.2,0],[.19,.42]],10,i=>mul(aged,.8+.4*hash(i)));s.box('shale',-.98,.45,.12,.26,.07,.1,paint(1.1),.4)})
+   return {lamp:lantern(part,-.78,-.32,1.72),tall:1.8}
+ },
+ feast(part){
+   // Bread, a joint and the last cask, on a small table by the fire.
+   part('board',[0,0,0],s=>{
+     for(let i=0;i<4;i++)s.box('oak',0,.76,-.27+i*.18,1.4,.05,.172,mul(timber,.75+.4*hash(i+13)))
+     for(const x of [-.52,.52])for(const z of [-.24,.24])s.box('oak',x,.37,z,.075,.74,.075,aged)
+     for(const z of [-.24,.24])s.box('oak',0,.62,z,1.05,.1,.04,aged)
+   })
+   part('joint',[-.25,.79,0],s=>{lathe(s,'iron',-.28,.787,.0,[[.1,0],[.25,.015],[.27,.03]],12,()=>silver);lump(s,'oak',-.28,.8,0,.19,.2,.13,paint(.95,.6,.4),3,0,.7);s.pole('oak',[-.12,.87,.02],[.0,.92,.05],.02,linen,6);for(let i=0;i<5;i++)lump(s,'oak',-.28+.2*sin(i*1.3),.8,.2*cos(i*1.3),.045,.07,.04,i%2?paint(1.7,.42,.22):paint(1.1,1.25,.35),i,0,.8)})
+   part('bread',[.2,.79,.1],s=>{for(const [x,y,z] of [[.12,.785,.12],[.3,.785,.17],[.2,.86,.14]])lump(s,'oak',x,y,z,.12,.1,.08,paint(1.25,.95,.62),x*30,0,.75)})
+   part('cups',[.3,.79,-.15],s=>{cup(s,.02,.785,-.2,.9,silver);cup(s,.18,.785,-.12,.9,brass);cup(s,-.52,.785,.18,.9,silver)})
+   part('cask',[.52,.79,-.12],s=>{for(const [a,b,q,r] of [[-.32,-.2,.13,.155],[-.2,.08,.155,.155],[.08,.2,.155,.13]])s.pole('oak',[.5,.95,a],[.5,.95,b],q,mul(aged,1.1),12,r);for(const v of [-.21,.07])s.pole('iron',[.5,.95,v],[.5,.95,v+.035],.16,iron,12);s.pole('oak',[.5,.9,.2],[.5,.9,.28],.014,timber,6)})
+   part('stool',[-.6,0,.55],s=>{lathe(s,'oak',-.55,.4,.6,[[.17,0],[.17,.045]],10,()=>timber);for(let i=0;i<3;i++)s.pole('oak',[-.55+.09*sin(i*2.1),.4,.6+.09*cos(i*2.1)],[-.55+.15*sin(i*2.1),0,.6+.15*cos(i*2.1)],.02,aged,5)})
+   return {lamp:lantern(part,-.86,-.2,1.72),tall:1.8}
+ },
+ beds(part){
+   // Bandages, salves and a crutch or two for those who can still stand.
+   part('board',[0,0,0],s=>{
+     for(const y of [.36,.8])for(let i=0;i<3;i++)s.box('oak',0,y,-.2+i*.2,1.1,.04,.19,mul(timber,.75+.35*hash(i+y)))
+     for(const x of [-.5,.5])for(const z of [-.25,.25])s.box('oak',x,.42,z,.065,.84,.065,aged)
+   })
+   part('linen',[-.2,.82,0],s=>{for(let i=0;i<4;i++)for(let j=0;j<3-(i>2?1:0);j++)s.pole('oak',[-.42+j*.13+(i>2?.06:0),.87+(i>2?.1:0),-.2+(i%3)*.16],[-.42+j*.13+(i>2?.06:0),.87+(i>2?.1:0),-.07+(i%3)*.16],.055,mul(linen,.85+.1*i),8);s.box('shale',-.2,.45,0,.5,.14,.36,mul(linen,.8))})
+   part('pots',[.25,.82,0],s=>{for(let i=0;i<5;i++){const x=.12+(i%3)*.16,z=-.15+Math.floor(i/3)*.2,q=.6+.35*hash(i);lathe(s,'shale',x,.82,z,[[.05*q,0],[.075*q,.08*q],[.06*q,.17*q],[.04*q,.2*q],[.046*q,.23*q]],9,()=>i%2?paint(1.25,.8,.55):paint(.9,1.05,1.1))}})
+   part('basin',[.25,.38,0],s=>lathe(s,'iron',.27,.385,0,[[.12,0],[.2,.06],[.22,.11],[.18,.05]],12,()=>brass))
+   part('crutch',[.62,0,0],s=>{for(const [x,z] of [[.64,-.12],[.68,.12]]){s.pole('oak',[x,0,z+.12],[x-.05,1.25,z-.08],.022,timber,6);s.beam('oak',[x-.05,1.26,z-.2],[x-.05,1.26,z+.04],.045,.04,aged)}})
+   return {lamp:lantern(part,-.72,-.2,1.72),tall:1.8}
  }
 }
 const CANDLES:[number,number,number][]=[[-.27,.24,.1],[-.05,.27,.05],[.05,.23,.13],[.17,.26,.07],[.27,.2,.1],[-.38,.46,.07],[.32,.47,.09],[.44,.36,.05],[.12,.49,.04]]
@@ -371,11 +315,11 @@ interface Pose {x:number;y:number;z:number;rx:number;ry:number;rz:number;k:numbe
 interface Site {s:Spoil;kit:Kit;gx:number;gz:number;last:{from:number[];pose?:number[];dye?:number[]}[];stamp:string;sink:number;fresh:boolean}
 interface Batch {mesh:Mesh;p:Float32Array;n:Float32Array;c:Float32Array}
 /** Set in the ground, or too heavy to jump at a blow. */
-const FIRM=new Set(['frame','plinth','crook','rack','cart','wheels','gallows','bracket','candles','spill','hoard'])
+const FIRM=new Set(['frame','plinth','crook','rack','cart','wheels','gallows','bracket','board','block','candles','spill','hoard'])
 const spring=(t:number)=>t<=0?0:t>=1?1:1-Math.exp(-5.2*t)*cos(t*9.5)*(1-t)
 /** How fiercely a finished site still burns, 0 to 1. */
 export const blazeAt=(s:Spoil,time:number)=>{
- if(s.state!=='done'||s.by!=='ash'||s.kind==='chest'||s.kind==='cage')return 0
+ if(s.state!=='done'||s.by!=='ash'||s.kind==='chest'||s.kind==='cage'||housed(s))return 0
  const t=time-s.at
  // It starts from the fire that the raider has already set.
  return mix(.4,1,smooth(t/1.4))*(1-smooth((t-27)/9))
@@ -527,6 +471,24 @@ export class Spoils {
        if(done){const f=cap(t/.42);p.x=.13*f;p.y=-.8*f*f;p.z=.24*f;p.rx=-1.5*f;p.ry=.8*f}
        else p.rz=jolt*.35*sin(time*43)
      }
+   }else if(housed(s)&&done){
+     // Rohan takes what it came for. The host turns the table over.
+     const gone=1-smooth(t/.5),f=cap(t/.5),fall=.72*f*f
+     if(s.kind==='steel'){
+       if(name==='best'||name==='shields'&&ward)p.k=gone
+       if(name==='blades')p.k=ward?1:gone
+       if(name==='helms'&&ash){p.x=.35*f;p.y=-fall;p.z=.3*f;p.rz=-2.2*f}
+     }else if(ash&&name!=='lamp'&&name!=='glass'&&name!=='crook'){
+       if(name==='board'){p.rx=1.42*smooth(t/.6);p.z=.1*go;p.y=.27*go}
+       else if(name==='stool'){p.rz=1.5*go;p.y=.16*go}
+       else if(name==='crutch'){p.rz=-1.45*smooth(t/.6);p.y=.03*go}
+       else if(name==='basin'){p.y=-.36*f*f;p.z=.8*f;p.rx=.5*f}
+       else if(name==='pots'||name==='linen'&&s.kind==='beds')p.k=gone
+       else{p.y=-fall;p.z=.62*f;p.x=.12*sin(name.length*2)*f;p.rx=.9*f}
+     }else if(ward){
+       if(name==='joint'||name==='bread')p.k=mix(1,.5,go)
+       if(name==='linen'||name==='crutch')p.k=gone
+     }
    }
    return p
  }
@@ -644,7 +606,7 @@ export class Spoils {
    if(done&&t<1.1)this.burst(site,w,time,t,dir,by==='ash')
    const fire=blazeAt(s,time)
    if(fire>.01)this.burn(site,w,time,fire,t,near)
-   else if(done&&by==='ash'&&t>30&&t<150&&s.kind!=='chest'&&s.kind!=='cage'){
+   else if(done&&by==='ash'&&t>30&&t<150&&s.kind!=='chest'&&s.kind!=='cage'&&!housed(s)){
      // Cold char, one thread of smoke and the last few coals.
      const fade=1-smooth((t-90)/60)
      for(let j=0;j<4;j++){const u=fract(time*.11+j/4);w.card(w.smoke,s.x-u*1.1,s.y+.5+u*2.9,s.z,.22+u*.6,.4+u*.6,2,j+i,[.13,.12,.12,.34*(1-u)*smooth(u*6)*fade])}
@@ -654,8 +616,8 @@ export class Spoils {
  /** Blows on a lock, a torch at the straw, hands on a halyard. */
  private toil(site:Site,w:Weather,b:Battle,time:number,dir:Vector3){
    const {s}=site,beat=time*2.3,u=fract(beat),n=Math.floor(beat),ash=b.m.side==='ash',k=s.work
-   const hit=this.place(site,...(s.kind==='chest'?[0,.5,.38]:s.kind==='cage'?[0,.84,.64]:s.kind==='banner'?[0,1.0,-.2]:s.kind==='arrows'?[.2,.6,.0]:[-.1,.6,.1]) as V)
-   const metal=s.kind==='chest'||s.kind==='cage'
+   const hit=this.place(site,...(s.kind==='chest'?[0,.5,.38]:s.kind==='cage'?[0,.84,.64]:s.kind==='banner'?[0,1.0,-.2]:s.kind==='arrows'?[.2,.6,.0]:housed(s)?[0,.86,.1]:[-.1,.6,.1]) as V)
+   const metal=s.kind==='chest'||s.kind==='cage'||housed(s)
    if(ash||metal){
      const f=1-u
      if(metal&&u<.4)w.card(w.fire,hit.x,hit.y,hit.z,.24,.24,0,0,[3,1.6,.6,(1-u/.4)*.8])
@@ -685,7 +647,7 @@ export class Spoils {
    const from=this.place(site,0,s.kind==='cage'?.9:.5,.3)
    for(let j=0;j<12;j++){
      const a=j*TAU/12+s.id,q=.3+(1-Math.exp(-t*3))*(.7+.5*hash(j))
-     w.card(w.smoke,s.x+sin(a)*q,s.y+.14+t*.3,s.z+cos(a)*q,.3+t*.4,.17+t*.3,2,j,[.24,.21,.17,k*(low&&!ash?.2:.5)])
+     w.card(w.smoke,s.x+sin(a)*q,s.y+.14+t*.3,s.z+cos(a)*q,.3+t*.4,.17+t*.3,2,j,[.24,.21,.17,k*(housed(s)?.12:low&&!ash?.2:.5)])
    }
    if(t<.8)for(let j=0;j<26;j++){
      const a=j*2.4,v=1+3*hash(j),y=t*(1.7+2.6*hash(j+5))-4.9*t*t

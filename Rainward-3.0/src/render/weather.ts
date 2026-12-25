@@ -1,3 +1,4 @@
+import {LOUVRES} from '../sim/quarters'
 import {Mesh} from '@babylonjs/core/Meshes/mesh'
 import {ShaderMaterial} from '@babylonjs/core/Materials/shaderMaterial'
 import {Constants} from '@babylonjs/core/Engines/constants'
@@ -427,11 +428,17 @@ export class Weather {
        }
      }
    }
+   // The hearths under the roofs, a thread of smoke that the wind lays over.
+   for(const [i,[x,y,z]] of LOUVRES.entries())if(c.inView(x,y+3,z,5))for(let j=0;j<8;j++){
+     const u=(time*.085+j/8+i*.31)%1
+     this.card(this.smoke,x-u*u*4.5+.3*Math.sin(j*2+time*.3)*u,y+u*6.2,z+.5*Math.sin(j*3)*u,.35+u*1.5,.6+u*1.3,2,j+i*3,[.15,.15,.155,.36*(1-u)*smooth(u*7)])
+   }
    for(let j=0;j<this.fixed;j++){
      const l=this.sun.torches[j]
      if(!c.inView(l.x,l.y,l.z,3)||b.field.broken&&l.fragile)continue
      if(Math.hypot(eye.x-l.x,eye.y-l.y,eye.z-l.z)<.37)continue
      if(l.kind==='window')this.card(this.fire,l.x,l.y,l.z,1.2,1.64,0,0,[1,.415,.104,.47])
+     else if(l.kind==='candle')this.card(this.fire,l.x,l.y,l.z,.42,.42,0,0,[1.1,.5,.14,.5])
      else this.heat(l.x,l.y,l.z,l.kind==='beacon'?1.11:.81,time,l.kind==='ember')
    }
    for(const s of c.stars)this.heat(s.x,s.y,s.z,s.scale,time,true)
