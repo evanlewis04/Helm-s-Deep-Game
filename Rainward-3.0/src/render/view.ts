@@ -259,8 +259,7 @@ export class View {
    c.fov=mix(p.mounted?1.117:p.link?1.059:1.031+.028*wide-.034*close,.712,this.zoom)*(1-.09*this.lean)
    const boom=this.boom??=new Boom()
    const head=y+(p.mounted?2.52:leap?1.33:1.65)
-   back=boom.resolve(b.field,this.light.clearance,this.focus,x,this.followY,z,angle,pitch,back,off,dt,snap||menu,head)
-   this.camDist=snap||back<this.camDist?back:mix(this.camDist,back,Math.min(factor*.64,18*dt/(back-this.camDist+.001)))
+   this.camDist=boom.resolve(b.field,this.light.clearance,this.focus,x,this.followY,z,angle,pitch,back,off,dt,snap||menu,head,this.camDist)
    this.eye.copyFrom(this.focus).subtractInPlace(this.dir.scale(this.camDist))
    const k=this.opts.shake*.12*b.impact
    this.eye.x+=k*Math.sin(77*b.time);this.eye.y+=k*Math.sin(129*b.time)
