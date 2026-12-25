@@ -25,6 +25,8 @@ type Box={x:number;y0:number;y1:number;z:number;a:number;b:number;cs:number;sn:n
 const cell=(x:number,z:number)=>(Math.floor(x*.25)+60)*256+Math.floor(z*.25)+60
 export class Clearance {
  bins=new Map<number,Box[]>()
+ /** The one large thing that moves. */
+ rover:Omit<Box,'round'|'state'>|null=null
  add(group:string,x:number,y:number,z:number,w:number,h:number,d:number,yaw:number,round=false){
    if(w<.128&&d<.128||h<.255&&w<.74&&d<.74||y-h*.5>16||y+h*.5<.62||group==='Valley'||group.startsWith('Ladder')||group==='Tide gate'||group==='Field gear'||group==='Hall door')return
    const a=w*.5+.2,b=d*.5+.2,cs=Math.cos(yaw),sn=Math.sin(yaw)
@@ -40,6 +42,11 @@ export class Clearance {
      }
  }
  blocked(x:number,y:number,z:number,broken:boolean){
+   const r=this.rover
+   if(r&&y>r.y0&&y<r.y1){
+     const dx=x-r.x,dz=z-r.z
+     if(Math.abs(dx*r.cs-dz*r.sn)<r.a&&Math.abs(dx*r.sn+dz*r.cs)<r.b)return true
+   }
    const list=this.bins.get(cell(x,z))
    if(!list)return false
    for(let i=0;i<list.length;i++){

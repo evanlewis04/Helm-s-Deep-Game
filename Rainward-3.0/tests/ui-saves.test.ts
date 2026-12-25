@@ -9,6 +9,7 @@ import {burdenIcon} from '../src/ui/pages'
 import {loot} from '../src/sim/saga'
 import {Battle} from '../src/sim/battle'
 import * as shelfOf from '../src/ui/keep'
+import {SNAPSHOT} from '../src/sim/snapshot'
 function shelf(throws=false){
  const map=new Map<string,string>()
  ;(globalThis as any).localStorage={getItem:(k:string)=>{if(throws)throw Error('blocked');return map.get(k)??null},setItem:(k:string,v:string)=>{if(throws)throw Error('full');map.set(k,v)}}
@@ -75,7 +76,7 @@ test('a battle waits on the shelf, and only a whole one comes back',()=>{
  const text=map.get('rainward3Battle')!,quiet=console.warn;console.warn=()=>{}
  try{
    map.set('rainward3Battle',text.replace(w.name,'<img src=x>'));assert.ok(!/[<>]/.test(shelfOf.waiting()!.name))
-   for(const bad of ['x','{}\n{}',text.slice(0,-9),text.replace('{"v":1','{"v":0')]){map.set('rainward3Battle',bad);assert.equal(shelfOf.fetch(),null);assert.equal(map.has('rainward3Battle'),false)}
+   for(const bad of ['x','{}\n{}',text.slice(0,-9),text.replace(`{"v":${SNAPSHOT}`,'{"v":0')]){map.set('rainward3Battle',bad);assert.equal(shelfOf.fetch(),null);assert.equal(map.has('rainward3Battle'),false)}
  }finally{console.warn=quiet}
  b.d.result={} as any;assert.equal(shelfOf.keep(b,{},5,{phase:'wall',role:'raider',spawn:'order'}),false)
  b.d.result=null;shelf(true);const warn=console.warn;console.warn=()=>{}

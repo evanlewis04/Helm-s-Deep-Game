@@ -80,7 +80,7 @@ export function hurt(b:Battle,v:Fighter,u:Fighter|null,damage:number,kick:number
  // is already in flight, on fire or in the ground is none of those.
  const swung=!!u&&blockable&&!directArrow&&!missile,heavy=swung&&u!.heavy,riposte=swung&&u!.riposte
  // A spawn timer, aura or melee parry cannot stand in for an actual board.
- if(!v.alive||(!directArrow&&(v.shield>0||v.evade>.06||v.flight?.type==='leap'))||b.d.phase==='rain')return false
+ if(!v.alive||v.company==='captive'||(!directArrow&&(v.shield>0||v.evade>.06||v.flight?.type==='leap'))||b.d.phase==='rain')return false
  const p=b.player
  // Route a protected hit through the shield holder's normal guard and parry rules.
  if(v.company==='courier'&&v===b.d.courier&&u&&blockable&&p.guard>0

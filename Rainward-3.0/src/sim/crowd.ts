@@ -1,4 +1,5 @@
 import {at,cap,dist,face,mix,ranged,sq,turn,type Fighter,type Pt} from './core'
+import {ramYaw} from './job'
 import {onRoad,road,upper,roadX,roadScale} from './roads'
 import {Field,FUSE,GATE,HALL,KEEP,LADDERS,RAMP} from './field'
 import {animateAttack,startAttack} from './combat'
@@ -65,7 +66,7 @@ export class Crowd {
      const x=FUSE.x+file(u)*.96
      if(b.field.clear(u,{x,z}))return at(x,z)
    }
-   const climb=!u.mounted&&u.company!=='bearer'&&!b.field.broken&&!grounded(u)
+   const climb=!u.mounted&&!['bearer','crew','ramguard'].includes(u.company)&&!b.field.broken&&!grounded(u)
    return b.field.next(u,goal,u.side,climb)
  }
  private blastMap?:Field
@@ -74,8 +75,8 @@ export class Crowd {
  // tick, without changing the field, decisions, ladder state, or RNG.
  prepareBlast(){
    const b=this.b
-   if(this.blastMap?.open!==b.field.open){
-     this.blastMap=new Field(true,b.field.open)
+   if(this.blastMap?.open!==b.field.open||this.blastMap.parked!==b.field.parked){
+     this.blastMap=new Field(true,b.field.open,b.field.parked)
      this.previewIndex=0
    }
    const end=Math.min(b.units.length,this.previewIndex+2)
@@ -128,6 +129,8 @@ export class Crowd {
    let ax=0,az=0
    const base=room(u)
    const lantern=u.company==='courier'&&!this.b.ward
+   const ram=u.company==='crew'?null:this.b.d.job.shove(u)
+   if(ram)this.b.field.move(u,cap(ram.x*dt*9,-.3,.3),cap(ram.z*dt*9,-.3,.3))
    for(const dd of nearby)for(const v of this.bins[base+dd]){
      if(u===v||Math.abs(v.y-u.y)>1.3)continue
      const dx=u.x-v.x,dz=u.z-v.z,q=dx*dx+dz*dz
@@ -145,6 +148,14 @@ export class Crowd {
    const lane=u.lane,div=u.id%10,off=(u.id%5)-2
    if(u.company==='refuge')return KEEP
    if((u.company==='sentry'||u.company==='quarry')&&u.post)return u.post
+   if(u.company==='captive')return u
+   if(u.company==='crew')return d.job.post(u)
+   if(u.company==='ramguard')return d.job.rally(u)
+   // The causeway fights round the ram, and goes in after it.
+   if(d.job.on&&u.company==='bridge'&&(p==='wall'||p==='fuse'||p==='breach')){
+     if(o?.task==='ram')return rankPost(u,ward?cap(d.job.z-7,GATE.z+.9,20):Math.max(5.1,d.job.z-6),ward?-1:1,ward?4:5)
+     if(b.field.open)return at(-27+off*1.35,(ward?-15:-12)+(u.id%3)*(ward?-1.4:1.4))
+   }
    // Followers keep a loose half ring behind their champion's shoulders.
    if(u.company==='band'&&b.player.alive&&!b.player.link&&!b.player.flight&&sq(u,b.player)<45*45){
      const a=b.player.yaw+Math.PI+(u.id%7-3)*.5
@@ -208,7 +219,7 @@ export class Crowd {
      if(p==='wall'&&u.surge>0&&u.surgeLane===4)
        return at(LADDERS[1]-(u.id%2?.46:-.23),.54-(u.id%3)*1.1)
      const post=o?.task==='ladder'&&div<2&&Math.abs(o.lane-lane)<2?o.lane:lane
-     if(o&&o.task!=='ladder'&&div<6){
+     if(o&&o.task!=='ladder'&&o.task!=='ram'&&div<6){
        if(o.task==='gate')return GATE
        if(ward||u.y>5||b.field.ladders.some(l=>l.locked))return o
      }
@@ -232,7 +243,7 @@ export class Crowd {
        if(o&&div<(b.m.saga&&sq(u,o)<441?6:3))return at(o.x+off,-2.4)
        return at(l.x+off,-2)
      }
-     if(o)return o
+     if(o&&o.task!=='ram')return o
      return at(l.x,-2)
    }
    if(p==='retreat'){
@@ -307,6 +318,13 @@ export class Crowd {
      else u.intent.x=u.intent.z=0
      u.decision=.115;u.target=-1;return
    }
+   if(u.company==='crew'){
+     const q=this.route(u,goal),d=dist(q,u),there=dist(u,goal)<.5
+     u.target=-1;u.decision=.12
+     u.intent.x=there?0:(q.x-u.x)/Math.max(d,.5);u.intent.z=there?0:(q.z-u.z)/Math.max(d,.5)
+     if(there)u.yaw+=turn(u.yaw,Math.PI+ramYaw(b.d.job.z))*.5
+     return
+   }
    if(u.company==='refuge'&&dist(u,KEEP)<5){b.safe(u);return}
    if(u.mounted&&u.company==='column'&&b.phase==='sortie'&&b.d.charge&&
       u.z<goal.z-2.4&&(u.z<2||u.gallop>5.1||u.nextHoof<=b.time)){
@@ -336,7 +354,7 @@ export class Crowd {
    // A place is kept between decisions, which come further apart than a tick.
    u.waits=waiting?b.time+.75:-10
    for(const v of b.units){
-     if(v.side===u.side||!v.alive)continue
+     if(v.side===u.side||!v.alive||v.company==='captive')continue
      const q=sq(u,v)
      if(q>reach*reach||(!arch&&Math.abs(v.y-u.y)>1.7)||retreat||running&&q>9&&!arch)continue
      if(v.link&&v.link.value<.8&&!arch)continue
@@ -345,6 +363,7 @@ export class Crowd {
      let rank=q
      if(v.player)rank=(u.surge>0?rank*.38:rank*1.07+.23)+(barred?5:0)
      if(v.company==='courier'||v.company==='bearer')rank*=.24
+     if(v.company==='crew')rank*=.5
      if(hunter&&v.company==='courier')rank*=arch?.015:.2
      if(rank<minScore&&(arch&&q>9.92?field.sight(u,v):field.contact(u,v))){nearest=v;minScore=rank}
    }
@@ -457,7 +476,7 @@ export class Crowd {
  }
  run(u:Fighter,dt:number){
    const b=this.b
-   if(u.company==='refuge'&&u.fixed)return
+   if(u.company==='refuge'&&u.fixed||u.company==='captive')return
    let busy=animateAttack(b,u,dt)
    if(u.guard>0){
      u.guard+=dt
@@ -474,7 +493,7 @@ export class Crowd {
    const x=u.intent.x,z=u.intent.z
    const walk=Math.min(1,Math.hypot(x,z))
    const inRain=b.d.phase==='rain'
-   const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='band'?(sq(u,b.player)>36?5.6:3.4):u.company==='courier'?2.58:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
+   const stride=u.company==='bearer'?(u.mounted?2.59:1.85):u.company==='flank'?4.28:u.company==='band'?(sq(u,b.player)>36?5.6:3.4):u.company==='courier'?2.58:u.company==='crew'||u.company==='ramguard'?3.5:u.mounted?(u.company==='rider'?9.15:7.6):u.company==='refuge'?3.66:u.look==='troll'?2.35:u.look==='mauler'?2.2+(u.id%5)*.1:(u.look==='goblin'?2.9:2.5)+(u.id%7)*.159
    const pace=busy||u.stun>0||u.guard>0?0:b.scene?stride*b.stage.haste(u):stride
    const focus=b.units[u.target]
    if(focus?.alive&&sq(focus,u)<900&&!inRain&&!busy){

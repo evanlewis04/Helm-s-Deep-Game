@@ -11,6 +11,8 @@ import type {Mesh} from '@babylonjs/core/Meshes/mesh'
 import {Random,TAU,cap,mix,smooth,type Vec} from '../sim/core'
 import {LADDERS as hooks,STAIRS as steps,ridgePlan as ridge,surface} from '../sim/field'
 const LADDERS=hooks.map(x=>-x),STAIRS=steps.map(x=>-x)
+import {PARK,ramAt,ramYaw} from '../sim/job'
+import {roadY} from '../sim/roads'
 import {heel,railAngle,tilt} from '../sim/assault'
 import type {Battle} from '../sim/battle'
 import type {Light} from './light'
@@ -23,7 +25,7 @@ export class Fortress {
  drains:Vec[]=[]
  rng=new Random(3613)
  arch:Mesh[]=[];ruin:Mesh[]=[];door:Mesh[]=[];ladders:Mesh[][]=[];flags:Flag[]=[]
- gear:FieldGear;hall:HallDoor;ramHead:Mesh[]=[];private debris:Demolition; private wasBroken=false;doorY=0
+ gear:FieldGear;hall:HallDoor;ramHead:Mesh[]=[];ramFrame:Mesh[]=[];private sound:{m:Mesh;c:Float32Array}[]=[];private charred=false;private debris:Demolition; private wasBroken=false;doorY=0
  constructor(public sun:Light){
    valley(sun,this.flags);new Grass(sun)
    this.gear=new FieldGear(sun)
@@ -222,18 +224,14 @@ export class Fortress {
        b-a,.114,.361,paint(.72+.07*Math.sin(i*17),.73+.05*Math.cos(i*13),.73))
      for(const x of [a+.17,b-.17])s.box('iron',x,8.025,.034,.074,.024,5.94,iron)
    }
-   this.ram(s)
+   this.ram()
  }
- private ram(s:Stonework){
+ /** Built where it stands to swing. The whole of it can be rolled down the road. */
+ private ram(){
+   const s=new Stonework(this.sun,'Field gear',true)
    const x=30.12
    const timber=paint(.77,.68,.59),scar=paint(1.17,.92,.71),band=paint(.46,.48,.49)
    const y=(z:number)=>surface(-x,z,false)
-   // The canopy, chains and axle occupy a continuous sloping volume.
-   // A probe for each tiny batten would leave slits a camera can enter.
-   for(let j=0;j<5;j++){
-     const z=5.36+j*.842
-     s.bound(x,y(z)+1.14,z,1.88,2.42,.891,0)
-   }
    for(const z of [5.5,8.8]){
      for(const k of [-1,1]){
        const dx=.722*k
@@ -271,7 +269,15 @@ export class Fortress {
      head.pole('iron',pos(z),pos(z+.117),.364-j*.013,j<2?iron:band,12)
    }
    for(const k of [-1,1])head.pole('iron',[x+k*.32,9.61,3.98],[x+k*.438,9.936,3.177],.093,iron,7,.017)
-   this.ramHead=head.build()
+   this.ramHead=head.build();this.ramFrame=s.build()
+ }
+ /** Burnt black, or as good as new for the next battle. */
+ private char(on:boolean){
+   if(!this.sound.length)for(const m of [...this.ramFrame,...this.ramHead]){
+     const c=m.getVerticesData('tint');if(c)this.sound.push({m,c:new Float32Array(c)})
+   }
+   for(const {m,c} of this.sound)m.setVerticesData('tint',on?c.map((v,i)=>i%4===3?v:v*.13):c,false,4)
+   this.charred=on
  }
  private makeDoor(){
    const s=new Stonework(this.sun,'Tide gate',true)
@@ -379,10 +385,20 @@ export class Fortress {
    this.doorY=cap(this.doorY+(oakOpen?1:-1)*dt*5.5,0,8)
    const cycle=b.d.ram,recover=cap((b.time-b.d.lastRam)/.92)
    const drive=oakOpen?0:smooth((cycle-.917)/.083)+1-smooth(recover)
-   for(const ram of this.ramHead){
-     ram.position.z=oakOpen?1.14:Math.sin(cycle*Math.PI)*1.05-drive*1.86
-     ram.position.y=oakOpen?-.85:-ram.position.z*.175
+   const job=b.d.job,moving=job.on&&!b.field.parked,fallen=oakOpen||job.burnt
+   const at=ramAt(moving?job.z:PARK),lift=roadY(at.z)-roadY(PARK),yaw=moving?ramYaw(job.z):0
+   const swing=moving&&!job.burnt?0:fallen?1.14:Math.sin(cycle*Math.PI)*1.05-drive*1.86,drop=fallen?-.85:-swing*.175
+   const cs=Math.cos(yaw),sn=Math.sin(yaw),px=ramAt(PARK).x
+   // Turn it about its own middle, though it was built about the origin.
+   const lay=(m:Mesh,along:number,up:number)=>{
+     m.setEnabled(!job.cleared);m.rotation.y=yaw
+     m.position.set(at.x-px*cs-(PARK-along)*sn,lift+up,at.z+px*sn-(PARK-along)*cs)
    }
+   for(const m of this.ramFrame)lay(m,0,0)
+   for(const m of this.ramHead)lay(m,swing,drop)
+   if(this.charred!==job.burnt)this.char(job.burnt)
+   // The camera keeps out of it, wherever it is.
+   this.sun.clearance.rover=job.cleared?null:{x:at.x,y0:roadY(at.z)-.2,y1:roadY(at.z)+2.6,z:at.z,a:1.14,b:2.5,cs,sn}
    for(const m of this.door)m.position.y=this.doorY
    this.hall.update(b,time)
    for(const l of b.field.ladders)for(const m of this.ladders[l.index]){

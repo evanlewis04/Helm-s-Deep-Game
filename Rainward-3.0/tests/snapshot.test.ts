@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {Battle} from '../src/sim/battle'
 import {Replay} from '../src/sim/replay'
 import {STEP,phases,soldier,type Match,type Phase,type Side} from '../src/sim/core'
-import {freeze,revive,thaw} from '../src/sim/snapshot'
+import {freeze,revive,SNAPSHOT,thaw} from '../src/sim/snapshot'
 
 const night=(side:Side,length:Match['length'],mode:Match['mode'],seed=137):Match=>({side,mode,length,seed,density:1,saga:true,challenge:'soldier',book:{},scenes:true})
 const digest=(b:Battle)=>JSON.stringify(freeze(b))
@@ -42,7 +42,7 @@ test('a spoilt, foreign or finished battle is turned away and does no harm',()=>
  const b=new Battle(night('ash','slice','conquest'),'wall');for(let i=0;i<90;i++)b.step()
  const good=digest(b),quiet=console.warn;console.warn=()=>{}
  try{
-   for(const bad of ['','null','{}','[]','{"v":1}',good.slice(0,-40),good.replace('"v":1','"v":99'),good.replace('"stamina"','"breath"'),good.replace('"Fighter"','"Object"')])
+   for(const bad of ['','null','{}','[]','{"v":1}',good.slice(0,-40),good.replace('"v":'+SNAPSHOT,'"v":99'),good.replace('"stamina"','"breath"'),good.replace('"Fighter"','"Object"')])
      assert.equal(revive(bad),null,bad.slice(0,30))
    const torn=JSON.parse(good);torn.nodes=torn.nodes.slice(0,200);assert.equal(revive(JSON.stringify(torn)),null)
  }finally{console.warn=quiet}

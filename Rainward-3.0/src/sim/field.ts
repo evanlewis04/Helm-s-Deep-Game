@@ -106,23 +106,25 @@ interface Flow {
 if(SIZE>32768)throw Error('Flow map exceeds 16-bit cell indices')
 export class Field {
   broken=false;open=false
+  /** The ram stands at the gate and takes up the ground there. */
+  parked=true
   ladders=LADDERS.map((x,i)=>new Ladder(x,i))
   version=0
   private flows=new Map<string,Flow>()
-  // Geometry has only four states. Bake their read-only cell masks at
-  // first load (about 238 KiB total). Ladders and searches stay per battle.
+  // Geometry has only eight states. Bake their read-only cell masks at
+  // first load (about 476 KiB total). Ladders and searches stay per battle.
   private static masks:{heights:Float32Array,links:Uint8Array}[]=[]
   private heights!:Float32Array
   private links!:Uint8Array
   private deltas=[-1,1,W,-W,-1+W,1+W,-1-W,1-W]
-  constructor(broken=false,open=false){
-    if(!Field.masks.length)for(let mask=0;mask<4;mask++){
-      this.open=!!(mask&1);this.broken=!!(mask&2)
+  constructor(broken=false,open=false,parked=true){
+    if(!Field.masks.length)for(let mask=0;mask<8;mask++){
+      this.open=!!(mask&1);this.broken=!!(mask&2);this.parked=!(mask&4)
       this.heights=new Float32Array(SIZE);this.links=new Uint8Array(SIZE)
       this.bakeTerrain()
       Field.masks.push({heights:this.heights,links:this.links})
     }
-    this.broken=broken;this.open=open;this.rebuild()
+    this.broken=broken;this.open=open;this.parked=parked;this.rebuild()
   }
   height(x:number,z:number){return surface(x,z,this.broken)}
   walkable(x:number,z:number){
@@ -130,7 +132,7 @@ export class Field {
     if(railHeight(x,z,.308)>0)return false
     if(z>-3.6&&z<3.6&&x< -31.75)return false
     if(x< -28.99&&x> -30.97&&z> -26.47&&z< -21.69)return false
-    if(x< -29.18&&x> -31.03&&z>4.95&&z<9.13)return false
+    if(this.parked&&x< -29.18&&x> -31.03&&z>4.95&&z<9.13)return false
     if(z>-1.02&&z<2.95&&x< -24.57&&x> -32&&!this.open)return false
     if(x< -16&&x> -22.5&&z>-3.3&&z<3)return false
     if(this.broken&&z> -5.3&&z<3.23&&Math.abs(x-13)>3.91&&Math.abs(x-13)<5.18)return false
@@ -216,7 +218,7 @@ export class Field {
   }
   rebuild(preview?:Field){
     this.invalidate()
-    const m=Field.masks[+this.open+2*(+this.broken)]
+    const m=Field.masks[+this.open+2*(+this.broken)+4*(+!this.parked)]
     this.heights=m.heights;this.links=m.links
     if(preview&&this.broken&&preview.heights===this.heights){
       // Never carry ladder edges across fields. Only ordinary ground

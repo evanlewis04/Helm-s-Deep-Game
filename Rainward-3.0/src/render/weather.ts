@@ -9,6 +9,7 @@ import {Rain} from './rain'
 import {Standards} from './standards'
 import {alight,ascend,track,warHorn,wave} from './impact'
 import {Downfall,Siege} from './siege'
+import {ramYaw} from '../sim/job'
 import {Spoils} from './spoils'
 import {shaftAt} from '../sim/ballistics'
 import {ridge} from '../sim/field'
@@ -276,7 +277,7 @@ export class Weather {
        this.fire.add(-29.97,10.36+u*2,-22.09+u*6,size,0,0,0,size,0,5,i,[1.38,.83,.27,.41*(1-u)*(1-k)])
      }
    }
-   if(this.sun.stage||!o||o.task==='ladder'||o.task==='gate'||o.task==='horn'&&d.hornAt>0)return
+   if(this.sun.stage||!o||o.task==='ladder'||o.task==='gate'||o.task==='ram'||o.task==='horn'&&d.hornAt>0)return
    const h=b.field.height(o.x,o.z)
    if(!this.army.inView(o.x,h+1,o.z,8))return
    const interact=d.carried||o.task==='colours'||o.task==='horn'
@@ -293,6 +294,21 @@ export class Weather {
      const width=k%4===0?.064:.038
      this.fire.add((x+xx)*.5,(y+yy)*.5+.093,(z+zz)*.5,width*Math.sin(start),0,width*Math.cos(start),(xx-x)*.5,(yy-y)*.5,(zz-z)*.5,3,0,tint)
    }
+ }
+ /** The ram on fire: from the first torch to the last coals. */
+ private ram(b:Battle,time:number){
+   const j=b.d.job,heat=j.burnt?cap(1.25-(b.time-j.endedAt)/75):j.burn*.7
+   if(!j.on||j.cleared||heat<.02)return
+   const q=j.spot,a=ramYaw(j.z),sn=Math.sin(a),cs=Math.cos(a),y=b.field.height(q.x,q.z)
+   if(!this.army.inView(q.x,y+1,q.z,5))return
+   for(let i=0;i<8;i++){
+     const along=(i-3.5)*.66,side=(hash(i*3+1)-.5)*1.4,x=q.x+cs*side+sn*along,z=q.z-sn*side+cs*along
+     const k=(1.15+hash(i)*.95)*heat*(.9+.1*Math.sin(time*5+i*2)),low=y-along*.24+.5+hash(i+4)*1.1
+     if(k>.05)this.heat(x,low,z,k,time+i*.7,i>3)
+     const u=fract(time*.16+hash(i+7))
+     this.card(this.smoke,x-u*1.6,y+1.8+u*5,z,.6+u*1.6,.8+u*1.7,2,i,[.1,.09,.085,.42*(1-u)*smooth(u*6)*cap(heat*1.5)])
+   }
+   this.lamp(q.x,y+1.8,q.z,26*cap(heat)*(.9+.1*Math.sin(time*11)))
  }
  update(b:Battle,time:number,dir:Vector3,eye:Vector3,menu=false){
    this.sun.torches.length=this.fixed
@@ -503,6 +519,7 @@ export class Weather {
      const t=fract(time*.127+j*.45),x=13+(j%2?1:-1)*(4.92+Math.sin(j*4)*.98)-t*3.2
      this.card(this.smoke,x,1.36+t*9,Math.cos(j*13)*5,1.53+t*2.68,1.89+t*3,2,j,[.188,.178,.155,(1-t)*.241])
    }
+   this.ram(b,time)
    this.siege.update(this,b,time,dir,eye,menu)
    this.spoils.update(this,b,time,dir,eye,menu)
    if(!menu){this.downfall.update(this,b,time);this.fortress.hall.smoke(this,b,time,dir,eye)}
