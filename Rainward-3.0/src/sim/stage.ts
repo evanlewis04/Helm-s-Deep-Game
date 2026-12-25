@@ -76,7 +76,7 @@ export class Stage{
      else this.cast(e),this.open('ending',MIDDLE[e],b.time+ENDING,e==='keep'||e==='gap'?'ash':'ward')
    }else if(b.scene)return
    else if(door)this.breach(DOOR)
-   else if(!this.wall&&d.phase==='fuse'&&d.runnerLive&&d.ignition>=0&&!d.held&&d.timeToBlast<=LEAD){
+   else if(!this.wall&&d.phase==='fuse'&&d.runnerLive&&d.ignition>=0&&d.timeToBlast<=LEAD){
      this.wall=1
      // Too close to the charge, he keeps his legs until it blows.
      if(!p.alive||clearOfBlast(p)){this.wall=2;this.open('wall',at(FUSE.x,0),d.ignition+WALL)}

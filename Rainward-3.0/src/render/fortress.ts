@@ -1,4 +1,5 @@
 import {FieldGear} from './gear'
+import {Grilles} from './grilles'
 import {archway,gateCrown,gates} from './gate'
 import {turret,highHouse,arcade,stairTread,causeway} from './hornburg'
 import {valley} from './valley'
@@ -25,7 +26,7 @@ export class Fortress {
  drains:Vec[]=[]
  rng=new Random(3613)
  arch:Mesh[]=[];ruin:Mesh[]=[];door:Mesh[]=[];ladders:Mesh[][]=[];flags:Flag[]=[]
- gear:FieldGear;hall:HallDoor;ramHead:Mesh[]=[];ramFrame:Mesh[]=[];private sound:{m:Mesh;c:Float32Array}[]=[];private charred=false;private debris:Demolition; private wasBroken=false;doorY=0
+ gear:FieldGear;hall:HallDoor;grilles:Grilles;ramHead:Mesh[]=[];ramFrame:Mesh[]=[];private sound:{m:Mesh;c:Float32Array}[]=[];private charred=false;private debris:Demolition; private wasBroken=false;doorY=0
  constructor(public sun:Light){
    valley(sun,this.flags);new Grass(sun)
    this.gear=new FieldGear(sun)
@@ -38,7 +39,7 @@ export class Fortress {
    this.wall(a,-18,-8,true)
    this.spillway(a)
    this.arch=a.build()
-   this.hall=new HallDoor(sun)
+   this.hall=new HallDoor(sun);this.grilles=new Grilles(sun)
    this.rubble();this.makeDoor();this.ladderKit();this.debris=new Demolition(sun)
    for(const f of this.flags){f.x=-f.x;if(f.yaw)f.yaw=-f.yaw}
    for(const d of this.drains)d.x=-d.x
@@ -400,7 +401,7 @@ export class Fortress {
    // The camera keeps out of it, wherever it is.
    this.sun.clearance.rover=job.cleared?null:{x:at.x,y0:roadY(at.z)-.2,y1:roadY(at.z)+2.6,z:at.z,a:1.14,b:2.5,cs,sn}
    for(const m of this.door)m.position.y=this.doorY
-   this.hall.update(b,time)
+   this.hall.update(b,time);this.grilles.update(b,dt)
    for(const l of b.field.ladders)for(const m of this.ladders[l.index]){
      m.position.set(l.x+l.haulX,heel(l),5+l.haul)
      m.rotation.y=l.haulYaw

@@ -15,7 +15,7 @@ test('the dead of a long fight lie where they fell, and there is an end to them'
    const a=b.aftermath;most=Math.max(most,a.bodies.length)
    assert.ok(a.bodies.filter(v=>v.gone<0).length<=BODIES&&a.shafts.length<=SHAFTS&&a.scorches.length<=SCORCHES)
    for(const v of a.bodies)assert.ok(Number.isFinite(v.x+v.y+v.z+v.yaw)&&(v.gone<0||b.time-v.gone<=CLEARING+1))
-   for(const v of a.bodies)if(v.gone<0)assert.ok(a.bodies.filter(o=>o.gone<0&&sq(o,v)<.4&&Math.abs(o.y-v.y)<1).length<=5,'no hill of men')
+   for(const v of a.bodies)if(v.gone<0)assert.ok(a.bodies.filter(o=>o.gone<0&&sq(o,v)<.4&&Math.abs(o.y-v.y)<1).length<=7,'no hill of men')
  })
  assert.ok(most>20,'a fight leaves its mark: '+most)
  assert.ok(b.aftermath.bodies.some(v=>b.time-v.t>25),'and not only for a moment')

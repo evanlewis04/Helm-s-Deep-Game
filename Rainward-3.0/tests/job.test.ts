@@ -9,8 +9,8 @@ import {jobPitches} from '../src/sim/saga'
 const night=(side:Side,x:Partial<Match>={}):Match=>({...defaultMatch,side,mode:side==='ash'?'conquest':'stand',saga:true,seed:1,...x})
 /** A battle that has just reached the job. The player cannot fall. */
 function ready(side:Side,x:Partial<Match>={}){
- const b=new Battle(night(side,x),'wall')
- for(let i=0;i<30*90&&!b.d.job.live;i++){b.player.hp=b.player.max;b.step(neutral())}
+ const b=new Battle(night(side,x),'breach')
+ for(let i=0;i<30*190&&!b.d.job.live;i++){b.player.hp=b.player.max;b.step(neutral())}
  assert.ok(b.d.job.live)
  return b
 }
@@ -23,13 +23,13 @@ const open=(b:Battle)=>{
 test('the ram waits down the road on a night with the job, and stands at the gate otherwise',()=>{
  const b=new Battle(night('ash'))
  assert.equal(b.d.job.z,DEPOT);assert.ok(b.field.walkable(-30,7),'its place at the gate is open ground')
- for(const c of [new Battle(night('ash',{saga:false}),'wall'),new Battle(night('ash',{length:'slice'}),'wall'),new Battle(night('ash'),'breach')]){
+ for(const c of [new Battle(night('ash',{saga:false}),'wall'),new Battle(night('ash',{length:'slice'}),'wall'),new Battle(night('ash'),'retreat')]){
   assert.equal(c.d.job.on,false);assert.ok(!c.field.walkable(-30,7));assert.ok(!c.d.list.some(o=>o.task==='ram'))
  }
 })
 test('the sites of the job stand on open ground that can be reached',()=>{
  for(const side of ['ash','ward'] as const){
-  const b=new Battle(night(side),'wall')
+  const b=new Battle(night(side),'breach')
   for(const [kind,x,z] of jobPitches[side]){
    assert.ok(b.field.walkable(x,z),side+' '+kind)
    assert.ok(b.field.pathLength(at(x,z),side==='ash'?at(-9,40):at(-26,-8),side)<200,side+' '+kind)
@@ -70,17 +70,17 @@ test('nobody walks through the ram on the road, and the crew keeps beside it',()
 test('each side can win the job, and the gate is settled by it',()=>{
  for(const side of ['ash','ward'] as const){
   const b=ready(side),r=new Replay('match'),j=b.d.job,was=b.d.resolve
-  for(let i=0;i<30*200&&!j.winner;i++)b.step(r.command(b))
+  for(let i=0;i<30*250&&!j.winner;i++)b.step(r.command(b))
   assert.equal(j.winner,side);assert.equal(b.d.ledger.at(-1)!.name,'The ram');assert.ok(b.d.ledger.at(-1)!.assisted)
   assert.ok(b.d.resolve<was-4,'worth more than one order')
   assert.equal(b.field.open,side==='ash');assert.equal(j.burnt,side==='ward')
-  assert.ok(!b.units.some(u=>u.company==='crew'||u.company==='ramguard'))
+  assert.ok(!b.units.some(u=>['crew','ramguard','picket','creeper'].includes(u.company)))
  }
 })
 test('left alone, the job is lost',()=>{
  for(const side of ['ash','ward'] as const){
   const b=ready(side),j=b.d.job
-  for(let i=0;i<30*200&&!j.winner;i++){b.player.hp=b.player.max;b.step(neutral())}
+  for(let i=0;i<30*250&&!j.winner;i++){b.player.hp=b.player.max;b.step(neutral())}
   assert.equal(j.winner,side==='ash'?'ward':'ash')
  }
 })

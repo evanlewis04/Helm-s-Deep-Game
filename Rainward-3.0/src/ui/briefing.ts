@@ -45,7 +45,7 @@ function mission(m:Match){
    return 'Fight from the first arrow through the breach. The side that wins the most orders takes the sector.'+(solo?' Only orders you help with count for you.':'')
  }
  const terms=challenges[m.challenge??'soldier'],share=Math.round(terms.quota[m.side]*100)+'%'
- if(m.mode==='free')return 'The wall can stand. Either army can win on orders. Each victory at dawn counts twice.'+(terms.strict?' You must also help win '+share+' of the orders before first light.':'')
+ if(m.mode==='free')return 'Either army can win on orders. Each victory at dawn counts twice.'+(terms.strict?' You must also help win '+share+' of the orders before first light.':'')
  return def?'Hold the wall, fall back to the Hornburg and ride out at dawn. Help win '+share+' of the orders before first light to claim the victory.':'Rohan holds the Hornburg at dawn. Help win '+share+' of the orders before then to claim a raid victory.'
 }
 const nightly=(m:Match,eve:Eve)=>`<div class="nightly">

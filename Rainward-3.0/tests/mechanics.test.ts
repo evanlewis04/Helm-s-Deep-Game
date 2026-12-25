@@ -114,17 +114,17 @@ test('intact stone blocks the spillway, a blast opens the same line, flanks stay
  assert.ok(!f.clear(at(20,9),at(20,-9)))
  assert.ok(!f.walkable(17.6,-2));assert.ok(f.walkable(13,-2))
 })
-test('the courier can be stopped in either rule set, only What If saves the wall',()=>{
+test('the courier can be stopped in either rule set, and the wall falls late in both',()=>{
  for(const mode of ['chronicle','free'] as const){
    const b=duel('ward','warden','fuse')
    b.m.mode=mode;step(b,1)
    const u=b.d.courier!;assert.ok(u)
    u.shield=0;hurt(b,u,b.player,900,0);step(b,1)
    assert.equal(b.d.intercept,true);assert.equal(b.d.ledger.length,1)
-   assert.ok(Math.abs(b.d.timeToBlast-(mode==='chronicle'?13:4))<1e-7)
+   assert.ok(Math.abs(b.d.timeToBlast-13)<1e-7)
    step(b,403)
-   assert.equal(b.phase,'breach');assert.equal(b.field.broken,mode==='chronicle')
-   assert.equal(b.effects.filter(e=>e.kind==='blast').length,mode==='chronicle'?1:0)
+   assert.equal(b.phase,'breach');assert.equal(b.field.broken,true)
+   assert.equal(b.effects.filter(e=>e.kind==='blast').length,1)
    assert.equal(b.d.visited.filter(p=>p==='breach').length,1)
  }
 })

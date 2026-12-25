@@ -2,6 +2,7 @@ import {at,cap,dist,sq,STEP,type Fighter,type Pt,type Side} from './core'
 import {GATE,SIDE_ARCH} from './field'
 import {road,roadScale,roadX,roadY} from './roads'
 import {enlist,vigour} from './muster'
+import {Postern,WINCH} from './postern'
 import type {Spoil} from './saga'
 import type {Battle} from './battle'
 
@@ -21,12 +22,12 @@ const posts:[lane:number,back:number][]=[[1.62,-1.5],[1.62,.2],[1.62,1.9],[.85,3
 export const ramAt=(z:number)=>road(z,RAM_LANE)
 export const ramYaw=(z:number)=>Math.atan((ramAt(z+.4).x-ramAt(z-.4).x)/.8)
 
-const names:Record<Side,[string,string,string]>={
- ash:['Free the crew','Bring up the ram','Break the gate'],
+const names:Record<Side,string[]>={
+ ash:['Free the crew','Bring up the ram','Slip in by the goat stair','Break the gate'],
  ward:['Open the lock-up','Cut down the crew','Burn the ram']
 }
 /** One long piece of work in the middle of the night, made of steps that need
- * each other: a crew, a road and a gate. Isengard's player does it and Rohan's
+ * each other: a crew, a road, a way in and a gate. Isengard's player does it and Rohan's
  * player stops it. Whoever wins has settled the gate for the rest of the siege. */
 export class Job{
  /** Tonight has one. Without it the ram stands at the gate from the start. */
@@ -42,7 +43,11 @@ export class Job{
  step=0
  private began=-1;private volleyAt=0;private callAt=0;private sallyAt=0;private reserves=0
  private worked=0;private arrived=false;private touched=-10
- constructor(private b:Battle){}
+ private creepAt=0;private pried=0
+ readonly slip:Postern
+ constructor(private b:Battle){this.slip=new Postern(b)}
+ /** At the gate, with nothing left to do but swing. */
+ private get breaking(){return this.arrived&&!this.slip.live}
  get live(){return this.b.d.order?.task==='ram'}
  get steps(){return names[this.b.m.side]}
  get spot(){return ramAt(this.z)}
@@ -66,13 +71,13 @@ export class Job{
  prepare(sites:Spoil[]){
    const b=this.b
    this.on=true;this.z=DEPOT;b.field.parked=false;b.field.rebuild()
-   for(let i=b.spoils.length;i--;)if(b.spoils[i].region==='wall'||sites.some(s=>s.region==='job'&&sq(s,b.spoils[i])<9))b.spoils.splice(i,1)
+   for(let i=b.spoils.length;i--;)if(sites.some(s=>s.region==='job'&&sq(s,b.spoils[i])<9))b.spoils.splice(i,1)
    b.spoils.push(...sites)
  }
  begin(){
    const b=this.b
    this.began=b.time;this.step=0
-   this.volleyAt=b.time+8;this.callAt=b.time+8;this.sallyAt=b.time+(b.ward?14:20)
+   this.volleyAt=b.time+8;this.callAt=b.time+8;this.sallyAt=b.time+(b.ward?14:20);this.creepAt=b.time+45
    this.reserves=b.ward?{story:3,soldier:6,warlord:9}[b.challenge]:99
    b.d.ram=0
    b.offerRegroup()
@@ -115,9 +120,11 @@ export class Job{
  /** What the player can do with his hands here, if anything. */
  handle():string{
    const b=this.b,p=b.player
-   if(!this.live||this.winner||!p.alive||p.mounted||Math.abs(p.y-roadY(this.z))>1.8||this.gap(p)>1.9)return ''
+   if(!this.live||this.winner||!p.alive)return ''
+   if(this.slip.live)return this.slip.handle()
+   if(p.mounted||Math.abs(p.y-roadY(this.z))>1.8||this.gap(p)>1.9)return ''
    if(b.ward)return this.hands()<=1?'Set fire to the ram':''
-   return this.step===2?'Swing the ram':this.step===1?'Put your shoulder to it':''
+   return this.breaking?'Swing the ram':this.step===1?'Put your shoulder to it':''
  }
  /** How far from its side somebody stands. */
  private gap(p:Pt){
@@ -139,9 +146,10 @@ export class Job{
  }
  /** The player's hands are on it. Returns true while they are. */
  work(pressing:boolean){
+   if(this.live&&this.slip.live)return this.slip.use(pressing)
    const b=this.b,what=this.handle()
    if(!what)return false
-   b.usePrompt='Hold E  ·  '+what;b.useAmount=b.ward?this.burn:this.step===2?b.d.ram:this.along
+   b.usePrompt='Hold E  ·  '+what;b.useAmount=b.ward?this.burn:this.breaking?b.d.ram:this.along
    if(!pressing)return false
    this.touched=b.time
    if(b.ward){
@@ -154,6 +162,7 @@ export class Job{
  get along(){return cap((DEPOT-this.z)/(DEPOT-PARK))}
  /** Where the player should go now. */
  target():Pt{
+   if(this.slip.live)return this.slip.target()
    const p=this.b.player,cage=this.cages.sort((s,v)=>sq(s,p)-sq(v,p))[0]
    if(this.step===0&&cage)return cage
    const q=this.spot,a=ramYaw(this.z)
@@ -161,6 +170,7 @@ export class Job{
    return this.b.ward||!this.arrived?at(q.x+Math.cos(a)*2.3,q.z-Math.sin(a)*2.3):at(q.x+2.4,q.z+1)
  }
  hint(){
+   if(this.slip.live)return this.slip.hint()
    const b=this.b,n=this.hands(),caged=this.cages.length
    if(b.ward){
      if(this.step===0)return 'Hold E at the lock-up. The men inside will fight for you. The ram is '+Math.ceil((this.z-PARK)*1.25)+' m from the gate.'
@@ -184,8 +194,10 @@ export class Job{
    if(this.winner)return
    const hands=this.hands(),held=this.held(),near=p.alive&&this.gap(p)<9&&Math.abs(p.y-roadY(this.z))<2.5
    this.hauling=!b.ward&&b.time-this.touched<.1
+   if(this.slip.live&&b.contributing&&this.slip.inside){d.participation+=dt;b.earn(dt*2.4,'The goat stair')}
    if(b.contributing&&(near||this.step===0&&dist(p,this.target())<8)){d.participation+=dt;b.earn(dt*2.4,'The ram')}
    if(!b.stress){
+     this.slip.update(dt)
      this.follow(near,hands)
      this.enemies(near)
      if(!this.arrived)this.roll(dt,hands,held,near)
@@ -210,9 +222,9 @@ export class Job{
    }else{
      // They come up on their own if the cages are left alone, but late.
      if(this.step===0&&this.crew.length>1)this.step=1
-     if(this.arrived)this.step=2
+     if(this.arrived)this.step=this.slip.live?2:3
    }
-   if(this.step>was&&(this.step===2||!b.ward))b.message(this.steps[this.step],2.4,'chapter')
+   if(this.step>was&&(b.ward?this.step===2:this.step!==2))b.message(this.steps[this.step],2.4,'chapter')
  }
  private roll(dt:number,hands:number,held:number,near:boolean){
    const b=this.b
@@ -228,7 +240,8 @@ export class Job{
    if(this.z>PARK)return
    this.arrived=true;b.field.parked=true;b.field.rebuild();b.d.ram=0
    for(const u of b.units)if(u.alive&&!b.field.walkable(u.x,u.z))b.field.restoreFooting(u)
-   b.ward?b.d.speak('tor','It is at the gate! Burn it, before it finds the hinges!',4):b.d.speak('gorv','We are at the gate. Now swing!',4)
+   if(!b.ward)this.slip.begin()
+   b.ward?b.d.speak('tor','It is at the gate! Burn it, before it finds the hinges!',4):0
  }
  private batter(dt:number,hands:number,held:number,near:boolean){
    const b=this.b,d=b.d
@@ -236,7 +249,8 @@ export class Job{
    d.ram+=dt/SWING*(.4+.1*hands)*(this.hauling?1.8:1)*(held>=3?.15:held?.5:1)*(b.ward||near?1:.4)
    if(d.ram<1)return
    d.ram=0;d.lastRam=b.time
-   d.gateHP=Math.max(0,d.gateHP-BLOW-(this.hauling?2:0))
+   // While it is barred from inside the gate only groans.
+   d.gateHP=Math.max(this.slip.live?Math.min(d.gateHP,70):0,d.gateHP-BLOW-(this.hauling?2:0))
    b.emit('gate',{...GATE,y:9},.85)
    if(near)b.impact=Math.max(b.impact,this.hauling?.4:.22)
    if(this.hauling)b.earn(4,'Blow landed')
@@ -260,12 +274,34 @@ export class Job{
        if(u||b.ward){this.press(u??null);this.reserves--}
      }
    }
+   if(b.ward)this.creep()
    if(b.time<this.sallyAt)return
    if(b.ward){this.sallyAt=b.time+26;this.send('ash',3);return}
    if(this.step===0){this.sallyAt=b.time+3;return}
    this.sallyAt=b.time+(this.arrived?17:21)
    this.send('ward',{story:3,soldier:5,warlord:7}[b.challenge])
    if(this.arrived&&near)b.say('Uruk sergeant','More of them from the side arch! Keep them off the crew!',3)
+ }
+ /** Isengard knows of the goat stair too. A few come up it for the winch. */
+ private creep(){
+   const b=this.b,d=b.d
+   if(this.pried<0||b.time<this.creepAt)return
+   if(!b.field.postern){
+     b.field.postern=true;b.field.rebuild()
+     for(let i=0,n={story:3,soldier:4,warlord:6}[b.challenge];i<n;i++){
+       const q=b.field.nearest(-41.6+(i%2?.5:-.5),21+i,0),u=b.reserve('ash',q.x,q.z,'creeper')
+       enlist(u,b.m.seed+i,'line');u.lane=i%4
+     }
+     b.say('Lookout','Raiders on the goat stair, west of the gate tower! They want the winch!',5);b.message('Raiders at the postern',3,'turn')
+     return
+   }
+   const men=b.units.filter(u=>u.company==='creeper'&&u.alive)
+   if(!men.length){this.pried=-1;b.earn(20,'Postern held');return}
+   if(!men.some(u=>sq(u,WINCH)<9))return
+   this.pried+=STEP
+   if(this.pried<8)return
+   this.pried=-1;d.gateHP=Math.min(d.gateHP,60)
+   b.emit('gate',{...WINCH,y:9},1.1);d.speak('tor','They have cut the winch! The bar is down!',4)
  }
  private send(side:Side,n:number){
    const b=this.b,from=side==='ward'?at(SIDE_ARCH,-1.5):road(Math.min(36,this.z+7),2)
@@ -291,7 +327,7 @@ export class Job{
  }
  private settle(winner:Side){
    const b=this.b,d=b.d,mine=winner===b.m.side
-   this.winner=winner;this.endedAt=b.time;this.hauling=false
+   this.winner=winner;this.endedAt=b.time;this.hauling=false;this.slip.dismiss()
    if(winner==='ward'){
      this.burnt=true;d.ram=0;d.gateHP=Math.max(d.gateHP,60)
      const q={...this.spot,y:roadY(this.z)}
@@ -304,7 +340,7 @@ export class Job{
    }
    if(mine){b.earn(70,b.ward?'Ram burned':'Gate broken');b.glory.gain(60)}
    b.message(winner==='ward'?'The ram burns':'The gate is broken',3.6,'chapter')
-   for(const u of b.units)if((u.company==='crew'||u.company==='ramguard')&&!u.player){u.company='reserve';u.lane%=4;u.decision=0}
+   for(const u of b.units)if(['crew','ramguard','creeper'].includes(u.company)&&!u.player){u.company='reserve';u.lane%=4;u.decision=0}
    d.mark(winner,'The ram')
    if(d.fallAt<0)d.advance()
  }

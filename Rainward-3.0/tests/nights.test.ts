@@ -9,7 +9,7 @@ import {nobody} from '../src/sim/lines'
 import {modeFor,readMatch} from '../src/ui/saves'
 
 const eve=(x:Partial<Match>={}):Match=>({...defaultMatch,length:'short',density:.5,saga:true,...x} as Match)
-const list=(m:Match,held=false,gone=false)=>phases.flatMap(p=>orders(p,m,held&&p!=='wall',gone).map(o=>p+':'+o.task+':'+o.place))
+const list=(m:Match,gone=false)=>phases.flatMap(p=>orders(p,m,gone).map(o=>p+':'+o.task+':'+o.place))
 
 test('every night draws its own orders, and the same seed draws the same ones',()=>{
  for(const [side,mode] of [['ward','chronicle'],['ward','stand'],['ash','conquest'],['ash','chronicle']] as const)for(const length of ['slice','short','full'] as const){
@@ -20,25 +20,27 @@ test('every night draws its own orders, and the same seed draws the same ones',(
  assert.equal(new Set(Array.from({length:30},(_,i)=>planOf(i*31+1))).size,3)
 })
 test('a drawn night is as long as the fixed one and keeps the orders the siege turns on',()=>{
- for(const length of ['slice','short','full'] as const)for(const held of [false,true])for(const lost of [false,true])for(let seed=1;seed<14;seed++){
+ for(const length of ['slice','short','full'] as const)for(const lost of [false,true])for(let seed=1;seed<14;seed++){
   const m=eve({length,seed,mode:'stand'}),bare={...m,saga:false}
   for(const p of phases){
-   const a=orders(p,m,held,lost),fixed=orders(p,bare,held,lost)
-   // The big job counts for as many orders as it replaces.
-   assert.equal(a.reduce((n,o)=>n+(o.weight??1),0),fixed.length,`${length} ${p} ${seed}`)
-   assert.equal(a.filter(o=>o.task==='ram').length,+(p==='wall'&&length!=='slice'))
+   const a=orders(p,m,lost),fixed=orders(p,bare,lost)
+   // The wall gives up some of its time to the ram, which counts for several orders.
+   const more=length==='slice'?0:p==='wall'?length==='full'?-3:-1:p==='breach'?length==='full'?1:2:0
+   assert.equal(a.reduce((n,o)=>n+(o.weight??1),0),fixed.length+more,`${length} ${p} ${seed}`)
+   if(p==='breach'&&length!=='slice')assert.equal(a.at(-1)!.task,'ram','the gate comes after the court')
+   assert.equal(a.filter(o=>o.task==='ram').length,+(p==='breach'&&length!=='slice'))
    for(const o of a)assert.ok(o.seconds>14&&o.ward&&o.ash&&o.place,JSON.stringify(o))
   }
-  const retreat=orders('retreat',m,held,lost)
+  const retreat=orders('retreat',m,lost)
   assert.equal(retreat[0].task,'escort');assert.equal(retreat.at(-1)!.place,'Keep approach')
   assert.equal(retreat.some(o=>o.task==='counter'),!lost)
-  const sortie=orders('sortie',m,held,lost)
+  const sortie=orders('sortie',m,lost)
   assert.equal(sortie[0].task,'horn');assert.equal(sortie.filter(o=>o.place===HALL).length,1)
  }
 })
 test('each night marks one, two or three captains',()=>{
  for(const [length,n] of [['slice',1],['short',2],['full',3]] as const)for(let seed=1;seed<10;seed++){
-  const m=eve({length,seed}),all=phases.flatMap(p=>orders(p,m,false,false).filter(o=>o.task==='hunt').map(o=>[p,o.prey]))
+  const m=eve({length,seed}),all=phases.flatMap(p=>orders(p,m).filter(o=>o.task==='hunt').map(o=>[p,o.prey]))
   assert.equal(all.length,n);assert.deepEqual(new Set(all.map(e=>e[0])),new Set(huntPhases(m)))
   for(const [p,prey] of all)assert.equal(prey,preyIn(m,p as 'wall'))
  }
@@ -91,23 +93,17 @@ test('a champion cannot be hunted while the player leads him, or taken once he i
  b.gone.set('tor','Fallen arch');b.renown=b.heroCost
  assert.ok(!b.heroes.includes('tor')&&b.roster.includes('tor'));assert.equal(b.select('tor'),false)
 })
-test('the lantern stopped leaves a second charge, and who wins it decides the wall',()=>{
- for(const winner of ['ward','ash'] as const){
-  const b=new Battle(eve({seed:5}),'fuse')
-  for(let i=0;i<30*70&&b.d.order?.task!=='dig';i++){
-   b.player.hp=b.player.max
-   if(b.d.courier?.alive&&b.d.runnerLive){b.d.courier.shield=0;b.hit(b.d.courier,b.player,9999,0,false)}
-   b.step(neutral())
+test('the wall falls on every night, and stopping the lantern only makes it late',()=>{
+ for(const mode of ['chronicle','free','stand'] as const)for(const stop of [true,false]){
+  const b=new Battle(eve({seed:5,mode}),'fuse')
+  let warned=0
+  for(let i=0;i<30*110&&b.phase==='fuse';i++){
+   b.player.hp=b.player.max;b.player.shield=2
+   if(stop&&b.d.courier?.alive&&b.d.runnerLive){b.d.courier.shield=0;b.hit(b.d.courier,b.player,9999,0,false)}
+   b.step(neutral());warned=Math.max(warned,b.d.timeToBlast)
   }
-  assert.equal(b.d.order?.task,'dig')
-  const stopped=b.d.ledger.filter(e=>e.name==='Lantern stopped').length
-  assert.equal(stopped,1)
-  while(b.d.order?.task==='dig'){b.d[winner]=1.01;b.step(neutral())}
-  assert.equal(b.d.held,winner==='ward')
-  assert.ok(b.d.timeToBlast>=3.5&&(winner==='ward'||b.d.timeToBlast>8),'time to get clear')
-  for(let i=0;i<30*14&&b.phase==='fuse';i++){b.player.shield=2;b.step(neutral())}
-  assert.equal(b.phase,'breach');assert.equal(b.field.broken,winner==='ash')
-  assert.equal(b.d.ledger.filter(e=>e.name==='Lantern stopped').length,1,'counted once')
+  assert.equal(b.phase,'breach');assert.equal(b.field.broken,true);assert.equal(b.field.front,1)
+  if(stop){assert.ok(b.d.intercept);assert.ok(warned>12,'time to get clear')}
  }
 })
 test('a banner in the last slot of a phase still ends the phase',()=>{
@@ -173,11 +169,6 @@ test('a gate that falls with the last order is down before the retreat is drawn'
  d.ash=1.2;d.elapsedOrder=20;b.step(neutral())
  assert.equal(d.phase,'retreat');assert.ok(d.gateBroken)
  assert.ok(d.turns.some(t=>t.startsWith('The gate was lost')))
-})
-test('the second charge starts with half its fuse already laid against a Rohan player',()=>{
- const b=new Battle(eve({seed:4,density:1}),'fuse')
- for(let i=0;i<9000&&b.d.order?.task!=='dig'&&b.phase==='fuse';i++){b.player.hp=b.player.max;b.step(neutral());const c=b.d.courier;if(c?.alive&&b.d.runnerLive){c.shield=0;b.hit(c,b.player,9999,1,false)}}
- assert.equal(b.d.order?.task,'dig');assert.ok(b.d.ash>=.5)
 })
 test('each side is asked for its own share on Warlord, and the title says which',()=>{
  for(const side of ['ward','ash'] as const){

@@ -8,7 +8,7 @@ import {wavePost} from './reserves'
 import {Job} from './job'
 import type {Battle} from './battle'
 
-type Task='ladder'|'gate'|'post'|'rescue'|'cache'|'ride'|'horn'|'rally'|'colours'|'counter'|'escort'|'convoy'|'hunt'|'dig'|'ram'
+type Task='ladder'|'gate'|'post'|'rescue'|'cache'|'ride'|'horn'|'rally'|'colours'|'counter'|'escort'|'convoy'|'hunt'|'ram'
 export interface Order extends Pt {task:Task;ward:string;ash:string;place:string;seconds:number;lane:number;route?:{to:Pt;side:Side};
  /** Whose captain is marked, in a hunt. */
  prey?:Side
@@ -20,12 +20,13 @@ export const titles:Record<Phase,string>={
  rain:'A hush of steel',wall:'The Deeping Wall',fuse:'The lantern run',breach:'The broken wall',
  retreat:'To the Hornburg',sortie:'Open the gates',dawn:'First light'
 }
-/** Where the second charge lies, on the court side of the arch. */
-const DIG=at(20,-1)
+/** The way through the Hornburg. Each stage is won or lost on new ground, and
+ * the host is let into it only when the siege has come that far. */
+export const stages=['The wall','The lantern','The lower court','The gate','The high court','The last door','First light']
 export const zones=['East spur','East ladder','Culvert watch','West watch','Flanking ladder']
 export const phaseOrder=(length:Match['length'])=>length==='slice'?phases.slice(0,4):[...phases]
 
-export function orders(phase:Phase,m:Match,intact:boolean,gateLost=false):Order[]{
+export function orders(phase:Phase,m:Match,gateLost=false):Order[]{
  const full=m.length==='full',slice=m.length==='slice'
  const o:Order[]=[]
  const secs=full?32.5:slice?30:26.5
@@ -58,35 +59,24 @@ export function orders(phase:Phase,m:Match,intact:boolean,gateLost=false):Order[
    lad(2);fort(at(1,-2),'Archers’ stand');cache(at(21,0),'Cinder store')
  }
  if(phase==='breach'){
-   if(intact){
-     lad(2);lad(3);gate()
-     if(full)for(let i=0;i<3;i++){
-       fort(at(-13,-2),'West postern')
-       if(i!==1)moving('ash',road(35),road(4.7),'Chain piers','Turn back the vanguard','Lead the vanguard')
-       gate();lad(3);lad(2)
-     }
-     fort(at(-13,-1),'West postern')
-   }else{
-     fort(at(13,0),'The breach')
-     if(m.mode!=='free')add('colours',at(13,-6.9),'Fallen arch','Recover Ione’s colours','Steal the colours',full?35:25)
-     else fort(at(13,-8),'Spillway')
-     if(full){
-       moving('ash',at(13,16),at(13,-17),'Stream court','Stop the spear column','Escort the spear column')
-       cache(at(18,-13),'Sluice house');fort(at(13,0),'The breach');aide(at(7,-9),'Fallen arch')
-       fort(at(-2,-12),'Cistern');fort(at(-9,-22),'West stair');regroup(at(7,-20),'Stream court')
-       fort(at(13,-8),'Spillway');cache(at(13,1),'The breach');fort(at(22,-11),'East vault')
-       aide(at(30,-16),'Bell store')
-       moving('ward',at(32,-18),at(0,-28),'Refuge road','Guard the stretcher party','Hunt the guard escort')
-       fort(at(19,-21),'East court');fort(at(13,-12),'Stream court')
-     }
-     aide(at(8,-15),'Stream court');fort(at(0,-23),'Low road')
+   fort(at(13,0),'The breach')
+   if(m.mode!=='free')add('colours',at(13,-6.9),'Fallen arch','Recover Ione’s colours','Steal the colours',full?35:25)
+   else fort(at(13,-8),'Spillway')
+   if(full){
+     moving('ash',at(13,16),at(13,-17),'Stream court','Stop the spear column','Escort the spear column')
+     cache(at(18,-13),'Sluice house');fort(at(13,0),'The breach');aide(at(7,-9),'Fallen arch')
+     fort(at(-2,-12),'Cistern');fort(at(-9,-22),'West stair');regroup(at(7,-20),'Stream court')
+     fort(at(13,-8),'Spillway');cache(at(13,1),'The breach');fort(at(22,-11),'East vault')
+     aide(at(30,-16),'Bell store')
+     moving('ward',at(32,-18),at(0,-28),'Refuge road','Guard the stretcher party','Hunt the guard escort')
+     fort(at(19,-21),'East court');fort(at(13,-12),'Stream court')
    }
+   aide(at(8,-15),'Stream court');fort(at(0,-23),'Low road')
  }
  if(phase==='retreat'){
-   if(intact){add('escort',at(-13,-2),'West postern','Cover the Hornburg guard','Cut off the Hornburg guard');aide(at(-23,-8),'Watch gate')}
-   else {add('escort',upper(-1),'Refuge road','Cover the Hornburg guard','Cut off the Hornburg guard');fort(upper(-17),'Upper ramp')}
+   add('escort',upper(-1),'Refuge road','Cover the Hornburg guard','Cut off the Hornburg guard');fort(upper(-17),'Upper ramp')
    if(full){
-     if(!intact)moving('ward',upper(4),at(-26,-25),'The cloister','Guide the last patrol','Cut off the last patrol')
+     moving('ward',upper(4),at(-26,-25),'The cloister','Guide the last patrol','Cut off the last patrol')
      regroup(at(-26,-19),'Linden court');fort(at(-26,-6),'Watch gate');gate()
      cache(road(7),'Ram wagon')
      moving('ash',road(21),at(-27,-12),'Watch gate','Stop their banner','Breach the high court',39)
@@ -118,13 +108,13 @@ export function orders(phase:Phase,m:Match,intact:boolean,gateLost=false):Order[
    add('post',at(-2,54),'White stone','Break the shield line','Regroup the shield line',full?26:20)
    add('post',FORD,'The ford','Secure the ford','Hold the ford',full?27:20)
  }
- if(m.saga)return drawn(phase,m,intact,gateLost,o,{add,moving,lad,gate,cache,aide,fort,regroup},secs)
+ if(m.saga)return drawn(phase,m,gateLost,o,{add,moving,lad,gate,cache,aide,fort,regroup},secs)
  return o
 }
 type Add=(task:Task,pt:Pt,place:string,ward:string,ash:string,seconds?:number,lane?:number)=>void
 /** The same phase on a real night. The fixed list gives its length and the
  * orders the siege cannot do without. Night.ts draws the rest. */
-function drawn(phase:Phase,m:Match,intact:boolean,gateLost:boolean,o:Order[],k:{add:Add}&Omit<Parameters<typeof tonight>[5],'hunt'|'colours'>,secs:number){
+function drawn(phase:Phase,m:Match,gateLost:boolean,o:Order[],k:{add:Add}&Omit<Parameters<typeof tonight>[5],'hunt'|'colours'>,secs:number){
  const full=m.length==='full',fixed=[...o],n=fixed.length
  if(phase==='rain'||!n)return o
  const kit={...k,
@@ -133,7 +123,7 @@ function drawn(phase:Phase,m:Match,intact:boolean,gateLost:boolean,o:Order[],k:{
      o[o.length-1].prey=prey
    },
    colours:()=>k.add('colours',at(13,-6.9),'Fallen arch','Recover Ione’s colours','Steal the colours',full?35:25)}
- const ground={intact,gateLost}
+ const ground={gateLost}
  const draw=(count:number)=>tonight(phase,m,ground,count,o,kit)
  o.length=0
  if(phase==='retreat'){
@@ -158,11 +148,13 @@ function drawn(phase:Phase,m:Match,intact:boolean,gateLost:boolean,o:Order[],k:{
    fixed[0].seconds=Math.max(fixed[0].seconds,24)
    o.push(fixed[0]);draw(n-1);o.push(fixed[n-1])
  }else if(phase==='wall'&&m.length!=='slice'){
-   // The night's big job takes the place of the orders in the middle.
-   const weight=full?4:2
-   draw(n-weight)
-   k.add('ram',at(-9,36),'Causeway','Stop the ram','Break the gate',full?215:180)
-   const job=o.pop()!;job.weight=weight;o.splice(full?4:1,0,job)
+   // Short and sharp. The rest of the siege needs the time.
+   draw(full?n-3:n-1)
+ }else if(phase==='breach'&&m.length!=='slice'){
+   // The lower court first, and then the gate. The ram is a stage of its own.
+   draw(full?n-3:n)
+   k.add('ram',at(-9,36),'Causeway','Stop the ram','Break the gate',full?270:240)
+   o.at(-1)!.weight=full?4:2
  }else draw(n)
  return o
 }
@@ -176,7 +168,7 @@ export class Director {
  elapsedOrder=0;ward=0;ash=0;participation=0;use=0;used=false;captured=false
  visited:Phase[]=[];last:'ward'|'ash'|null=null;window=0; gateHP=100;ram=0; gateBroken=false
  carrier:Fighter|null=null;convoyLength=0;convoyArrived=false;convoyAt=0
- courier:Fighter|null=null;launchTime=-1;ignition=-1;intercept=false;blownAt=-100;held=false
+ courier:Fighter|null=null;launchTime=-1;ignition=-1;intercept=false;blownAt=-100
  firstArrow=false;hornAt=-1;fallen=false;reinforced=false;saved=0;lost=0;treated=0
  carried=false;delivered=false;barred=false;hornDenied=false;hornPrepared=false;freeLook=false;counterKills=0;countered=false
  lastRam=-100;fieldFx=-100;scroll:Pt|null=null
@@ -263,17 +255,23 @@ export class Director {
  readonly job:Job
  constructor(public b:Battle){this.job=new Job(b)}
  /** The orders a phase would hold as the night stands now. */
- preview(p:Phase){return orders(p,this.b.m,this.held,this.gateBroken)}
+ preview(p:Phase){return orders(p,this.b.m,this.gateBroken)}
  get order(){return this.list[this.index]}
  get current(){return this.b.m.side==='ward'?this.ward:this.ash}
  get opposing(){return this.b.m.side==='ward'?this.ash:this.ward}
  get charge(){return this.phase==='dawn'||this.phase==='sortie'&&this.hornAt>=0}
  get short(){return this.b.m.length!=='full'}
- get chapter(){return this.phase==='breach'&&this.held?'The west watch':titles[this.phase]}
+ get chapter(){return this.job.live?'The gate road':titles[this.phase]}
+ get stage(){
+   const at=phases.indexOf(this.phase)
+   return at<2?0:at===2?1:at===3?this.job.on&&(this.job.live||this.job.winner)?3:2:at
+ }
+ /** How many stages a night of this length has. */
+ get stageCount(){return this.b.m.length==='slice'?3:stages.length}
  get rainTime(){return this.short?10:21}
  get runnerLive(){return this.phase==='fuse'&&!this.order&&this.launchTime>=0}
  get timeToBlast(){return this.ignition<0?-1:Math.max(0,this.ignition-this.b.time)}
- get opening(){return this.phase==='breach'&&!this.held&&this.b.time-this.blownAt<6}
+ get opening(){return this.phase==='breach'&&this.b.time-this.blownAt<6}
  get score(){return this.ledger.filter(x=>x.winner===this.b.m.side&&this.counts(x)).length}
  start(p:Phase,manual=false){
    const b=this.b,field=b.field
@@ -281,20 +279,22 @@ export class Director {
    if(!this.visited.length&&(b.m.mode==='chronicle'||b.m.mode==='free'&&b.m.saga&&b.terms.strict)&&b.m.length!=='slice'){
      // A direct deployment scores only the orders actually available to play.
      const route=phases.slice(phases.indexOf(p),phases.indexOf('dawn'))
-     const count=route.reduce((n,key)=>n+weigh(orders(key,b.m,false))+Number(key==='fuse'),0)
+     const count=route.reduce((n,key)=>n+weigh(orders(key,b.m))+Number(key==='fuse'),0)
      this.raidTarget=Math.ceil(count*(b.m.saga?b.terms.quota[b.m.side]:.45))
    }
    if(!this.visited.length&&this.siege){
      const last=b.m.length==='slice'?'breach':'dawn'
      const route=phases.slice(phases.indexOf(p),phases.indexOf(last)+1)
-     this.stake=100/Math.max(1,route.reduce((n,key)=>n+weigh(orders(key,b.m,false))+Number(key==='fuse'),0))
+     this.stake=100/Math.max(1,route.reduce((n,key)=>n+weigh(orders(key,b.m))+Number(key==='fuse'),0))
    }
    if(p==='sortie'||p==='dawn')this.job.clear()
+   if(phases.indexOf(p)>3&&field.front<2){field.front=2;field.rebuild()}
    this.phase=p;this.elapsed=0;this.visited.push(p);this.index=0;this.startTime=b.time;this.quiet=b.time+13
    if(manual){
-     this.held=false;field.broken=['breach','retreat','sortie','dawn'].includes(p)
+     field.broken=['breach','retreat','sortie','dawn'].includes(p)
      field.open=p==='dawn'||p==='retreat';this.gateHP=field.open?0:100;this.gateBroken=field.open
      this.dawn=p==='dawn'?.78:p==='sortie'?.28:0
+     field.front=p==='breach'?1:field.broken?2:0
      for(const l of field.ladders){
        l.locked=p!=='rain'&&p!=='wall'
        l.lift=l.locked?1:0
@@ -305,7 +305,7 @@ export class Director {
      this.barred=true
      if(field.open)this.closeGrate()
    }
-   this.list=orders(p,b.m,this.held,this.gateBroken&&!manual)
+   this.list=orders(p,b.m,this.gateBroken&&!manual)
    this.begin()
    if(p==='rain'){b.ward?this.speak('ione','Hold the Deeping Wall. Count the ladders, not the torches.',5):this.speak('vark','Close ranks. When the arrow falls, take your ladders to the wall.',5)}
    if(p==='wall'){
@@ -326,14 +326,12 @@ export class Director {
    }
    }
    if(p==='breach'){
-     if(!this.held){this.blast();this.surge()}
-     else if(b.ward)this.speak('serin','The sluice held. Turn every spear towards the gate!',5)
-     else this.speak('vark','The wall stands. Then we take the gate!',5)
+     this.blast();this.surge()
    }
    if(p==='retreat'){
      b.startRetreat()
-     if(b.ward)this.speak(this.gateBroken?'serin':this.held?'serin':'tor',this.gateBroken&&b.m.saga?'They are inside the gate. Hold the court!':this.held?'The gate is failing. Bring the wall guard in before they are cut off!':'The Hornburg guard is falling back. Get them to the high court.',5)
-   else this.speak('vark',this.gateBroken&&b.m.saga?'The gate is down! Into the court!':this.held?'The wall can keep its stones. The gate is ours!':'Take the road. No one reaches the high court.',5)
+     if(b.ward)this.speak(this.gateBroken?'serin':'tor',this.gateBroken&&b.m.saga?'They are inside the gate. Hold the court!':'The Hornburg guard is falling back. Get them to the high court.',5)
+   else this.speak('vark',this.gateBroken&&b.m.saga?'The gate is down! Into the court!':'Take the road. No one reaches the high court.',5)
    if(b.m.saga&&!manual)this.turn(this.gateBroken?'The gate was lost before the retreat. The fight moved into the court.':'The gate held until the retreat.')
    }
    if(p==='sortie'){
@@ -349,6 +347,7 @@ export class Director {
      b.ward?this.speak('vela','The ridge is clear! Hildred, bring the Rohirrim down to the ford.',4.5):this.speak('rusk','Riders on the ridge. Shoot the horses first.',4.5)
    }
    if(p!=='rain'&&!manual)b.message(this.chapter,2.8,'chapter')
+   if(!manual&&(p==='breach'||p==='retreat'&&!this.gateBroken))this.later.push(b.ward?p==='breach'?'The host is in the lower court':'The host is in the high court':p==='breach'?'New ground  ·  The lower court':'New ground  ·  The high court')
  }
  begin(){
    this.ward=0;this.ash=0;this.elapsedOrder=0;this.participation=0;this.use=0;this.used=false;this.captured=false
@@ -374,7 +373,7 @@ export class Director {
      b.ward?b.say('Hornburg guard',words,3.9):this.speak('vark',words,3.9)
    }
    // When the wall is about to go up they wait for the dust, and come after it.
-   if(this.phase!=='breach'||this.held||this.index)this.surge()
+   if(this.phase!=='breach'||this.index)this.surge()
    if(o&&this.phase==='retreat'&&(b.m.length==='full'||b.m.saga&&['The cloister','Kingless hall','Linden court'].includes(o.place)))b.flankingWave(o)
    if(o?.task==='colours'&&!this.fallen){
      this.fallen=true
@@ -411,7 +410,7 @@ export class Director {
  }
  private surge(){
    const o=this.order,b=this.b
-   if(o&&b.ward&&b.m.saga&&b.terms.strict&&b.m.length==='slice'&&!o.route&&o.task!=='hunt'&&o.task!=='dig')b.surge(o,SURGE)
+   if(o&&b.ward&&b.m.saga&&b.terms.strict&&b.m.length==='slice'&&!o.route&&o.task!=='hunt')b.surge(o,SURGE)
  }
  private blast(){
    const b=this.b
@@ -464,7 +463,7 @@ export class Director {
    if(this.fallAt>=0||b.time<this.quiet||this.runnerLive&&this.ignition>=0||b.voice&&b.time<b.voice.until+5)return
    let left=this.banter.get(this.phase)
    if(!left)this.banter.set(this.phase,left=shuffled(chatter[this.phase][b.m.side],new Random(b.m.seed*19+phases.indexOf(this.phase)*7+5)))
-   const i=left.findIndex(l=>(!l[2]||l[2]===(this.held?'stands':'down'))&&(l[0]!=='ione'||!this.fallen))
+   const i=left.findIndex(l=>(l[0]!=='ione'||!this.fallen))
    if(i<0){this.quiet=1e9;return}
    const [who,words]=left.splice(i,1)[0]
    this.speak(who,words,4);this.quiet=b.time+(this.short?15:27)
@@ -560,32 +559,22 @@ export class Director {
      if(b.time>=this.ignition){
        if(u.alive)b.removeCourier(u)
        this.start('breach')
-     }else if(!this.held)b.crowd.prepareBlast()
+     }else b.crowd.prepareBlast()
      return
    }
    const near=dist(b.player,u)<10&&b.player.alive
    if(near&&!b.ward&&b.contributing){this.participation+=dt;b.earn(1.9*dt,'Escort')}
    if(b.ward&&b.contributing&&dist(b.player,FUSE)<14)b.earn(1.2*dt,'Intercept')
    if(!u.alive||elapsed>51){
-     this.intercept=true;this.held=b.m.mode==='free'
+     this.intercept=true
      if(b.ward&&!u.alive&&u.source===b.player.id)this.participation=Math.max(this.participation,1.5)
      this.mark('ward','Lantern stopped')
      if(b.ward)b.earn(32,'Courier stopped')
-     if(b.m.saga&&!this.held){
-       // The wall is not lost yet. Both armies go for the charge that is left.
-       if(u.alive)b.removeCourier(u)
-       b.ward?this.speak('ione','Lantern out, but there is a second charge under the arch. Haul it up by the chain!',5):this.speak('vark','The bearer is down. The second charge is still in there. Guard it!',5)
-       this.turn('The lantern was stopped at the sluice.',false)
-       this.list.push({...DIG,task:'dig',place:'The spillway',ward:'Haul up the second charge',ash:'Guard the second charge',seconds:this.short?26:32,lane:-1})
-       this.begin()
-       // For the garrison this has to be a fight: the match is already burning.
-       const hard=b.ward&&b.m.challenge!=='story'
-       if(b.ward)this.ash=hard?.5:.25
-       b.rushArch(this.order,hard?14:8);b.offerRegroup()
-       return
-     }
-     b.ward?this.speak('ione',this.held?'Lantern out. The wall will stand!':'Lantern out, but the second fuse is buried! Back from the sluice!',5):this.speak('vark',this.held?'The lantern is out. Pull back to the road!':'The lantern is out, but the second fuse is burning. Back from the sluice!',5)
-     this.ignition=b.time+(this.held?4:this.short?13:24);b.offerRegroup()
+     // The charge is already laid. All that stopping the lantern can buy is time.
+     if(u.alive)b.removeCourier(u)
+     b.ward?this.speak('ione','Lantern out, but a spark is on the powder! Off the wall! Form up in the court!',5):this.speak('vark','The bearer is down, but the powder has caught! Back, and wait for it!',5)
+     this.turn('The lantern was stopped at the sluice. The wall fell late, and the garrison was ready.',false)
+     this.ignition=b.time+(this.short?13:24);b.offerRegroup()
    }else if(dist(u,FUSE)<1.7){
      this.mark('ash','Lantern delivered')
      if(!b.ward)b.earn(34,'Lantern delivered')
@@ -610,7 +599,7 @@ export class Director {
  settleGate(){
    const b=this.b
    if(this.gateHP<=0&&!b.field.open&&!this.barred){
-     this.gateHP=0;this.gateBroken=true;b.field.open=true;b.field.rebuild()
+     this.gateHP=0;this.gateBroken=true;b.field.open=true;b.field.front=2;b.field.rebuild()
      b.ward?b.say('Lookout','The gate chains have snapped! Fight for the high court.',4.5):this.speak('gorv','The chains are gone! Through the gate!',4.5)
      b.emit('gate',{...GATE,y:9},1.45)
    }
@@ -729,12 +718,6 @@ export class Director {
        b.muster[winner]*=.8
        this.turn(winner==='ward'?'Ione’s colours came home. Rohan’s fallen return sooner.':'Ione’s colours were stolen. Isengard’s fallen return sooner.')
      }
-     if(o.task==='dig'){
-       this.held=winner==='ward';this.ignition=b.time+(this.held?4:10);b.offerRegroup()
-       this.turn(this.held?'The second charge was hauled up. The wall stands.':'The second charge was lit. The wall fell late.',false)
-       b.message(this.held?'The charge is out. The wall stands.':'The second charge is lit. Get clear.',3.6,'turn')
-       if(!this.held)b.emit('fire',{...FUSE,y:3},1.2)
-     }
      if(this.breached){this.finish();return}
      this.advance()
    }
@@ -802,7 +785,6 @@ export class Director {
    }
    b.glory.reap()
    this.bonus(p.side,.22);b.earn(24,'Field action');b.emit('chime',p,.8)
-   if(o.task==='dig'){this.bonus(p.side,.2);b.emit(b.ward?'splash':'fire',p,.8)}
    if(o.task==='horn'&&this.hornAt<0){
      if(b.ward){
        this.hornPrepared=true
@@ -843,7 +825,7 @@ export class Director {
    if(this.phase==='rain')return {x:LADDERS[1],z:def?1:9,label:def?'Take your post':'Form the assault line',hint:def?'Look over the wall. Watch the torch line.':'Move up with the lanterns. Wait for the signal.',tag:'East ladder',status:'First watch',progress:this.elapsed/this.rainTime}
    if(this.runnerLive){
      const u=this.courier!
-     if(this.ignition>=0)return {x:this.held?-12:FUSE.x,z:this.held?1:blastPost(def).z,label:this.held?'Turn to the gate':'Clear the spillway',hint:this.held?'The wall stands. Hold the west watch.':fallingSpan(p)?'Leave the cracked span. Run along the wall!':clearOfBlast(p)?'You’re clear. Hold for the blast.':'Back away from the red marker. Get 8 m clear!',tag:this.held?'West watch':def?'Stream court':'Regroup here',status:Math.ceil(this.timeToBlast)+' s',progress:cap(1-this.timeToBlast/(this.held?4:this.intercept?this.short?13:24:4.75))}
+     if(this.ignition>=0)return {x:FUSE.x,z:blastPost(def).z,label:'Clear the spillway',hint:fallingSpan(p)?'Leave the cracked span. Run along the wall!':clearOfBlast(p)?'You’re clear. Hold for the blast.':'Back away from the red marker. Get 8 m clear!',tag:def?'Stream court':'Regroup here',status:Math.ceil(this.timeToBlast)+' s',progress:cap(1-this.timeToBlast/(this.intercept?this.short?13:24:4.75))}
      return {x:u.x,z:u.z,label:def?'Stop the lantern':'Escort the lantern',hint:def?(b.aiming?'Focus with RMB. Shoot the lantern bearer.':'Press R for a bow. Shoot the lantern bearer.'):dist(b.player,u)<4?'Face attackers. Hold K or RMB to shield the courier.':'Get within 4 m of the courier to block attacks.',tag:'Courier',target:u.id,status:Math.ceil(u.hp)+' HP',progress:cap(1-dist(u,FUSE)/65)}
    }
    if(!o)return {...FUSE,label:'Watch the arch',hint:'The fire courier is coming.',tag:'Spillway',progress:0,status:''}
@@ -861,7 +843,7 @@ export class Director {
    }
    if(o.task==='ram'){
      const j=this.job
-     return this.byArch({...j.target(),label:j.steps[j.step],hint:j.hint(),tag:j.step?'The ram':'Lock-up',status:Math.floor(j.left/60)+':'+String(j.left%60).padStart(2,'0'),progress:cap(this.current)})
+     return this.byArch({...j.target(),label:j.steps[j.step],hint:j.hint(),tag:j.slip.live?j.slip.open?'The winch':'Goat stair':j.step?'The ram':'Lock-up',status:Math.floor(j.left/60)+':'+String(j.left%60).padStart(2,'0'),progress:cap(this.current)})
    }
    let target:Pt=o
    let act=def?o.ward:o.ash
@@ -888,8 +870,6 @@ export class Director {
      else hint='Hold E to lift the banner. Carry it to your company.'
    }else if(o.task==='escort'){
      hint=(def?'Protect the moving guards.':'Intercept the retreating guards.')+'  '+this.saved+' safe · '+this.lost+' lost'
-   }else if(o.task==='dig'){
-     hint=this.used?def?'Keep them off the chain until it is up.':'Hold the chain until it is lit.':def?'Hold E at the arch. Dig it out and the wall stands.':'Hold E at the arch. Hold it and the wall still falls.'
    }else if(o.task==='counter'){
      hint=def?'Fight alongside the captains on the span.':'Stop the counterattack on the span.'
    }else if(o.task==='gate'&&b.field.open){
@@ -907,7 +887,7 @@ export class Director {
  /** While the gate is shut, the way through is the passage beside it. */
  private byArch(o:Objective):Objective{
    const p=this.b.player,entering=p.z>2.75&&o.z< -2.45,leaving=p.z< -2.6&&o.z>2.45
-   if(this.b.field.open||p.x>= -13||p.y<=1.2||o.x>= -19||!entering&&!leaving)return o
+   if(this.b.field.open||this.job.slip.live||p.x>= -13||p.y<=1.2||o.x>= -19||!entering&&!leaving)return o
    return {...o,...at(SIDE_ARCH,entering?2.22:-2.31),tag:'Side passage',
      hint:entering?'Use the lit passage to the left of the gate.':'Use the lit passage to the right of the gate.'}
  }
@@ -915,7 +895,6 @@ export class Director {
    const o=this.order,b=this.b
    if(!o)return ''
    if(o.task==='colours')return 'Lift the colours'
-   if(o.task==='dig')return b.ward?'Haul up the charge':'Set the charge'
    if(o.task==='gate'&&!b.field.open)return b.ward?'Brace the gate':'Strike the chains'
    if(o.task==='horn'||o.task==='cache'||o.task==='rescue'||o.task==='rally')return b.ward?o.ward:o.ash
    return b.ward?'Reinforce the standard':this.ash>this.ward+.07?'Secure the tusk banner':'Plant the tusk banner'

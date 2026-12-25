@@ -365,7 +365,7 @@ export class Light {
    const r=b.d.courier
    if(r?.alive)consider({x:r.x,y:r.y+2.4,z:r.z,power:42,kind:'torch',phase:2})
    const d=b.d,age=time-d.blownAt
-   if(d.runnerLive&&d.ignition>=0&&!d.held){
+   if(d.runnerLive&&d.ignition>=0){
      const heat=1-smooth((d.timeToBlast-.3)/4.2)
      consider({x:13,y:1.47+heat*.68,z:4.27,power:32+107*heat,phase:2,kind:'torch'})
      if(heat>.18)consider({x:13,y:1+heat,z:-5.5,power:54*heat,phase:1,kind:'torch'})
